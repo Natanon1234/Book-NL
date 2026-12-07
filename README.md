@@ -21,7 +21,7 @@ The book is an educational resource. Its printed notice explains its non-officia
 - `main.bib` — bibliography database shared by the full book and standalone content files.
 - `assets/` — active book-cover image and other book assets.
 - `archive/unused-covers/` — unused cover designs, named with the `unused-` prefix; duplicates are identified as such.
-- `imported/` — staging location for unchanged source exports from the previous Google Docs textbook. See `imported/README.md` for the current source-reconciliation status.
+- `imported/` — source inventory and staging location for the original Google Docs exports. The binary DOCX/ZIP bundle is inventoried but still requires Git LFS upload; see `imported/source-manifest.md`.
 - `template/` — kaobook class/style support files and custom cover-page definitions.
 
 ## Local setup
@@ -167,9 +167,9 @@ To keep Actions storage use modest, CI retains only the compact contact sheets a
 
 ## Step 1 Basic Medical Sciences (B1--B11) and current examination alignment
 
-Appendix E uses the Step 1 Basic Medical Sciences structure in Medical Council Announcement 12/2555, Part 1A: B1 General Principles followed by B2--B11 organ-system domains. It reproduces the published 300-question Step 1 distribution and maps current Appendix A--D material to those domains. It also summarises Medical Council Announcement 4/2567, which retains B1 and B2--B11 while streamlining B1 and redistributing some content to the relevant organ systems.
+Appendix E uses the Step 1 Basic Medical Sciences structure in Medical Council Announcement 12/2555, Part 1A: B1 General Principles followed by B2--B11 organ-system domains. The latest Step 1 weighting is CMA Announcement 6/2567 (23 April 2024), which retains the 2012 competency framework, revises the Table of Specification distribution, and applies from examinations in July 2024 onward. The 300-question B1--B11 allocation is reproduced in Appendix E and confirmed by the November 2026 Step 1 examination notice.
 
-A separate section explains the transition to CMA Announcement 2/2569, the new 250-question NMLE Part 1 Table of Specification effective **1 January 2027**. That newer table covers all five parts of the 2024 competency criteria and is broader than the Step 1 Basic Medical Sciences outline. The appendix therefore uses B1--B11 as the primary content structure and treats the 2027 table as a crosswalk, not as a replacement chapter order.
+A separate section records the transition to CMA Announcement 2/2569, the new 250-question NMLE Part 1 Table of Specification effective **1 January 2027**. That new Part 1 framework is broader than the Step 1 Basic Medical Sciences outline; it is included as a clearly separate transition reference, not as the replacement structure for the Step 1 textbook.
 
 The existing chapter sequence is retained to avoid renumbering established labels and cross-references. Chapter 0 remains a separate drafting and planning chapter and has not been revised.
 

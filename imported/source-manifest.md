@@ -1,0 +1,38 @@
+# Source-document manifest
+
+The ten original Google Docs exports supplied in \`own notes.zip\` were inspected locally on 7 December 2026. This manifest records exact file names, sizes, SHA-256 hashes, paragraph counts, embedded images, and table counts for a reproducible source-to-LaTeX reconciliation.
+
+**Archive**: \`own notes.zip\`  
+**Archive size**: 252,706,320 bytes  
+**Archive SHA-256**: \`2df9fed8577e2509fed5b70c7dceb1d559ebcec5430fc5bd1fc1af2f9e44ea67\`  
+**DOCX total**: 255,234,520 bytes  
+**Non-empty paragraphs**: 4,670  
+**Embedded images**: 455  
+**Tables**: 2 (one empty one-row table in the CMM110 final notes; one substantive six-row table in MD215 Summary P1)
+
+| Original file | Bytes | Paragraphs | Tables | Embedded images | SHA-256 |
+|---|---:|---:|---:|---:|---|
+| \`CMM110 Final (Lectures 13-21).docx\` | 36,012,955 | 317 | 1 (empty) | 105 | \`706fcd6f0a9636d3928a2fc5c88aba41ed2fe9e60e095ed91fe6c48721f4be0d\` |
+| \`CMM110 Midterm Review Question.docx\` | 1,756,399 | 387 | 0 | 2 | \`7a6a7160beae932de5f594d6e5cfe8ff3c3d30a7dadea9136dcf7964eeb91848\` |
+| \`CMM127 Midterm.docx\` | 9,081,839 | 422 | 0 | 26 | \`3d8a56e39b8a4f2104193faac97d9265f0480a5c5bf2bb1a91dc1119a3439ba2\` |
+| \`CMM233 Summary.docx\` | 14,123,872 | 258 | 0 | 40 | \`cea37198423e1b665d945546a837adbf5e1dde282f89b852ab30156ac87e1a3f\` |
+| \`MD212 Summary P1.docx\` | 19,980,917 | 675 | 0 | 16 | \`34fae238f31129988c34dd46eb62fb48dd75e141ae73fd6c0186a86d3479b8e3\` |
+| \`MD212 Summary P2.docx\` | 43,153,975 | 983 | 0 | 59 | \`a39744248cb210df307bc5c0df8d6a8848fb2f3e51fef1addce00fc48df8210b\` |
+| \`MD215 Summary p2.docx\` | 47,543,649 | 591 | 0 | 80 | \`31478a16277dd3104be6e60da14f4622523ad517a8df6ab3869d4dc8d8caa272\` |
+| \`MD215 Summary_P1.docx\` | 29,056,156 | 437 | 1 (six rows) | 43 | \`ebc2fafa2f392c1560f9b9a3660728561920986c37c6ed741ccb1095e9da97c8\` |
+| \`MD215 summary p3.docx\` | 29,213,929 | 190 | 0 | 38 | \`6ac4d072fe14a9deb3741209910fe2020dbb138acd824334b4ee6831f44f1462\` |
+| \`MD215 summary p4.docx\` | 25,310,829 | 410 | 0 | 46 | \`32fd46574975d17796c7f984135508ffc4f7275f8198d19ecb2905b79a818cbf\` |
+
+## Reconciliation notes
+
+- The D6 renal, urinary, and reproductive chapter has 207 figure-image references for the 207 embedded images across the four MD215 files. The six-row nephron-segment/diuretic table from MD215 Summary P1 has now been restored in the LaTeX chapter.
+- The D3 cell-biology chapter has two source images and two corresponding repository image assets.
+- The CMM233 source has 40 embedded images, while the current D1 LaTeX chapter references five image assets. The remaining laboratory and gross-anatomy images still need image-level placement, captions, and verification.
+- The CMM127 source has 26 embedded images and the D2 repository currently contains 12 image files. The remaining source images need individual matching; some may have been reconstructed as LaTeX figures, so counts alone do not establish omissions.
+- The CMM110 final source has 105 embedded images and the D4 repository has 96 image files. The difference must be reconciled against any figures recreated as LaTeX tables or diagrams.
+- The two MD212 sources contain 75 embedded images and the D5 repository has 63 image files. The source-to-figure mapping still requires review; do not assume that file counts alone prove either omission or equivalence.
+- Figure captions, source wording, and image placement should be checked against the original exports. Chapter 0 remains in draft and is not part of this source-port task.
+
+## Binary storage status
+
+The raw archive and DOCX files were present and inspected in the working session, but the current GitHub connection supports text-file commits and does not provide binary Git LFS object upload. The repository's \`.gitattributes\` now configures \`.docx\` and \`.zip\` files for Git LFS. The raw binary archive itself is **not yet committed** in this repository; it must be added under \`imported/\` when an LFS-capable upload path is available. This status is explicit so the source archive is not mistakenly described as already versioned.
