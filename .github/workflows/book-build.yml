@@ -80,14 +80,14 @@ jobs:
 
       - name: Verify required fonts and renderer
         run: |
-          fc-match -f '%{family}\\n' "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
-          fc-match -f '%{family}\\n' "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
+          fc-match "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
+          fc-match "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
           kpsewhich lmmono10-regular.otf
           kpsewhich latinmodern-math.otf
           kpsewhich tracklang.sty
           pdfinfo -v
           pdftoppm -v
-          /usr/bin/python3 -c 'from PIL import Image; print("Pillow", Image.__version__ if hasattr(Image, "__version__") else "available")'
+          python3 -c 'from PIL import Image; print("Pillow", Image.__version__ if hasattr(Image, "__version__") else "available")'
 
       - name: Compile, validate, and render every book unit
         run: bash scripts/build_book.sh
