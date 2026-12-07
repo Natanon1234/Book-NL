@@ -12,7 +12,7 @@ The ten original Google Docs exports supplied in \`own notes.zip\` were inspecte
 
 | Original file | Bytes | Paragraphs | Tables | Embedded images | SHA-256 |
 |---|---:|---:|---:|---:|---|
-| \`CMM110 Final (Lectures 13-21).docx\` | 36,012,955 | 317 | 1 (empty) | 105 | \`706fcd6f0a9636d3928a2fc5c88aba41ed2fe9e60e095ed91fe6c48721f4be0d\` |
+| \`CMM110 Final study notes.docx (original filename retained in the archive)\` | 36,012,955 | 317 | 1 (empty) | 105 | \`706fcd6f0a9636d3928a2fc5c88aba41ed2fe9e60e095ed91fe6c48721f4be0d\` |
 | \`CMM110 Midterm Review Question.docx\` | 1,756,399 | 387 | 0 | 2 | \`7a6a7160beae932de5f594d6e5cfe8ff3c3d30a7dadea9136dcf7964eeb91848\` |
 | \`CMM127 Midterm.docx\` | 9,081,839 | 422 | 0 | 26 | \`3d8a56e39b8a4f2104193faac97d9265f0480a5c5bf2bb1a91dc1119a3439ba2\` |
 | \`CMM233 Summary.docx\` | 14,123,872 | 258 | 0 | 40 | \`cea37198423e1b665d945546a837adbf5e1dde282f89b852ab30156ac87e1a3f\` |
