@@ -1,10 +1,17 @@
-# Book NL project structure
+# Book NL
+
+Book NL is a LaTeX textbook project prepared as a comprehensive study and reference guide for the Thai National Licence Examination 1 (NL1). It is built from modular chapter and appendix sources, with a shared bibliography and a customised kaobook template. The repository supports both a complete-book build and standalone PDFs for individual chapters and appendix volumes.
+
+The book is an educational resource. Its printed notice explains its non-official status, limitations, and responsibility for clinical use.
+
+## Repository layout
 
 - `main.tex` — full book entry point; includes the planning and LaTeX-cookbook chapter and the combined appendix collection.
-- `appendices/appendix-volume.tex` — combined appendix entry point; it collects the independent physiology, pharmacology, and medical microbiology and immunology volumes.
+- `appendices/appendix-volume.tex` — combined appendix entry point; it collects the physiology, pharmacology, medical microbiology and immunology, and integrated topic-review volumes.
 - `appendices/appendix 1-Physiology/physiology-volume.tex` — standalone physiology volume with chapters A1 and A2.
 - `appendices/appendix 2-Pharmacology/pharmacology-volume.tex` — standalone pharmacology volume with chapters B1 and B2.
 - `appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex` — standalone volume with chapters C1–C5 on bacteriology, virology, medical mycology, medical parasitology, and immune responses to bacterial infection.
+- `appendices/appendix 4-Review Notes/review-notes-volume.tex` — standalone integrated review volume, Appendix D, containing chapters D1–D6.
 - `chapters/` — independently compilable main-book chapters, including the active planning and LaTeX-cookbook chapter `chapter0.tex`.
 - `appendices/` — independently compilable appendix chapters and pharmacology topic files.
 - `chapters/images/` — chapter figures; current B1 examples are `b1-expression-distribution-histogram.png` and `b1-gene-transcription-translation-diagram.png`.
@@ -19,7 +26,7 @@
 
 Extract the complete ZIP archive and keep its directory structure intact. Compile from the project root (the folder containing `main.tex`). Its local folder name may be `Book-NL`, `Book NL`, or another name. The project relies on the adjacent `template/`, `chapters/`, `appendices/`, `assets/`, image folders, and bibliography files. The `archive/` folder holds unused cover designs and is not required for compilation.
 
-The full book requires XeLaTeX, `latexmk`, Biber, MakeIndex, the LaTeX packages used by the kaobook template, and these fonts:
+The full book requires XeLaTeX, `latexmk`, Biber, MakeIndex, ZIP tools, the LaTeX packages used by the kaobook template, and these fonts. The all-PDF render check additionally uses Poppler utilities (`pdfinfo` and `pdftoppm`) and Python Pillow:
 
 - `Noto Sans Condensed` and `Noto Sans Thai UI` are operating-system fonts. Install both families before compiling; installing only the Latin font causes a missing-font error when Thai text is processed.
 - Latin Modern Mono and Latin Modern Math are TeX-distribution fonts. The project loads them by filename, so they do not need to be installed through the operating-system font manager.
@@ -122,6 +129,38 @@ For rapid previews, compile an individual chapter from the project root:
 The cookbook chapter uses self-contained TikZ examples, so it can be compiled to the build folder like other standalone chapters.
 
 Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, and D1–D6. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
+
+## Automated compilation and rendered-page validation
+
+The same end-to-end pipeline used by CI can be run locally from the repository root:
+
+```sh
+bash scripts/build_book.sh
+```
+
+The script rebuilds the complete book, every numbered main-book chapter, each standalone appendix chapter/topic, the combined appendix collection, and all four appendix volumes. It then checks the generated PDFs, bibliography/reference log, package contents, and ZIP integrity.
+
+**Note:** the script removes and recreates the local `build/` and `dist/` directories at the start of a run. Move any files you need to keep out of those folders first.
+
+### Render review
+
+After compilation, the renderer processes **every page of every generated PDF**, including the complete book and each standalone output. It uses Poppler to rasterize pages, then verifies that each rendered image is non-empty, decodes successfully, and has valid dimensions. The full-size temporary page images are discarded after verification.
+
+The retained review output is:
+
+- `dist/Book-NL.pdf` — the complete book.
+- `dist/Book-NL-chapters-and-appendices.zip` — the standalone chapter/topic and appendix-volume PDFs.
+- `build/logs/` — saved LaTeX logs for the compiled sources.
+- `build/render-review/render-report.md` and `render-report.json` — per-PDF and whole-build page counts, validation results, and contact-sheet links.
+- `build/render-review/contact-sheets/` — sequential previews of every rendered page, arranged in groups of up to 12 pages for quick visual inspection.
+
+The contact sheets are a visual review aid: inspect them for missing content, unexpected blank pages, clipping, or layout shifts. Successful image decoding proves that the pages rendered; it does not establish the medical accuracy of the text or replace editorial review.
+
+### GitHub Actions and storage
+
+The workflow in `.github/workflows/book-build.yml` runs for relevant pull requests targeting `main` and can also be started manually with `workflow_dispatch`. It does not run on every branch push. Superseded runs for the same pull request are cancelled.
+
+To keep Actions storage use modest, CI retains only the compact contact sheets and render reports as an artifact for three days. The full PDF and ZIP outputs are still created and validated during the job, but are not uploaded as a large, long-lived Actions artifact. A README-only change does not trigger the full LaTeX build.
 
 ## Part 1A content-planning table
 
