@@ -190,7 +190,7 @@ if [[ "${#PACKAGE_PDFS[@]}" -eq 0 ]]; then
   echo "No standalone PDFs were produced for render validation." >&2
   exit 1
 fi
-/usr/bin/python3 scripts/render_pdf_review.py \
+python3 scripts/render_pdf_review.py \
   --output "$BUILD_DIR/render-review" \
   "$DIST_DIR/Book-NL.pdf" \
   "${PACKAGE_PDFS[@]}"
