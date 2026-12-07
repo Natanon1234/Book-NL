@@ -1,16 +1,11 @@
 % Transcribed from CMM127 Midterm.docx.
-\IfFileExists{Book\space NL/template/kaobook.cls}{
-  \IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-    \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-      \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-        \documentclass[Book\space NL/main.tex]{subfiles}
-      }
+\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
+  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
+    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
+      \documentclass[Book\space NL/main.tex]{subfiles}
     }
   }
-}{
-  \IfFileExists{../../template/kaobook.cls}{\documentclass[../../main.tex]{subfiles}}{\documentclass{book}}
 }
-\IfFileExists{Book\space NL/template/kaobook.cls}{}{\IfFileExists{../../template/kaobook.cls}{}{\InputIfFileExists{review-notes-standalone.tex}{}{\InputIfFileExists{Book\space NL/appendices/appendix 4-Review Notes/review-notes-standalone.tex}{}{}}}}
 \begin{document}
 \ifSubfilesClassLoaded{
   \ifcsname appendixchapterparent\endcsname
