@@ -95,6 +95,16 @@ jobs:
       - name: Add render results to the workflow summary
         run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Upload complete book PDF and chapter package
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-nl-full-build
+          path: |
+            dist/Book-NL.pdf
+            dist/Book-NL-chapters-and-appendices.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - name: Upload compact render-review contact sheets
         uses: actions/upload-artifact@v4
         with:
