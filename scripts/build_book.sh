@@ -120,6 +120,7 @@ APPENDIX_VOLUMES=(
   "appendices/appendix 2-Pharmacology/pharmacology-volume.tex"
   "appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex"
   "appendices/appendix 4-Review Notes/review-notes-volume.tex"
+  "appendices/appendix 5-NMLE 2027 Alignment/nmle-2027-alignment-volume.tex"
 )
 for source in "${APPENDIX_VOLUMES[@]}"; do
   volume_name="$(basename "${source%.tex}")"
@@ -150,7 +151,7 @@ appendices/chapters/
   directory structure.
 
 appendices/volumes/
-  The combined appendix collection and the four individual appendix volumes.
+  The combined appendix collection and the five individual appendix volumes.
 
 The complete book, including front matter, main chapters, appendices,
 bibliography, and index, is distributed separately as Book-NL.pdf.

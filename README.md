@@ -12,14 +12,16 @@ The book is an educational resource. Its printed notice explains its non-officia
 - `appendices/appendix 2-Pharmacology/pharmacology-volume.tex` — standalone pharmacology volume with chapters B1 and B2.
 - `appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex` — standalone volume with chapters C1–C5 on bacteriology, virology, medical mycology, medical parasitology, and immune responses to bacterial infection.
 - `appendices/appendix 4-Review Notes/review-notes-volume.tex` — standalone integrated review volume, Appendix D, containing chapters D1–D6.
+- `appendices/appendix 5-NMLE 2027 Alignment/nmle-2027-alignment-volume.tex` — official 2027 NMLE Part 1 table-of-specification summary and crosswalk to the current appendices (Appendix E).
 - `chapters/` — independently compilable main-book chapters, including the active planning and LaTeX-cookbook chapter `chapter0.tex`.
-- `appendices/` — independently compilable appendix chapters and pharmacology topic files.
+- `appendices/` — independently compilable appendix chapters and pharmacology topic files, plus standalone appendix volumes.
 - `chapters/images/` — chapter figures; current B1 examples are `b1-expression-distribution-histogram.png` and `b1-gene-transcription-translation-diagram.png`.
 - `appendices/appendix 1-Physiology/images/` and `appendices/appendix 2-Pharmacology/images/` — figures for their respective appendix chapters; the A1 membrane-transport figure is chapter-prefixed and descriptive.
 - `template/part1a-table-rows.tex` — table-row fragment used by the cookbook chapter; it is not a standalone document.
 - `main.bib` — bibliography database shared by the full book and standalone content files.
 - `assets/` — active book-cover image and other book assets.
 - `archive/unused-covers/` — unused cover designs, named with the `unused-` prefix; duplicates are identified as such.
+- `imported/` — staging location for unchanged source exports from the previous Google Docs textbook. See `imported/README.md` for the current source-reconciliation status.
 - `template/` — kaobook class/style support files and custom cover-page definitions.
 
 ## Local setup
@@ -106,8 +108,9 @@ Run these commands from the project root to compile the combined appendix collec
 - `latexmk -xelatex -outdir=build/pharmacology "appendices/appendix 2-Pharmacology/pharmacology-volume.tex"`
 - `latexmk -xelatex -outdir=build/medical-microbiology "appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex"`
 - `latexmk -xelatex -outdir=build/review-notes "appendices/appendix 4-Review Notes/review-notes-volume.tex"`
+- `latexmk -xelatex -outdir=build/nmle-2027-alignment "appendices/appendix 5-NMLE 2027 Alignment/nmle-2027-alignment-volume.tex"`
 
-The review-notes volume is Appendix D and contains chapters D1–D6.
+The review-notes volume is Appendix D and contains chapters D1–D6. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
 
 #### Preview individual chapters
 
@@ -128,11 +131,11 @@ For rapid previews, compile an individual chapter from the project root:
 
 The cookbook chapter uses self-contained TikZ examples, so it can be compiled to the build folder like other standalone chapters.
 
-Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, and D1–D6. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
+Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D6, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
 
 ## Automated compilation and rendered-page validation
 
-The same end-to-end pipeline used by CI can be run locally from the repository root:
+The same end-to-end pipeline used by CI can be run locally from the repository root. It includes the complete book, standalone main chapters, appendix topics, and all five individual appendix volumes:
 
 ```sh
 bash scripts/build_book.sh
@@ -161,6 +164,14 @@ The contact sheets are a visual review aid: inspect them for missing content, un
 The workflow in `.github/workflows/book-build.yml` runs for relevant pull requests targeting `main` and can also be started manually with `workflow_dispatch`. It does not run on every branch push. Superseded runs for the same pull request are cancelled.
 
 To keep Actions storage use modest, CI retains only the compact contact sheets and render reports as an artifact for three days. The full PDF and ZIP outputs are still created and validated during the job, but are not uploaded as a large, long-lived Actions artifact. A README-only change does not trigger the full LaTeX build.
+
+## Alignment with the 2027 NMLE Part 1 Table of Specification
+
+Appendix E summarises the official Table of Specification announced by the Center for Medical Competency Assessment (CMA), Announcement 2/2569. It takes effect on **1 January 2027** and is based on the Medical Council's 2024 competency criteria. The published structure contains 250 questions: 30 on normal conditions and general principles of care, and 220 on abnormal conditions. The latter comprise 50 emergency-condition questions and 170 questions across 19 disease-system categories.
+
+Appendix E records the official question distribution and maps each disease-system category to material currently found in Appendices A–D. The crosswalk identifies gaps explicitly; a chapter reference is not a claim that the entire examination domain is covered. The source and current counts should be checked against the [CMA announcement and official English-language table](https://cmathai.org/news/detail/972) whenever the examination specification is updated.
+
+The existing chapter sequence is retained to avoid renumbering established labels and cross-references. Appendix E provides the board-outline navigation layer without rewriting Chapter 0, which remains a separate drafting and planning chapter.
 
 ## Part 1A content-planning table
 
