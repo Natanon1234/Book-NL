@@ -16,7 +16,7 @@
 \PassOptionsToPackage{c ompatibility=false}{caption}
 \documentclass[
     secnumdepth=1,
-]{template/kaobook}
+]{\booknlpath{template/kaobook}}
 
 % Choose the languages
 \usepackage[main=english]{babel}
@@ -68,16 +68,16 @@
 \usepackage{blindtext}
 
 % Load the bibliography package
-\usepackage{template/kaobiblio}
+\usepackage{\booknlpath{template/kaobiblio}}
 \usepackage{xurl}
 \edef\booknlbibresource{\booknlpath{main.bib}}
 \addbibresource{\booknlbibresource} % Bibliography file
 
 % Load mathematical packages for theorems and related environments
-\usepackage{template/kaotheorems}
+\usepackage{\booknlpath{template/kaotheorems}}
 
 % Load the package for hyperlinks
-\usepackage{template/kaorefs}
+\usepackage{\booknlpath{template/kaorefs}}
 \hypersetup{hypertexnames=false}
 \usepackage{subfiles}
 \AtBeginDocument{\ifSubfilesClassLoaded{\nocite{Venter2001c}}{}}
