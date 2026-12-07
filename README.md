@@ -141,7 +141,7 @@ The same end-to-end pipeline used by CI can be run locally from the repository r
 bash scripts/build_book.sh
 ```
 
-The script rebuilds the complete book, every numbered main-book chapter, each standalone appendix chapter/topic, the combined appendix collection, and all four appendix volumes. It then checks the generated PDFs, bibliography/reference log, package contents, and ZIP integrity.
+The script rebuilds the complete book, every numbered main-book chapter, each standalone appendix chapter/topic, the combined appendix collection, and all five individual appendix volumes. It then checks the generated PDFs, bibliography/reference log, package contents, and ZIP integrity.
 
 **Note:** the script removes and recreates the local `build/` and `dist/` directories at the start of a run. Move any files you need to keep out of those folders first.
 
@@ -175,7 +175,7 @@ The existing chapter sequence is retained to avoid renumbering established label
 
 ## Part 1A content-planning table
 
-Chapter 0 presents Part 1A of Medical Council Notification 12/2555 in a multi-page landscape table with repeated column headings. Topic rows live in `template/part1a-table-rows.tex` and follow the source numbering hierarchy and order (for example, B1, B1.1, then B1.1.1). The table uses the landscape page width and omits the source PDF page-number column. Its planning columns are competency/topic, weight, items, and author; weights, item counts, and author assignments are editorial fields rather than values stated in the notification. Row colors retain the source learning-priority distinctions.
+Chapter 0 remains in the drafting phase and has intentionally not been revised in this update. It currently presents a planning table based on the historical Part 1A outline in Medical Council Notification 12/2555. Topic rows live in `template/part1a-table-rows.tex` and follow the source numbering hierarchy and order (for example, B1, B1.1, then B1.1.1). The table uses the landscape page width and omits the source PDF page-number column. Its planning columns are competency/topic, weight, items, and author; weights, item counts, and author assignments are editorial fields rather than values stated in the notification. Row colors retain the source learning-priority distinctions. This historical draft table is not the current 2027 examination allocation; see Appendix E for the current CMA Table of Specification.
 
 ## Clinical-correlation boxes
 
