@@ -7,6 +7,12 @@
   }
 }
 \IfFileExists{main.tex}{}{\IfFileExists{Book\space NL/template/kaobook.cls}{}{\IfFileExists{../../template/kaobook.cls}{}{\InputIfFileExists{review-notes-standalone.tex}{}{\InputIfFileExists{Book\space NL/appendices/appendix 4-Review Notes/review-notes-standalone.tex}{}{}}}}}
+\ifcsname ifSubfilesClassLoaded\endcsname
+\else
+  % If the master preamble was not loaded, supply the review-volume's
+  % standalone package and helper definitions before the document body.
+  \InputIfFileExists{appendices/appendix 4-Review Notes/review-notes-standalone.tex}{}{}
+\fi
 \begin{document}
 \ifSubfilesClassLoaded{
   \ifcsname appendixcollectionparent\endcsname
