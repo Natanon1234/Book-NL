@@ -30,59 +30,48 @@ compile_tex() {
   local source_dir
   local filename
   local stem
+  local output_dir
   local pdf_path
   local log_path
-  local log_destination
 
   source_dir="$(dirname "$source")"
   filename="$(basename "$source")"
   stem="${filename%.tex}"
-  pdf_path="$source_dir/$stem.pdf"
-  log_path="$source_dir/$stem.log"
-  log_destination="$LOG_DIR/$source_dir/$stem.log"
+  output_dir="$BUILD_DIR/tex/$source_dir"
+  pdf_path="$output_dir/$stem.pdf"
+  log_path="$output_dir/$stem.log"
 
-  mkdir -p "$(dirname "$destination")" "$(dirname "$log_destination")"
+  mkdir -p "$output_dir" "$(dirname "$destination")"
 
   echo "::group::XeLaTeX: $source"
   (
-    cd "$ROOT_DIR/$source_dir"
-    # Compile in the source directory. The book's standalone wrappers calculate
-    # relative paths from here; an external output directory can shadow those
-    # checks and point image lookups at the wrong location.
+    # Keep the working directory at the project root so the master preamble,
+    # class files, images, bibliography, and shared fragments resolve with
+    # the same root-relative paths for both the full book and subfiles.
+    cd "$ROOT_DIR"
     latexmk \
-      -cd \
       -xelatex \
+      -outdir="$output_dir" \
       -interaction=nonstopmode \
       -halt-on-error \
       -file-line-error \
-      "$filename"
+      "$source"
   )
   echo "::endgroup::"
 
-  assert_pdf "$ROOT_DIR/$pdf_path"
-  if [[ ! -s "$ROOT_DIR/$log_path" ]]; then
-    echo "Expected a XeLaTeX log at: $ROOT_DIR/$log_path" >&2
+  assert_pdf "$pdf_path"
+  if [[ ! -s "$log_path" ]]; then
+    echo "Expected a XeLaTeX log at: $log_path" >&2
     exit 1
   fi
 
-  cp "$ROOT_DIR/$pdf_path" "$destination"
-  cp "$ROOT_DIR/$log_path" "$log_destination"
+  cp "$pdf_path" "$destination"
+  cp "$log_path" "$LOG_DIR/$source_dir/$stem.log"
 
-  # Remove auxiliary files without deleting the PDF that has just been copied.
-  (
-    cd "$ROOT_DIR/$source_dir"
-    latexmk -c "$filename" >/dev/null
-  )
-
-  # Some legacy source PDFs are tracked placeholders. Restore tracked files;
-  # remove only PDFs created by this build from untracked source directories.
-  if git ls-files --error-unmatch -- "$pdf_path" >/dev/null 2>&1; then
-    git restore --worktree -- "$pdf_path"
-  else
-    rm -f "$ROOT_DIR/$pdf_path"
-  fi
+  # Remove auxiliary files from the isolated output directory while keeping
+  # the compiled PDF and saved diagnostic log.
+  latexmk -c -outdir="$output_dir" "$source" >/dev/null
 }
-
 echo "Building the complete book..."
 compile_tex "main.tex" "$DIST_DIR/Book-NL.pdf"
 
