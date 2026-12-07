@@ -80,8 +80,8 @@ jobs:
 
       - name: Verify required fonts and renderer
         run: |
-          fc-match "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
-          fc-match "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
+          fc-match -f '%{family}' "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
+          fc-match -f '%{family}' "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
           kpsewhich lmmono10-regular.otf
           kpsewhich latinmodern-math.otf
           kpsewhich tracklang.sty
