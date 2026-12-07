@@ -41,7 +41,7 @@ compile_tex() {
   pdf_path="$output_dir/$stem.pdf"
   log_path="$output_dir/$stem.log"
 
-  mkdir -p "$output_dir" "$(dirname "$destination")"
+  mkdir -p "$output_dir" "$(dirname "$destination")" "$LOG_DIR/$source_dir"
 
   echo "::group::XeLaTeX: $source"
   (
