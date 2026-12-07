@@ -1,19 +1,29 @@
 name: Book build and package
 
 on:
-  push:
-    branches:
-      - "**"
   pull_request:
     branches:
       - main
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '**.tex'
+      - '**.sty'
+      - '**.cls'
+      - '**.bib'
+      - '.gitattributes'
+      - '.github/workflows/book-build.yml'
+      - 'assets/**'
+      - 'chapters/**'
+      - 'appendices/**'
+      - 'scripts/**'
+      - 'template/**'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: book-build-${{ github.ref }}
+  group: book-build-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -34,7 +44,7 @@ jobs:
           python3 scripts/check_tex_formatting.py --base "origin/$BASE_REF"
 
   build:
-    name: Compile book and export package
+    name: Compile, render, and package the book
     needs: formatting
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -44,7 +54,7 @@ jobs:
         with:
           lfs: true
 
-      - name: Install TeX Live, fonts, and packaging tools
+      - name: Install TeX Live, fonts, rendering, and packaging tools
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends --yes \
@@ -53,6 +63,8 @@ jobs:
             fonts-noto-extra \
             fonts-noto-ui-core \
             latexmk \
+            poppler-utils \
+            python3-pil \
             texlive-bibtex-extra \
             texlive-fonts-extra \
             texlive-fonts-recommended \
@@ -66,24 +78,28 @@ jobs:
             zip
           sudo fc-cache --force --verbose
 
-      - name: Verify required system fonts
+      - name: Verify required fonts and renderer
         run: |
-          fc-match -f '%{family}\n' "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
-          fc-match -f '%{family}\n' "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
+          fc-match -f '%{family}\\n' "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
+          fc-match -f '%{family}\\n' "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
           kpsewhich lmmono10-regular.otf
           kpsewhich latinmodern-math.otf
           kpsewhich tracklang.sty
+          pdfinfo -v
+          pdftoppm -v
+          /usr/bin/python3 -c 'from PIL import Image; print("Pillow", Image.__version__ if hasattr(Image, "__version__") else "available")'
 
-      - name: Compile and package every book unit
+      - name: Compile, validate, and render every book unit
         run: bash scripts/build_book.sh
 
-      - name: Upload PDF and ZIP build package
+      - name: Add render results to the workflow summary
+        run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload compact render-review contact sheets
         uses: actions/upload-artifact@v4
         with:
-          name: book-nl-build-package
-          path: |
-            dist/Book-NL.pdf
-            dist/Book-NL-chapters-and-appendices.zip
+          name: book-nl-render-review
+          path: build/render-review/
           if-no-files-found: error
           compression-level: 0
-          retention-days: 30
+          retention-days: 3
