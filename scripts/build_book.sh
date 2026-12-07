@@ -120,7 +120,7 @@ APPENDIX_VOLUMES=(
   "appendices/appendix 2-Pharmacology/pharmacology-volume.tex"
   "appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex"
   "appendices/appendix 4-Review Notes/review-notes-volume.tex"
-  "appendices/appendix 5-NMLE 2027 Alignment/nmle-2027-alignment-volume.tex"
+  "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"
 )
 for source in "${APPENDIX_VOLUMES[@]}"; do
   volume_name="$(basename "${source%.tex}")"

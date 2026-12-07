@@ -12,7 +12,7 @@ The book is an educational resource. Its printed notice explains its non-officia
 - `appendices/appendix 2-Pharmacology/pharmacology-volume.tex` — standalone pharmacology volume with chapters B1 and B2.
 - `appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex` — standalone volume with chapters C1–C5 on bacteriology, virology, medical mycology, medical parasitology, and immune responses to bacterial infection.
 - `appendices/appendix 4-Review Notes/review-notes-volume.tex` — standalone integrated review volume, Appendix D, containing chapters D1–D6.
-- `appendices/appendix 5-NMLE 2027 Alignment/nmle-2027-alignment-volume.tex` — official 2027 NMLE Part 1 table-of-specification summary and crosswalk to the current appendices (Appendix E).
+- `appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex` — Step 1 Basic Medical Sciences outline (B1--B11), the 300-question legacy distribution, the 2024 criteria update, and a crosswalk to the 2027 Part 1 table (Appendix E).
 - `chapters/` — independently compilable main-book chapters, including the active planning and LaTeX-cookbook chapter `chapter0.tex`.
 - `appendices/` — independently compilable appendix chapters and pharmacology topic files, plus standalone appendix volumes.
 - `chapters/images/` — chapter figures; current B1 examples are `b1-expression-distribution-histogram.png` and `b1-gene-transcription-translation-diagram.png`.
@@ -108,7 +108,7 @@ Run these commands from the project root to compile the combined appendix collec
 - `latexmk -xelatex -outdir=build/pharmacology "appendices/appendix 2-Pharmacology/pharmacology-volume.tex"`
 - `latexmk -xelatex -outdir=build/medical-microbiology "appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex"`
 - `latexmk -xelatex -outdir=build/review-notes "appendices/appendix 4-Review Notes/review-notes-volume.tex"`
-- `latexmk -xelatex -outdir=build/nmle-2027-alignment "appendices/appendix 5-NMLE 2027 Alignment/nmle-2027-alignment-volume.tex"`
+- `latexmk -xelatex -outdir=build/step1-basic-medical-sciences "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"`
 
 The review-notes volume is Appendix D and contains chapters D1–D6. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
 
@@ -165,17 +165,17 @@ The workflow in `.github/workflows/book-build.yml` runs for relevant pull reques
 
 To keep Actions storage use modest, CI retains only the compact contact sheets and render reports as an artifact for three days. The full PDF and ZIP outputs are still created and validated during the job, but are not uploaded as a large, long-lived Actions artifact. A README-only change does not trigger the full LaTeX build.
 
-## Alignment with the 2027 NMLE Part 1 Table of Specification
+## Step 1 Basic Medical Sciences (B1--B11) and current examination alignment
 
-Appendix E summarises the official Table of Specification announced by the Center for Medical Competency Assessment (CMA), Announcement 2/2569. It takes effect on **1 January 2027** and is based on the Medical Council's 2024 competency criteria. The published structure contains 250 questions: 30 on normal conditions and general principles of care, and 220 on abnormal conditions. The latter comprise 50 emergency-condition questions and 170 questions across 19 disease-system categories.
+Appendix E uses the Step 1 Basic Medical Sciences structure in Medical Council Announcement 12/2555, Part 1A: B1 General Principles followed by B2--B11 organ-system domains. It reproduces the published 300-question Step 1 distribution and maps current Appendix A--D material to those domains. It also summarises Medical Council Announcement 4/2567, which retains B1 and B2--B11 while streamlining B1 and redistributing some content to the relevant organ systems.
 
-Appendix E records the official question distribution and maps each disease-system category to material currently found in Appendices A–D. The crosswalk identifies gaps explicitly; a chapter reference is not a claim that the entire examination domain is covered. The source and current counts should be checked against the [CMA announcement and official English-language table](https://cmathai.org/news/detail/972) whenever the examination specification is updated.
+A separate section explains the transition to CMA Announcement 2/2569, the new 250-question NMLE Part 1 Table of Specification effective **1 January 2027**. That newer table covers all five parts of the 2024 competency criteria and is broader than the Step 1 Basic Medical Sciences outline. The appendix therefore uses B1--B11 as the primary content structure and treats the 2027 table as a crosswalk, not as a replacement chapter order.
 
-The existing chapter sequence is retained to avoid renumbering established labels and cross-references. Appendix E provides the board-outline navigation layer without rewriting Chapter 0, which remains a separate drafting and planning chapter.
+The existing chapter sequence is retained to avoid renumbering established labels and cross-references. Chapter 0 remains a separate drafting and planning chapter and has not been revised.
 
 ## Part 1A content-planning table
 
-Chapter 0 remains in the drafting phase and has intentionally not been revised in this update. It currently presents a planning table based on the historical Part 1A outline in Medical Council Notification 12/2555. Topic rows live in `template/part1a-table-rows.tex` and follow the source numbering hierarchy and order (for example, B1, B1.1, then B1.1.1). The table uses the landscape page width and omits the source PDF page-number column. Its planning columns are competency/topic, weight, items, and author; weights, item counts, and author assignments are editorial fields rather than values stated in the notification. Row colors retain the source learning-priority distinctions. This historical draft table is not the current 2027 examination allocation; see Appendix E for the current CMA Table of Specification.
+Chapter 0 remains in the drafting phase and has intentionally not been revised in this update. It currently presents a planning table based on the historical Part 1A outline in Medical Council Notification 12/2555. Topic rows live in `template/part1a-table-rows.tex` and follow the source numbering hierarchy and order (for example, B1, B1.1, then B1.1.1). The table uses the landscape page width and omits the source PDF page-number column. Its planning columns are competency/topic, weight, items, and author; weights, item counts, and author assignments are editorial fields rather than values stated in the notification. Row colors retain the source learning-priority distinctions. This historical draft table is not the new 2027 examination allocation. Appendix E distinguishes the 2012 Step 1 outline, the 2024 competency revision, and the 2027 Part 1 examination table.
 
 ## Clinical-correlation boxes
 
