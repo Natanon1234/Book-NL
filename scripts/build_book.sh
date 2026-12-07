@@ -182,6 +182,19 @@ unzip -t "$DIST_DIR/Book-NL-chapters-and-appendices.zip"
 assert_pdf "$DIST_DIR/Book-NL.pdf"
 test -s "$DIST_DIR/Book-NL-chapters-and-appendices.zip"
 
+# Rasterize every page from the complete book and every standalone PDF. The
+# contact sheets are retained for visual review; full-size page renders are
+# temporary so the CI artifact stays compact.
+mapfile -t PACKAGE_PDFS < <(find "$PACKAGE_DIR" -type f -name '*.pdf' -print | sort)
+if [[ "${#PACKAGE_PDFS[@]}" -eq 0 ]]; then
+  echo "No standalone PDFs were produced for render validation." >&2
+  exit 1
+fi
+/usr/bin/python3 scripts/render_pdf_review.py \
+  --output "$BUILD_DIR/render-review" \
+  "$DIST_DIR/Book-NL.pdf" \
+  "${PACKAGE_PDFS[@]}"
+
 echo
 echo "Build package created successfully:"
 echo "  $DIST_DIR/Book-NL.pdf"
