@@ -48,3 +48,15 @@ The raw archive and DOCX files were present and inspected in the working session
 
 A fresh re-access of the uploaded file \`own notes.zip\` on 9 December 2026 found a **203,522,048-byte** file with a missing ZIP central directory. Six DOCX entries were fully recoverable (MD212 Summary P2, MD215 Summary_P1, CMM127 Midterm, MD215 summary p3, MD215 summary p4, and MD215 Summary p2); a later entry was truncated. This upload is not byte-identical to the 252,706,320-byte archive recorded in the original inventory above, and the remaining files could not be verified from this copy. Do not mark archive-wide reconciliation complete on the basis of this partial upload. The original ZIP/DOCX binaries also remain absent from Git LFS.
 
+## Additional figure/table reconciliation — 9 December 2026
+
+- D4: the Mendelian terminology slide was text-only. Its definitions of homozygous, heterozygous, phenotype, genotype, and the `PP`, `Pp`, and `pp` examples are now source-transcribed as nested bullets under Inheritance; the redundant figure float was removed.
+- D6: the drug/teratogenic-effects slide was a text table, not a cleft-lip figure. Its seven drug-class rows are now in a labelled table (Table C) beside the two existing pregnancy-drug tables. A verification note flags the handwritten ACE-inhibitor/ARB-to-methyldopa recommendation and legacy wording for checking before publication or clinical use.
+- D6: the proteinuria slide supplied prerenal and glomerular categories missing from the existing tubular/postrenal table. All four categories are now integrated into one labelled, page-breaking longtable, retaining the existing table reference.
+- D6: the renal vasoactive-factors slide is now a labelled table of vasoconstrictors/vasodilators and their source-listed effects on GFR and renal blood flow, replacing the incorrectly captioned age/hydration figure.
+- D6: figure labels/captions were corrected where the visible assets disagreed with legacy captions: hypospadias versus epispadias opening position; bladder-cancer invasion stages; intrinsic/extrinsic causes of obstructive uropathy; and normal/acute/chronic glomerulonephritis morphology.
+- D6: a second urinary RBC morphology image set repeated the same four user-sourced microscopy examples already shown in a fuller table-layout figure. The duplicate figure float was removed; the more informative microscopy table/figure was retained.
+- Histology and microscopy assets were retained only where they teach identifiable structures or clinically useful diagnostic morphology. No external histology photos were added.
+
+Static audit after these edits: D1–D6 contain 285 figure floats and 111 labelled tables (including the proteinuria longtable); every referenced image path exists; figure/table labels are unique; no figure/table references are dangling or left unreferenced; all list captions are present and under 100 characters; and the main front matter order remains Table of Contents, List of Figures, List of Tables, then main matter.
+
