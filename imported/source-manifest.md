@@ -27,7 +27,7 @@ The ten original Google Docs exports supplied in \`own notes.zip\` were inspecte
 
 - The D6 renal, urinary, and reproductive chapter has 207 figure-image references for the 207 embedded images across the four MD215 files. The six-row nephron-segment/diuretic table from MD215 Summary P1 has now been restored in the LaTeX chapter.
 - The D3 cell-biology chapter has two source images and two corresponding repository image assets.
-- The CMM233 source has 40 embedded images, while the current D1 LaTeX chapter references five image assets. The remaining laboratory and gross-anatomy images still need image-level placement, captions, and verification.
+- The CMM233 source has 40 embedded images, while D1 now references five image assets: three thoracic-anatomy figures and two high-value cardiac-histology photos showing the heart-wall layers and subendocardial Purkinje fibers. The remaining laboratory and gross-anatomy images still need image-level placement, captions, and verification.
 - The CMM127 source has 26 embedded images and the D2 repository currently contains 12 image files. The remaining source images need individual matching; some may have been reconstructed as LaTeX figures, so counts alone do not establish omissions.
 - The CMM110 final source has 105 embedded images and the D4 repository has 96 image files. The difference must be reconciled against any figures recreated as LaTeX tables or diagrams.
 - The two MD212 sources contain 75 embedded images and the D5 repository has 63 image files. The source-to-figure mapping still requires review; do not assume that file counts alone prove either omission or equivalence.
