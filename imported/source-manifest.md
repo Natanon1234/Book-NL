@@ -25,7 +25,7 @@ The ten original Google Docs exports supplied in \`own notes.zip\` were inspecte
 
 ## Reconciliation notes
 
-- The D6 renal, urinary, and reproductive chapter has 207 figure-image references for the 207 embedded images across the four MD215 files. The six-row nephron-segment/diuretic table from MD215 Summary P1 has now been restored in the LaTeX chapter.
+- The four MD215 source files contain 207 embedded image items. D6 now retains high-value structural, process, and diagnostic figures, while selected text-only graphics have been converted to tables/bullets and low-value or duplicate images have been removed. Image-level reconciliation remains open; raw source image counts should not be treated as a one-to-one target. The six-row nephron-segment/diuretic table from MD215 Summary P1 remains restored in the LaTeX chapter.
 - The D3 cell-biology chapter has two source images and two corresponding repository image assets.
 - The CMM233 source has 40 embedded images, while D1 now references five image assets: three thoracic-anatomy figures and two high-value cardiac-histology photos showing the heart-wall layers and subendocardial Purkinje fibers. The remaining laboratory and gross-anatomy images still need image-level placement, captions, and verification.
 - The CMM127 source has 26 embedded images and the D2 repository currently contains 12 image files. The remaining source images need individual matching; some may have been reconstructed as LaTeX figures, so counts alone do not establish omissions.
@@ -58,5 +58,5 @@ A fresh re-access of the uploaded file \`own notes.zip\` on 9 December 2026 foun
 - D6: a second urinary RBC morphology image set repeated the same four user-sourced microscopy examples already shown in a fuller table-layout figure. The duplicate figure float was removed; the more informative microscopy table/figure was retained.
 - Histology and microscopy assets were retained only where they teach identifiable structures or clinically useful diagnostic morphology. No external histology photos were added.
 
-Static audit after these edits: D1–D6 contain 285 figure floats and 111 labelled tables (including the proteinuria longtable); every referenced image path exists; figure/table labels are unique; no figure/table references are dangling or left unreferenced; all list captions are present and under 100 characters; and the main front matter order remains Table of Contents, List of Figures, List of Tables, then main matter.
+Static audit after these edits: D1–D6 contain 283 figure floats and 112 labelled tables (including the proteinuria and renal vasoactive-factor tables); every referenced image path exists; figure/table labels are unique; no figure/table references are dangling or left unreferenced; all list captions are present and under 100 characters; and the main front matter order remains Table of Contents, List of Figures, List of Tables, then main matter.
 
