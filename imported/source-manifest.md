@@ -100,6 +100,6 @@ Sequential local-entry recovery and CRC validation recovered six complete DOCX f
 - `MD215 Summary_P1.docx`: 437 non-empty paragraphs, 1 source table, 43 media items.
 - `MD215 summary p4.docx`: 410 non-empty paragraphs, 46 media items.
 
-The next entry, `CMM110 Final (Lectures 13-21).docx`, is truncated: only 25,283,933 of its expected 36,012,955 uncompressed bytes were recovered, without a complete stream descriptor or valid DOCX package. The three remaining manifest files (`CMM110 Midterm Review Question.docx`, `CMM127 Midterm.docx` is already listed above, and `CMM233 Summary.docx` / `MD212 Summary P1.docx`) are treated according to the inventory: specifically, the not-yet-reached files are `CMM110 Midterm Review Question.docx`, `CMM233 Summary.docx`, and `MD212 Summary P1.docx`. No complete source claim is made for the partial CMM110 Final or the three entries not reached.
+The next entry, `CMM110 Final (Lectures 13-21).docx`, is truncated: only 25,283,933 of its expected 36,012,955 uncompressed bytes were recovered, without a complete stream descriptor or valid DOCX package. The three manifest files not reached before truncation are `CMM110 Midterm Review Question.docx`, `CMM233 Summary.docx`, and `MD212 Summary P1.docx`. No complete source claim is made for the partial CMM110 Final or the three entries not reached.
 
 This re-upload confirms the identity of six original DOCX files but does **not** provide a complete, valid source archive. Archive-wide source reconciliation remains blocked pending a complete ZIP containing all ten DOCX entries.
