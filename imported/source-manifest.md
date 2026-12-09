@@ -157,3 +157,18 @@ This section supersedes earlier statements in this manifest that described the c
 - At source head `a9b05bc`, D1–D6 contain **282 figure environments, 113 labelled tables, 395 unique figure/table labels, 395 short captions, and 397 references**. There are zero duplicate labels, dangling references, unreferenced labelled floats, empty/overlong short captions, or missing referenced image paths.
 - The six proposed CMM233 histology photographs remain candidate source mappings only; they are **not** included in the current D1 assets. The restored D1 lab text is in the current build; CMM233's 40 embedded images still need individual disposition as included, equivalent/transcribed, intentionally omitted, or verification-needed.
 - Continue source reconciliation from the ten recovered DOCX files, then complete a current whole-book human contact-sheet review and resolve or explicitly accept the documented B2/B3/B8/B11 coverage gaps. Do not merge this PR without explicit instruction.
+
+
+## D1 source-fidelity correction — 9 December 2026
+
+A second direct comparison of `CMM233 Summary.docx` with the D1 TeX found places where earlier editorial elaboration had replaced the supplied wording. The following source details were restored in commit `84ea86b3286713d1e4d3b96935ded9f5b59cc5c1`:
+
+- Internal intercostal description restored to the source's subcostal-groove origin, upper-border insertion, and rib-lowering statement (rather than the added interosseous/interchondral distinction).
+- Subcostal muscle insertion restored to the source's “2–3 ribs below” wording; transversus thoracis restored to the source's sternal-xiphoid origin, 2nd–7th costal-cartilage insertion, weak expiration role, and 2nd–7th intercostal-nerve innervation.
+- The intercostal-nerve sequence was restored as supplied, including its repeated “intercostal nerve” wording; no speculative correction was made.
+- The subepicardial descriptor “smooth connective tissue” was restored instead of the earlier substitution “loose connective tissue”.
+- The ion-channel transport sentence was moved back toward the source's wording and parenthetical variables.
+- The source's heading “4 phases of heart contraction” was restored even though its following list enumerates phases 4, 0, 1, 2, and 3. The source label and sequence are flagged for author verification.
+- The source's parenthetical examples “(Aorta)” and “(Vena cava sec.)” were restored to the large-artery and large-vein checklist entries.
+
+Three bold author-verification notes in D1 flag the source's duplicated/repeated nerve wording, the muscle-origin/insertion statements, the term “smooth connective tissue”, and the mismatch between “4 phases” and the enumerated phases 0–4. These notes preserve the author's source wording and avoid silently fact-correcting it. The edits do not add or remove figures/tables. D1 remains at 5 figures and 1 labelled table. Static label/reference counts remain unchanged; a fresh full build is required to validate the edited D1 wording and the added verification notes.
