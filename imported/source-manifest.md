@@ -126,3 +126,34 @@ Earlier observations of partial 203,522,048-byte and 206,372,864-byte archive sn
 - Current local source recovery contains all ten original DOCX files individually. Each has been checked against its historical manifest SHA-256 and all ten match. The currently mounted ZIP wrapper itself is a 215,515,136-byte nonstandard/corrupt snapshot (`BadZipFile` when opened as a conventional ZIP); do not describe that wrapper as ZIP-integrity-verified. The original ten DOCX source files are available in the recovered working folder and match the historical inventory. The complete source content set is therefore available for comparison, although the raw ZIP/DOCX binaries have not been added to Git LFS.
 
 D1 is not yet fully reconciled at the media-item level. Its newly active lab text is restored, but the remaining CMM233 media items still need individual disposition (included, represented by an equivalent figure/table, redundant/low-value omitted, or verification-needed).
+
+
+## Latest artifact and source-input checkpoint — 9 December 2026 (run #150)
+
+This section supersedes earlier statements in this manifest that described the currently mounted `own notes.zip` as a valid, complete ZIP, and supersedes the earlier run #145/#146/#148 pending/failed render checkpoints.
+
+### Current source inputs
+
+- The currently mounted `own notes.zip` is **192,757,760 bytes**, SHA-256 `e8620971a0878882f1f0220f66922244f45bc873840b26f4be6e5109c33538ac`. Opening it with Python's standard `zipfile` module raises `BadZipFile: File is not a zip file`; its ZIP central directory/CRC cannot be validated. Do not describe this mounted ZIP wrapper as intact, complete, or CRC-verified.
+- All ten recovered DOCX files are present separately under the recovered-source working folder. Each opens with python-docx; each SHA-256 exactly matches its historical manifest entry; and their paragraph, embedded-media, and table counts match the inventory above. Verified totals: **4,670 non-empty paragraphs, 455 embedded images, and two DOCX tables**. This permits continued source-by-source reconciliation from the individual DOCX files, but does not certify the mounted ZIP wrapper or prove source-to-textbook completeness.
+- The original archive metadata at the top of this file is a historical manifest record, not a verification of the currently mounted 192,757,760-byte wrapper. Raw source binaries remain uncommitted to Git LFS.
+
+### Run #150 result and artifacts
+
+- Workflow [run #150](https://github.com/Natanon1234/Book-NL/actions/runs/48290510090) completed **successfully** on source/head commit `a9b05bcf178a568a6e99ea94e0082f116dd3e4e3`. Both jobs passed: LaTeX source formatting; compile, render, and package the book.
+- The render report says **36/36 PDFs validated**, **1,894/1,894 pages rendered and image-verified**, and **181 contact sheets** produced. Every page was rasterized, decoded, and checked for non-empty output and valid image dimensions. This automated check is not a substitute for human visual inspection.
+- The combined `Book-NL.pdf` is **545 pages**. The total 1,894 pages across all 36 PDF outputs reconcile as: combined book 545; stand-alone appendix-chapter PDFs 413 across 17 files; appendix-volume PDFs 879 across 6 files; stand-alone main-chapter PDFs 57 across 12 files. These outputs overlap and must not be added to describe unique textbook pages.
+- Artifacts: `book-nl-render-review` (ID `16278594562`, 17,800,527 bytes, expires 12 Dec 2026) and `book-nl-full-build` (ID `16279114504`, 525,435,811 bytes, expires 16 Dec 2026). Both were downloaded and inspected from the run.
+
+### D1 render and index verification
+
+- The stand-alone D1 PDF is **8 pages**. The combined book's physical PDF pages **177–184** contain D1 (printed page numbers 151–158). The restored `Laboratory Review` section is present on D1 pages 6–8 / combined-book physical pages 182–184, with cardiovascular histology, respiratory histology, and both gross-anatomy lab checklists.
+- The D1 contact sheet was visually inspected across all eight pages. The five existing D1 figures (three thoracic/rib anatomy and two cardiac histology figures) and captions render; the restored lists are legible and show no obvious clipping or overlap. No six-photo panel or new JPEG assets are included. D1 remains at **5 figures and 1 labelled table**.
+- Front matter was checked in the combined PDF: Table of Contents starts on physical PDF page 7, List of Figures on page 15, and List of Tables on page 23. D1 figures D1.1–D1.5 appear in the List of Figures; Table D1.1 appears in the List of Tables.
+- The latest 545-page whole-book output has not yet received a fresh human visual review page-by-page. Earlier whole-book contact-sheet review was on a prior 543-page build. Do not describe the current 545-page build as fully human-visually validated until that review is completed.
+
+### Current static audit and remaining work
+
+- At source head `a9b05bc`, D1–D6 contain **282 figure environments, 113 labelled tables, 395 unique figure/table labels, 395 short captions, and 397 references**. There are zero duplicate labels, dangling references, unreferenced labelled floats, empty/overlong short captions, or missing referenced image paths.
+- The six proposed CMM233 histology photographs remain candidate source mappings only; they are **not** included in the current D1 assets. The restored D1 lab text is in the current build; CMM233's 40 embedded images still need individual disposition as included, equivalent/transcribed, intentionally omitted, or verification-needed.
+- Continue source reconciliation from the ten recovered DOCX files, then complete a current whole-book human contact-sheet review and resolve or explicitly accept the documented B2/B3/B8/B11 coverage gaps. Do not merge this PR without explicit instruction.
