@@ -1,16 +1,11 @@
-% Transcribed from CMM110 Final (Lectures 13-21).docx.
-\IfFileExists{Book\space NL/template/kaobook.cls}{
-  \IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-    \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-      \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-        \documentclass[Book\space NL/main.tex]{subfiles}
-      }
+% Transcribed from the CMM110 final study notes.
+\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
+  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
+    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
+      \documentclass[Book\space NL/main.tex]{subfiles}
     }
   }
-}{
-  \IfFileExists{../../template/kaobook.cls}{\documentclass[../../main.tex]{subfiles}}{\documentclass{book}}
 }
-\IfFileExists{Book\space NL/template/kaobook.cls}{}{\IfFileExists{../../template/kaobook.cls}{}{\InputIfFileExists{review-notes-standalone.tex}{}{\InputIfFileExists{Book\space NL/appendices/appendix 4-Review Notes/review-notes-standalone.tex}{}{}}}}
 \begin{document}
 \ifSubfilesClassLoaded{
   \ifcsname appendixchapterparent\endcsname
@@ -53,8 +48,10 @@ Metabolic pathways often make use of enzymes in order to perform reactions (with
 Key enzyme classifications are listed in \reftab{appendix-table-d4-enzyme-reaction-classes}.
 
 \pagelayout{wide}
-\begin{center}
-\captionof{table}{Functional classes of enzymes and representative reactions.}\labtab{appendix-table-d4-enzyme-reaction-classes}
+\begin{table}[htbp]
+\centering
+\caption[Functional classes of enzymes and representative reactions]{Functional classes of enzymes and representative reactions.}
+\labtab{appendix-table-d4-enzyme-reaction-classes}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.18\textwidth}p{0.28\textwidth}X}
@@ -74,7 +71,7 @@ Isomerases & Catalyse intramolecular rearrangements. & \\
 Ligases (synthetases) & Form bonds between two substrates. & Often coupled to ATP utilisation, with an intermediate phosphorylated enzyme or substrate. \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \pagelayout{margin}
 
 \subsection{Micro and Macronutrients}\index{nutrients!micronutrients}\index{nutrients!macronutrients}
@@ -88,8 +85,10 @@ Dietary carbohydrates are digested to monosaccharides before absorption. Common 
 Because glucose is hydrophilic, facilitated diffusion through membrane glucose transporters is required for cellular uptake. GLUT1 and GLUT3 support basal uptake in many tissues, with GLUT3 especially important in neurons. GLUT2 is a high-capacity transporter expressed in liver and pancreatic beta cells, among other sites. GLUT4 is insulin-responsive in skeletal muscle and adipose tissue and is also expressed in cardiac muscle. Other GLUT family members have distinct tissue distributions and substrates. \reftab{appendix-table-d4-glucose-transporter-tissues} summarizes the transporter data shown in the source.
 
 \pagelayout{wide}
-\begin{center}
-\captionof{table}{Glucose transporters in humans.}\labtab{appendix-table-d4-glucose-transporter-tissues}
+\begin{table}[htbp]
+\centering
+\caption[Glucose transporters in humans]{Glucose transporters in humans.}
+\labtab{appendix-table-d4-glucose-transporter-tissues}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.11\textwidth}Xp{0.12\textwidth}p{0.31\textwidth}}
@@ -121,28 +120,40 @@ GLUT11 & Heart, skeletal muscle, kidney & 0.16 & --- \\
 GLUT12 & Skeletal muscle, heart, prostate, small intestine & --- & --- \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \noindent\textbf{[Source note: The table image includes footnote markers for $K_t$, role, GLUT5, and GLUT10, but their definitions are not visible in the supplied image.]}
 \pagelayout{margin}
 
 In the absence of insulin stimulation, much of the GLUT4 in muscle and adipose cells is stored in intracellular vesicles. Insulin receptor signaling promotes translocation and fusion of these vesicles with the plasma membrane, increasing glucose transport into the cells. Muscle contraction can also stimulate GLUT4 translocation in skeletal muscle through insulin-independent signaling.
 
+See \reffig{d4-glut4-present-secretory-vesicles-within-cytoplasm}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glut4-present-secretory-vesicles-cytoplasm.png}\par\caption{Insulin signaling promotes GLUT4 translocation to the plasma membrane, increasing glucose uptake in insulin-responsive tissues.}\labfig{d4-glut4-present-secretory-vesicles-within-cytoplasm}\label{fig:appendix-figure-d4-glut4-present-secretory-vesicles-within-cytoplasm}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glut4-present-secretory-vesicles-cytoplasm.png}
+\caption[Insulin signaling and GLUT4 translocation]{Insulin signaling promotes GLUT4 translocation to the plasma membrane, increasing glucose uptake in insulin-responsive tissues.}
+\labfig{d4-glut4-present-secretory-vesicles-within-cytoplasm}\label{fig:appendix-figure-d4-glut4-present-secretory-vesicles-within-cytoplasm}
 \end{figure}
 
 Facilitative glucose transporters alternate between outward-facing and inward-facing conformations. Glucose binding on one side of the membrane shifts the transporter to expose the binding site to the other side, where glucose is released; the unoccupied transporter then returns to its initial conformation.
 
+See \reffig{d4-glucose-transporters-conformations-conformation-binding-site}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-transporters-conformations-conformation-binding.png}\par\caption{Alternating outward- and inward-facing conformations mediate facilitated glucose transport.}\labfig{d4-glucose-transporters-conformations-conformation-binding-site}\label{fig:appendix-figure-d4-glucose-transporters-conformations-conformation-binding-site}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-transporters-conformations-conformation-binding.png}
+\caption[Alternating outward- and inward-facing conformations mediate facilitated glucose transport]{Alternating outward- and inward-facing conformations mediate facilitated glucose transport.}
+\labfig{d4-glucose-transporters-conformations-conformation-binding-site}\label{fig:appendix-figure-d4-glucose-transporters-conformations-conformation-binding-site}
 \end{figure}
 
 \subsection{Fates of Glucose}\index{glucose!metabolic fates}
 
 Glucose supports energy production through glycolysis and supplies ribose-5-phosphate and NADPH through the pentose phosphate pathway. It also provides carbon for glycogen synthesis and for biosynthetic pathways, including glycoprotein and extracellular-matrix carbohydrate synthesis. Humans store glucose primarily as glycogen; starch and sucrose are dietary carbohydrates, not human storage forms.
 
+See \reffig{d4-glucose-utilized-energy-generation-inside-glycolysis}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-utilized-energy-generation-inside.png}\par\caption{Overview of glucose use in energy production, biosynthesis, and storage.}\labfig{d4-glucose-utilized-energy-generation-inside-glycolysis}\label{fig:appendix-figure-d4-glucose-utilized-energy-generation-inside-glycolysis}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-utilized-energy-generation-inside.png}
+\caption[Overview of glucose use in energy production, biosynthesis, and storage]{Overview of glucose use in energy production, biosynthesis, and storage.}
+\labfig{d4-glucose-utilized-energy-generation-inside-glycolysis}\label{fig:appendix-figure-d4-glucose-utilized-energy-generation-inside-glycolysis}
 \end{figure}
 
 Glucose is central to several metabolic pathways. During fasting, hepatic glycogenolysis helps maintain blood glucose, while gluconeogenesis synthesizes glucose from lactate, glycerol, and glucogenic amino acids. Glycogenolysis releases glucose-1-phosphate from glycogen; the liver can convert glucose-6-phosphate to free glucose, whereas muscle uses it locally. When glucose is abundant, glycogenesis stores it as glycogen, mainly in liver and skeletal muscle.
@@ -161,16 +172,24 @@ Mannose may be phosphorylated by hexokinase, resulting in mannose-6-phosphate. M
 
 The common pathways are showcased in the diagram on the following page.
 
+See \reffig{d4-glycolysis-common-pathways}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycolysis-common-pathways.png}\par\caption{Entry points from common dietary carbohydrates into glycolysis.}\labfig{d4-glycolysis-common-pathways}\label{fig:appendix-figure-d4-glycolysis-common-pathways}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycolysis-common-pathways.png}
+\caption[Entry points from common dietary carbohydrates into glycolysis]{Entry points from common dietary carbohydrates into glycolysis.}
+\labfig{d4-glycolysis-common-pathways}\label{fig:appendix-figure-d4-glycolysis-common-pathways}
 \end{figure}
 
 \subsection{Glycolysis}\index{glycolysis}
 
 \paragraph{Overall reaction and products}
 
+See \reffig{d4-glucose-breakdown-oxidation-products}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-breakdown-oxidation-products.png}\par\caption{Overview of glucose oxidation through glycolysis and its principal products.}\labfig{d4-glucose-breakdown-oxidation-products}\label{fig:appendix-figure-d4-glucose-breakdown-oxidation-products}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-breakdown-oxidation-products.png}
+\caption[Overview of glucose oxidation through glycolysis and its principal products]{Overview of glucose oxidation through glycolysis and its principal products.}
+\labfig{d4-glucose-breakdown-oxidation-products}\label{fig:appendix-figure-d4-glucose-breakdown-oxidation-products}
 \end{figure}
 
 
@@ -192,30 +211,48 @@ The phases of glycolysis are summarized in the diagram on the following page (ke
 
 However, metabolic processes do not end at the formation of pyruvate, as it may be further broken down in the process of pyruvate oxidation. This breakdown process occurs in the mitochondria (which contains the requisite enzymes), necessitating the transport of pyruvate into the mitochondrial matrix as glycolysis occurs in the cytosol. This transport is done by transport proteins. Following transport into the mitochondria, a multienzyme (3 enzymes with cofactors, referred to in general as the pyruvate dehydrogenase complex (PDC)) complex catalyzes three reactions (\textbf{pyruvate decarboxylation}). In the first reaction, pyruvate's carboxyl group is removed and released as CO\textsubscript{2}. Following this, the remaining two-carbon segment Is oxidized, forming acetate, which releases electrons to NAD\textsuperscript{ +}, forming NADH. Coenzyme A is then attached, forming acetyl CoA. This process is showcased in the diagram below.
 
+See \reffig{d4-however-metabolic-end-formation-pyruvate-further}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-however-metabolic-end-formation-pyruvate.png}\par\caption{Major metabolic fates of pyruvate after glycolysis.}\labfig{d4-however-metabolic-end-formation-pyruvate-further}\label{fig:appendix-figure-d4-however-metabolic-end-formation-pyruvate-further}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-however-metabolic-end-formation-pyruvate.png}
+\caption[Major metabolic fates of pyruvate after glycolysis]{Major metabolic fates of pyruvate after glycolysis.}
+\labfig{d4-however-metabolic-end-formation-pyruvate-further}\label{fig:appendix-figure-d4-however-metabolic-end-formation-pyruvate-further}
 \end{figure}
 
 The following diagrams showcase the role of various enzymes and essential vitamins (cofactors) in the process of pyruvate decarboxylation involving the removal of carbon dioxide, transfer of an electron to NAD\textsuperscript{+}, and the addition of acetyl CoA. Coenzyme forms derived from water-soluble vitamins are listed in \reftab{appendix-table-d4-water-soluble-vitamin-coenzymes}.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-enzymes-essential-vitamins-cofactors-pyruvate.png}\par\caption{Enzymes and vitamin-derived cofactors involved in pyruvate oxidation.}\labfig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation}\label{fig:appendix-figure-d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation}
-\end{figure}
+See \reffig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-enzymes-essential-vitamins-cofactors-pyruvate-02.png}\par\caption{Enzymes and vitamin-derived cofactors involved in pyruvate oxidation.}\labfig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-02}\label{fig:appendix-figure-d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-enzymes-essential-vitamins-cofactors-pyruvate.png}
+\caption[Mitochondrial transport of pyruvate and its conversion to acetyl-CoA]{Mitochondrial transport of pyruvate and its conversion to acetyl-CoA, with release of CO\textsubscript{2} and reduction of NAD\textsuperscript{+} to NADH.}
+\labfig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation}\label{fig:appendix-figure-d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation}
 \end{figure}
 
+See \reffig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-02}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-enzymes-essential-vitamins-cofactors-pyruvate-03.png}\par\caption{Enzymes and vitamin-derived cofactors involved in pyruvate oxidation.}\labfig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-03}\label{fig:appendix-figure-d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-03}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-enzymes-essential-vitamins-cofactors-pyruvate-02.png}
+\caption[Pyruvate dehydrogenase complex: overall reaction]{Overall reaction catalyzed by the pyruvate dehydrogenase complex: pyruvate, CoA, and NAD\textsuperscript{+} form acetyl-CoA, CO\textsubscript{2}, and NADH.}
+\labfig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-02}\label{fig:appendix-figure-d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-02}
+\end{figure}
+
+See \reffig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-03}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-enzymes-essential-vitamins-cofactors-pyruvate-03.png}
+\caption[Mechanism of the pyruvate dehydrogenase complex]{Mechanism of the pyruvate dehydrogenase complex, showing the roles of E\textsubscript{1}, E\textsubscript{2}, and E\textsubscript{3}, TPP, lipoamide, FAD, CoA, and NAD\textsuperscript{+}.}
+\labfig{d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-03}\label{fig:appendix-figure-d4-enzymes-essential-vitamins-cofactors-pyruvate-decarboxylation-03}
 \end{figure}
 
 \subsection{Alternate Fates of Pyruvate}\index{pyruvate!alternative metabolic fates}
 
 When oxygen is present as the last electron acceptor, complete oxidation occurs. However, under hypoxic and anaerobic conditions, pyruvate may be transformed into lactate by lactate fermentation. Typically, this occurs most In skeletal muscles during vigorous contractions (AKA exercise) and in hypoxic tumor cells (yay warburg effect again!). Lactate fermentation occurs because NADH cannot be reoxidized into NAD\textsuperscript{+}, which means that it is unable to receive electrons from glycolysis and pyruvate oxidation. As such, pyruvate ferments, resulting in the regeneration of NAD\textsuperscript{+}. This is often referred to as lactic acid fermentation, which utilizes the enzyme lactate dehydrogenase. The oxidation of NADH is due to giving electrons to lactate (one electron per molecule of lactate). This process is shown below.
 
-\begin{center}
-\captionof{table}{Coenzyme derivatives of water-soluble vitamins.}\labtab{appendix-table-d4-water-soluble-vitamin-coenzymes}
+\begin{table}[htbp]
+\centering
+\caption[Coenzyme derivatives of water-soluble vitamins]{Coenzyme derivatives of water-soluble vitamins.}
+\labtab{appendix-table-d4-water-soluble-vitamin-coenzymes}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.40\textwidth}X}
@@ -241,12 +278,16 @@ Vitamin B\textsubscript{12} (cyanocobalamin) & Deoxyadenosyl cobalamin \\
 Vitamin C (ascorbic acid) & Not known \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 % CONTENT AUDIT: Preserve the vitamin-number assignments as transcribed; verify the source diagram because pantothenic acid and niacin appear to have swapped B-vitamin numbers.
 \noindent\textbf{[Verify against a reliable reference: the source labels pantothenic acid as B\textsubscript{3} and niacin as B\textsubscript{5}; those labels appear transposed.]}
 
+See \reffig{d4-oxygen-present-last-electron-acceptor-complete-02}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-oxygen-present-last-electron-acceptor-02.png}\par\caption{Aerobic oxidation links the citric acid cycle to the respiratory chain.}\labfig{d4-oxygen-present-last-electron-acceptor-complete-02}\label{fig:appendix-figure-d4-oxygen-present-last-electron-acceptor-complete-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-oxygen-present-last-electron-acceptor-02.png}
+\caption[Aerobic oxidation links the citric acid cycle to the respiratory chain]{Aerobic oxidation links the citric acid cycle to the respiratory chain.}
+\labfig{d4-oxygen-present-last-electron-acceptor-complete-02}\label{fig:appendix-figure-d4-oxygen-present-last-electron-acceptor-complete-02}
 \end{figure}
 
 \subsection{The Citric Acid/Krebs Cycle}\index{citric acid cycle (Krebs cycle)}
@@ -255,8 +296,12 @@ The citric acid (TCA) cycle has two purposes: the oxidation of Acetyl-CoA into C
 
 The metabolic intermediates of the TCA cycle are linked to many metabolic processes, such as serving as a way to process (preprocessed) degraded amino acids, or \textbf{gluconeogenesis} (the production of glucose). Furthermore, these intermediates may also be utilized in the production or breakdown of fatty acids, proteins, or hemes (through porphyrin). key metabolic intermediates and their link to the citric acid cycle are shown below. This results in the TCA often being referred to as an amphibolic (containing both catabolic and anabolic processes) cycle.
 
+See \reffig{d4-metabolic-intermediates-tca-cycle-linked-many}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-metabolic-intermediates-tca-cycle-linked.png}\par\caption{Citric acid-cycle intermediates connect carbohydrate, lipid, and amino-acid metabolism.}\labfig{d4-metabolic-intermediates-tca-cycle-linked-many}\label{fig:appendix-figure-d4-metabolic-intermediates-tca-cycle-linked-many}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-metabolic-intermediates-tca-cycle-linked.png}
+\caption[Citric acid-cycle intermediates connect carbohydrate, lipid, and amino-acid metabolism]{Citric acid-cycle intermediates connect carbohydrate, lipid, and amino-acid metabolism.}
+\labfig{d4-metabolic-intermediates-tca-cycle-linked-many}\label{fig:appendix-figure-d4-metabolic-intermediates-tca-cycle-linked-many}
 \end{figure}
 
 During each iteration of the TCA cycle, one \textbf{Acetyl CoA} is imported, one ATP is generated through substrate level phosphorylation, and a number of electrons are gained (and later utilized to generate ATP through the electron transport chain). The electrons gained are carried by NADH and FADH\textsubscript{2} to the \textbf{electron transport chain}.
@@ -267,12 +312,20 @@ One of the (somewhat directly) ATP-generating reactions is the substrate level p
 
 The \textbf{net equation} for the citric acid cycle is: acetyl CoA + 3 NAD\textsuperscript{+} + FAD\textsuperscript{+} + ADP + HPO\textsubscript{4}\textsuperscript{2-} \(\rightarrow\)2 CO\textsubscript{2} + CoA + 3 NADH + FADH\textsubscript{2} + ATP (total ATP from the cycle + pyruvate oxidation is 12, 9 from 3 NADH, 2 from one FADH\textsubscript{2 }and one from direct generation, as seen in the diagram below). An overview of this process is shown on the following page.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-net-equation-citric-acid-cycle.png}\par\caption{Net reaction of one turn of the citric acid cycle per acetyl-CoA.}\labfig{d4-net-equation-citric-acid-cycle-acetyl}\label{fig:appendix-figure-d4-net-equation-citric-acid-cycle-acetyl}
-\end{figure}
+See \reffig{d4-net-equation-citric-acid-cycle-acetyl}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-net-equation-citric-acid-cycle-02.png}\par\caption{Net reaction of one turn of the citric acid cycle per acetyl-CoA.}\labfig{d4-net-equation-citric-acid-cycle-acetyl-02}\label{fig:appendix-figure-d4-net-equation-citric-acid-cycle-acetyl-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-net-equation-citric-acid-cycle.png}
+\caption[The citric acid cycle as an energy-producing and biosynthetic hub]{The citric acid cycle as an energy-producing and biosynthetic hub, showing links with carbohydrate, fatty-acid, and amino-acid metabolism.}
+\labfig{d4-net-equation-citric-acid-cycle-acetyl}\label{fig:appendix-figure-d4-net-equation-citric-acid-cycle-acetyl}
+\end{figure}
+
+See \reffig{d4-net-equation-citric-acid-cycle-acetyl-02}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-net-equation-citric-acid-cycle-02.png}
+\caption[Cellular respiration: glycolysis through oxidative phosphorylation]{Overview of cellular respiration, linking glycolysis, pyruvate oxidation, the citric acid cycle, electron shuttles, and oxidative phosphorylation.}
+\labfig{d4-net-equation-citric-acid-cycle-acetyl-02}\label{fig:appendix-figure-d4-net-equation-citric-acid-cycle-acetyl-02}
 \end{figure}
 
 \subsection{Gluconeogenesis}\index{gluconeogenesis}
@@ -281,8 +334,12 @@ During fasting, gluconeogenesis helps maintain blood glucose by synthesizing glu
 
 Gluconeogenesis shares several reversible reactions with glycolysis but bypasses its three strongly regulated, effectively irreversible steps. Fructose-1,6-bisphosphatase converts fructose-1,6-bisphosphate to fructose-6-phosphate; glucose-6-phosphatase converts glucose-6-phosphate to glucose. Pyruvate is converted to oxaloacetate by pyruvate carboxylase, then to phosphoenolpyruvate by phosphoenolpyruvate carboxykinase (PEPCK).
 
+See \reffig{d4-gluconeogenesis-quite-similar-glycolysis-however-three}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-gluconeogenesis-quite-similar-glycolysis-however.png}\par\caption{Gluconeogenesis bypasses the irreversible reactions of glycolysis using distinct enzymes.}\labfig{d4-gluconeogenesis-quite-similar-glycolysis-however-three}\label{fig:appendix-figure-d4-gluconeogenesis-quite-similar-glycolysis-however-three}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-gluconeogenesis-quite-similar-glycolysis-however.png}
+\caption[Gluconeogenesis bypasses the irreversible reactions of glycolysis using distinct]{Gluconeogenesis bypasses the irreversible reactions of glycolysis using distinct enzymes.}
+\labfig{d4-gluconeogenesis-quite-similar-glycolysis-however-three}\label{fig:appendix-figure-d4-gluconeogenesis-quite-similar-glycolysis-however-three}
 \end{figure}
 
 In more detail, the first bypass reaction (at the 10th step of glycolysis) entails the conversion of pyruvate into phosphoenolpyruvate through two exergonic (ATP consuming) reactions. This reaction may occur either in the cytosol or mitochondria, depending on the availability of precursors. For pyruvate, the reaction occurs inside of the mitochondria. This entails either biosynthesis from alanine transamination or importation of pyruvate (the two most predominant precursors along with lactate, which utilizes a separate pathway).
@@ -293,26 +350,42 @@ Fructose-1,6-bisphosphatase hydrolyzes fructose-1,6-bisphosphate to fructose-6-p
 
 These bypasses are illustrated on the figure on the following page.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-gluconeogenesis-bypasses.png}\par\caption{Enzymatic bypasses of the irreversible steps of glycolysis during gluconeogenesis.}\labfig{d4-gluconeogenesis-bypasses}\label{fig:appendix-figure-d4-gluconeogenesis-bypasses}
-\end{figure}
+See \reffig{d4-gluconeogenesis-bypasses}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.72\textwidth,height=0.85\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-gluconeogenesis-bypass-comparison.png}\par\caption{Comparison of glycolysis and gluconeogenesis, including the bypass reactions and enzymes used in gluconeogenesis.}\labfig{d4-gluconeogenesis-bypass-comparison}\label{fig:appendix-figure-d4-gluconeogenesis-bypass-comparison}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-gluconeogenesis-bypasses.png}
+\caption[Enzymatic bypasses of the irreversible steps of glycolysis during]{Enzymatic bypasses of the irreversible steps of glycolysis during gluconeogenesis.}
+\labfig{d4-gluconeogenesis-bypasses}\label{fig:appendix-figure-d4-gluconeogenesis-bypasses}
+\end{figure}
+
+See \reffig{d4-gluconeogenesis-bypass-comparison}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.72\textwidth,height=0.85\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-gluconeogenesis-bypass-comparison.png}
+\caption[Comparison of glycolysis and gluconeogenesis]{Comparison of glycolysis and gluconeogenesis, including the bypass reactions and enzymes used in gluconeogenesis.}
+\labfig{d4-gluconeogenesis-bypass-comparison}\label{fig:appendix-figure-d4-gluconeogenesis-bypass-comparison}
 \end{figure}
 
 Phosphoenolpyruvate may also be generated by means of an alternate pathway (the pathway chosen depends on the availability of various precursors and NADH). The alternate pathway involves the generation of oxaloacetate, and conversion into malate (oxaloacetate has no mitochondrial transporters) by mitochondrial malate dehydrogenase, which is then converted by cytosolic malate dehydrogenase into oxaloacetate and subsequently PEP by cytosolic PEP carboxykinase. This process increases cytosolic NADH, and hence is a pathway which activates when NADH is depleted.
 
 When cytosolic NADH is available, lactate can be oxidized to pyruvate by lactate dehydrogenase, generating NADH; pyruvate can then enter gluconeogenesis. The direction of this reversible reaction depends on substrate and redox conditions.
 
+See \reffig{d4-alternatively-nadh-high-cytosol-utilized-convert}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-alternatively-nadh-high-cytosol-utilized.png}\par\caption{Lactate oxidation supplies pyruvate for gluconeogenesis and generates cytosolic NADH.}\labfig{d4-alternatively-nadh-high-cytosol-utilized-convert}\label{fig:appendix-figure-d4-alternatively-nadh-high-cytosol-utilized-convert}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-alternatively-nadh-high-cytosol-utilized.png}
+\caption[Lactate oxidation supplies pyruvate for gluconeogenesis and generates cytosolic]{Lactate oxidation supplies pyruvate for gluconeogenesis and generates cytosolic NADH.}
+\labfig{d4-alternatively-nadh-high-cytosol-utilized-convert}\label{fig:appendix-figure-d4-alternatively-nadh-high-cytosol-utilized-convert}
 \end{figure}
 
 Gluconeogenesis may also produce glucose from substances other than pyruvate, including 4, 5 or 6 carbon intermediates from the TCA cycle. These intermediates may in turn be generated from various amino acids found in the cell. These amino acids are referred to as the glucogenic amino acids. The pathways of glucose generation through the breakdown of amino acids is shown below.
 
+See \reffig{d4-gluconeogenesis-produce-glucose-substances-pyruvate-carbon}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-gluconeogenesis-produce-glucose-substances-pyruvate.png}\par\caption{Lactate, glycerol, and glucogenic amino acids provide carbon for gluconeogenesis.}\labfig{d4-gluconeogenesis-produce-glucose-substances-pyruvate-carbon}\label{fig:appendix-figure-d4-gluconeogenesis-produce-glucose-substances-pyruvate-carbon}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-gluconeogenesis-produce-glucose-substances-pyruvate.png}
+\caption[Lactate, glycerol, and glucogenic amino acids provide carbon]{Lactate, glycerol, and glucogenic amino acids provide carbon for gluconeogenesis.}
+\labfig{d4-gluconeogenesis-produce-glucose-substances-pyruvate-carbon}\label{fig:appendix-figure-d4-gluconeogenesis-produce-glucose-substances-pyruvate-carbon}
 \end{figure}
 
 Primary means of transport for amino groups originating from extrahepatic tissue. After the removal of amino groups, they can then undergo gluconeogenesis.
@@ -321,16 +394,24 @@ Primary means of transport for amino groups originating from extrahepatic tissue
 
 The Cori cycle transfers lactate produced by glycolysis in exercising muscle and red blood cells to the liver, where it can be converted to glucose by gluconeogenesis. Glucose may then return to peripheral tissues. The cycle supports lactate recycling and hepatic glucose output; muscle fatigue and cramps are multifactorial and should not be attributed simply to lactate accumulation.
 
+See \reffig{d4-cori-cycle-regenerates-glucose-lactate-byproduct}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-cori-cycle-regenerates-glucose-lactate.png}\par\caption{The Cori cycle transfers lactate from peripheral tissues to the liver for glucose production.}\labfig{d4-cori-cycle-regenerates-glucose-lactate-byproduct}\label{fig:appendix-figure-d4-cori-cycle-regenerates-glucose-lactate-byproduct}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-cori-cycle-regenerates-glucose-lactate.png}
+\caption[The Cori cycle transfers lactate from peripheral tissues]{The Cori cycle transfers lactate from peripheral tissues to the liver for glucose production.}
+\labfig{d4-cori-cycle-regenerates-glucose-lactate-byproduct}\label{fig:appendix-figure-d4-cori-cycle-regenerates-glucose-lactate-byproduct}
 \end{figure}
 
 \subsection{Fates of Lactate}\index{lactate!metabolic fates}
 
 Monocarboxylate transporters move lactate together with a proton across cell membranes. Transport is reversible and depends on concentration gradients; lactate may be oxidized to pyruvate in tissues with appropriate metabolic conditions.
 
+See \reffig{d4-export-lactate-muscle-requires-transporter-monocarboxylate}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-export-lactate-muscle-requires-transporter.png}\par\caption{Monocarboxylate transporters mediate lactate movement across cell membranes.}\labfig{d4-export-lactate-muscle-requires-transporter-monocarboxylate}\label{fig:appendix-figure-d4-export-lactate-muscle-requires-transporter-monocarboxylate}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-export-lactate-muscle-requires-transporter.png}
+\caption[Monocarboxylate transporters mediate lactate movement across cell membranes]{Monocarboxylate transporters mediate lactate movement across cell membranes.}
+\labfig{d4-export-lactate-muscle-requires-transporter-monocarboxylate}\label{fig:appendix-figure-d4-export-lactate-muscle-requires-transporter-monocarboxylate}
 \end{figure}
 
 Many tumors show increased glucose uptake and glycolytic lactate production, sometimes despite adequate oxygen availability (aerobic glycolysis). Hypoxia can further stabilize hypoxia-inducible factors and increase expression of glycolytic enzymes and glucose transporters. Mitochondrial oxidation is not universally lost in cancer; metabolic phenotypes vary across and within tumors.
@@ -343,90 +424,147 @@ The pentose phosphate pathway is a metabolic pathway which is parallel to glycol
 
 The pentose phosphate pathway uses NADP\textsuperscript{+} as an electron acceptor in its oxidative phase, generating NADPH and ribulose-5-phosphate. Ribulose-5-phosphate can be converted to ribose-5-phosphate, a precursor for nucleotide synthesis. The pathway has oxidative and non-oxidative phases.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-pentose-phosphate-pathway-generates-nadp.jpg}\par\caption{The oxidative pentose phosphate pathway generates NADPH and ribulose-5-phosphate.}\labfig{d4-pentose-phosphate-pathway-generates-nadp-electron}\label{fig:appendix-figure-d4-pentose-phosphate-pathway-generates-nadp-electron}
-\end{figure}
+The diagram's key points can be summarized as follows:
+\begin{itemize}
+\item The oxidative phase converts glucose-6-phosphate to ribulose-5-phosphate, producing NADPH from NADP\textsuperscript{+} and releasing carbon dioxide.
+\item NADPH supports the reduction of oxidized glutathione (GSSG) to reduced glutathione (GSH), helping protect cells from oxidative damage.
+\item NADPH also supplies reducing power for biosynthesis, including the synthesis of fatty acids and sterols.
+\item Ribulose-5-phosphate can be converted to ribose-5-phosphate for the synthesis of nucleotides, coenzymes, DNA, and RNA.
+\item In the non-oxidative phase, transketolase and transaldolase interconvert sugar phosphates according to the cell's requirements.
+\end{itemize}
 
 In the first (oxidative) phase of the pentose phosphate pathway, the oxidation of glucose-6-phosphate by the enzyme \textbf{glucose-6-phosphate dehydrogenase} occurs. One proton and electron is removed. The electron is subsequently stored in a NADPH molecule. This results in the product 6-phosphoglucono-\(\delta\)-lactone. Following this, lactonase turns 6-phosphoglucono-\(\delta\)-lactone into 6-phosphogluconate, while also generating a hydrogen ion from water. Next, 6-phosphogluconate dehydrogenase converts 6-phosphogluconate to ribulose-5-phosphate by removing a proton and electron (to NADPH), and generating one molecule of CO2 (by oxidation and decarboxylation). Finally, ribulose-5-phosphate is then isomerized by phosphopentose isomerase into ribose-5-phosphate.
 
 *Note that NADPH prevents oxidative damage.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-nadph-prevents-oxidative-damage.png}\par\caption{Oxidative pentose phosphate pathway reactions and NADPH production}\labfig{d4-pentose-phosphate-oxidative-phase}\label{fig:appendix-figure-d4-pentose-phosphate-oxidative-phase}
-\end{figure}
+See \reffig{d4-pentose-phosphate-oxidative-phase}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-nadph-prevents-oxidative-damage-02.png}\par\caption{Structural formula of a pentose phosphate pathway intermediate}\labfig{d4-pentose-phosphate-intermediate}\label{fig:appendix-figure-d4-pentose-phosphate-intermediate}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-nadph-prevents-oxidative-damage.png}
+\caption[Oxidative pentose-phosphate reactions and NADPH production]{Oxidative pentose-phosphate reactions and NADPH production.}
+\labfig{d4-pentose-phosphate-oxidative-phase}\label{fig:appendix-figure-d4-pentose-phosphate-oxidative-phase}
+\end{figure}
+
+See \reffig{d4-pentose-phosphate-intermediate}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-nadph-prevents-oxidative-damage-02.png}
+\caption[Structural formula of a pentose-phosphate pathway intermediate]{Structural formula of a pentose-phosphate pathway intermediate.}
+\labfig{d4-pentose-phosphate-intermediate}\label{fig:appendix-figure-d4-pentose-phosphate-intermediate}
 \end{figure}
 
 Glucose-6-phosphate dehydrogenase (G6PD) deficiency is an inherited disorder in which reduced enzyme activity limits NADPH production in red blood cells. This impairs protection against oxidative stress and can precipitate hemolysis after certain infections, medicines, or foods. Severity varies with the underlying variant.
 
+See \reffig{d4-glucose-phosphate-dehydrogenase-deficiency-g6pd-genetic}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-phosphate-dehydrogenase-deficiency-g6pd.jpg}\par\caption{Reduced G6PD activity limits NADPH generation and increases susceptibility to oxidative stress.}\labfig{d4-glucose-phosphate-dehydrogenase-deficiency-g6pd-genetic}\label{fig:appendix-figure-d4-glucose-phosphate-dehydrogenase-deficiency-g6pd-genetic}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-phosphate-dehydrogenase-deficiency-g6pd.jpg}
+\caption[Reduced G6PD activity limits NADPH generation and increases susceptibility]{Reduced G6PD activity limits NADPH generation and increases susceptibility to oxidative stress.}
+\labfig{d4-glucose-phosphate-dehydrogenase-deficiency-g6pd-genetic}\label{fig:appendix-figure-d4-glucose-phosphate-dehydrogenase-deficiency-g6pd-genetic}
 \end{figure}
 
 The non-oxidative phase reversibly rearranges pentose phosphates into glycolytic intermediates, including fructose-6-phosphate and glyceraldehyde-3-phosphate. These reactions do not directly generate NADPH; their direction depends on cellular needs for ribose-5-phosphate and glycolytic intermediates.
 
+See \reffig{d4-pentose-phosphate-pathway-continues-non-oxidative-phase}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-pentose-phosphate-pathway-continues-non.png}\par\caption{Reversible non-oxidative pentose-phosphate reactions interconvert sugar phosphates.}\labfig{d4-pentose-phosphate-pathway-continues-non-oxidative-phase}\label{fig:appendix-figure-d4-pentose-phosphate-pathway-continues-non-oxidative-phase}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-pentose-phosphate-pathway-continues-non.png}
+\caption[Reversible non-oxidative pentose-phosphate reactions interconvert sugar phosphates]{Reversible non-oxidative pentose-phosphate reactions interconvert sugar phosphates.}
+\labfig{d4-pentose-phosphate-pathway-continues-non-oxidative-phase}\label{fig:appendix-figure-d4-pentose-phosphate-pathway-continues-non-oxidative-phase}
 \end{figure}
 
 Glucose-6-phosphate can enter either glycolysis or the pentose phosphate pathway. Flux through the pentose phosphate pathway rises when NADP\textsuperscript{+} is available and the cell requires NADPH or ribose-5-phosphate; NADPH inhibits glucose-6-phosphate dehydrogenase by feedback regulation.
 
+See \reffig{d4-relation-glycolysis-molecule-reactions-glucose-phosphate}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-relation-glycolysis-molecule-reactions-glucose.png}\par\caption{Glycolytic intermediates connect glucose metabolism to other biosynthetic pathways.}\labfig{d4-relation-glycolysis-molecule-reactions-glucose-phosphate}\label{fig:appendix-figure-d4-relation-glycolysis-molecule-reactions-glucose-phosphate}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-relation-glycolysis-molecule-reactions-glucose.png}
+\caption[Glycolytic intermediates connect glucose metabolism to other biosynthetic pathways]{Glycolytic intermediates connect glucose metabolism to other biosynthetic pathways.}
+\labfig{d4-relation-glycolysis-molecule-reactions-glucose-phosphate}\label{fig:appendix-figure-d4-relation-glycolysis-molecule-reactions-glucose-phosphate}
 \end{figure}
 
 \subsection{Glycogen}\index{glycogen metabolism}
 
 Glycogen is stored as granules, primarily in liver and skeletal muscle. During glycogenolysis, glycogen phosphorylase releases glucose-1-phosphate from nonreducing ends; a debranching enzyme handles the alpha-1,6 branch points. The liver can convert glucose-6-phosphate to free glucose for release, whereas skeletal muscle uses glucose-6-phosphate locally.
 
+See \reffig{d4-glycogen-found-muscle-liver-tissues-granules}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycogen-found-muscle-liver-tissues.png}\par\caption{Glycogen granules are stored mainly in liver and skeletal muscle.}\labfig{d4-glycogen-found-muscle-liver-tissues-granules}\label{fig:appendix-figure-d4-glycogen-found-muscle-liver-tissues-granules}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycogen-found-muscle-liver-tissues.png}
+\caption[Glycogen granules are stored mainly in liver and skeletal muscle]{Glycogen granules are stored mainly in liver and skeletal muscle.}
+\labfig{d4-glycogen-found-muscle-liver-tissues-granules}\label{fig:appendix-figure-d4-glycogen-found-muscle-liver-tissues-granules}
 \end{figure}
 
 Glycogenesis stores glucose as glycogen, a branched polymer with alpha-1,4 linkages and alpha-1,6 branch points. UDP-glucose is formed by UDP-glucose pyrophosphorylase and added to a glycogen primer by glycogen synthase, which extends alpha-1,4 linkages; the branching enzyme forms alpha-1,6 linkages.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-inversely-synthesis-glycogen-glucose-storage.png}\par\caption{Reciprocal regulation of glycogen synthesis and breakdown.}\labfig{d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis}\label{fig:appendix-figure-d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis}
-\end{figure}
+See \reffig{d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-inversely-synthesis-glycogen-glucose-storage-02.png}\par\caption{Reciprocal regulation of glycogen synthesis and breakdown.}\labfig{d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis-02}\label{fig:appendix-figure-d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-inversely-synthesis-glycogen-glucose-storage.png}
+\caption[Glycogen breakdown: phosphorylase releases glucose-1-phosphate from nonreducing ends]{Glycogen breakdown: phosphorylase releases glucose-1-phosphate from nonreducing ends, while the debranching enzyme removes branch points and releases free glucose.}
+\labfig{d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis}\label{fig:appendix-figure-d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis}
+\end{figure}
+
+See \reffig{d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis-02}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-inversely-synthesis-glycogen-glucose-storage-02.png}
+\caption[Glycogen synthesis: glycogen synthase extends the nonreducing end]{Glycogen synthesis: glycogen synthase extends the nonreducing end of a glycogen chain using UDP-glucose, and the branching enzyme creates \(\alpha(1\rightarrow6)\) linkages.}
+\labfig{d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis-02}\label{fig:appendix-figure-d4-inversely-synthesis-glycogen-glucose-storage-glycogenesis-02}
 \end{figure}
 
 Glycogen synthesis is promoted by insulin, which favors glycogen-synthase activity and inhibits glycogen breakdown. In skeletal muscle, insulin also promotes GLUT4 translocation and glucose uptake. These effects do not increase glucagon production.
 
+See \reffig{d4-synthesis-glycogen-insulin-dependent-binds-muscle}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-synthesis-glycogen-insulin-dependant-binds.png}\par\caption{Insulin signaling promotes glucose uptake and glycogen synthesis in skeletal muscle.}\labfig{d4-synthesis-glycogen-insulin-dependent-binds-muscle}\label{fig:d4-synthesis-glycogen-insulin-dependant-binds-muscle}\label{fig:appendix-figure-d4-synthesis-glycogen-insulin-dependant-binds-muscle}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-synthesis-glycogen-insulin-dependant-binds.png}
+\caption[Insulin signaling promotes glucose uptake and glycogen synthesis]{Insulin signaling promotes glucose uptake and glycogen synthesis in skeletal muscle.}
+\labfig{d4-synthesis-glycogen-insulin-dependent-binds-muscle}\label{fig:d4-synthesis-glycogen-insulin-dependant-binds-muscle}\label{fig:appendix-figure-d4-synthesis-glycogen-insulin-dependant-binds-muscle}
 \end{figure}
 
 \subsection{Blood Glucose Homeostasis}\index{blood glucose homeostasis}
 
 The blood glucose homeostasis refers to the control of plasma blood glucose level. This homeostasis balances between the amount of absorbed glucose and the amount used by cells of the body.
 
+See \reffig{d4-blood-glucose-homeostasis-control-plasma-level}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-blood-glucose-homeostasis-control-plasma.png}\par\caption{Hormonal regulation of plasma glucose by insulin and counter-regulatory hormones.}\labfig{d4-blood-glucose-homeostasis-control-plasma-level}\label{fig:appendix-figure-d4-blood-glucose-homeostasis-control-plasma-level}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-blood-glucose-homeostasis-control-plasma.png}
+\caption[Hormonal regulation of plasma glucose by insulin and counter-regulatory]{Hormonal regulation of plasma glucose by insulin and counter-regulatory hormones.}
+\labfig{d4-blood-glucose-homeostasis-control-plasma-level}\label{fig:appendix-figure-d4-blood-glucose-homeostasis-control-plasma-level}
 \end{figure}
 
 Blood-glucose reference ranges depend on fasting status, timing, and clinical context; diabetes is diagnosed using validated laboratory criteria rather than a single informal “optimal” range. Low glucose can impair neurological function, with thresholds depending on clinical context. Hemoglobin A1c reflects average glycemia over roughly the preceding two to three months and is one accepted test for diabetes when interpreted using diagnostic criteria.
 
 Blood glucose is regulated primarily by insulin from pancreatic beta cells and glucagon from alpha cells. Insulin promotes glucose uptake in insulin-responsive tissues and favors storage, while glucagon increases hepatic glucose output through glycogenolysis and gluconeogenesis.
 
+See \reffig{d4-control-blood-glucose-level-achieved-primarily}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-control-blood-glucose-level-achieved.png}\par\caption{Insulin and glucagon coordinate blood-glucose homeostasis.}\labfig{d4-control-blood-glucose-level-achieved-primarily}\label{fig:appendix-figure-d4-control-blood-glucose-level-achieved-primarily}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-control-blood-glucose-level-achieved.png}
+\caption[Insulin and glucagon coordinate blood-glucose homeostasis]{Insulin and glucagon coordinate blood-glucose homeostasis.}
+\labfig{d4-control-blood-glucose-level-achieved-primarily}\label{fig:appendix-figure-d4-control-blood-glucose-level-achieved-primarily}
 \end{figure}
 
 Glycogen is not evenly distributed around the body. It is stored in specific locations. The primary storage of glycogen for release into the bloodstream is in the liver (3-5\% of the tissue mass 75g/70kg). Even though muscles also store glycogen (0.5-1.0\% of tissue mass 250g/70kg), they are not able to release it into the bloodstream. The graph below showcases the source of glucose at various points during the typical 24 hour day. Notice that glucagon acts as the main source of glucose during the day between meals, and gluconeogenesis increases after dinner to replenish the glucose supply.
 
+See \reffig{d4-glycogen-evenly-distributed-around-body-stored}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycogen-evenly-distributed-around-body.png}\par\caption{Tissue distribution of glycogen stores and their metabolic roles.}\labfig{d4-glycogen-evenly-distributed-around-body-stored}\label{fig:appendix-figure-d4-glycogen-evenly-distributed-around-body-stored}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycogen-evenly-distributed-around-body.png}
+\caption[Tissue distribution of glycogen stores and their metabolic roles]{Tissue distribution of glycogen stores and their metabolic roles.}
+\labfig{d4-glycogen-evenly-distributed-around-body-stored}\label{fig:appendix-figure-d4-glycogen-evenly-distributed-around-body-stored}
 \end{figure}
 
 Shown below are the major links between carbohydrates, fats and proteins. Namely, fats in the form of triglycerides may be hydrolyzed into glycerol and fatty acids. These breakdown products may enter into the glycolytic cycle and be metabolized, with glycerol being transferred into glyceraldehyde-3-phosphate, fatty acids to acetyl coenzyme A. Meanwhile, proteins which are hydrolyzed into amino acids will have their amino groups removed before entering the krebs cycle as acetyl CoA or the citric acid cycle.
 
+See \reffig{d4-major-links-between-carbohydrates-fats-proteins}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-major-links-between-carbohydrates-fats.png}\par\caption{Shared intermediates link carbohydrate, lipid, and protein metabolism.}\labfig{d4-major-links-between-carbohydrates-fats-proteins}\label{fig:appendix-figure-d4-major-links-between-carbohydrates-fats-proteins}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-major-links-between-carbohydrates-fats.png}
+\caption[Shared intermediates link carbohydrate, lipid, and protein metabolism]{Shared intermediates link carbohydrate, lipid, and protein metabolism.}
+\labfig{d4-major-links-between-carbohydrates-fats-proteins}\label{fig:appendix-figure-d4-major-links-between-carbohydrates-fats-proteins}
 \end{figure}
 
 \section{Lipid Metabolism}\index{metabolism!lipid metabolism}
@@ -437,15 +575,19 @@ Lipids are organic compounds which contain fat or fat like elements inside of th
 
 Triglycerides are composed of one glycerol and three fatty acid molecules bound by ester bonds formed during dehydration. Note that in water, the carboxyl groups may lose their hydrogen and become negatively charged. Typical conformations for triglycerides and glycerol and fatty acids are shown below. Additionally, note that glycerol may also be used in the synthesis of glucose.
 
+See \reffig{d4-triglycerides-composed-glycerol-three-fatty-acid}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-triglycerides-composed-glycerol-three-fatty.png}\par\caption{A triacylglycerol consists of glycerol esterified to three fatty acids.}\labfig{d4-triglycerides-composed-glycerol-three-fatty-acid}\label{fig:appendix-figure-d4-triglycerides-composed-glycerol-three-fatty-acid}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-triglycerides-composed-glycerol-three-fatty.png}
+\caption[A triacylglycerol consists of glycerol esterified to three fatty acids]{A triacylglycerol consists of glycerol esterified to three fatty acids.}
+\labfig{d4-triglycerides-composed-glycerol-three-fatty-acid}\label{fig:appendix-figure-d4-triglycerides-composed-glycerol-three-fatty-acid}
 \end{figure}
 
 Triglycerides may be classified based on their degree of saturation, which refers to the number of hydrogen atoms in a given lipid. Saturated fats are fats which have the maximum possible number of hydrogen atoms (meaning that all carbons have single bonds), while unsaturated fats have double bonds, which leads to them not having the full number of hydrogens. In nature, saturated fats are most common in plant oils and nature in general.
 
 Saturated and unsaturated fats have different characteristics owing to their structure and intermolecular interactions. Saturated fat contains molecules which are densely packed together, leading to many intermolecular interactions which means that they are solid at room temperature. On the other hand, unsaturated fats have double bonds, which leads to kinks in the triglyceride structure, which In turn causes a decreased packing effect and liquids at room temperature.
 
-\subsection{The Function of Lipids}
+\subsection{The Function of Lipids}\index{lipids!functions}
 
 Different lipid structures each express different functions. There are three main functions of lipids in the body. Firstly, lipids in adipose tissue (usually referred to as storage lipids) are used to store energy in the form of triglycerides (they also act as structural components). Enzymes in adipose tissue may oxidise fat and release it into circulation for other cells to use as energy.
 
@@ -455,8 +597,12 @@ Both storage and membrane lipids act in passive roles. However, some lipids (whi
 
 The differentiating factor between the active and passive roles of lipids is whether they function in one location or are spread throughout the body. If a molecule needs to be transported, it is considered to have an active role.
 
+See \reffig{d4-between-active-passive-lipids-whether-function}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-between-active-passive-lipids-whether.png}\par\caption{Structural and signaling roles of biologically active lipids.}\labfig{d4-between-active-passive-lipids-whether-function}\label{fig:appendix-figure-d4-between-active-passive-lipids-whether-function}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-between-active-passive-lipids-whether.png}
+\caption[Structural and signaling roles of biologically active lipids]{Structural and signaling roles of biologically active lipids.}
+\labfig{d4-between-active-passive-lipids-whether-function}\label{fig:appendix-figure-d4-between-active-passive-lipids-whether-function}
 \end{figure}
 
 Storage of energy in the form of fat is done both by plants and animals in specific cell types. In animals, fat is stored in adipose tissue as triglycerides or triacylglycerols (in fat droplets). This fat acts as a supply of energy for the organism.
@@ -466,38 +612,56 @@ The different structure of lipids leads to different functions; shown below are 
 
 Sterols differ from other lipids because they are composed of 4 filled links of steroid nucleus, which is their major structure. Sterols lead to the production of hormones.
 
+See \reffig{d4-sterols-differ-lipids-because-composed-filled}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-sterols-differ-lipids-composed-filled.png}\par\caption{The fused-ring sterol structure distinguishes sterols from other lipid classes.}\labfig{d4-sterols-differ-lipids-because-composed-filled}\label{fig:appendix-figure-d4-sterols-differ-lipids-because-composed-filled}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-sterols-differ-lipids-composed-filled.png}
+\caption[The fused-ring sterol structure distinguishes sterols from other lipid classes]{The fused-ring sterol structure distinguishes sterols from other lipid classes.}
+\labfig{d4-sterols-differ-lipids-because-composed-filled}\label{fig:appendix-figure-d4-sterols-differ-lipids-because-composed-filled}
 \end{figure}
 
 Finally, lipids in active roles act as signal molecules, and are present in smaller amounts. They have an active role in the metabolic process either as messengers (such as hormones) or metabolites. Signal molecules are often carried in the bloodstream from one tissue to another. One example is arachidonate, which is a precursor for the formation of eicosanoids. eicosanoids are in turn the precursor of prostaglandins, thromboxane and leukotrienes (paracrine hormones).
 
 \subsection{Dietary Lipid Processing}\index{lipids!digestion and absorption}
 
+See \reffig{d4-dietary-lipid-processing}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-dietary-lipid-processing.png}\par\caption{Emulsification, digestion, and absorption of dietary lipids.}\labfig{d4-dietary-lipid-processing}\label{fig:appendix-figure-d4-dietary-lipid-processing}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-dietary-lipid-processing.png}
+\caption[Emulsification, digestion, and absorption of dietary lipids]{Emulsification, digestion, and absorption of dietary lipids.}
+\labfig{d4-dietary-lipid-processing}\label{fig:appendix-figure-d4-dietary-lipid-processing}
 \end{figure}
 
 Pancreatic lipases digest dietary triacylglycerols into fatty acids and monoacylglycerols. Long-chain products enter enterocytes from micelles, are re-esterified to triacylglycerols, and are packaged with apolipoprotein B-48 into chylomicrons, which enter lymph before reaching the blood. Glycerol and many short- and medium-chain fatty acids enter portal blood and circulate largely bound to albumin; chain-length categories vary by convention.
 
 Inside enterocytes, long-chain fatty acids are activated to fatty acyl-CoA and re-esterified with monoacylglycerols to form triacylglycerols. The triacylglycerols are packaged into chylomicrons, which transport dietary lipids through lymph and blood; chylomicrons do not facilitate uptake across the intestinal cell membrane.
 
+See \reffig{d4-larger-molecules-diacylglycerol-monoacylglycerol-long-chain}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-larger-molecules-diacylglycerol-monoacylglycerol-long.png}\par\caption{Intestinal digestion converts dietary triacylglycerols into absorbable lipid products.}\labfig{d4-larger-molecules-diacylglycerol-monoacylglycerol-long-chain}\label{fig:appendix-figure-d4-larger-molecules-diacylglycerol-monoacylglycerol-long-chain}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-larger-molecules-diacylglycerol-monoacylglycerol-long.png}
+\caption[Intestinal digestion converts dietary triacylglycerols into absorbable lipid products]{Intestinal digestion converts dietary triacylglycerols into absorbable lipid products.}
+\labfig{d4-larger-molecules-diacylglycerol-monoacylglycerol-long-chain}\label{fig:appendix-figure-d4-larger-molecules-diacylglycerol-monoacylglycerol-long-chain}
 \end{figure}
 
 Chylomicrons are lipoproteins assembled by enterocytes to transport dietary lipids. The liver secretes very-low-density lipoprotein (VLDL) to transport endogenous triacylglycerols; VLDL is remodeled in the circulation to intermediate-density lipoprotein (IDL) and then low-density lipoprotein (LDL).
 
 Lipoproteins are composed of phospholipids in a monolayer, with hydrophilic phosphate groups on the outside and a hydrophobic interior containing cholesterol, esters and triglycerides. The phospholipid layer integrates cholesterol to help stabilize the structure, as well as apo(lipo)proteins.
 
+See \reffig{d4-lipoproteins-composed-phospholipids-monolayer-hydrophilic-phosphate}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-lipoproteins-composed-phospholipids-monolayer-hydrophilic.png}\par\caption{Lipoprotein structure places a phospholipid monolayer around a hydrophobic core.}\labfig{d4-lipoproteins-composed-phospholipids-monolayer-hydrophilic-phosphate}\label{fig:appendix-figure-d4-lipoproteins-composed-phospholipids-monolayer-hydrophilic-phosphate}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-lipoproteins-composed-phospholipids-monolayer-hydrophilic.png}
+\caption[Lipoprotein structure places a phospholipid monolayer around a hydrophobic]{Lipoprotein structure places a phospholipid monolayer around a hydrophobic core.}
+\labfig{d4-lipoproteins-composed-phospholipids-monolayer-hydrophilic-phosphate}\label{fig:appendix-figure-d4-lipoproteins-composed-phospholipids-monolayer-hydrophilic-phosphate}
 \end{figure}
 
 \reftab{appendix-table-d4-lipoprotein-classes} compares selected physical and compositional properties of the major lipoprotein classes.
 \pagelayout{wide}
-\begin{center}
-\captionof{table}{Selected properties of plasma lipoprotein classes.}\labtab{appendix-table-d4-lipoprotein-classes}
+\begin{table}[htbp]
+\centering
+\caption[Selected properties of plasma lipoprotein classes]{Selected properties of plasma lipoprotein classes.}
+\labtab{appendix-table-d4-lipoprotein-classes}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.15\textwidth}p{0.17\textwidth}p{0.17\textwidth}Xp{0.15\textwidth}}
@@ -520,7 +684,7 @@ HDL & 1.063--1.210 & Protein & AI, AII (C, E) & 5--12 \\
 \footnotesize\raggedright
 TG, triacylglycerol (triglyceride); VLDL, very-low-density lipoprotein; IDL, intermediate-density lipoprotein; HDL, high-density lipoprotein. On electrophoresis, VLDL are called pre-\(\beta\)-lipoproteins, LDL \(\beta\)-lipoproteins, and HDL \(\alpha\)-lipoproteins. The asterisk appears in the source heading without an accompanying definition.
 \end{minipage}
-\end{center}
+\end{table}
 \pagelayout{margin}
 
 Lipoprotein classes differ in density, size, lipid composition, and apolipoproteins. VLDL is secreted by the liver and progressively loses triacylglycerol to form IDL and LDL. LDL delivers cholesterol to tissues through receptor-mediated uptake; elevated LDL cholesterol is associated with atherosclerotic cardiovascular risk. HDL participates in reverse cholesterol transport to the liver, where cholesterol may be recycled or converted to bile acids and excreted.
@@ -535,18 +699,30 @@ Meanwhile, the endogenous pathway of lipid transportation is highlighted in the 
 
 The alternate (overflow) pathway that is activated when the liver is not able to metabolize remnants at a fast enough rate, the LDL particles are generated from the remnants. These LDL particles (which now transport cholesterol) bind to peripheral cells again to a cholesterol (B/E receptor). If there is a large amount of cholesterol transportation, there is a high likelihood of blood vessel plaque formation, and subsequent heart failure or strokes.
 
+See \reffig{d4-alternate-overflow-pathway-activated-liver-able}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-alternate-overflow-pathway-activated-liver.png}\par\caption{Hepatic ketogenesis increases when fatty-acid oxidation exceeds TCA-cycle capacity.}\labfig{d4-alternate-overflow-pathway-activated-liver-able}\label{fig:appendix-figure-d4-alternate-overflow-pathway-activated-liver-able}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-alternate-overflow-pathway-activated-liver.png}
+\caption[Hepatic ketogenesis increases when fatty-acid oxidation exceeds TCA-cycle capacity]{Hepatic ketogenesis increases when fatty-acid oxidation exceeds TCA-cycle capacity.}
+\labfig{d4-alternate-overflow-pathway-activated-liver-able}\label{fig:appendix-figure-d4-alternate-overflow-pathway-activated-liver-able}
 \end{figure}
 
 The reverse cholesterol transport pathway is responsible for the transport of HDL (it is linked closely with the fuel transport pathway). HDL is a protein dense carrier which functions to remove cholesterol from peripheral cells. The pathway starts from the synthesis of HDL in the liver. HDL then removes cholesterol from peripheral cells, causing it to become bigger. HDL then binds to the liver scavenger receptor and releases its cholesterol (the direct pathway). During the transportation of cholesterol, HDL may exchange cholesterol contents (in the form of cholesterol esters) for triglycerides with VLDL, LDL or IDL. This indirect pathway reduces plaque formation by absorbing cholesterol (antiartheroschlerotic). The pathway is shown below along with a general overview of the two pathways.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-reverse-cholesterol-transport-pathway-responsible.png}\par\caption{HDL-mediated reverse cholesterol transport returns peripheral cholesterol to the liver.}\labfig{d4-reverse-cholesterol-transport-pathway-responsible-hdl}\label{fig:appendix-figure-d4-reverse-cholesterol-transport-pathway-responsible-hdl}
-\end{figure}
+See \reffig{d4-reverse-cholesterol-transport-pathway-responsible-hdl}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-reverse-cholesterol-transport-pathway-responsible-02.png}\par\caption{HDL-mediated reverse cholesterol transport returns peripheral cholesterol to the liver.}\labfig{d4-reverse-cholesterol-transport-pathway-responsible-hdl-02}\label{fig:appendix-figure-d4-reverse-cholesterol-transport-pathway-responsible-hdl-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-reverse-cholesterol-transport-pathway-responsible.png}
+\caption[HDL-mediated reverse cholesterol transport returns peripheral cholesterol]{HDL-mediated reverse cholesterol transport returns peripheral cholesterol to the liver.}
+\labfig{d4-reverse-cholesterol-transport-pathway-responsible-hdl}\label{fig:appendix-figure-d4-reverse-cholesterol-transport-pathway-responsible-hdl}
+\end{figure}
+
+See \reffig{d4-reverse-cholesterol-transport-pathway-responsible-hdl-02}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-reverse-cholesterol-transport-pathway-responsible-02.png}
+\caption[Exogenous and endogenous lipoprotein pathways transport dietary and hepatic]{Exogenous and endogenous lipoprotein pathways transport dietary and hepatic lipids through chylomicrons, VLDL, IDL, and LDL, while HDL participates in cholesterol return to the liver.}
+\labfig{d4-reverse-cholesterol-transport-pathway-responsible-hdl-02}\label{fig:appendix-figure-d4-reverse-cholesterol-transport-pathway-responsible-hdl-02}
 \end{figure}
 
 \subsection{Lipid Catabolism}\index{lipid catabolism}
@@ -555,31 +731,47 @@ Once triglycerides enter into the cell, they are first broken down by lipase (th
 
 Glycerol may also be broken down into glyceraldehyde 3 phosphate (the first breakdown is to glycerol-3-phosphate by \textbf{glycerol kinase} using 1 ATP, which is followed by the breakdown into dihydroxyacetone phosphate by glycerol-3-phosphate dehydrogenase), which in turn is converted into pyruvic acid and subsequently acetyl coenzyme A. This is also shown on the following diagrams.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycerol-broken-down-glyceraldehyde-phosphate.png}\par\caption{Glycerol enters carbohydrate metabolism after conversion to dihydroxyacetone phosphate.}\labfig{d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown}\label{fig:appendix-figure-d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown}
-\end{figure}
+See \reffig{d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycerol-broken-down-glyceraldehyde-phosphate-02.png}\par\caption{Glycerol enters carbohydrate metabolism after conversion to dihydroxyacetone phosphate.}\labfig{d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown-02}\label{fig:appendix-figure-d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycerol-broken-down-glyceraldehyde-phosphate.png}
+\caption[Overview of dietary fat breakdown: glycerol can enter carbohydrate metabolism]{Overview of dietary fat breakdown: glycerol can enter carbohydrate metabolism, while fatty acids are directed toward storage, ketone-body production, or oxidation through acetyl-CoA and the citric acid cycle.}
+\labfig{d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown}\label{fig:appendix-figure-d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown}
 \end{figure}
 
-\subsubsection{Fasting Metabolism}
+See \reffig{d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown-02}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glycerol-broken-down-glyceraldehyde-phosphate-02.png}
+\caption[Conversion of glycerol to glycerol-3-phosphate and then dihydroxyacetone phosphate]{Conversion of glycerol to glycerol-3-phosphate and then dihydroxyacetone phosphate for entry into glycolysis.}
+\labfig{d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown-02}\label{fig:appendix-figure-d4-glycerol-broken-down-glyceraldehyde-phosphate-breakdown-02}
+\end{figure}
+
+\subsubsection{Fasting Metabolism}\index{fasting!metabolism}
 
 Excess energy can be stored in adipose tissue as triacylglycerols and mobilized during fasting or increased energy demand. In humans, catecholamines are important acute stimulators of adipocyte lipolysis, while insulin suppresses it; the direct effect of glucagon on human adipose tissue is limited and species-dependent. Caffeine may influence catecholaminergic signaling but is not itself a lipolytic hormone.
 
 Catecholamine binding to beta-adrenergic receptors activates Gs, adenylyl cyclase, and cAMP-dependent protein kinase A. Phosphorylation of perilipin and hormone-sensitive lipase contributes to lipid-droplet mobilization; adipose triglyceride lipase, hormone-sensitive lipase, and monoacylglycerol lipase act sequentially to release fatty acids and glycerol. Circulating non-esterified fatty acids travel bound to albumin and can be taken up by tissues.
 
+See \reffig{d4-hormonal-receptor-activates-adipocyte-membrane-simultaneously}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-hormonal-receptor-activates-adipocyte-membrane.png}\par\caption{Hormonal signals regulate adipocyte lipolysis and fatty-acid release.}\labfig{d4-hormonal-receptor-activates-adipocyte-membrane-simultaneously}\label{fig:appendix-figure-d4-hormonal-receptor-activates-adipocyte-membrane-simultaneously}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-hormonal-receptor-activates-adipocyte-membrane.png}
+\caption[Hormonal signals regulate adipocyte lipolysis and fatty-acid release]{Hormonal signals regulate adipocyte lipolysis and fatty-acid release.}
+\labfig{d4-hormonal-receptor-activates-adipocyte-membrane-simultaneously}\label{fig:appendix-figure-d4-hormonal-receptor-activates-adipocyte-membrane-simultaneously}
 \end{figure}
 
 In the fasting stage, the liver is the primary source of glucose for the brain. The liver produces glucose through various mechanisms, including the breakdown of glycogen and gluconeogenesis. In this process, glycerol (a product of triglyceride lysis) is also used in gluconeogenesis, while free fatty acids are used as the primary source of energy during the production of glucose. Note that during the fasting stage, glycolysis is suppressed to conserve glucose for export out of the liver.
 
+See \reffig{d4-fasting-stage-liver-primary-source-glucose}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-fasting-stage-liver-primary-source.png}\par\caption{Hepatic glycogenolysis and gluconeogenesis help maintain blood glucose during fasting.}\labfig{d4-fasting-stage-liver-primary-source-glucose}\label{fig:appendix-figure-d4-fasting-stage-liver-primary-source-glucose}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-fasting-stage-liver-primary-source.png}
+\caption[Hepatic glycogenolysis and gluconeogenesis help maintain blood glucose during]{Hepatic glycogenolysis and gluconeogenesis help maintain blood glucose during fasting.}
+\labfig{d4-fasting-stage-liver-primary-source-glucose}\label{fig:appendix-figure-d4-fasting-stage-liver-primary-source-glucose}
 \end{figure}
 
-\subsubsection{Fatty Acids and the Mitochondria}
+\subsubsection{Fatty Acids and the Mitochondria}\index{fatty acids!mitochondrial transport}
 
 Before generating energy, fatty acids are activated into their CoA form (fatty acyl CoA) in the cytosolic side of the outer mitochondrial membrane before transportation into the matrix. The short chain (2-4 FA) and medium chain (4-12 FA) fatty acids are activated inside of the mitochondria, while long chain fatty acids (12-20 FA) are activated in the cytoplasm and subsequently transported by the carnitine cycle.
 
@@ -587,46 +779,74 @@ Long chain fatty acids are activated into their CoA derivatives by fatty acyl Co
 
 Upon entry of acylcarnitine into the mitochondrial matrix, CPT2 subsequently regenerates the Coenzyme A group and releases the carnitine shuttle which travels back to the cytoplasm, where the process repeats. Simultaneously, the Acyl-CoA undergoes beta oxidation. An overview of this process is shown on the following diagram.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-upon-entry-acylcarnitine-mitochondrial-matrix.png}\par\caption{The carnitine shuttle transports long-chain fatty acyl groups into mitochondria.}\labfig{d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2}\label{fig:appendix-figure-d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2}
-\end{figure}
+See \reffig{d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-upon-entry-acylcarnitine-mitochondrial-matrix-02.png}\par\caption{The carnitine shuttle transports long-chain fatty acyl groups into mitochondria.}\labfig{d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2-02}\label{fig:appendix-figure-d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-upon-entry-acylcarnitine-mitochondrial-matrix.png}
+\caption[The carnitine shuttle transports long-chain fatty acyl groups into]{The carnitine shuttle transports long-chain fatty acyl groups into mitochondria.}
+\labfig{d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2}\label{fig:appendix-figure-d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2}
+\end{figure}
+
+See \reffig{d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2-02}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-upon-entry-acylcarnitine-mitochondrial-matrix-02.png}
+\caption[Overall stages of fatty-acid oxidation: beta-oxidation generates acetyl-CoA]{Overall stages of fatty-acid oxidation: beta-oxidation generates acetyl-CoA and reducing equivalents, which feed the citric acid cycle and respiratory chain.}
+\labfig{d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2-02}\label{fig:appendix-figure-d4-upon-entry-acylcarnitine-mitochondrial-matrix-cpt2-02}
 \end{figure}
 
 \subsubsection{Fatty Acid Oxidation}\index{fatty acid oxidation}\index{beta-oxidation}
 
 Fatty acid oxidation consists of three main stages: beta oxidation, where long chain fatty acids are oxidised into acetyl CoA residue, the citric acid cycle, and then finally the electron transport chain. In all, this process results in 108 ATP for palmitoyl-CoA.
 
+See \reffig{d4-fatty-acid-oxidation-consists-three-stages}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-fatty-acid-oxidation-consists-three.png}\par\caption{Each beta-oxidation cycle shortens a fatty acyl-CoA and generates reducing equivalents.}\labfig{d4-fatty-acid-oxidation-consists-three-stages}\label{fig:appendix-figure-d4-fatty-acid-oxidation-consists-three-stages}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-fatty-acid-oxidation-consists-three.png}
+\caption[Each beta-oxidation cycle shortens a fatty acyl-CoA and generates]{Each beta-oxidation cycle shortens a fatty acyl-CoA and generates reducing equivalents.}
+\labfig{d4-fatty-acid-oxidation-consists-three-stages}\label{fig:appendix-figure-d4-fatty-acid-oxidation-consists-three-stages}
 \end{figure}
 
 Beta oxidation is a 4 step cycle which starts with the dehydrogenation of the fatty acid by \textbf{acyl-CoA dehydrogenase}. Beta oxidation starts from the beta (second) carbon of each molecule. One beta oxidation results in 1 NADH and 1 FADH\textsubscript{2}, and it is repeated every 2 carbons for the whole molecule. which starts between the alpha and beta carbon. Acyl-CoA dehydrogenase deprotonates (removes a hydrogen from) the alpha carbon and places it into FADH\textsubscript{2}. This leads to a double bond in the molecule (which is converted to Enoyl-CoA). Following the deprotonation, enoyl CoA hydrates the double bond, resulting in the production of a hydroxyl group on the beta carbon molecule. Dehydrogenase then removes another hydrogen into NADH (and removes another to a free proton), which results in ketoacyl-CoA. This is then cleaved by thiolase (also known as acyl-CoA acetyltransferase) into acetyl-CoA (the product) and the remaining carbon structure. This process is shown below. Note that it repeats until the whole molecule becomes a two-carbon molecule. For instance, a 14 carbon atom undergoes this cycle 6 times until the remaining product is two acyl-CoA. This cycle is shown on the right.
 
+See \reffig{d4-beta-oxidation-step-cycle-starts-dehydrogenation}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-beta-oxidation-step-cycle-starts.png}\par\caption{The beta-oxidation cycle produces acetyl-CoA, NADH, and FADH2.}\labfig{d4-beta-oxidation-step-cycle-starts-dehydrogenation}\label{fig:appendix-figure-d4-beta-oxidation-step-cycle-starts-dehydrogenation}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-beta-oxidation-step-cycle-starts.png}
+\caption[The beta-oxidation cycle produces acetyl-CoA, NADH, and FADH2]{The beta-oxidation cycle produces acetyl-CoA, NADH, and FADH2.}
+\labfig{d4-beta-oxidation-step-cycle-starts-dehydrogenation}\label{fig:appendix-figure-d4-beta-oxidation-step-cycle-starts-dehydrogenation}
 \end{figure}
 
 For unsaturated fatty acids (partially oxidised with double bounds) will cause the decreased generation of FADH\textsubscript{2}, as the deprotonation step is bypassed for the carbon double bond linkage. This leads to a lower quantity of ATP being generated. Polyunsaturated fatty acids will have a cis configuration at 3 carbon intervals, this results in the need to adapt intermediates into a trans geometry (achieved by isomerase). After this, the reaction will proceed in 2 carbon steps as usual. Note that this reaction requires additional isomerase and oxidoreductase enzymes to form two carbon compounds. This process is shown below for unsaturated fatty acids. For polyunsaturated fatty acids, this process is simply repeated for as many times as there are double bonds.
 
+See \reffig{d4-unsaturated-fatty-acids-partially-oxidised-double}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-unsaturated-fatty-acids-partially-oxidised.png}\par\caption{Additional enzymes enable beta-oxidation of unsaturated fatty acids.}\labfig{d4-unsaturated-fatty-acids-partially-oxidised-double}\label{fig:appendix-figure-d4-unsaturated-fatty-acids-partially-oxidised-double}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-unsaturated-fatty-acids-partially-oxidised.png}
+\caption[Additional enzymes enable beta-oxidation of unsaturated fatty acids]{Additional enzymes enable beta-oxidation of unsaturated fatty acids.}
+\labfig{d4-unsaturated-fatty-acids-partially-oxidised-double}\label{fig:appendix-figure-d4-unsaturated-fatty-acids-partially-oxidised-double}
 \end{figure}
 
 For odd chain fatty acids, at the end of beta oxidation, propionyl-CoA (a 3-carbon molecule) will be formed. This is converted through a process with multiple steps (which involves 3 enzymes and biotin/cobalamin cofactors). Firstly, propionyl-CoA carboxylase changes the structure of propionyl-CoA to succinyl-CoA to enter the citric acid cycle. This process is shown below.
 
+See \reffig{d4-odd-chain-fatty-acids-end-beta}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-odd-chain-fatty-acids-end.png}\par\caption{Odd-chain fatty-acid oxidation yields propionyl-CoA, which is converted to succinyl-CoA.}\labfig{d4-odd-chain-fatty-acids-end-beta}\label{fig:appendix-figure-d4-odd-chain-fatty-acids-end-beta}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-odd-chain-fatty-acids-end.png}
+\caption[Odd-chain fatty-acid oxidation yields propionyl-CoA]{Odd-chain fatty-acid oxidation yields propionyl-CoA, which is converted to succinyl-CoA.}
+\labfig{d4-odd-chain-fatty-acids-end-beta}\label{fig:appendix-figure-d4-odd-chain-fatty-acids-end-beta}
 \end{figure}
 
 \subsubsection{Peroxisomal β-Oxidation}\index{peroxisomal beta-oxidation}
 
 Peroxisomes handle the oxidation of very long chain fatty acids. Beta oxidation inside peroxisomes has differences compared to mitochondrial beta oxidation, but they both utilize carnitine shuttles for the transport of fatty acids into the organelle. The peroxisomal system differs in that the acyl-CoA dehydrogenase is substituted by an oxidase, and the production of FADH\textsubscript{2} (along with other type of oxidation) will have the end product of the production of hydrogen peroxide (as FADH\textsubscript{2} in the peroxisome is utilized to manufacture hydrogen peroxide). Furthermore, instead of the usage of NADH inside of the molecule, it is exported to be reoxidised in the cytosol (along with the Acetyl-CoA, which is also exported for use in biosynthesis).
 
+See \reffig{d4-peroxisomes-handle-oxidation-long-chain-fatty}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-peroxisomes-handle-oxidation-long-chain.png}\par\caption{Peroxisomes initiate oxidation of very-long-chain fatty acids.}\labfig{d4-peroxisomes-handle-oxidation-long-chain-fatty}\label{fig:appendix-figure-d4-peroxisomes-handle-oxidation-long-chain-fatty}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-peroxisomes-handle-oxidation-long-chain.png}
+\caption[Peroxisomes initiate oxidation of very-long-chain fatty acids]{Peroxisomes initiate oxidation of very-long-chain fatty acids.}
+\labfig{d4-peroxisomes-handle-oxidation-long-chain-fatty}\label{fig:appendix-figure-d4-peroxisomes-handle-oxidation-long-chain-fatty}
 \end{figure}
 
 \subsection{Lipid Anabolism}\index{lipid anabolism}
@@ -639,8 +859,12 @@ Lipid anabolism is also referred to as lipogenesis. It occurs in response to exc
 
 Since lipogenesis occurs in the cytosol, there is a need to transport acetyl-CoA from the mitochondria to the cytosol. This is achieved by the use of malate shuttles (also known as the malate-citrate shuttle). The process starts by the conversion of acetyl-CoA into citrate by the addition of oxaloacetate. Citrate transporters (which are also malate antiporters) then move citrate out of the mitochondrial membrane. Upon introduction to the cytosol, ATP citrate lyase uses ATP to cleave citrate back into acetyl-CoA and oxaloacetate. The liberated acetyl-CoA is then used to produce malonyl-CoA, which is a fatty acid precursor. Meanwhile, oxaloacetate is turned back into malate, which is imported into the mitochondria by the malate-citrate antiporter. Malate then changes back to oxaloacetate through the citric acid cycle in the mitochondria. As such, the cycle repeats (if necessary). See the diagram below.
 
+See \reffig{d4-since-lipogenesis-cytosol-there-transport-acetyl-co}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-since-lipogenesis-cytosol-there-transport.png}\par\caption{Citrate export supplies cytosolic acetyl-CoA for fatty-acid synthesis.}\labfig{d4-since-lipogenesis-cytosol-there-transport-acetyl-co}\label{fig:appendix-figure-d4-since-lipogenesis-cytosol-there-transport-acetyl-co}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-since-lipogenesis-cytosol-there-transport.png}
+\caption[Citrate export supplies cytosolic acetyl-CoA for fatty-acid synthesis]{Citrate export supplies cytosolic acetyl-CoA for fatty-acid synthesis.}
+\labfig{d4-since-lipogenesis-cytosol-there-transport-acetyl-co}\label{fig:appendix-figure-d4-since-lipogenesis-cytosol-there-transport-acetyl-co}
 \end{figure}
 
 The synthesis of fatty acids is a two stage process, with both stages requiring input of acetyl-CoA, and employing multifunctional proteins in a multienzyme complex. In the first stage, malonyl-CoA (a key precursor for elongation) is formed. In the second stage, fatty acid synthase elongates the chain of fatty acids in two carbon increments.
@@ -649,15 +873,23 @@ In the first stage of the fatty acid biosynthesis, most of the acetyl-CoA origin
 
 Another method of regulating acetyl-CoA carboxylase is by hormonal pathways, namely insulin induced dephosphorylation through protein phosphatase and epinephrine or glucagon based phosphorylation through protein kinase A (phosphate groups deactivate acetyl-CoA carboxylase).
 
+See \reffig{d4-method-regulating-acetyl-co-carboxylase-hormonal-pathways}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-method-regulating-acetyl-co-carboxylase.png}\par\caption{Hormonal and allosteric signals regulate acetyl-CoA carboxylase and lipogenesis.}\labfig{d4-method-regulating-acetyl-co-carboxylase-hormonal-pathways}\label{fig:appendix-figure-d4-method-regulating-acetyl-co-carboxylase-hormonal-pathways}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-method-regulating-acetyl-co-carboxylase.png}
+\caption[Hormonal and allosteric signals regulate acetyl-CoA carboxylase and lipogenesis]{Hormonal and allosteric signals regulate acetyl-CoA carboxylase and lipogenesis.}
+\labfig{d4-method-regulating-acetyl-co-carboxylase-hormonal-pathways}\label{fig:appendix-figure-d4-method-regulating-acetyl-co-carboxylase-hormonal-pathways}
 \end{figure}
 
 
 The second stage of fatty acid synthesis is the fatty acid elongation, which utilizes fatty acid synthase, a multienzyme complex. It is composed of 7 subunit enzymes per polypeptide, and has two polypeptides attached together into a dimer. The structure is shown on the following diagram.
 
+See \reffig{d4-stage-fatty-acid-synthesis-elongation-utilizes}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-stage-fatty-acid-synthesis-elongation.png}\par\caption{Fatty-acid synthesis uses acetyl-CoA, malonyl-CoA, and reducing power to extend the chain.}\labfig{d4-stage-fatty-acid-synthesis-elongation-utilizes}\label{fig:appendix-figure-d4-stage-fatty-acid-synthesis-elongation-utilizes}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-stage-fatty-acid-synthesis-elongation.png}
+\caption[Fatty-acid synthesis uses acetyl-CoA, malonyl-CoA, and reducing power]{Fatty-acid synthesis uses acetyl-CoA, malonyl-CoA, and reducing power to extend the chain.}
+\labfig{d4-stage-fatty-acid-synthesis-elongation-utilizes}\label{fig:appendix-figure-d4-stage-fatty-acid-synthesis-elongation-utilizes}
 \end{figure}
 
 Each subunit has its own function inside of the polypeptide. The acyl carrier protein (ACP) has a cysteine binding point. It is a highly conserved protein with the function of replacing coenzyme A and binds to the elongating fatty acid chain starting with the binding of malonyl-CoA. The pantetheine serves as a binding site for acetyl-CoA and malonyl-CoA along with cysteine.
@@ -666,50 +898,76 @@ The synthesis reaction starts with the binding of acetyl-CoA to the enzyme at th
 
 \textbf{Need to know: Fatty acid synthase is a multienzyme complex which uses acetyl and malonyl-CoA as a precursor for synthesis. Every cycle, one carbon is removed and malonyl-CoA is added, leading to a total of 2 carbon added per cycle.}
 
+See \reffig{d4-know-fatty-acid-synthase-multienzyme-complex}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-know-fatty-acid-synthase-multienzyme.png}\par\caption{Organization of the fatty-acid synthase multienzyme complex.}\labfig{d4-know-fatty-acid-synthase-multienzyme-complex}\label{fig:appendix-figure-d4-know-fatty-acid-synthase-multienzyme-complex}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-know-fatty-acid-synthase-multienzyme.png}
+\caption[Organization of the fatty-acid synthase multienzyme complex]{Organization of the fatty-acid synthase multienzyme complex.}
+\labfig{d4-know-fatty-acid-synthase-multienzyme-complex}\label{fig:appendix-figure-d4-know-fatty-acid-synthase-multienzyme-complex}
 \end{figure}
 
 \subsubsection{Fatty Acid Elongation}\index{fatty acid elongation}
 
 Fatty acid elongation is the process which extends a fatty acid beyond 16 carbons. It requires an enzyme, \textbf{fatty acid elongase}. This elongation adds ten or more carbon molecules by using 10 carbon (or longer) chains as substrates. This process is the reversal of beta oxidation. The reactions occurring during chain elongation are similar to those involved in fatty acid synthesis, except that the fatty acid is attached to CoA, rather than to the ACP.
 
+See \reffig{d4-fatty-acid-elongation-extends-beyond-carbons}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-fatty-acid-elongation-extends-beyond.png}\par\caption{Elongation systems extend fatty-acid chains beyond the products of fatty-acid synthase.}\labfig{d4-fatty-acid-elongation-extends-beyond-carbons}\label{fig:appendix-figure-d4-fatty-acid-elongation-extends-beyond-carbons}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-fatty-acid-elongation-extends-beyond.png}
+\caption[Elongation systems extend fatty-acid chains beyond the products]{Elongation systems extend fatty-acid chains beyond the products of fatty-acid synthase.}
+\labfig{d4-fatty-acid-elongation-extends-beyond-carbons}\label{fig:appendix-figure-d4-fatty-acid-elongation-extends-beyond-carbons}
 \end{figure}
 
 \subsubsection{Synthesis of Triacylglycerols}\index{triacylglycerol synthesis}
 
 Triacylglycerols are synthesized in the liver and adipose tissue (specifically in the smooth endoplasmic reticulum) after the acquisition of free fatty acid. In both tissues, triglycerides are produced by a pathway which uses phosphatidic acid as the major intermediate. However, the source of G-3-P is different depending on the type of tissue. In the liver, glycerol is used in the synthesis, as glycerol kinase is present to produce phosphorylated glycerol. Meanwhile, in adipose tissue without glycerol kinase, dihydroxyacetone phosphate, an intermediate of the glycolysis pathway, is used instead as the precursor. In both pathways, 2 acyl-CoA are used to convert glycerol-3-phosphate into phosphatidic acid. The end product of this process are triglycerides. These triglycerides are incorporated into secreted VLDL in the liver.
 
+See \reffig{d4-triacylglycerols-synthesized-liver-adipose-tissue-specifically}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-triacylglycerols-synthesized-liver-adipose-tissue.png}\par\caption{Triacylglycerol synthesis and storage in liver and adipose tissue.}\labfig{d4-triacylglycerols-synthesized-liver-adipose-tissue-specifically}\label{fig:appendix-figure-d4-triacylglycerols-synthesized-liver-adipose-tissue-specifically}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-triacylglycerols-synthesized-liver-adipose-tissue.png}
+\caption[Triacylglycerol synthesis and storage in liver and adipose tissue]{Triacylglycerol synthesis and storage in liver and adipose tissue.}
+\labfig{d4-triacylglycerols-synthesized-liver-adipose-tissue-specifically}\label{fig:appendix-figure-d4-triacylglycerols-synthesized-liver-adipose-tissue-specifically}
 \end{figure}
 
 \subsubsection{Cholesterol Synthesis}\index{cholesterol synthesis}
 
+See \reffig{d4-cholesterol-synthesis}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-cholesterol-synthesis.png}\par\caption{Major steps in cholesterol biosynthesis from acetyl-CoA.}\labfig{d4-cholesterol-synthesis}\label{fig:appendix-figure-d4-cholesterol-synthesis}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-cholesterol-synthesis.png}
+\caption[Major steps in cholesterol biosynthesis from acetyl-CoA]{Major steps in cholesterol biosynthesis from acetyl-CoA.}
+\labfig{d4-cholesterol-synthesis}\label{fig:appendix-figure-d4-cholesterol-synthesis}
 \end{figure}
 
 Malonyl-CoA is the key precursor for the synthesis of cholesterol. It is the intermediate produced from acetoacetyl-CoA by hydroxymethylglutaryl-CoA synthase, which produces beta hydroxymethylglutaryl-CoA reductase (which may be regulated by drugs such as lovastatin to control cholesterol levels), which is later reduced by hydroxymethylglutaryl-CoA reductase into mevalonate. Additionally, cholesterol is used to produce bile salts and bile acids. Examples are shown below.
 
+See \reffig{d4-malonyl-co-precursor-synthesis-cholesterol-intermediate-acetoacetyl-co}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-malonyl-co-precursor-synthesis-cholesterol.png}\par\caption{Acetyl-CoA-derived intermediates support fatty-acid and sterol synthesis.}\labfig{d4-malonyl-co-precursor-synthesis-cholesterol-intermediate-acetoacetyl-co}\label{fig:appendix-figure-d4-malonyl-co-precursor-synthesis-cholesterol-intermediate-acetoacetyl-co}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-malonyl-co-precursor-synthesis-cholesterol.png}
+\caption[Acetyl-CoA-derived intermediates support fatty-acid and sterol synthesis]{Acetyl-CoA-derived intermediates support fatty-acid and sterol synthesis.}
+\labfig{d4-malonyl-co-precursor-synthesis-cholesterol-intermediate-acetoacetyl-co}\label{fig:appendix-figure-d4-malonyl-co-precursor-synthesis-cholesterol-intermediate-acetoacetyl-co}
 \end{figure}
 
 \subsection{Fatty Acid Metabolism Coordination}\index{fatty acid metabolism!regulation and coordination}
 
 ACC (acetyl-CoA carboxylase) is regulated by glucagon and insulin. It controls the production of malonyl-CoA from acetyl-CoA. Apart from serving a role in the synthesis of fatty acids, malonyl-CoA also acts as an inhibitor of CPT1 in carnitine shuttles (which transport long chain fatty acids into the mitochondria). This means that the synthesis of malonyl-CoA prevents a futile cycle of simultaneous fatty acid degradation during synthesis.
 
+See \reffig{d4-acc-acetyl-co-carboxylase-regulated-glucagon-insulin}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-acc-acetyl-co-carboxylase-regulated.png}\par\caption{Phosphorylation and allosteric signals regulate acetyl-CoA carboxylase.}\labfig{d4-acc-acetyl-co-carboxylase-regulated-glucagon-insulin}\label{fig:appendix-figure-d4-acc-acetyl-co-carboxylase-regulated-glucagon-insulin}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-acc-acetyl-co-carboxylase-regulated.png}
+\caption[Phosphorylation and allosteric signals regulate acetyl-CoA carboxylase]{Phosphorylation and allosteric signals regulate acetyl-CoA carboxylase.}
+\labfig{d4-acc-acetyl-co-carboxylase-regulated-glucagon-insulin}\label{fig:appendix-figure-d4-acc-acetyl-co-carboxylase-regulated-glucagon-insulin}
 \end{figure}
 
 The main differences between fatty-acid degradation and biosynthesis are summarized in \reftab{appendix-table-d4-fatty-acid-degradation-biosynthesis}.
 \pagelayout{wide}
-\begin{center}
-\captionof{table}{Comparison of fatty-acid degradation and biosynthesis.}\labtab{appendix-table-d4-fatty-acid-degradation-biosynthesis}
+\begin{table}[htbp]
+\centering
+\caption[Comparison of fatty-acid degradation and biosynthesis]{Comparison of fatty-acid degradation and biosynthesis.}
+\labtab{appendix-table-d4-fatty-acid-degradation-biosynthesis}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{XX}
@@ -731,7 +989,7 @@ The main differences between fatty-acid degradation and biosynthesis are summari
 7. \(\beta\)-Hydroxyacyl intermediates have the \textit{L} configuration. & \(\beta\)-Hydroxyacyl intermediates have the \textit{D} configuration. \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \pagelayout{margin}
 
 \subsection{Required Fatty Acids}\index{essential fatty acids}
@@ -748,24 +1006,40 @@ During the fatty acid metabolism, there is an increased production of acetyl-COA
 
 Overall, this leads to a high level of fat derived ATP and NADH in the liver mitochondria, which inhibits isocitrate dehydrogenase, and shifts the oxaloacetate malate equilibrium towards malate and hence gluconeogenesis. This is summarized below.
 
+See \reffig{d4-overall-leads-high-level-fat-derived}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-overall-leads-high-level-fat.png}\par\caption{During fasting, fatty-acid oxidation supports hepatic ketone-body production.}\labfig{d4-overall-leads-high-level-fat-derived}\label{fig:appendix-figure-d4-overall-leads-high-level-fat-derived}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-overall-leads-high-level-fat.png}
+\caption[During fasting, fatty-acid oxidation supports hepatic ketone-body production]{During fasting, fatty-acid oxidation supports hepatic ketone-body production.}
+\labfig{d4-overall-leads-high-level-fat-derived}\label{fig:appendix-figure-d4-overall-leads-high-level-fat-derived}
 \end{figure}
 
 In addition to the above mentioned effects, the fat derived ATP and NADH acts to inhibit isocitrate dehydrogenase and malate dehydrogenase. This causes further suppression of the krebs cycle and further production of ketone bodies.
 
 Ketone bodies are synthesized from 2 molecules of acetyl-CoA attached together by thiolase, which also catalyzes the removal of one coenzyme A group. This results in acetoacetyl-CoA. Following this, HMG-CoA synthase produces HMG-CoA by removal of coenzyme a and substituting another acetyl-CoA. HMG-CoA lyase then removes one acetyl-CoA and produces acetoacetate, which may be isomerized by hydroxybutyrate dehydrogenase into beta hydroxybutyrate (the main form of ketone body, along with acetoacetate). Alternatively, the removal of a carbon dioxide molecule yields acetone.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-ketone-bodies-synthesized-molecules-acetyl.png}\par\caption{Ketogenesis converts acetyl-CoA into acetoacetate and beta-hydroxybutyrate.}\labfig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached}\label{fig:appendix-figure-d4-ketone-bodies-synthesized-molecules-acetyl-co-attached}
-\end{figure}
+See \reffig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-ketone-bodies-synthesized-molecules-acetyl-02.png}\par\caption{Ketogenesis converts acetyl-CoA into acetoacetate and beta-hydroxybutyrate.}\labfig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-02}\label{fig:appendix-figure-d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-ketone-bodies-synthesized-molecules-acetyl.png}
+\caption[Ketogenesis begins with the condensation of two acetyl-CoA molecules]{Ketogenesis begins with the condensation of two acetyl-CoA molecules to form acetoacetyl-CoA, followed by formation of HMG-CoA.}
+\labfig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached}\label{fig:appendix-figure-d4-ketone-bodies-synthesized-molecules-acetyl-co-attached}
 \end{figure}
 
+See \reffig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-02}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-ketone-bodies-synthesized-molecules-acetyl-03.png}\par\caption{Ketogenesis converts acetyl-CoA into acetoacetate and beta-hydroxybutyrate.}\labfig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-03}\label{fig:appendix-figure-d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-03}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-ketone-bodies-synthesized-molecules-acetyl-02.png}
+\caption[HMG-CoA is cleaved to acetoacetate, which can be converted]{HMG-CoA is cleaved to acetoacetate, which can be converted to D-\(\beta\)-hydroxybutyrate or decarboxylated to acetone.}
+\labfig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-02}\label{fig:appendix-figure-d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-02}
+\end{figure}
+
+See \reffig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-03}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-ketone-bodies-synthesized-molecules-acetyl-03.png}
+\caption[Hepatic ketogenesis during fasting]{Hepatic ketogenesis during fasting: fatty-acid \(\beta\)-oxidation supplies acetyl-CoA, and acetoacetate and D-\(\beta\)-hydroxybutyrate are exported as fuels for peripheral tissues.}
+\labfig{d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-03}\label{fig:appendix-figure-d4-ketone-bodies-synthesized-molecules-acetyl-co-attached-03}
 \end{figure}
 
 \section{Protein Metabolism}\index{metabolism!protein metabolism}
@@ -778,8 +1052,10 @@ The nitrogen balance is the amount of amino acid consumed versus the amount excr
 
 Amino acids are synthesized from metabolic intermediates of the pentose phosphate pathway, glycolysis, and the citric acid cycle. Amino acids differ because of their R groups (functional groups), and are classified by whether humans can synthesize them. \reftab{appendix-table-d4-amino-acid-requirements} lists the nonessential, conditionally essential, and essential amino acids shown in the source.
 
-\begin{center}
-\captionof{table}{Nonessential and essential amino acids for humans and the albino rat.}\labtab{appendix-table-d4-amino-acid-requirements}
+\begin{table}[htbp]
+\centering
+\caption[Nonessential and essential amino acids for humans and the albino rat]{Nonessential and essential amino acids for humans and the albino rat.}
+\labtab{appendix-table-d4-amino-acid-requirements}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{XXX}
@@ -805,7 +1081,7 @@ Serine & Proline & Methionine \\
  & & Valine \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \noindent\textsuperscript{*}Required to some degree in young, growing animals and/or sometimes during illness.\\
 \noindent\textit{Source: Lehninger Principles of Biochemistry, 6th ed., Table 18--1, © 2013 W. H. Freeman and Company.}
 
@@ -815,35 +1091,56 @@ Serine & Proline & Methionine \\
 
 The degradation of amino acids result in two main parts; the carbon skeleton and nitrate group. The carbon skeleton enters the citric acid cycle to be used as energy, while the nitrate group enters the urea cycle to be excreted or reused into new protein.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-degradation-amino-acids-parts-carbon.png}\par\caption{Amino-acid catabolism channels carbon skeletons into central metabolic pathways.}\labfig{d4-degradation-amino-acids-parts-carbon-skeleton}\label{fig:appendix-figure-d4-degradation-amino-acids-parts-carbon-skeleton}
-\end{figure}
+See \reffig{d4-degradation-amino-acids-parts-carbon-skeleton}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-degradation-amino-acids-parts-carbon-02.png}\par\caption{Amino-acid catabolism channels carbon skeletons into central metabolic pathways.}\labfig{d4-degradation-amino-acids-parts-carbon-skeleton-02}\label{fig:appendix-figure-d4-degradation-amino-acids-parts-carbon-skeleton-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-degradation-amino-acids-parts-carbon.png}
+\caption[Amino-acid catabolism channels carbon skeletons into central metabolic pathways]{Amino-acid catabolism channels carbon skeletons into central metabolic pathways.}
+\labfig{d4-degradation-amino-acids-parts-carbon-skeleton}\label{fig:appendix-figure-d4-degradation-amino-acids-parts-carbon-skeleton}
+\end{figure}
+
+See \reffig{d4-degradation-amino-acids-parts-carbon-skeleton-02}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-degradation-amino-acids-parts-carbon-02.png}
+\caption[Fates of the amino group and carbon skeleton during amino-acid catabolism]{Fates of the amino group and carbon skeleton during amino-acid catabolism.}
+\labfig{d4-degradation-amino-acids-parts-carbon-skeleton-02}\label{fig:appendix-figure-d4-degradation-amino-acids-parts-carbon-skeleton-02}
 \end{figure}
 
 \subsection{Transdeamination}\index{transdeamination}
 
-The removal of proteins form amino acids occurs in two steps:\\
+The removal of amino groups from amino acids occurs in two steps:
+
+\begin{enumerate}
+\item Transamination with \(\alpha\)-ketoglutarate forms glutamate and a new \(\alpha\)-keto acid.
+\item Glutamate is deaminated through an oxidative process involving NAD\textsuperscript{+}.
+\end{enumerate}
+
+See \reffig{d4-removal-proteins-amino-acids-steps-02}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-removal-proteins-amino-acids-steps.png}\par\caption{Overview of amino-group removal and carbon-skeleton metabolism.}\labfig{d4-removal-proteins-amino-acids-steps}\label{fig:appendix-figure-d4-removal-proteins-amino-acids-steps}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-removal-proteins-amino-acids-steps-02.png}
+\caption[PLP-dependent transamination transfers an amino group to alpha-ketoglutarate, producing]{PLP-dependent transamination transfers an amino group to \(\alpha\)-ketoglutarate, producing glutamate and an \(\alpha\)-keto acid.}
+\labfig{d4-removal-proteins-amino-acids-steps-02}\label{fig:appendix-figure-d4-removal-proteins-amino-acids-steps-02}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-removal-proteins-amino-acids-steps-02.png}\par\caption{Overview of amino-group removal and carbon-skeleton metabolism.}\labfig{d4-removal-proteins-amino-acids-steps-02}\label{fig:appendix-figure-d4-removal-proteins-amino-acids-steps-02}
-\end{figure}
+See \reffig{d4-removal-proteins-amino-acids-steps-03}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-removal-proteins-amino-acids-steps-03.png}\par\caption{Overview of amino-group removal and carbon-skeleton metabolism.}\labfig{d4-removal-proteins-amino-acids-steps-03}\label{fig:appendix-figure-d4-removal-proteins-amino-acids-steps-03}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-removal-proteins-amino-acids-steps-03.png}
+\caption[Oxidative deamination of glutamate produces alpha-ketoglutarate and ammonium while]{Oxidative deamination of glutamate produces \(\alpha\)-ketoglutarate and ammonium while reducing NAD(P)\textsuperscript{+}.}
+\labfig{d4-removal-proteins-amino-acids-steps-03}\label{fig:appendix-figure-d4-removal-proteins-amino-acids-steps-03}
 \end{figure}
 
 Transamination uses transaminase and is located in the cytoplasm, while oxidative deamination occurs in the mitochondria and is controlled by glutamate dehydrogenase. Both processes occur mainly inside of hepatic tissues. The removal of an amino group converts amino acids to an alpha keto acid, which is equivalent to the carbon skeleton of the amino acid.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-transamination-uses-transaminase-located-cytoplasm.png}\par\caption{Transamination transfers amino groups between amino acids and alpha-keto acids; glutamate can undergo oxidative deamination.}\labfig{d4-transamination-uses-transaminase-located-cytoplasm-oxidative}\label{fig:appendix-figure-d4-transamination-uses-transaminase-located-cytoplasm-oxidative}
-\end{figure}
+Common amino-acid/\(\alpha\)-keto acid pairs include:
+\begin{itemize}
+\item Alanine / pyruvate (3 carbons).
+\item Aspartate / oxaloacetate (4 carbons).
+\item Glutamate / \(\alpha\)-ketoglutarate (5 carbons).
+\end{itemize}
+These \(\alpha\)-keto acids are common metabolic intermediates.
 
 \textbf{Transaminase} (also known as aminotransferase) enzymes are enzymes responsible for the transfer of an amino group from an amino acid to an alpha keto acid. \textbf{All aminotransferases use pyridoxal phosphate (a B group vitamin) as a cofactor.} Upon transfer of an amino group, the amino acid becomes an alpha keto acid, and vice versa. The most common amino acid acceptors are alpha ketoglutarate (forming glutamate) and oxaloacetate (forming aspartate).
 
@@ -861,14 +1158,30 @@ Alpha keto acids are also metabolic intermediates interconnected with the genera
 
 \textbf{Oxidative deamination} removes an amino group. Glutamate dehydrogenase catalyzes the reversible conversion of glutamate to alpha-ketoglutarate and ammonium in mitochondria. Its activity responds to cellular energy signals; ammonia is incorporated into urea in the liver or transported safely in forms such as glutamine.
 
-Glucogenic amino acids yield carbon skeletons that can enter gluconeogenesis. Ketogenic amino acids yield acetyl-CoA or acetoacetate, which can support ketone-body or fatty-acid synthesis. Most amino acids are both glucogenic and ketogenic; leucine and lysine are exclusively ketogenic.
+Glucogenic amino acids yield carbon skeletons that can enter gluconeogenesis. Ketogenic amino acids yield acetyl-CoA or acetoacetate, which can support ketone-body or fatty-acid synthesis. Most amino acids are both glucogenic and ketogenic; leucine and lysine are exclusively ketogenic. Their classification by metabolic fate is summarized in \reftab{appendix-table-d4-amino-acid-metabolic-fate}.
+
+\begin{table}[htbp]
+\centering
+\caption[Classification of amino acids by their metabolic fate]{Classification of amino acids by their metabolic fate.}
+\labtab{appendix-table-d4-amino-acid-metabolic-fate}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{p{0.18\textwidth}XXX}
+\toprule
+\textbf{Requirement} & \textbf{Glucogenic only} & \textbf{Glucogenic and ketogenic} & \textbf{Ketogenic only} \\
+\midrule
+Nonessential & Alanine, arginine, asparagine, aspartate, cysteine, glutamate, glutamine, glycine, proline, serine & Tyrosine & --- \\
+Essential & Histidine, methionine, threonine, valine & Isoleucine, phenylalanine, tryptophan & Leucine, lysine \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+See \reffig{d4-glucogenic-amino-acids-skeletons-converted-intermediates-02}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucogenic-amino-acids-skeletons-converted.png}\par\caption{Glucogenic amino-acid skeletons enter gluconeogenesis; ketogenic skeletons form acetyl-CoA or ketone bodies.}\labfig{d4-glucogenic-amino-acids-skeletons-converted-intermediates}\label{fig:appendix-figure-d4-glucogenic-amino-acids-skeletons-converted-intermediates}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucogenic-amino-acids-skeletons-converted-02.png}\par\caption{Glucogenic amino-acid skeletons enter gluconeogenesis; ketogenic skeletons form acetyl-CoA or ketone bodies.}\labfig{d4-glucogenic-amino-acids-skeletons-converted-intermediates-02}\label{fig:appendix-figure-d4-glucogenic-amino-acids-skeletons-converted-intermediates-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucogenic-amino-acids-skeletons-converted-02.png}
+\caption[Entry points of glucogenic and ketogenic amino-acid carbon skeletons]{Entry points of glucogenic and ketogenic amino-acid carbon skeletons into central metabolism.}
+\labfig{d4-glucogenic-amino-acids-skeletons-converted-intermediates-02}\label{fig:appendix-figure-d4-glucogenic-amino-acids-skeletons-converted-intermediates-02}
 \end{figure}
 
 The fate of the ammonium ion is being recycled and excreted as urea due to its toxicity (either directly, as uric acid or urea) through the urea cycle in the liver (which \textbf{receives and breaks down glutamate/glutamine}, as extrahepatic tissues are not able to generate urea), and filtered out by the kidney. Tissues other than the liver use glutamate dehydrogenase or glutamine synthase in order to create the two intermediates sent to the liver.
@@ -877,8 +1190,12 @@ Alternatively, ammonia may also be reused in the synthesis of nitrogenous compou
 
 The glucose-alanine cycle is responsible for the conversion of pyruvate into alanine by transamination of an amino acid. It is a means of disposing of ammonium groups, and passes alanine to the liver for breakdown. Once broken down, urea is generated along with pyruvate, which may be used in gluconeogenesis to generate glucose for use in body tissues.
 
+See \reffig{d4-glucose-alanine-cycle-responsible-conversion-pyruvate-alanine}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-alanine-cycle-responsible-conversion.png}\par\caption{The glucose–alanine cycle carries nitrogen from muscle to liver and returns carbon for gluconeogenesis.}\labfig{d4-glucose-alanine-cycle-responsible-conversion-pyruvate-alanine}\label{fig:appendix-figure-d4-glucose-alanine-cycle-responsible-conversion-pyruvate-alanine}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glucose-alanine-cycle-responsible-conversion.png}
+\caption[The glucose–alanine cycle carries nitrogen from muscle to liver]{The glucose–alanine cycle carries nitrogen from muscle to liver and returns carbon for gluconeogenesis.}
+\labfig{d4-glucose-alanine-cycle-responsible-conversion-pyruvate-alanine}\label{fig:appendix-figure-d4-glucose-alanine-cycle-responsible-conversion-pyruvate-alanine}
 \end{figure}
 
 \subsection{The Urea Cycle}\index{urea cycle}
@@ -887,16 +1204,28 @@ The urea cycle occurs partly in the mitochondrial matrix and partly in the cytos
 
 Aspartate supplies the second nitrogen atom in urea and is generated by transamination of oxaloacetate. Ammonia used by CPS1 is released in the mitochondrial matrix, including through amino-acid catabolism. Citrulline leaves the mitochondrion and combines with aspartate in the cytosol to continue the cycle.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-mitochondria-responsible-converting-glutamine-glutamate.png}\par\caption{Mitochondrial nitrogen metabolism supplies ammonia and aspartate to the hepatic urea cycle.}\labfig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate}\label{fig:appendix-figure-d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate}
-\end{figure}
+See \reffig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-mitochondria-responsible-converting-glutamine-glutamate-02.png}\par\caption{Mitochondrial nitrogen metabolism supplies ammonia and aspartate to the hepatic urea cycle.}\labfig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-02}\label{fig:appendix-figure-d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-mitochondria-responsible-converting-glutamine-glutamate.png}
+\caption[Overview of the hepatic urea cycle, showing the mitochondrial]{Overview of the hepatic urea cycle, showing the mitochondrial and cytosolic reactions that convert ammonia and aspartate into urea and regenerate ornithine.}
+\labfig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate}\label{fig:appendix-figure-d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate}
 \end{figure}
 
+See \reffig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-02}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-mitochondria-responsible-converting-glutamine-glutamate-03.png}\par\caption{Mitochondrial nitrogen metabolism supplies ammonia and aspartate to the hepatic urea cycle.}\labfig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-03}\label{fig:appendix-figure-d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-03}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-mitochondria-responsible-converting-glutamine-glutamate-02.png}
+\caption[Mitochondrial reactions supplying the urea cycle: glutamine and glutamate]{Mitochondrial reactions supplying the urea cycle: glutamine and glutamate metabolism generates ammonia, while aspartate is formed; carbamoyl phosphate then combines with ornithine to form citrulline.}
+\labfig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-02}\label{fig:appendix-figure-d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-02}
+\end{figure}
+
+See \reffig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-03}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-mitochondria-responsible-converting-glutamine-glutamate-03.png}
+\caption[Cytosolic urea-cycle reactions: citrulline combines with aspartate to form]{Cytosolic urea-cycle reactions: citrulline combines with aspartate to form argininosuccinate, which yields arginine and fumarate; arginase then releases urea and regenerates ornithine.}
+\labfig{d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-03}\label{fig:appendix-figure-d4-mitochondria-responsible-converting-glutamine-glutamate-aspartate-03}
 \end{figure}
 
 Carbamoyl phosphate synthase is allosterically activated by N-acetylglutamate, which is a product synthesized from acetyl-CoA and glutamate when concentrations of both are high (N-acetylglutamate synthase is activated by arginine). In all, high levels of amino acids upregulate the urea cycle.
@@ -905,15 +1234,15 @@ Carbamoyl phosphate synthase is allosterically activated by N-acetylglutamate, w
 
 Urea-cycle disorders impair nitrogen disposal and can cause hyperammonemia and neurological toxicity. Severity varies by disorder and may range from neonatal crises to later-onset episodes.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-since-there-no-alternate-pathway.png}\par\caption{The hepatic urea cycle converts nitrogen waste into urea for excretion.}\labfig{d4-since-there-no-alternate-pathway-urea}\label{fig:appendix-figure-d4-since-there-no-alternate-pathway-urea}
-\end{figure}
+The source slide emphasizes two points:
+\begin{itemize}
+\item Urea-cycle disorders can be life-threatening because there is no alternative pathway for urea synthesis.
+\item Hyperammonemia can cause acid--base disturbances and is neurotoxic.
+\end{itemize}
 
 Hyperammonemia is an elevated blood ammonia concentration; reference ranges vary with age, specimen handling, and laboratory. Severe or rapidly rising concentrations can cause encephalopathy, vomiting, seizures, and cerebral edema. Causes include advanced liver disease and inherited defects in the urea cycle. Ornithine transcarbamylase deficiency is X-linked; males are often severely affected, while heterozygous females can have variable manifestations.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-hyperammonemia-blood-ammonia-level-m.png}\par\caption{Clinical effects of elevated blood ammonia; diagnostic thresholds vary by age and laboratory.}\labfig{d4-hyperammonemia-blood-ammonia-level-m-normal}\label{fig:appendix-figure-d4-hyperammonemia-blood-ammonia-level-m-normal}
-\end{figure}
+
 
 \subsection{Urea Cycle Diseases}\index{urea cycle!inherited disorders}
 
@@ -923,8 +1252,10 @@ Example disorders (don’t focus here except albinism, maple syrup urine and phe
 
 The source table includes examples and approximate incidence values for inherited amino-acid catabolism disorders (\reftab{appendix-table-d4-amino-acid-catabolism-disorders}).
 \pagelayout{wide}
-\begin{center}
-\captionof{table}{Selected inherited disorders affecting amino-acid catabolism.}\labtab{appendix-table-d4-amino-acid-catabolism-disorders}
+\begin{table}[htbp]
+\centering
+\caption[Selected inherited disorders affecting amino-acid catabolism]{Selected inherited disorders affecting amino-acid catabolism.}
+\labtab{appendix-table-d4-amino-acid-catabolism-disorders}
 \footnotesize
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.19\textwidth}p{0.12\textwidth}p{0.18\textwidth}p{0.21\textwidth}X}
@@ -955,7 +1286,7 @@ Phenylketonuria & $<8$ & Conversion of phenylalanine to tyrosine & Phenylalanine
 \footnotesize\raggedright
 Source: Lehninger Principles of Biochemistry, 5th ed., Table 18--2, © 2008 W. H. Freeman and Company. The source uses an outdated term for intellectual disability.
 \end{minipage}
-\end{center}
+\end{table}
 \pagelayout{margin}
 
 \textbf{Hyperammonemia}
@@ -980,8 +1311,10 @@ Source: Lehninger Principles of Biochemistry, 5th ed., Table 18--2, © 2008 W. H
 
 Laboratory patterns associated with several urea-cycle enzyme deficiencies are summarized in \reftab{appendix-table-d4-urea-cycle-deficiencies}.
 \pagelayout{wide}
-\begin{center}
-\captionof{table}{Selected laboratory findings in urea-cycle enzyme deficiencies.}\labtab{appendix-table-d4-urea-cycle-deficiencies}
+\begin{table}[htbp]
+\centering
+\caption[Selected laboratory findings in urea-cycle enzyme deficiencies]{Selected laboratory findings in urea-cycle enzyme deficiencies.}
+\labtab{appendix-table-d4-urea-cycle-deficiencies}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.08\textwidth}p{0.24\textwidth}p{0.24\textwidth}X}
@@ -1004,7 +1337,7 @@ Cytosol & ARG & Arginase & Argininemia & +Arginine \\
 \footnotesize\raggedright
 Source note: The source image overlays “Argininosuccinase” in red on the argininosuccinic acid lyase row.
 \end{minipage}
-\end{center}
+\end{table}
 \pagelayout{margin}
 
 \textbf{Phenylketonuria (PKU)}
@@ -1051,8 +1384,12 @@ Source note: The source image overlays “Argininosuccinase” in red on the arg
 
 \end{itemize}
 
+See \reffig{d4-symptoms-effects-vomiting-convulsions-mental-retardation}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-symptoms-effects-vomiting-convulsions-mental.png}\par\caption{Neurological and gastrointestinal manifestations of maple syrup urine disease.}\labfig{d4-symptoms-effects-vomiting-convulsions-mental-retardation}\label{fig:appendix-figure-d4-symptoms-effects-vomiting-convulsions-mental-retardation}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-symptoms-effects-vomiting-convulsions-mental.png}
+\caption[Branched-chain amino-acid oxidation]{The branched-chain \(\alpha\)-ketoacid dehydrogenase complex converts \(\alpha\)-ketoisocaproate to isovaleryl-CoA, producing NADH, H\textsuperscript{+}, and CO\textsubscript{2}.}
+\labfig{d4-symptoms-effects-vomiting-convulsions-mental-retardation}\label{fig:appendix-figure-d4-symptoms-effects-vomiting-convulsions-mental-retardation}
 \end{figure}
 
 \textbf{Treatment of Urea Cycle Disorders:}
@@ -1067,9 +1404,11 @@ Source note: The source image overlays “Argininosuccinase” in red on the arg
 
 \item Liver transplant
 
-\item Supplement diet with compounds that provide alternative means of nitrogen excretion e.g.
-
-\item benzoate or phenylbutyrate
+\item Supplement the diet with compounds that provide alternative means of nitrogen excretion, e.g., benzoate or phenylbutyrate.
+\begin{itemize}
+\item Benzoate is conjugated with glycine to form hippurate, which is excreted in urine.
+\item Phenylbutyrate is converted to phenylacetate, which is conjugated with glutamine to form phenylacetylglutamine, which is excreted in urine.
+\end{itemize}
 
 \end{itemize}
 
@@ -1079,23 +1418,39 @@ There are 2 key control points for amino acid metabolism regulation: glutamate d
 
 Glutamate dehydrogenase catalyzes the reductive amination of alpha ketoglutarate (adding a nitrate amino group) and oxidative deamination of glutamate (removing a nitrate amino group).
 
+See \reffig{d4-glutamate-dehydrogenase-catalyzes-reductive-amination-alpha}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glutamate-dehydrogenase-catalyzes-reductive-amination.png}\par\caption{Glutamate dehydrogenase links amino-acid nitrogen metabolism with the citric acid cycle.}\labfig{d4-glutamate-dehydrogenase-catalyzes-reductive-amination-alpha}\label{fig:appendix-figure-d4-glutamate-dehydrogenase-catalyzes-reductive-amination-alpha}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glutamate-dehydrogenase-catalyzes-reductive-amination.png}
+\caption[Glutamate dehydrogenase links amino-acid nitrogen metabolism with the citric]{Glutamate dehydrogenase links amino-acid nitrogen metabolism with the citric acid cycle.}
+\labfig{d4-glutamate-dehydrogenase-catalyzes-reductive-amination-alpha}\label{fig:appendix-figure-d4-glutamate-dehydrogenase-catalyzes-reductive-amination-alpha}
 \end{figure}
 
 Glutamine synthase acts as a key controlling enzyme for the flow of nitrogen into biological molecules, as glutamine serves as an amino group donor for synthesis of amino acid-containing molecules. As such, it is subject to feedback inhibition by 8+ regulators. When all are present, the enzyme activity is fully repressed (allosteric and covalent modification).
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glutamine-synthase-acts-controlling-enzyme.png}\par\caption{Glutamine synthetase incorporates ammonia into glutamine and supports nitrogen transport.}\labfig{d4-glutamine-synthase-acts-controlling-enzyme-flow}\label{fig:appendix-figure-d4-glutamine-synthase-acts-controlling-enzyme-flow}
-\end{figure}
+See \reffig{d4-glutamine-synthase-acts-controlling-enzyme-flow}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glutamine-synthase-acts-controlling-enzyme-02.png}\par\caption{Glutamine synthetase incorporates ammonia into glutamine and supports nitrogen transport.}\labfig{d4-glutamine-synthase-acts-controlling-enzyme-flow-02}\label{fig:appendix-figure-d4-glutamine-synthase-acts-controlling-enzyme-flow-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glutamine-synthase-acts-controlling-enzyme.png}
+\caption[Glutamine synthetase incorporates ammonia into glutamine and supports nitrogen]{Glutamine synthetase incorporates ammonia into glutamine and supports nitrogen transport.}
+\labfig{d4-glutamine-synthase-acts-controlling-enzyme-flow}\label{fig:appendix-figure-d4-glutamine-synthase-acts-controlling-enzyme-flow}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-glutamine-synthase-acts-controlling-enzyme-03.png}\par\caption{Glutamine synthetase incorporates ammonia into glutamine and supports nitrogen transport.}\labfig{d4-glutamine-synthase-acts-controlling-enzyme-flow-03}\label{fig:appendix-figure-d4-glutamine-synthase-acts-controlling-enzyme-flow-03}
-\end{figure}
+Amino-acid nitrogen metabolism can be summarized as follows:
+\begin{itemize}
+\item Amino acids are broken down into an \(\alpha\)-amino group and a carbon skeleton.
+\item The \(\alpha\)-amino group is removed by transamination to form glutamate in a reaction catalyzed by pyridoxal phosphate (PLP)-dependent aminotransferases.
+\item Glutamate undergoes oxidative deamination by glutamate dehydrogenase to yield ammonium ion (\(\mathrm{NH_4^+}\)).
+\item Excess \(\mathrm{NH_4^+}\) is converted into urea via the urea cycle for excretion.
+\item The initial reactions of the urea cycle take place in the mitochondrion; the remaining reactions occur in the cytosol.
+\item Because the urea cycle occurs only in the liver, nitrogen is transported from other tissues as alanine or glutamine.
+\item The carbon skeletons of deaminated amino acids are converted into major metabolic intermediates.
+\item Amino acids may be classified as ketogenic or glucogenic, depending on their metabolic fate.
+\item The degradation of branched-chain amino acids occurs primarily in muscle.
+\item Some serious metabolic disorders result from deficiencies of enzymes involved in the degradation of aromatic and branched-chain amino acids, including phenylketonuria and maple syrup urine disease.
+\end{itemize}
+
+
 
 \section{Nucleotide Structure and Metabolism}\index{nucleotide metabolism}
 
@@ -1103,12 +1458,20 @@ Glutamine synthase acts as a key controlling enzyme for the flow of nitrogen int
 
 Nucleotides consist of a nitrogenous base, a pentose sugar and one to three phosphate groups. Nucleosides are the nucleotides not including a phosphate group. The pentose sugar ribose and deoxyribose differ in that one oxygen is not attached in deoxyribose, leading to higher stability because it is not a hydroxyl group.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-nucleotides-consist-nitrogenous-base-pentose.png}\par\caption{Nucleotide structure includes a nitrogenous base, pentose sugar, and phosphate group.}\labfig{d4-nucleotides-consist-nitrogenous-base-pentose-sugar}\label{fig:appendix-figure-d4-nucleotides-consist-nitrogenous-base-pentose-sugar}
-\end{figure}
+See \reffig{d4-nucleotides-consist-nitrogenous-base-pentose-sugar}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-nucleotides-consist-nitrogenous-base-pentose-02.png}\par\caption{Nucleotide structure includes a nitrogenous base, pentose sugar, and phosphate group.}\labfig{d4-nucleotides-consist-nitrogenous-base-pentose-sugar-02}\label{fig:appendix-figure-d4-nucleotides-consist-nitrogenous-base-pentose-sugar-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-nucleotides-consist-nitrogenous-base-pentose.png}
+\caption[Nucleotide structure: base, sugar, and phosphate group]{Nucleotide structure includes a nitrogenous base, pentose sugar, and phosphate group.}
+\labfig{d4-nucleotides-consist-nitrogenous-base-pentose-sugar}\label{fig:appendix-figure-d4-nucleotides-consist-nitrogenous-base-pentose-sugar}
+\end{figure}
+
+See \reffig{d4-nucleotides-consist-nitrogenous-base-pentose-sugar-02}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-nucleotides-consist-nitrogenous-base-pentose-02.png}
+\caption[Structural comparison of purine and pyrimidine nitrogenous bases]{Structural comparison of purine and pyrimidine nitrogenous bases.}
+\labfig{d4-nucleotides-consist-nitrogenous-base-pentose-sugar-02}\label{fig:appendix-figure-d4-nucleotides-consist-nitrogenous-base-pentose-sugar-02}
 \end{figure}
 
 The nitrogenous bases are heterocyclic organic compounds which contain nitrogen. Purines (adenine and guanine) and  have a 9 member ring structure made of 4 nitrogen and 5 carbon. Hypoxanthine and xanthine are intermediates in the formation of adenine and guanine nucleotides, and uric acid is the end product of purine nucleotide catabolism.
@@ -1119,14 +1482,22 @@ Nucleosides are named as derivatives of bases (by adding -osine instead). An exc
 
 \subsection{Biosynthesis of purine and pyrimidine bases}\index{purine biosynthesis}\index{pyrimidine biosynthesis}
 
+See \reffig{d4-dietary-nucleic-acid-digestion}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-dietary-nucleic-acid-digestion.png}\par\caption{Digestion of dietary nucleic acids into mononucleotides, nucleosides, and bases, followed by absorption and metabolism in intestinal mucosal cells.}\labfig{d4-dietary-nucleic-acid-digestion}\label{fig:appendix-figure-d4-dietary-nucleic-acid-digestion}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-dietary-nucleic-acid-digestion.png}
+\caption[Dietary nucleic-acid digestion]{Digestion of dietary nucleic acids into mononucleotides, nucleosides, and bases, followed by absorption and metabolism in intestinal mucosal cells.}
+\labfig{d4-dietary-nucleic-acid-digestion}\label{fig:appendix-figure-d4-dietary-nucleic-acid-digestion}
 \end{figure}
 
 Dietary uptake of purine and pyrimidine bases is minimal, and only approximately 5\% of ingested nucleotides will make it into the circulation, either as the free base or as a nucleoside. De novo synthesis of purines and pyrimidines is thus required.
 
-\begin{center}
-\captionof{table}{Comparison of purine and pyrimidine synthesis, degradation, and salvage.}\labtab{appendix-table-d4-purine-pyrimidine-pathways}
+See \reftab{appendix-table-d4-purine-pyrimidine-pathways}.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparison of purine and pyrimidine synthesis, degradation, and salvage]{Comparison of purine and pyrimidine synthesis, degradation, and salvage.}
+\labtab{appendix-table-d4-purine-pyrimidine-pathways}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.20\textwidth}XX}
@@ -1142,10 +1513,14 @@ Degradation & AMP and GMP are converted to uric acid and excreted. & UMP and CMP
 Salvage & After nucleotide degradation, free purines are recycled into nucleotides. & Nucleotides are degraded and pyrimidines are recycled. \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
+
+See \reffig{d4-biosynthesis-purine-pyrimidine-bases}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-biosynthesis-purine-pyrimidine-bases.png}\par\caption{Overview of de novo purine and pyrimidine nucleotide synthesis.}\labfig{d4-biosynthesis-purine-pyrimidine-bases}\label{fig:appendix-figure-d4-biosynthesis-purine-pyrimidine-bases}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-biosynthesis-purine-pyrimidine-bases.png}
+\caption[Overview of de novo purine and pyrimidine nucleotide synthesis]{Overview of de novo purine and pyrimidine nucleotide synthesis.}
+\labfig{d4-biosynthesis-purine-pyrimidine-bases}\label{fig:appendix-figure-d4-biosynthesis-purine-pyrimidine-bases}
 \end{figure}
 
 
@@ -1199,12 +1574,20 @@ Three important sources of genetic variation are independent assortment, crossin
 
 Independent chromosomal assortment
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-independent-chromosomal-assortment.png}\par\caption{Independent assortment of homologous chromosome pairs during meiosis.}\labfig{d4-independent-chromosomal-assortment}\label{fig:appendix-figure-d4-independent-chromosomal-assortment}
-\end{figure}
+See \reffig{d4-independent-chromosomal-assortment}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-independent-chromosomal-assortment-02.png}\par\caption{Independent assortment of homologous chromosome pairs during meiosis.}\labfig{d4-independent-chromosomal-assortment-02}\label{fig:appendix-figure-d4-independent-chromosomal-assortment-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-independent-chromosomal-assortment.png}
+\caption[Independent assortment of homologous chromosome pairs during meiosis]{Independent assortment of homologous chromosome pairs during meiosis.}
+\labfig{d4-independent-chromosomal-assortment}\label{fig:appendix-figure-d4-independent-chromosomal-assortment}
+\end{figure}
+
+See \reffig{d4-independent-chromosomal-assortment-02}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-independent-chromosomal-assortment-02.png}
+\caption[Comparison of mitotic and meiotic chromosome segregation]{Comparison of mitotic and meiotic chromosome segregation, showing homologous pairing and crossing-over in meiosis I, followed by the two meiotic divisions that produce haploid cells.}
+\labfig{d4-independent-chromosomal-assortment-02}\label{fig:appendix-figure-d4-independent-chromosomal-assortment-02}
 \end{figure}
 
 \subsection{Inheritance}\index{inheritance}
@@ -1215,9 +1598,20 @@ Gregor Mendel studied inheritance in pea plants using self- and cross-fertilizat
 
 Mendel's pea-plant experiments established patterns of inheritance for traits with discrete alleles. In simple complete-dominance examples, a dominant allele determines the heterozygote phenotype, while a recessive phenotype requires two recessive alleles. Gametes carry one allele at each autosomal locus.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-mendel-discovered-there-certain-heritable.png}\par\caption{Mendelian inheritance illustrates segregation of alternative alleles across generations.}\labfig{d4-mendel-discovered-there-certain-heritable-character}\label{fig:appendix-figure-d4-mendel-discovered-there-certain-heritable-character}
-\end{figure}
+The source graphic presents the following terminology:
+
+\begin{itemize}
+\item \textbf{Homozygous}: an organism with a pair of identical alleles for a character.
+\item \textbf{Heterozygous}: an organism with two different alleles for a gene.
+\item \textbf{Phenotype}: an organism's appearance (physical trait).
+\item \textbf{Genotype}: the combination of alleles that an organism possesses (genetic trait).
+\item Genotype notation in the example:
+\begin{itemize}
+\item \(PP\): homozygous dominant.
+\item \(Pp\): heterozygous dominant.
+\item \(pp\): homozygous recessive.
+\end{itemize}
+\end{itemize}
 
 A punnett square is used to cross two plants and identify the phenotype of the offspring. It is a 2 by 2 table where each parent trait is placed in one row or column, and repeated for all traits until each column has two alleles. Standard probability (out of 4 applies).
 
@@ -1231,8 +1625,12 @@ The law of independent assortment - Each allele in a heterozygous individual has
 
 A pedigree diagram is often used to represent inheritance.
 
+See \reffig{d4-pedigree-often-represent-inheritance}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-pedigree-represent-inheritance.png}\par\caption{Pedigree conventions for documenting inheritance patterns in families.}\labfig{d4-pedigree-often-represent-inheritance}\label{fig:appendix-figure-d4-pedigree-often-represent-inheritance}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-pedigree-represent-inheritance.png}
+\caption[Pedigree conventions for documenting inheritance patterns in families]{Pedigree conventions for documenting inheritance patterns in families.}
+\labfig{d4-pedigree-often-represent-inheritance}\label{fig:appendix-figure-d4-pedigree-often-represent-inheritance}
 \end{figure}
 
 There are some types of inheritance possible given Mendel's theory. See slides for more information.
@@ -1263,9 +1661,24 @@ Multifactorial diseases are illnesses which are not caused directly by one facto
 
 \section{Human Genetics}\index{genetics!human genetics}\index{human genetics}
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-human-genetics-concepts.png}\par\caption{Key terms shown: gene, genome, chromosome, chromatin, and nucleosome}\labfig{d4-genetics-terminology}\label{fig:appendix-figure-d4-genetics-terminology}
-\end{figure}
+The following terms are used throughout this section:
+\begin{itemize}
+\item \textbf{DNA}: deoxyribonucleic acid, the genetic material.
+\item \textbf{Gene}: a functional hereditary unit in DNA whose sequence contributes to a functional product.
+\item \textbf{Chromosome}: an organized package of DNA found in the nucleus of a cell.
+\item \textbf{Chromatin}: a complex of DNA and proteins that forms chromosomes within the nucleus of eukaryotic cells.
+\item \textbf{Nucleosome}: a segment of DNA wrapped around a core of histone proteins.
+\item \textbf{Nucleotide}: the basic building block of nucleic acids.
+\item \textbf{Homozygous}: an organism has a pair of identical alleles for a character.
+\item \textbf{Heterozygous}: an organism has two different alleles for a gene.
+\item \textbf{Phenotype}: an organism's observable appearance (physical trait).
+\item \textbf{Genotype}: the combination of alleles an organism possesses (genetic trait).
+\begin{itemize}
+\item \(PP\): homozygous dominant trait.
+\item \(Pp\): heterozygous dominant trait.
+\item \(pp\): homozygous recessive trait.
+\end{itemize}
+\end{itemize}
 
 Most nuclear genetic material is inherited from both parents, with one chromosome of each homologous pair usually inherited from each. Mitochondrial DNA is typically inherited maternally.
 
@@ -1281,8 +1694,12 @@ Other methods of gene expression modification are transcription factors which bi
 
 Epigenetic mechanisms, including DNA methylation and histone modification, can influence chromatin accessibility and gene expression without changing the DNA sequence. These mechanisms can respond to developmental and environmental signals; specific associations with disease do not by themselves establish causation.
 
+See \reffig{d4-method-modify-expression-genes-epigenetic-mechanism}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-method-modify-expression-genes-epigenetic.png}\par\caption{Epigenetic regulation of gene expression through chromatin modification.}\labfig{d4-method-modify-expression-genes-epigenetic-mechanism}\label{fig:appendix-figure-d4-method-modify-expression-genes-epigenetic-mechanism}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d4-figure-method-modify-expression-genes-epigenetic.png}
+\caption[Epigenetic regulation of gene expression through chromatin modification]{Epigenetic regulation of gene expression through chromatin modification.}
+\labfig{d4-method-modify-expression-genes-epigenetic-mechanism}\label{fig:appendix-figure-d4-method-modify-expression-genes-epigenetic-mechanism}
 \end{figure}
 
 In eukaryotes, transcription occurs in the nucleus and translation in the cytoplasm. Prokaryotes lack a nucleus, so transcription and translation can be coupled in the cytoplasm.

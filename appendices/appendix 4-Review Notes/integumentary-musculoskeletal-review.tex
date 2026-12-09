@@ -1,16 +1,11 @@
 % !TEX program = xelatex
-\IfFileExists{Book\space NL/template/kaobook.cls}{
-  \IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-    \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-      \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-        \documentclass[Book\space NL/main.tex]{subfiles}
-      }
+\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
+  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
+    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
+      \documentclass[Book\space NL/main.tex]{subfiles}
     }
   }
-}{
-  \IfFileExists{../../template/kaobook.cls}{\documentclass[../../main.tex]{subfiles}}{\documentclass{book}}
 }
-\IfFileExists{Book\space NL/template/kaobook.cls}{}{\IfFileExists{../../template/kaobook.cls}{}{\InputIfFileExists{review-notes-standalone.tex}{}{\InputIfFileExists{Book\space NL/appendices/appendix 4-Review Notes/review-notes-standalone.tex}{}{}}}}
 \begin{document}
 \ifSubfilesClassLoaded{
   \ifcsname appendixchapterparent\endcsname
@@ -365,8 +360,12 @@
 \item Hair loss after surgery \(\rightarrow\) telogen effluvium (premature transition of hair follicles from anagen to telogen)
 \item Bullous pemphigoid \(\rightarrow\) age>60 , tense blisters on normal/erythematous skin, marked pruritus. Commonly involving lower abdomen, thighs, flexors (rarely mucosa \(\rightarrow\) subdermal bullae. Eosinophils in Tzanck smear
 \end{itemize}
-\begin{center}
-\captionof{table}{Comparison of pemphigus vulgaris and bullous pemphigoid.}\labtab{appendix-table-d5-pemphigus-bullous-pemphigoid}
+See \reftab{appendix-table-d5-pemphigus-bullous-pemphigoid}.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparison of pemphigus vulgaris and bullous pemphigoid]{Comparison of pemphigus vulgaris and bullous pemphigoid.}
+\labtab{appendix-table-d5-pemphigus-bullous-pemphigoid}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.22\textwidth}XX}
@@ -390,7 +389,7 @@ Tzanck smear & Acantholytic cell & Eosinophils \\
 Treatment & High-dose immunosuppressive therapy & Topical or low-dose immunosuppressive therapy \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 \subsection{Dermatopharmacology}\index{dermatopharmacology}
 \begin{itemize}
@@ -417,8 +416,12 @@ Treatment & High-dose immunosuppressive therapy & Topical or low-dose immunosupp
 \begin{itemize}
 \item \textbf{Brachial plexus injuries}
 \end{itemize}
+See \reffig{d5-anatomy-pectoral-axilla-brachial-plexus-injuries}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-anatomy-pectoral-axilla-brachial-plexus-injuries.png}\par\caption{Brachial plexus injuries.}\labfig{d5-anatomy-pectoral-axilla-brachial-plexus-injuries}\label{fig:appendix-figure-d5-anatomy-pectoral-axilla-brachial-plexus-injuries}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-anatomy-pectoral-axilla-brachial-plexus-injuries.png}
+\caption[Clinical patterns of upper (Erb) and lower (Klumpke) brachial plexus injuries]{Clinical patterns of upper (Erb) and lower (Klumpke) brachial plexus injuries, with corresponding nerve-root levels and motor deficits.}
+\labfig{d5-anatomy-pectoral-axilla-brachial-plexus-injuries}\label{fig:appendix-figure-d5-anatomy-pectoral-axilla-brachial-plexus-injuries}
 \end{figure}
 \begin{itemize}
 \item \textbf{Scapular winging - long thoracic nerve injury (C5 root if diaphragm involvement)}
@@ -483,8 +486,12 @@ Treatment & High-dose immunosuppressive therapy & Topical or low-dose immunosupp
 \end{itemize}
 \end{itemize}
 \end{itemize}
+See \reffig{d5-histology-cellular-events-each-sarcomere-extends-disk}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-histology-cellular-events-each-sarcomere-extends-disk.png}\par\caption{Each sarcomere extends from Z disk to the next Z disk.}\labfig{d5-histology-cellular-events-each-sarcomere-extends-disk}\label{fig:appendix-figure-d5-histology-cellular-events-each-sarcomere-extends-disk}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-histology-cellular-events-each-sarcomere-extends-disk.png}
+\caption[Organisation of skeletal muscle from whole muscle and fascicles]{Organisation of skeletal muscle from whole muscle and fascicles to muscle fibres, myofibrils, and sarcomeres bounded by Z disks.}
+\labfig{d5-histology-cellular-events-each-sarcomere-extends-disk}\label{fig:appendix-figure-d5-histology-cellular-events-each-sarcomere-extends-disk}
 \end{figure}
 \begin{itemize}
 \item Major components of skeletal muscle fibers
@@ -575,12 +582,8 @@ Treatment & High-dose immunosuppressive therapy & Topical or low-dose immunosupp
 \end{itemize}
 \end{itemize}
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-histology-cellular-events-very-active-endochondral-ossification.png}\par\caption{Very active during endochondral ossification (when cartilage is being replaced by bone).}\labfig{d5-histology-cellular-events-very-active-endochondral-ossification}\label{fig:appendix-figure-d5-histology-cellular-events-very-active-endochondral-ossification}
-\end{figure}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-histology-cellular-events-histology-cellular-events-cartilage.png}\par\caption{Histology and Cellular Events of Cartilage and Bone.}\labfig{d5-histology-cellular-events-cartilage}\label{fig:appendix-figure-d5-histology-cellular-events-histology-cellular-events-cartilage}
-\end{figure}
+
+
 \begin{itemize}
 \item Types of cartilage
 \begin{itemize}
@@ -638,8 +641,12 @@ Treatment & High-dose immunosuppressive therapy & Topical or low-dose immunosupp
 \end{itemize}
 \end{itemize}
 \end{itemize}
+See \reffig{d5-histology-cellular-events-secretes-osteoid-contains-collagen}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-histology-cellular-events-secretes-osteoid-contains-collagen.png}\par\caption{Secretes osteoid (contains collagen type I, proteoglycans, glycoproteins such as osteonectin (hardens to form bone) and also secretes matrix vesicles).}\labfig{d5-histology-cellular-events-secretes-osteoid-contains-collagen}\label{fig:appendix-figure-d5-histology-cellular-events-secretes-osteoid-contains-collagen}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-histology-cellular-events-secretes-osteoid-contains-collagen.png}
+\caption[Osteoid mineralization: osteoblasts release matrix vesicles, mineralization begins around]{Osteoid mineralization: osteoblasts release matrix vesicles, mineralization begins around the vesicles, and the mineralized matrix becomes confluent with existing bone.}
+\labfig{d5-histology-cellular-events-secretes-osteoid-contains-collagen}\label{fig:appendix-figure-d5-histology-cellular-events-secretes-osteoid-contains-collagen}
 \end{figure}
 \begin{itemize}
 \item Can differentiate into osteocytes
@@ -664,9 +671,14 @@ Treatment & High-dose immunosuppressive therapy & Topical or low-dose immunosupp
 \item Basolateral region responsible for exocytosis of digested material
 \end{itemize}
 \end{itemize}
+See \reffig{d5-bone-remodelling-interface}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-histology-cellular-events-basolateral-region-responsible-exocytosis.png}\par\caption{Basolateral region responsible for exocytosis of digested material.}\labfig{d5-histology-cellular-events-basolateral-region-responsible-exocytosis}\label{fig:appendix-figure-d5-histology-cellular-events-basolateral-region-responsible-exocytosis}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-histology-cellular-events-basolateral-region-responsible-exocytosis.png}
+\caption[Bone-remodelling interface showing osteoblasts, osteoclasts, osteocytes, mesenchymal cells, newly]{Bone-remodelling interface showing osteoblasts, osteoclasts, osteocytes, mesenchymal cells, newly formed osteoid, and mineralized bone matrix.}
+\labfig{d5-bone-remodelling-interface}\label{fig:appendix-figure-d5-bone-remodelling-interface}
 \end{figure}
+\par\noindent\textbf{[Verify figure placement: the retained image shows a general bone-remodelling interface, not specifically the basolateral exocytosis process named in the source asset filename and preceding note.]}
 \begin{itemize}
 \item Types of bone
 \begin{itemize}
@@ -735,23 +747,55 @@ Treatment & High-dose immunosuppressive therapy & Topical or low-dose immunosupp
 \item \textbf{apical ectodermal ridge [AER] = induces finger development and order through chemical concentration gradient}
 \item \textbf{Spina bifida: failure of the two halves of the embryonic vertebral arch to fuse, resulting in a range of spinal defects.}
 \end{itemize}
+See \reffig{d5-development-musculoskeletal-spina-bifida-failure-halves}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-spina-biffida-failure-halves.png}\par\caption{Spina bifida: failure of the two halves of the embryonic vertebral arch to fuse, resulting in a range of spinal defects.}\labfig{d5-development-musculoskeletal-spina-bifida-failure-halves}\label{fig:d5-development-musculoskeletal-spina-biffida-failure-halves}\label{fig:appendix-figure-d5-development-musculoskeletal-spina-biffida-failure-halves}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-spina-biffida-failure-halves.png}
+\caption[Spina bifida: failure of the two halves]{Spina bifida: failure of the two halves of the embryonic vertebral arch to fuse, resulting in a range of spinal defects.}
+\labfig{d5-development-musculoskeletal-spina-bifida-failure-halves}\label{fig:d5-development-musculoskeletal-spina-biffida-failure-halves}\label{fig:appendix-figure-d5-development-musculoskeletal-spina-biffida-failure-halves}
 \end{figure}
+See \reffig{d5-development-musculoskeletal-system}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system.png}\par\caption{Development of Musculoskeletal System.}\labfig{d5-development-musculoskeletal-system}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system.png}
+\caption[Development of vertebral bodies and intervertebral discs from sclerotomes]{Development of vertebral bodies and intervertebral discs from sclerotomes around the notochord and neural tube.}
+\labfig{d5-development-musculoskeletal-system}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system}
 \end{figure}
+\paragraph{Cleidocranial dysplasia.}
+Absence of clavicles in individuals with RUNX2 mutations. (A) In this boy, note the ability to approximate the shoulders without the clavicles present. (B) In this radiograph, note the absence of clavicles.
+See \reffig{d5-development-musculoskeletal-system-02}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system-02.png}\par\caption{Development of Musculoskeletal System.}\labfig{d5-development-musculoskeletal-system-02}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system-02.png}
+\caption[Cleidocranial dysplasia associated with RUNX2 mutations, shown by absent]{Cleidocranial dysplasia associated with RUNX2 mutations, shown by absent clavicles in the clinical photograph and radiograph.}
+\labfig{d5-development-musculoskeletal-system-02}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system-02}
 \end{figure}
+\paragraph{Muscle anomalies.}
+\textbf{Prune belly syndrome} is characterized by absence of the abdominal musculature and is associated in the source slide with a molecular deficiency in hypaxial-musculature myogenic cells. Absence of the anterior abdominal-wall muscles may be associated with severe gastrointestinal and genitourinary defects.
+\textbf{Poland syndrome} involves absence of the pectoralis major and minor muscles, often with ipsilateral breast hypoplasia and absence of two to four ribs. Absence of the pectoralis major (often its sternal part) may be associated with syndactyly. The source slide also notes possible absence of the mammary gland and/or hypoplasia of the nipple.
+See \reffig{d5-development-musculoskeletal-system-03}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system-03.png}\par\caption{Development of Musculoskeletal System.}\labfig{d5-development-musculoskeletal-system-03}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system-03}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system-03.png}
+\caption[Muscular-development abnormalities and clinical appearances]{Muscular abnormalities, including prune belly syndrome and Poland syndrome, with a schematic of epaxial and hypaxial muscle development and related clinical appearances.}
+\labfig{d5-development-musculoskeletal-system-03}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system-03}
 \end{figure}
+\paragraph{Klippel--Feil syndrome (brevicollis).}
+Main features include a short neck, low hairline, restricted neck movements, fusion of one or more cervical motion segments, and possible abnormalities of the brainstem and cerebellum.
+In most cases, the reduced number of cervical vertebral bodies results from fusion of vertebrae before birth. In some cases, there is a lack of segmentation of several elements of the cervical region of the vertebral column. The source slide reports an association with variants of the \textit{TBX6} gene.
+See \reffig{d5-development-musculoskeletal-system-04}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system-04.png}\par\caption{Development of Musculoskeletal System.}\labfig{d5-development-musculoskeletal-system-04}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system-04}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system-04.png}
+\caption[Clinical appearance associated with Klippel Feil syndrome (brevicollis)]{Clinical appearance associated with Klippel--Feil syndrome (brevicollis), with congenital fusion of cervical vertebrae.}
+\labfig{d5-development-musculoskeletal-system-04}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system-04}
 \end{figure}
-\begin{center}
-\captionof{table}{Common structural types of limb malformations.}\labtab{appendix-table-d5-limb-malformations}
+See \reftab{appendix-table-d5-limb-malformations}.
+
+\begin{table}[htbp]
+\centering
+\caption[Common structural types of limb malformations]{Common structural types of limb malformations.}
+\labtab{appendix-table-d5-limb-malformations}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.30\textwidth}X}
@@ -779,9 +823,13 @@ Brachydactyly & Shortened digits \\
 Split hand or foot & Absence of central components of hand or foot \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
+See \reffig{d5-development-musculoskeletal-system-05}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system-05.png}\par\caption{Clinical examples of limb malformations.}\labfig{d5-development-musculoskeletal-system-05}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system-05}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-development-musculoskeletal-development-musculoskeletal-system-05.png}
+\caption[Clinical examples of limb malformations]{Clinical examples of limb malformations.}
+\labfig{d5-development-musculoskeletal-system-05}\label{fig:appendix-figure-d5-development-musculoskeletal-development-musculoskeletal-system-05}
 \end{figure}
 Pathology Labs
 
@@ -823,8 +871,12 @@ SUM2
 \end{itemize}
 \item \textbf{Length-tension relationship \(\rightarrow\) }filament overlap effects force generation of muscle
 \end{itemize}
+See \reffig{d5-muscle-physiology-length-tension-relationship-filament}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-muscle-physiology-length-tension-relationship-filament.png}\par\caption{The length–tension relationship shows how actin–myosin filament overlap affects skeletal-muscle force generation.}\labfig{d5-muscle-physiology-length-tension-relationship-filament}\label{fig:appendix-figure-d5-muscle-physiology-length-tension-relationship-filament}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-muscle-physiology-length-tension-relationship-filament.png}
+\caption[The length–tension relationship shows how actin–myosin filament overlap affects]{The length–tension relationship shows how actin–myosin filament overlap affects skeletal-muscle force generation.}
+\labfig{d5-muscle-physiology-length-tension-relationship-filament}\label{fig:appendix-figure-d5-muscle-physiology-length-tension-relationship-filament}
 \end{figure}
 \begin{itemize}
 \item Muscle adaptations:
@@ -948,12 +1000,20 @@ SUM2
 \end{itemize}
 \end{itemize}
 \end{itemize}
+See \reffig{d5-muscle-physiology-low-atpase-activity-myosin}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-muscle-physiology-low-atpase-activity-myosin.png}\par\caption{The lower ATPase activity of smooth-muscle myosin contributes to its slower maximum shortening velocity compared with skeletal muscle.}\labfig{d5-muscle-physiology-low-atpase-activity-myosin}\label{fig:appendix-figure-d5-muscle-physiology-low-atpase-activity-myosin}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-muscle-physiology-low-atpase-activity-myosin.png}
+\caption[The lower ATPase activity of smooth-muscle myosin contributes]{The lower ATPase activity of smooth-muscle myosin contributes to its slower maximum shortening velocity compared with skeletal muscle.}
+\labfig{d5-muscle-physiology-low-atpase-activity-myosin}\label{fig:appendix-figure-d5-muscle-physiology-low-atpase-activity-myosin}
 \end{figure}
 \subsubsection{Cardiac Muscle Physiology}\index{cardiac muscle!physiology}
-\begin{center}
-\captionof{table}{Comparison of skeletal, smooth, and cardiac muscle.}\labtab{appendix-table-d5-muscle-types}
+See \reftab{appendix-table-d5-muscle-types}.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparison of skeletal, smooth, and cardiac muscle]{Comparison of skeletal, smooth, and cardiac muscle.}
+\labtab{appendix-table-d5-muscle-types}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.21\textwidth}XXX}
@@ -975,7 +1035,7 @@ Innervation & Somatic & ANS & ANS \\
 Function & Mechanical work & Propel luminal content & Pump blood \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \begin{itemize}
 \item Cardiac cells have small size w/ single nucleus and intercalated disk
 \item Cells not elongated, but same striations as skeletal muscle
@@ -1092,8 +1152,13 @@ Function & Mechanical work & Propel luminal content & Pump blood \\
 \end{itemize}
 \item Gait \& movement
 \end{itemize}
+The gait cycle consists of one cycle of stance and swing by one limb. During the stance phase, heel touch (heel strike) is when the heel strikes the ground; the loading response begins as the limb assumes the body's full weight; and push-off (toe-off) results from plantarflexion.
+See \reffig{d5-joint-mechanics-regional-gait-movement}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-joint-mechanics-regional-gait-movement.png}\par\caption{Gait \& movement.}\labfig{d5-joint-mechanics-regional-gait-movement}\label{fig:appendix-figure-d5-joint-mechanics-regional-gait-movement}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-joint-mechanics-regional-gait-movement.png}
+\caption[Normal gait cycle showing the stance phase and its]{Normal gait cycle showing the stance phase and its heel-strike, loading-response, midstance, terminal-stance, and preswing events.}
+\labfig{d5-joint-mechanics-regional-gait-movement}\label{fig:appendix-figure-d5-joint-mechanics-regional-gait-movement}
 \end{figure}
 \begin{itemize}
 \item Swing phase = from push off to heel strike ground
@@ -1173,9 +1238,40 @@ Function & Mechanical work & Propel luminal content & Pump blood \\
 \item Clinical uses of neuromuscular blocking drugs: surgical anesthetic adjuvants, surgical relaxation, endotracheal intubation, ventilation control, electroconvulsive shock therapy
 \end{itemize}
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skeletal-muscle-relaxants-clinical-uses-neuromuscular-blocking.png}\par\caption{Clinical uses of neuromuscular blocking drugs include use as anaesthetic adjuvants, surgical muscle relaxation, endotracheal intubation, ventilation control, and prevention of motor activity during electroconvulsive therapy.}\labfig{d5-skeletal-muscle-relaxants-clinical-uses-neuromuscular-blocking}\label{fig:appendix-figure-d5-skeletal-muscle-relaxants-clinical-uses-neuromuscular-blocking}
-\end{figure}
+
+See \reftab{appendix-table-d5-neuromuscular-blocking-drug-properties}.
+
+\begin{table}[htbp]
+\centering
+\caption[Pharmacokinetic and dynamic properties of neuromuscular blocking drugs]{Pharmacokinetic and dynamic properties of neuromuscular blocking drugs.}
+\labtab{appendix-table-d5-neuromuscular-blocking-drug-properties}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{1.35cm}X p{1.05cm}p{1.15cm}p{1.55cm}p{1.15cm}@{}}
+\toprule
+\textbf{Drug} & \textbf{Elimination} & \textbf{Onset} & \textbf{Clearance (mL/kg/min)} & \textbf{Duration (min)} & \textbf{Potency} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Isoquinoline derivatives}}\\
+Atracurium & Spontaneous & 3--5 min & 6.6 & 20--35 & 1.5\\
+Cisatracurium & Mostly spontaneous & 3--5 min & 5--6 & 25--44 & 1.5\\
+Mivacurium & Plasma ChE & 30--60 s & 70--95 & 10--20 & 4\\
+Tubocurarine & Kidney (40\%) & 5 min & 2.3--2.4 & $>50$ & 1\\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Steroid derivatives}}\\
+Pancuronium & Kidney (80\%) & 3--5 min & 1.7--1.8 & $>35$ & 6\\
+Rocuronium & Liver (75--90\%) and kidney & 1--2 min & 2.9 & 20--35 & 0.8\\
+Vecuronium & Liver (75--90\%) and kidney & 3--5 min & 3--5.3 & 20--35 & 6\\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Depolarizing agent}}\\
+Succinylcholine & Plasma ChE (100\%) & 30--60 s & $>100$ & $<8$ & 0.4\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize Potency is relative to tubocurarine. ChE, cholinesterase.}
+\end{table}
+\textit{Editorial note: The source image marks rocuronium and succinylcholine with red asterisks but provides no key; the marks have not been reproduced.}
+
 \begin{itemize}
 \item NMJ function
 \begin{itemize}
@@ -1243,10 +1339,14 @@ Function & Mechanical work & Propel luminal content & Pump blood \\
 \end{itemize}
 \end{itemize}
 \end{itemize}
+See \reffig{d5-skeletal-muscle-relaxants-adrs-pain-at-injection}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skeletal-muscle-relaxants-adrs-pain-at-injection.png}\par\caption{ADRs: pain at injection site, infection, inflammation, swelling, redness, muscle weakness.}\labfig{d5-skeletal-muscle-relaxants-adrs-pain-at-injection}\label{fig:appendix-figure-d5-skeletal-muscle-relaxants-adrs-pain-at-injection}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skeletal-muscle-relaxants-adrs-pain-at-injection.png}
+\caption[Mechanisms of action of tizanidine, baclofen, benzodiazepines, and dantrolene]{Mechanisms of action of tizanidine, baclofen, benzodiazepines, and dantrolene in reducing skeletal-muscle activity.}
+\labfig{d5-skeletal-muscle-relaxants-adrs-pain-at-injection}\label{fig:appendix-figure-d5-skeletal-muscle-relaxants-adrs-pain-at-injection}
 \end{figure}
-\subsubsection{PUQ}
+\subsubsection{PUQ}\index{past examination questions}
 \begin{enumerate}
 \item Which of the following is a characteristic of nondepolarizing blockers? A. Histamine blocking action B. Stimulation of ACh release C. Block of post-tetanic potentiation D. Competing w/ ACh at nicotinic receptor E. Desensitize the end plate by occupying receptor
 \item Which of the following drugs is most often associated w/ hypotension caused by histamine release? A. Cistracurium B. Vecuronium C. Rocuronium D. Neostigmine E. Tubocurarine
@@ -1262,7 +1362,7 @@ Function & Mechanical work & Propel luminal content & Pump blood \\
 \item A 30-year-old woman presents after a motor vehicle crash. She has multiple facial and extremity lacerations and a large open fracture of her right femur. An orthopedic surgeon plans immediate operative repair of the femur, and a plastic surgeon wants to suture the facial lacerations. Which muscle relaxant would you choose for intubation?
 \item Would you choose the same agent if she had experienced a 30\% total body burn at the time of the accident?
 \end{enumerate}
-\subsubsection{Answers and Explanations}
+\subsubsection{Answers and Explanations}\index{review questions!answers and explanations}
 
 \begin{enumerate}
 \item D. Nondepolarizing blockers act by competing w/ ACh at nicotinic receptors on the motor end plate, preventing depolarization. They do not desensitize the end plate like depolarizing blockers.
@@ -1368,8 +1468,12 @@ Function & Mechanical work & Propel luminal content & Pump blood \\
 \item Tinneal’s sign (nerve sensitivity), phalen’s test \(\rightarrow\) carpal tunnel syndrome
 \end{itemize}
 \end{itemize}
+See \reffig{d5-physical-examination-musculoskeletal-tinneal-sign-nerve-sensitivity}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-physical-examination-musculoskeletal-tinneal-sign-nerve-sensitivity.png}\par\caption{Tinneal’s sign (nerve sensitivity), phalen’s test \(\rightarrow\) carpal tunnel syndrome.}\labfig{d5-physical-examination-musculoskeletal-tinneal-sign-nerve-sensitivity}\label{fig:appendix-figure-d5-physical-examination-musculoskeletal-tinneal-sign-nerve-sensitivity}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-physical-examination-musculoskeletal-tinneal-sign-nerve-sensitivity.png}
+\caption[Tinel's sign and Phalen's test are bedside maneuvers used]{Tinel's sign and Phalen's test are bedside maneuvers used to assess for carpal tunnel syndrome.}
+\labfig{d5-physical-examination-musculoskeletal-tinneal-sign-nerve-sensitivity}\label{fig:appendix-figure-d5-physical-examination-musculoskeletal-tinneal-sign-nerve-sensitivity}
 \end{figure}
 \begin{itemize}
 \item Test for de quervain's syndrome (dorsal compartment sheath inflammation)
@@ -1407,7 +1511,22 @@ Function & Mechanical work & Propel luminal content & Pump blood \\
 \item Fractures
 \begin{itemize}
 \item Defined as discontinuity of bone
-\item Phases of fracture healing: inflammatory phase (1-2 days) \(\rightarrow\) reparative phase (1-2 weeks) \(\rightarrow\) remodelling phase (weeks)
+\item Complete fracture patterns:
+\begin{itemize}
+\item Transverse fracture: a fracture straight across the bone.
+\item Oblique fracture: a fracture at an angle to the bone.
+\item Spiral fracture: a corkscrew-shaped fracture around the bone due to twisting of a long bone.
+\item Comminuted fracture: a fracture shattered into multiple pieces.
+\item Avulsion fracture: a fragment of bone separated from the main bone.
+\end{itemize}
+\item Incomplete fracture patterns (common in paediatric patients):
+\begin{itemize}
+\item Bowing fracture: bending without a visible break; associated with an angulated longitudinal force.
+\item Fissure: an incomplete cortical break without bending.
+\item Torus (buckle) fracture: bending with a compression fracture and outward bulging of the cortex; associated with axial loading.
+\item Greenstick fracture: bending of a bone on one side with a crack on the opposite side; associated with an angulated longitudinal force or direct perpendicular trauma.
+\end{itemize}
+\item Phases of fracture healing: inflammatory phase (1--2 days) \(\rightarrow\) reparative phase (1--2 weeks) \(\rightarrow\) remodelling phase (weeks)
 \end{itemize}
 \item Osteonecrosis
 \begin{itemize}
@@ -1532,8 +1651,12 @@ Function & Mechanical work & Propel luminal content & Pump blood \\
 \item Bone resorption by osteoclast \(\rightarrow\) requires sealing to contain the area of acid+enzyme. Uses integrin at borders
 \end{itemize}
 \end{itemize}
+See \reffig{d5-metabolic-bone-diseases-bone-resorption-osteoclast-requires}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-metabolic-bone-diseases-bone-resorption-osteoclast-requires.png}\par\caption{Bone resorption by osteoclast \(\rightarrow\) requires sealing to contain the area of acid+enzyme. Uses integrin at borders.}\labfig{d5-metabolic-bone-diseases-bone-resorption-osteoclast-requires}\label{fig:appendix-figure-d5-metabolic-bone-diseases-bone-resorption-osteoclast-requires}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-metabolic-bone-diseases-bone-resorption-osteoclast-requires.png}
+\caption[Bone resorption by osteoclast to requires sealing to contain]{Bone resorption by osteoclast \(\rightarrow\) requires sealing to contain the area of acid+enzyme. Uses integrin at borders.}
+\labfig{d5-metabolic-bone-diseases-bone-resorption-osteoclast-requires}\label{fig:appendix-figure-d5-metabolic-bone-diseases-bone-resorption-osteoclast-requires}
 \end{figure}
 \begin{itemize}
 \item Bone resorption requires:
@@ -1544,8 +1667,12 @@ Function & Mechanical work & Propel luminal content & Pump blood \\
 \end{itemize}
 \item Whole-body calcium balance / integrated hormonal actions for calcium homeostasis
 \end{itemize}
-\begin{center}
-\captionof{table}{Calcium concentrations in body compartments.}\labtab{appendix-table-d5-calcium-concentrations}
+See \reftab{appendix-table-d5-calcium-concentrations}.
+
+\begin{table}[htbp]
+\centering
+\caption[Calcium concentrations in body compartments]{Calcium concentrations in body compartments.}
+\labtab{appendix-table-d5-calcium-concentrations}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.37\textwidth}X}
@@ -1563,9 +1690,13 @@ Complexed calcium & 0.7~mg/dL (0.18~mmol/L) \\
 Intracellular free calcium & 0.00018~mmol/L \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
+See \reffig{d5-metabolic-bone-diseases-whole-body-calcium-balance}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-metabolic-bone-diseases-whole-body-calcium-balance.png}\par\caption{Calcium fluxes between the gut, extracellular fluid, cells, bone, and kidneys.}\labfig{d5-metabolic-bone-diseases-whole-body-calcium-balance}\label{fig:appendix-figure-d5-metabolic-bone-diseases-whole-body-calcium-balance}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-metabolic-bone-diseases-whole-body-calcium-balance.png}
+\caption[Calcium fluxes between the gut, extracellular fluid, cells, bone, and kidneys]{Calcium fluxes between the gut, extracellular fluid, cells, bone, and kidneys.}
+\labfig{d5-metabolic-bone-diseases-whole-body-calcium-balance}\label{fig:appendix-figure-d5-metabolic-bone-diseases-whole-body-calcium-balance}
 \end{figure}
 \begin{itemize}
 \item Regulated by: absorption at small intestine, kidney filtration and bone
@@ -1586,18 +1717,32 @@ Intracellular free calcium & 0.00018~mmol/L \\
 \item Fibroblast growth factor (FGF23) \(\rightarrow\) produced by osteocytes in response to high phosphate (eg. CKD) and vitamin D (w/ parathyroid hormone). Decreases phosphate transporters, promotes phosphate excretion at proximal renal tubules
 \item FGF23 also counteracts PTHs vitamin D synthesis activity at proximal renal tubules
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-metabolic-bone-diseases-fgf23-also-counteracts-pths.png}\par\caption{FGF23 also counteracts PTHs vitamin D synthesis activity at proximal renal tubules.}\labfig{d5-metabolic-bone-diseases-fgf23-also-counteracts-pths}\label{fig:appendix-figure-d5-metabolic-bone-diseases-fgf23-also-counteracts-pths}
-\end{figure}
+See \reftab{appendix-table-d5-pth-vitamin-d-fgf23-actions}.
+
+\begin{table}[htbp]
+\centering
+\caption[Actions of parathyroid hormone (PTH), 1,25-dihydroxyvitamin D3, and FGF23]{Actions of parathyroid hormone (PTH), 1,25-dihydroxyvitamin D\textsubscript{3}, and FGF23 in the gastrointestinal tract, kidneys, and bone.}
+\labtab{appendix-table-d5-pth-vitamin-d-fgf23-actions}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{p{0.15\textwidth}XXX}
+\toprule
+\textbf{Site or net action} & \textbf{PTH} & \textbf{1,25(OH)\textsubscript{2}D\textsubscript{3}} & \textbf{FGF23} \\
+\midrule
+GI tract & Increased Ca\textsuperscript{2+} and PO\textsubscript{4}\textsuperscript{3-} absorption (indirect) & Increased Ca\textsuperscript{2+} and PO\textsubscript{4}\textsuperscript{3-} absorption (direct) & Decreased Ca\textsuperscript{2+} and PO\textsubscript{4}\textsuperscript{3-} absorption (indirect) \\
+Kidney & Decreased Ca\textsuperscript{2+} excretion; increased PO\textsubscript{4}\textsuperscript{3-} excretion & Decreased Ca\textsuperscript{2+} and PO\textsubscript{4}\textsuperscript{3-} excretion & Increased PO\textsubscript{4}\textsuperscript{3-} excretion \\
+Bone & Increased Ca\textsuperscript{2+} and PO\textsubscript{4}\textsuperscript{3-} resorption & Increased Ca\textsuperscript{2+} and PO\textsubscript{4}\textsuperscript{3-} resorption; stimulated bone formation & Decreased mineralization due to low PO\textsubscript{4}\textsuperscript{3-} \\
+Net action & Increased serum Ca\textsuperscript{2+}; decreased serum PO\textsubscript{4}\textsuperscript{3-} & Increased serum Ca\textsuperscript{2+} and PO\textsubscript{4}\textsuperscript{3-} & Decreased serum PO\textsubscript{4}\textsuperscript{3-} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 \begin{itemize}
 \item Hypocalcemia \(\rightarrow\) tetany, Chvostek sign (unilateral facial twitch on nerve stimulation on zygomatic arch), Trousseau sign (carpopedal/hand spasm), QT prolongation, seizures (causes: accidental parathyroid excision)
 \item Hypercalcemia \(\rightarrow\) renal stones (calcium oxalate crystals), bone pain (from pseudogout, cystic bone lesions), QT shortening, anxiety and altered mental status (causes: adenoma, carcinoma of parathyroid)
 \item Hypoalbuminemia (e.g. CKD) \(\rightarrow\) total serum calcium is reduced, as there is less albumin to act as a calcium carrier. Free calcium remains the same
 \item Respiratory alkalosis (hyperventilation) \(\rightarrow\) reduction in H+ ions leads to more calcium (replacing protons), leading to less ionized calcium \(\rightarrow\) secretion of PTH
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-metabolic-bone-diseases-respiratory-alkalosis-hyperventilation-reduction.png}\par\caption{Respiratory alkalosis (hyperventilation) \(\rightarrow\) reduction in H+ ions leads to more calcium (replacing protons), leading to less ionized calcium \(\rightarrow\) secretion of PTH.}\labfig{d5-metabolic-bone-diseases-respiratory-alkalosis-hyperventilation-reduction}\label{fig:appendix-figure-d5-metabolic-bone-diseases-respiratory-alkalosis-hyperventilation-reduction}
-\end{figure}
+
 \begin{itemize}
 \item Chronic kidney disease progression (CKD) \(\rightarrow\) FGF23 initially responds to high phosphate, followed by PTH. Vitamin D decreases throughout, decreasing calcium absorption (due to nephron damage) \(\rightarrow\) hypocalcemia \(\rightarrow\) hyperparathyroidism, bone loss
 \item Hypercalcemia can be caused by: vitamin D excess (resulting in higher absorption), excessive osteoclast activity, excessive tubular reabsorption in kidneys, cancer (of bone, lymphoma, PTH related protein secreting tumors, ectopic hyperparathyroidism)
@@ -1615,11 +1760,15 @@ Intracellular free calcium & 0.00018~mmol/L \\
 \end{itemize}
 \end{itemize}
 \end{itemize}
-\begin{center}
-\captionof{table}{WHO T-score criteria for diagnosis of osteoporosis.}\labtab{appendix-table-d5-osteoporosis-t-score}
+See \reftab{appendix-table-d5-osteoporosis-t-score}.
+
+\begin{margintable}
+\centering
+\caption[WHO T-score criteria for diagnosis of osteoporosis]{WHO T-score criteria for diagnosis of osteoporosis.}
+\labtab{appendix-table-d5-osteoporosis-t-score}
 \small
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{0.78\textwidth}{p{0.43\textwidth}X}
+\begin{tabularx}{\marginparwidth}{>{\raggedright\arraybackslash}X r}
 \toprule
 \textbf{Diagnosis} & \textbf{T-score} \\
 \midrule
@@ -1632,7 +1781,7 @@ Osteoporosis & $\leq -2.5$ \\
 Severe osteoporosis & $\leq -2.5$ with a fragility fracture \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{margintable}
 \noindent\textit{The T-score is the number of standard deviations by which a patient’s bone mass falls above or below the mean peak bone mass of a 30-year-old adult.}
 \begin{itemize}
 \item Aging factors for osteoporosis:
@@ -1651,7 +1800,7 @@ Severe osteoporosis & $\leq -2.5$ with a fragility fracture \\
 \end{itemize}
 
 \subsection{Skin, Soft Tissue and Joint Infection}\index{skin and soft tissue infection}\index{joint infection}
-\subsubsection{Skin \& Soft Tissue Infections}
+\subsubsection{Skin \& Soft Tissue Infections}\index{skin and soft tissue infections}
 \begin{itemize}
 \item LO: Common skin, soft tissue, musculoskeletal infection (mostly bacteria). Pathology (+location), findings, pathogenesis
 \item Not focus treatment, medication
@@ -1678,33 +1827,57 @@ Severe osteoporosis & $\leq -2.5$ with a fragility fracture \\
 \end{itemize}
 \item Necrotising fasciitis - deep infection - causes gas production, ulceration of epidermis. Rapidly spreads due to location. Common causes: \emph{Streptococcus pyrogenes} (group A streptococci), \emph{Staphylococcus aureus}, mixed anaerobic+aerobic bacteria, \emph{Vibrio vulnificus} (gram -ve)
 \end{itemize}
+See \reffig{d5-skin-soft-tissue-necrotising-fasciitis-deep-infection}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-necrotising-fasciitis-deep-infection.png}\par\caption{Necrotising fasciitis - deep infection - causes gas production, ulceration of epidermis. Rapidly spreads due to location. Common causes: Streptococcus pyrogenes.}\labfig{d5-skin-soft-tissue-necrotising-fasciitis-deep-infection}\label{fig:appendix-figure-d5-skin-soft-tissue-necrotising-fasciitis-deep-infection}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-necrotising-fasciitis-deep-infection.png}
+\caption[Necrotising fasciitis: deep infection and gas production]{Necrotising fasciitis - deep infection - causes gas production, ulceration of epidermis. Rapidly spreads due to location. Common causes: Streptococcus pyrogenes.}
+\labfig{d5-skin-soft-tissue-necrotising-fasciitis-deep-infection}\label{fig:appendix-figure-d5-skin-soft-tissue-necrotising-fasciitis-deep-infection}
 \end{figure}
 \begin{itemize}
 \item Findings = crusted lesion, impetigo (epidermal infection). \emph{S. aureus}. Found in young children
 \end{itemize}
+See \reffig{d5-skin-soft-tissue-findings-crusted-lesion-impetigo}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-findings-crusted-lesion-impetigo.png}\par\caption{Findings = crusted lesion, impetigo (epidermal infection). S. aureus. Found in young children.}\labfig{d5-skin-soft-tissue-findings-crusted-lesion-impetigo}\label{fig:appendix-figure-d5-skin-soft-tissue-findings-crusted-lesion-impetigo}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-findings-crusted-lesion-impetigo.png}
+\caption[Findings = crusted lesion, impetigo (epidermal infection)]{Findings = crusted lesion, impetigo (epidermal infection). S. aureus. Found in young children.}
+\labfig{d5-skin-soft-tissue-findings-crusted-lesion-impetigo}\label{fig:appendix-figure-d5-skin-soft-tissue-findings-crusted-lesion-impetigo}
 \end{figure}
+See \reffig{d5-skin-soft-tissue-joint}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-skin-soft-tissue-joint.png}\par\caption{Skin, Soft Tissue and Joint Infection.}\labfig{d5-skin-soft-tissue-joint}\label{fig:appendix-figure-d5-skin-soft-tissue-skin-soft-tissue-joint}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-skin-soft-tissue-joint.png}
+\caption[Clinical appearance of an erythematous hand lesion]{Clinical appearance of an erythematous hand lesion in the section on erysipelas and erysipeloid skin infection.}
+\labfig{d5-skin-soft-tissue-joint}\label{fig:appendix-figure-d5-skin-soft-tissue-skin-soft-tissue-joint}
 \end{figure}
 \begin{itemize}
 \item Erisipilas (dermal infection) - key = erithema (areas of redness). Lesions w/ well defined borders. Commonly on face and hands (found on occupation which handle fish, veterinarian)
 \item \emph{Erysipelothrix rhusiopathiae }= Gram +ve rods
 \end{itemize}
+See \reffig{d5-skin-soft-tissue-erysipelothrix-rhusiopathiae-gram-ve}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-erysipelothrix-rhusiopathiae-gram-ve.png}\par\caption{Erysipelothrix rhusiopathiae = Gram +ve rods.}\labfig{d5-skin-soft-tissue-erysipelothrix-rhusiopathiae-gram-ve}\label{fig:appendix-figure-d5-skin-soft-tissue-erysipelothrix-rhusiopathiae-gram-ve}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-erysipelothrix-rhusiopathiae-gram-ve.png}
+\caption[Clinical appearance of a sharply demarcated erythematous skin lesion]{Clinical appearance of a sharply demarcated erythematous skin lesion associated with \textit{Erysipelothrix rhusiopathiae} infection.}
+\labfig{d5-skin-soft-tissue-erysipelothrix-rhusiopathiae-gram-ve}\label{fig:appendix-figure-d5-skin-soft-tissue-erysipelothrix-rhusiopathiae-gram-ve}
 \end{figure}
 \begin{itemize}
 \item Cellulitis - Ill defined border of lesion, staph or strep infection
 \end{itemize}
+See \reffig{d5-skin-soft-tissue-cellulitis-ill-defined-border}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-cellulitis-ill-defined-border.png}\par\caption{Cellulitis - Ill defined border of lesion, staph or strep infection.}\labfig{d5-skin-soft-tissue-cellulitis-ill-defined-border}\label{fig:appendix-figure-d5-skin-soft-tissue-cellulitis-ill-defined-border}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-cellulitis-ill-defined-border.png}
+\caption[Cellulitis - Ill defined border of lesion, staph or strep infection]{Cellulitis - Ill defined border of lesion, staph or strep infection.}
+\labfig{d5-skin-soft-tissue-cellulitis-ill-defined-border}\label{fig:appendix-figure-d5-skin-soft-tissue-cellulitis-ill-defined-border}
 \end{figure}
-\begin{center}
-\captionof{table}{Anatomic variants and predispositions associated with cellulitis.}\labtab{appendix-table-d5-cellulitis-predispositions}
+See \reftab{appendix-table-d5-cellulitis-predispositions}.
+
+\begin{table}[htbp]
+\centering
+\caption[Anatomic variants and predispositions associated with cellulitis]{Anatomic variants and predispositions associated with cellulitis.}
+\labtab{appendix-table-d5-cellulitis-predispositions}
 \scriptsize
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.32\textwidth}p{0.18\textwidth}X}
@@ -1734,13 +1907,17 @@ Injection drug use (``skin popping'') & Extremities, neck & \emph{S. aureus}, st
 Perianal cellulitis & Perineum & Group A streptococci \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \noindent\footnotesize\textsuperscript{*}Other bacteria to consider, based on isolation from skin or abscesses in this setting, include \emph{Enterococcus faecalis}, viridans group streptococci, coagulase-negative staphylococci, anaerobes (including \emph{Bacteroides} and \emph{Clostridium} spp.), and Enterobacteriaceae.
 \begin{itemize}
 \item Foliculitis - hair follicle infection, pustular lesion. \emph{Staphylococcus aureus} = Gram +ve cocci in clusters, coagulase positive
 \end{itemize}
+See \reffig{d5-skin-soft-tissue-foliculitis-hair-follicle-infection}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-foliculitis-hair-follicle-infection.png}\par\caption{Foliculitis - hair follicle infection, pustular lesion. Staphylococcus aureus = Gram +ve cocci in clusters, coagulase positive.}\labfig{d5-skin-soft-tissue-foliculitis-hair-follicle-infection}\label{fig:appendix-figure-d5-skin-soft-tissue-foliculitis-hair-follicle-infection}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-skin-soft-tissue-foliculitis-hair-follicle-infection.png}
+\caption[Foliculitis - hair follicle infection, pustular lesion]{Foliculitis - hair follicle infection, pustular lesion. Staphylococcus aureus = Gram +ve cocci in clusters, coagulase positive.}
+\labfig{d5-skin-soft-tissue-foliculitis-hair-follicle-infection}\label{fig:appendix-figure-d5-skin-soft-tissue-foliculitis-hair-follicle-infection}
 \end{figure}
 \begin{itemize}
 \item Gas gangrene (type of necrotising fasciitis) - by \emph{Clostridium perfringens }(gram +ve big rods - boxcar shaped). Intubated, blebs of gas production and bleeding. Anaerobic bacteria, often presents in patients w/ wounds/trauma
@@ -1797,7 +1974,7 @@ Perianal cellulitis & Perineum & Group A streptococci \\
 \end{itemize}
 
 \subsection{Imaging of Musculoskeletal System}\index{musculoskeletal system!imaging}
-\subsubsection{Bones}
+\subsubsection{Bones}\index{bone!anatomy and structure}
 \begin{itemize}
 \item Typical imaging tools: plain film (AP, lateral - identify disease severity), CT (identify fractures), MRI (identify extent of disease), bone scan (scintigraphy - evaluate metastatic spread of cancers)
 \item Radiographic density - depends on material (metal=whitest, air=darkest)
@@ -1833,13 +2010,21 @@ Perianal cellulitis & Perineum & Group A streptococci \\
 \end{itemize}
 Complete fractures:
 
+See \reffig{d5-imaging-musculoskeletal-complete-fractures}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-complete-fractures.png}\par\caption{Complete fractures:.}\labfig{d5-imaging-musculoskeletal-complete-fractures}\label{fig:appendix-figure-d5-imaging-musculoskeletal-complete-fractures}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-complete-fractures.png}
+\caption[Complete fracture patterns]{Complete fracture patterns, including transverse, oblique, spiral, comminuted, and avulsion fractures.}
+\labfig{d5-imaging-musculoskeletal-complete-fractures}\label{fig:appendix-figure-d5-imaging-musculoskeletal-complete-fractures}
 \end{figure}
 Incomplete fractures (common in pediatric patients):
 
+See \reffig{d5-imaging-musculoskeletal-incomplete-fractures-common-pediatric}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-incomplete-fractures-common-pediatric.png}\par\caption{Incomplete fractures (common in pediatric patients):.}\labfig{d5-imaging-musculoskeletal-incomplete-fractures-common-pediatric}\label{fig:appendix-figure-d5-imaging-musculoskeletal-incomplete-fractures-common-pediatric}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-incomplete-fractures-common-pediatric.png}
+\caption[Incomplete fracture patterns, including bowing, fissure, greenstick, and torus]{Incomplete fracture patterns, including bowing, fissure, greenstick, and torus (buckle) fractures; these are common in children.}
+\labfig{d5-imaging-musculoskeletal-incomplete-fractures-common-pediatric}\label{fig:appendix-figure-d5-imaging-musculoskeletal-incomplete-fractures-common-pediatric}
 \end{figure}
 \begin{itemize}
 \item Causes of fracture
@@ -1852,8 +2037,32 @@ Incomplete fractures (common in pediatric patients):
 \item MRI - determine tumor extension
 \item Radiograph reveals either lytic or sclerotic lesion (either well or poorly defined lytic), location (long bone - axial body or arch of spine) and miscellaneous (solitary-multiple, periosteal reaction/cortical destruction
 \end{itemize}
+See \reftab{appendix-table-d5-bone-tumour-age-groups}.
+
+\begin{table}[htbp]
+\centering
+\caption[Bone-tumour differentials by age group]{Bone-tumour and bone-infection differentials by age group, transcribed from the source figure.}
+\labtab{appendix-table-d5-bone-tumour-age-groups}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}X@{}}
+\toprule
+\textbf{Age group} & \textbf{Conditions listed in the source} \\
+\midrule
+1--9 years & Ewing sarcoma; osteosarcoma; osteomyelitis \\
+10--30 years & Osteosarcoma; Ewing sarcoma; osteomyelitis \\
+31--40 years & Round cell tumour \\
+Over 40 years & Metastasis; multiple myeloma; chondrosarcoma \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textit{Editorial note: The source figure also contains an age-range bar chart for individual bone tumours; the chart is retained as a figure because its graphical ranges carry information not represented by the age-group list. The original caption refers to radiographic lytic/sclerotic features, which do not match the visible content, and should be checked against the source slide.}
+See \reffig{d5-imaging-musculoskeletal-radiograph-reveals-either-lytic}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-radiograph-reveals-either-lytic.png}\par\caption{Radiograph reveals either lytic or sclerotic lesion (either well or poorly defined lytic), location (long bone - axial body or arch of spine) and miscellaneous.}\labfig{d5-imaging-musculoskeletal-radiograph-reveals-either-lytic}\label{fig:appendix-figure-d5-imaging-musculoskeletal-radiograph-reveals-either-lytic}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-radiograph-reveals-either-lytic.png}
+\caption[Age distribution of bone tumours and age-related differential diagnoses]{Age distribution of bone tumours and age-related differential diagnoses, including the age-group lists and age-range chart reproduced in the source figure.}
+\labfig{d5-imaging-musculoskeletal-radiograph-reveals-either-lytic}\label{fig:appendix-figure-d5-imaging-musculoskeletal-radiograph-reveals-either-lytic}
 \end{figure}
 \begin{itemize}
 \item Features determining aggressiveness of tumors:
@@ -1870,21 +2079,33 @@ Incomplete fractures (common in pediatric patients):
 \item Location of lesion
 \end{itemize}
 \end{itemize}
+See \reffig{d5-imaging-musculoskeletal-location-lesion}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-location-lesion.png}\par\caption{Location of lesion.}\labfig{d5-imaging-musculoskeletal-location-lesion}\label{fig:appendix-figure-d5-imaging-musculoskeletal-location-lesion}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-location-lesion.png}
+\caption[Common patterns of bone-lesion location]{Common patterns of bone-lesion location, including epiphyseal, metaphyseal, diaphyseal, central, eccentric, cortical, intra-articular, and parosteal sites.}
+\labfig{d5-imaging-musculoskeletal-location-lesion}\label{fig:appendix-figure-d5-imaging-musculoskeletal-location-lesion}
 \end{figure}
+See \reffig{d5-imaging-musculoskeletal-system}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-imaging-musculoskeletal-system.png}\par\caption{Imaging of Musculoskeletal System.}\labfig{d5-imaging-musculoskeletal-system}\label{fig:appendix-figure-d5-imaging-musculoskeletal-imaging-musculoskeletal-system}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-imaging-musculoskeletal-system.png}
+\caption[Vertebral tumour locations: lesions involving the vertebral body versus]{Vertebral tumour locations: lesions involving the vertebral body versus the posterior elements, with examples of primary and metastatic bone tumours.}
+\labfig{d5-imaging-musculoskeletal-system}\label{fig:appendix-figure-d5-imaging-musculoskeletal-imaging-musculoskeletal-system}
 \end{figure}
+See \reffig{d5-imaging-musculoskeletal-system-02}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-imaging-musculoskeletal-system-02.png}\par\caption{Imaging of Musculoskeletal System.}\labfig{d5-imaging-musculoskeletal-system-02}\label{fig:appendix-figure-d5-imaging-musculoskeletal-imaging-musculoskeletal-system-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-imaging-musculoskeletal-system-02.png}
+\caption[Tomita classification of vertebral metastases]{Tomita classification of vertebral metastases by extent: intra-compartmental, extra-compartmental, and multiple-level involvement.}
+\labfig{d5-imaging-musculoskeletal-system-02}\label{fig:appendix-figure-d5-imaging-musculoskeletal-imaging-musculoskeletal-system-02}
 \end{figure}
 \begin{itemize}
 \item Osteolytic lesions appear lucent (eg. metastasis, myeloma)
 \item Osteoblastic metastasis appears higher density
 \item Winking owl sign, absence of pedicle. Typically osteolytic. Differentials: congenital absence of pedicle, neurofibromatosis, radiation therapy
 \end{itemize}
-\subsubsection{Infective diseases}
+\subsubsection{Infective diseases}\index{bone and joint infections}
 \begin{itemize}
 \item Osteomyelitis - most commonly through hematogenous spread
 \begin{itemize}
@@ -1920,8 +2141,12 @@ Incomplete fractures (common in pediatric patients):
 \item Loss of cortical white line (1st osseous abnormality on plain film + subchondral bone destruction), marginal bony erosion, joint space narrowing
 \end{itemize}
 \end{itemize}
+See \reffig{d5-imaging-musculoskeletal-loss-cortical-white-line}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-loss-cortical-white-line.png}\par\caption{Loss of cortical white line (1st osseous abnormality on plain film + subchondral bone destruction), marginal bony erosion, joint space narrowing.}\labfig{d5-imaging-musculoskeletal-loss-cortical-white-line}\label{fig:appendix-figure-d5-imaging-musculoskeletal-loss-cortical-white-line}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-loss-cortical-white-line.png}
+\caption[Loss of cortical white line (1st osseous abnormality]{Loss of cortical white line (1st osseous abnormality on plain film + subchondral bone destruction), marginal bony erosion, joint space narrowing.}
+\labfig{d5-imaging-musculoskeletal-loss-cortical-white-line}\label{fig:appendix-figure-d5-imaging-musculoskeletal-loss-cortical-white-line}
 \end{figure}
 \begin{itemize}
 \item Non-pyrogenic (TB arthritis)
@@ -1939,8 +2164,12 @@ Incomplete fractures (common in pediatric patients):
 \item Fibrous ankylosis end result
 \end{itemize}
 \end{itemize}
-\begin{center}
-\captionof{table}{Comparison of tuberculous and pyogenic arthritis.}\labtab{appendix-table-d5-tuberculous-pyogenic-arthritis}
+See \reftab{appendix-table-d5-tuberculous-pyogenic-arthritis}.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparison of tuberculous and pyogenic arthritis]{Comparison of tuberculous and pyogenic arthritis.}
+\labtab{appendix-table-d5-tuberculous-pyogenic-arthritis}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.45\textwidth}XX}
@@ -1962,7 +2191,7 @@ Bony ankylosis & $\pm$ & + \\
 Slow progression & + & $-$ \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \noindent\textit{+ common; $\pm$ infrequent; $-$ rare or absent.}
 \begin{itemize}
 \item Soft tissue infection
@@ -2013,11 +2242,19 @@ Slow progression & + & $-$ \\
 \item Sequential chronological changes (slower for TB/fungi and faster for bacteria, which has sclerotic change in 10-12 weeks)
 \end{itemize}
 \end{itemize}
+See \reffig{d5-imaging-musculoskeletal-sequential-chronological-changes-slower}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-sequential-chronological-changes-slower.png}\par\caption{Sequential chronological changes (slower for TB/fungi and faster for bacteria, which has sclerotic change in 10-12 weeks).}\labfig{d5-imaging-musculoskeletal-sequential-chronological-changes-slower}\label{fig:appendix-figure-d5-imaging-musculoskeletal-sequential-chronological-changes-slower}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-imaging-musculoskeletal-sequential-chronological-changes-slower.png}
+\caption[Sequential chronological changes (slower for TB/fungi and faster for bacteria]{Sequential chronological changes (slower for TB/fungi and faster for bacteria, which has sclerotic change in 10-12 weeks).}
+\labfig{d5-imaging-musculoskeletal-sequential-chronological-changes-slower}\label{fig:appendix-figure-d5-imaging-musculoskeletal-sequential-chronological-changes-slower}
 \end{figure}
-\begin{center}
-\captionof{table}{Imaging features of pyogenic and tuberculous spondylitis.}\labtab{appendix-table-d5-pyogenic-tuberculous-spondylitis}
+See \reftab{appendix-table-d5-pyogenic-tuberculous-spondylitis}.
+
+\begin{table}[htbp]
+\centering
+\caption[Imaging features of pyogenic and tuberculous spondylitis]{Imaging features of pyogenic and tuberculous spondylitis.}
+\labtab{appendix-table-d5-pyogenic-tuberculous-spondylitis}
 \footnotesize
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.34\textwidth}XX}
@@ -2043,10 +2280,10 @@ Degree of disc preservation & Moderate to complete disc destruction & Normal to 
 Bony destruction of more than half & Infrequent; mild to moderate & Frequent; more severe \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 \subsection{Medicine for Arthritis}\index{arthritis!pharmacological treatment}
-\subsubsection{Arthritis}
+\subsubsection{Arthritis}\index{arthritis}
 \begin{itemize}
 \item Common condition, causes pain and inflammation in joints
 \item Symptoms: joint stiffness, pain. Also redness, warmth, swelling, decreased range of motion in affected joints
@@ -2101,8 +2338,12 @@ Bony destruction of more than half & Infrequent; mild to moderate & Frequent; mo
 \end{itemize}
 \end{itemize}
 \end{itemize}
-\begin{center}
-\captionof{table}{Comparison of febuxostat and allopurinol.}\labtab{appendix-table-d5-febuxostat-allopurinol}
+See \reftab{appendix-table-d5-febuxostat-allopurinol}.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparison of febuxostat and allopurinol]{Comparison of febuxostat and allopurinol.}
+\labtab{appendix-table-d5-febuxostat-allopurinol}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.25\textwidth}XX}
@@ -2118,7 +2359,7 @@ Elimination & Both hepatic and renal elimination; can be given safely in mild to
 Dose adjustment & No dose adjustment required in mild to moderate renal or hepatic impairment & Dose adjustment required in renal impairment \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \begin{itemize}
 \item Decrease manifestation of gout attacks
 \begin{itemize}
@@ -2146,12 +2387,34 @@ Dose adjustment & No dose adjustment required in mild to moderate renal or hepat
 \item Effects of corticosteroids:
 \end{itemize}
 \end{itemize}
+See \reffig{d5-medicine-arthritis-effects-corticosteroids}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-effects-corticosteroids.png}\par\caption{Effects of corticosteroids:.}\labfig{d5-medicine-arthritis-effects-corticosteroids}\label{fig:appendix-figure-d5-medicine-arthritis-effects-corticosteroids}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-effects-corticosteroids.png}
+\caption[Glucocorticoid effects on organs and whole-body metabolism]{Effects of excessive glucocorticoid exposure on the liver, pancreas, bone, adipose tissue, hypothalamic--pituitary--adrenal axis, and whole-body metabolism.}
+\labfig{d5-medicine-arthritis-effects-corticosteroids}\label{fig:appendix-figure-d5-medicine-arthritis-effects-corticosteroids}
 \end{figure}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-medicine-arthritis.png}\par\caption{Medicine for Arthritis.}\labfig{d5-medicine-arthritis}\label{fig:appendix-figure-d5-medicine-arthritis-medicine-arthritis}
-\end{figure}
+\begin{itemize}
+\item Some commonly observed effects of long-term corticosteroid therapy:
+\begin{itemize}
+\item Decreased growth in children (growth retardation)
+\item Glaucoma
+\item Centripetal distribution of body fat
+\item Negative calcium balance and osteoporosis
+\item Impaired wound healing
+\item Increased risk of infection (tuberculosis, fungal, viral, and other opportunistic pathogens)
+\item Increased risk of diabetes (hyperglycemia)
+\item Increased appetite and weight gain
+\item Emotional disturbances, including euphoria, depression, and mood changes
+\item Hypokalemia
+\item Hypertension
+\item Peripheral edema
+\item Hair growth (hirsutism)
+\item Muscle weakness
+\end{itemize}
+\item The source mnemonic is ``HIGGGH HOMIE'': hypertension, immunosuppression, mood changes, glaucoma, growth retardation, hyperglycemia, hirsutism, osteoporosis, muscle weakness, increased appetite (weight gain), and edema.
+\end{itemize}
+\textit{BP = blood pressure.}
 \begin{itemize}
 \item Increase renal clearance
 \begin{itemize}
@@ -2163,8 +2426,12 @@ Dose adjustment & No dose adjustment required in mild to moderate renal or hepat
 \item Contraindicated in: history of urinary tract stone, impaired renal function, low dose aspirin consumption
 \end{itemize}
 \end{itemize}
-\begin{center}
-\captionof{table}{Drug options for acute and chronic gout.}\labtab{appendix-table-d5-acute-chronic-gout-drugs}
+See \reftab{appendix-table-d5-acute-chronic-gout-drugs}.
+
+\begin{table}[htbp]
+\centering
+\caption[Drug options for acute and chronic gout]{Drug options for acute and chronic gout.}
+\labtab{appendix-table-d5-acute-chronic-gout-drugs}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{XX}
@@ -2178,9 +2445,13 @@ Colchicine & Synthesis inhibitors: allopurinol, febuxostat \\
 Corticosteroids: prednisolone & Drugs that increase urate metabolism: pegloticase, rasburicase \\
 \bottomrule
 \end{tabularx}
-\end{center}
-\begin{center}
-\captionof{table}{Objectives of gout treatment and corresponding drugs.}\labtab{appendix-table-d5-gout-treatment-objectives}
+\end{table}
+See \reftab{appendix-table-d5-gout-treatment-objectives}.
+
+\begin{table}[htbp]
+\centering
+\caption[Objectives of gout treatment and corresponding drugs]{Objectives of gout treatment and corresponding drugs.}
+\labtab{appendix-table-d5-gout-treatment-objectives}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.43\textwidth}X}
@@ -2196,9 +2467,13 @@ Inhibit urate formation & Allopurinol, febuxostat \\
 Augment urate excretion & Probenecid \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
+See \reffig{d5-medicine-arthritis-gout-treatment-pathway}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.48\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-gout-treatment-pathway.png}\par\caption{Pathways of urate production and renal clearance, with treatment targets in gout.}\labfig{d5-medicine-arthritis-gout-treatment-pathway}\label{fig:appendix-figure-d5-medicine-arthritis-gout-treatment-pathway}
+\centering\includegraphics[width=0.48\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-gout-treatment-pathway.png}
+\caption[Pathways of urate production and renal clearance]{Pathways of urate production and renal clearance, with treatment targets in gout.}
+\labfig{d5-medicine-arthritis-gout-treatment-pathway}\label{fig:appendix-figure-d5-medicine-arthritis-gout-treatment-pathway}
 \end{figure}
 \paragraph{Rheumatoid Arthritis}
 \begin{itemize}
@@ -2231,20 +2506,26 @@ Augment urate excretion & Probenecid \\
 \item Biological DMARDs
 \end{itemize}
 \end{itemize}
+See \reffig{d5-medicine-arthritis-biological-dmards}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-biological-dmards.png}\par\caption{Biological DMARDs.}\labfig{d5-medicine-arthritis-biological-dmards}\label{fig:appendix-figure-d5-medicine-arthritis-biological-dmards}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-biological-dmards.png}
+\caption[Targets of conventional and biologic disease-modifying antirheumatic drugs]{Targets of conventional and biologic disease-modifying antirheumatic drugs in T-cell, B-cell, cytokine, and synovial inflammatory pathways.}
+\labfig{d5-medicine-arthritis-biological-dmards}\label{fig:appendix-figure-d5-medicine-arthritis-biological-dmards}
 \end{figure}
 \begin{itemize}
 \item JAK inhibitors (e.g. tofacitinib) - suppress pro-inflammatory cytokine signalling through JAK pathway by binding with the JAK ATP site
 \end{itemize}
+
+See \reffig{d5-medicine-arthritis-02}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-jak-inhibitors-tofacitinib-suppress.png}\par\caption{JAK inhibitors (e.g. tofacitinib) - suppress pro-inflammatory cytokine signalling through JAK pathway by binding with the JAK ATP site.}\labfig{d5-medicine-arthritis-jak-inhibitors-tofacitinib-suppress}\label{fig:appendix-figure-d5-medicine-arthritis-jak-inhibitors-tofacitinib-suppress}
-\end{figure}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-medicine-arthritis-02.png}\par\caption{Medicine for Arthritis.}\labfig{d5-medicine-arthritis-02}\label{fig:appendix-figure-d5-medicine-arthritis-medicine-arthritis-02}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-medicine-arthritis-medicine-arthritis-02.png}
+\caption[Overview of rheumatoid arthritis treatment, contrasting symptom relief]{Overview of rheumatoid arthritis treatment, contrasting symptom relief with NSAIDs, rapid anti-inflammatory effects of glucocorticoids, disease modification by DMARDs, and targeted antibody therapies.}
+\labfig{d5-medicine-arthritis-02}\label{fig:appendix-figure-d5-medicine-arthritis-medicine-arthritis-02}
 \end{figure}
 
-\subsection{Drugs Affecting Bone Mineralization}
+\subsection{Drugs Affecting Bone Mineralization}\index{bone!mineralisation!pharmacology}
 \subsubsection{Background}
 \begin{itemize}
 \item Bone undergoes construction by osteoblasts, destruction by osteoclasts
@@ -2261,8 +2542,12 @@ Augment urate excretion & Probenecid \\
 \item Bone also serves as a site of hematopoiesis
 \item Bone mineral turnover in humans:
 \end{itemize}
+See \reffig{d5-drugs-affecting-bone-bone-mineral-turnover-humans}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-bone-mineral-turnover-humans.png}\par\caption{Bone mineral turnover in humans:.}\labfig{d5-drugs-affecting-bone-bone-mineral-turnover-humans}\label{fig:appendix-figure-d5-drugs-affecting-bone-bone-mineral-turnover-humans}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-bone-mineral-turnover-humans.png}
+\caption[Calcium and phosphate balance between the gastrointestinal tract, extracellular]{Calcium and phosphate balance between the gastrointestinal tract, extracellular fluid, rapidly exchangeable pool, bone, and kidneys, with daily intake, absorption, secretion, and urinary loss shown.}
+\labfig{d5-drugs-affecting-bone-bone-mineral-turnover-humans}\label{fig:appendix-figure-d5-drugs-affecting-bone-bone-mineral-turnover-humans}
 \end{figure}
 \begin{itemize}
 \item Bone mineral homeostasis
@@ -2272,8 +2557,12 @@ Augment urate excretion & Probenecid \\
 \end{itemize}
 \end{itemize}
 % CONTENT AUDIT: This generated caption ends mid-parenthetical; verify it against the source image.
+See \reffig{d5-drugs-affecting-bone-release-stored-ca-regulated}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-release-stored-ca-regulated.png}\par\caption{Release of stored Ca regulated by parathyroid hormone (by chief cells in parathyroid), absorption by vitamin D, excretion/storage by calcitonin (parafollicular.}\labfig{d5-drugs-affecting-bone-release-stored-ca-regulated}\label{fig:appendix-figure-d5-drugs-affecting-bone-release-stored-ca-regulated}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-release-stored-ca-regulated.png}
+\caption[Feedback regulation of serum calcium by calcitonin and parathyroid]{Feedback regulation of serum calcium by calcitonin and parathyroid hormone, acting on bone, kidneys, and intestinal calcium absorption.}
+\labfig{d5-drugs-affecting-bone-release-stored-ca-regulated}\label{fig:appendix-figure-d5-drugs-affecting-bone-release-stored-ca-regulated}
 \end{figure}
 \begin{itemize}
 \item Parathyroid hormone acts to increase calcium absorption through resorption and kidney generation of active vitamin D+phosphate excretion (counteracted by vitamin D)
@@ -2293,8 +2582,12 @@ Augment urate excretion & Probenecid \\
 \item Calcitrol (active variant of D3) stimulates Ca2+ absorption in intestine
 \end{itemize}
 \end{itemize}
+See \reffig{d5-drugs-affecting-bone-calcitrol-active-variant-d3}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-calcitrol-active-variant-d3.png}\par\caption{Calcitrol (active variant of D3) stimulates Ca2+ absorption in intestine.}\labfig{d5-drugs-affecting-bone-calcitrol-active-variant-d3}\label{fig:appendix-figure-d5-drugs-affecting-bone-calcitrol-active-variant-d3}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-calcitrol-active-variant-d3.png}
+\caption[Calcitriol (the active form of vitamin D\_3) stimulates Ca2+]{Calcitriol (the active form of vitamin D$_3$) stimulates Ca$^{2+}$ absorption in the intestine.}
+\labfig{d5-drugs-affecting-bone-calcitrol-active-variant-d3}\label{fig:appendix-figure-d5-drugs-affecting-bone-calcitrol-active-variant-d3}
 \end{figure}
 \begin{itemize}
 \item Vit D requirements:
@@ -2309,16 +2602,38 @@ Augment urate excretion & Probenecid \\
 \begin{itemize}
 \item Bone Diseases
 \end{itemize}
+See \reffig{d5-drugs-affecting-bone-bone-diseases}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-bone-diseases.png}\par\caption{Bone Diseases.}\labfig{d5-drugs-affecting-bone-bone-diseases}\label{fig:appendix-figure-d5-drugs-affecting-bone-bone-diseases}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-bone-diseases.png}
+\caption[Hypercalcemia, hypocalcemia, and bone-mineral disorders]{Flowchart linking abnormal serum calcium to hypercalcemia and hypocalcemia, and bone-mineral-regulating disorders including osteoporosis and secondary hyperparathyroidism in chronic kidney disease.}
+\labfig{d5-drugs-affecting-bone-bone-diseases}\label{fig:appendix-figure-d5-drugs-affecting-bone-bone-diseases}
 \end{figure}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-drugs-affecting-bone-mineralization-02.png}\par\caption{Summary of drug classes used for abnormal serum calcium, osteoporosis, and secondary hyperparathyroidism in chronic kidney disease.}\labfig{d5-drugs-affecting-bone-mineralization-summary}\label{fig:appendix-figure-d5-drugs-affecting-bone-mineralization-summary}
-\end{figure}
-\subsubsection{Drugs Affecting Bone Homeostasis}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-drugs-affecting-bone-homeostasis.png}\par\caption{Drugs Affecting Bone Homeostasis.}\labfig{d5-drugs-affecting-bone-homeostasis}\label{fig:appendix-figure-d5-drugs-affecting-bone-drugs-affecting-bone-homeostasis}
-\end{figure}
+
+See \reftab{appendix-table-d5-bone-mineral-disorder-drug-summary}.
+
+\begin{table}[htbp]
+\centering
+\caption[Drug classes used for calcium and bone-mineral disorders]{Drug classes listed for abnormal serum calcium, osteoporosis, and secondary hyperparathyroidism in chronic kidney disease.}
+\labtab{appendix-table-d5-bone-mineral-disorder-drug-summary}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{0.32\textwidth}X@{}}
+\toprule
+\textbf{Disorder} & \textbf{Drug classes or agents listed in the source} \\
+\midrule
+Hypercalcemia & Bisphosphonates; calcitonin \\
+Hypocalcemia & Calcium salts; vitamin D analog \\
+Osteoporosis --- antiresorptive drugs & Bisphosphonates; calcitonin; estrogen; selective estrogen receptor modulators (SERMs); RANKL antagonist \\
+Osteoporosis --- bone anabolic drugs & Parathyroid hormone (PTH) analog: teriparatide \\
+Secondary hyperparathyroidism in chronic kidney disease & Vitamin D analog; cinacalcet; oral phosphate binder \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textit{Editorial note: Two source figures repeat this same drug-class summary. Their duplicate image floats have been consolidated into this table; the separate bone-disease flowchart and osteoporosis illustration remain figures.}
+
+\subsubsection{Drugs Affecting Bone Homeostasis}\index{bone!homeostasis!pharmacology}
+
 \begin{itemize}
 \item Bisphosphonates
 \begin{itemize}
@@ -2377,9 +2692,38 @@ Augment urate excretion & Probenecid \\
 \item Drug interactions: using thiazide diuretics + calcitriol may cause hypercalcemia
 \end{itemize}
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-drug-interactions-using-thiazide.png}\par\caption{Drug interactions: using thiazide diuretics + calcitriol may cause hypercalcemia.}\labfig{d5-drugs-affecting-bone-drug-interactions-using-thiazide}\label{fig:appendix-figure-d5-drugs-affecting-bone-drug-interactions-using-thiazide}
-\end{figure}
+See \reftab{appendix-table-d5-calcium-vitamin-d-recommendations}.
+
+\begin{table}[htbp]
+\centering
+\caption[Calcium and vitamin D intake recommendations reproduced from the source slide]{Calcium and vitamin D intake recommendations reproduced from the source slide.}
+\labtab{appendix-table-d5-calcium-vitamin-d-recommendations}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{p{0.42\textwidth}XX}
+\toprule
+\textbf{Age or group} & \textbf{Calcium (daily)} & \textbf{Vitamin D (daily)} \\
+\midrule
+\multicolumn{3}{l}{\textbf{Children and adolescents}} \\
+1--3 years & 500 mg & 400 IU\textsuperscript{a} \\
+4--8 years & 800 mg & 400 IU\textsuperscript{a} \\
+9--18 years & 1,300 mg & 400 IU\textsuperscript{a} \\
+\midrule
+\multicolumn{3}{l}{\textbf{Adult women and men}} \\
+19--49 years & 1,000 mg & 400--800 IU \\
+50 years and over & 1,200 mg & 800--1,000 IU \\
+\midrule
+\multicolumn{3}{l}{\textbf{Pregnant and breastfeeding women}} \\
+18 years and under & 1,300 mg & 400--800 IU \\
+19 years and over & 1,000 mg & 400--800 IU \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\textwidth}
+\footnotesize\raggedright
+\textsuperscript{a}The source slide notes that the National Osteoporosis Foundation does not provide specific vitamin D recommendations for these age groups; the listed values are attributed to the American Academy of Pediatrics.
+\end{minipage}
+\end{table}
 \begin{itemize}
 \item Osteoporosis
 \begin{itemize}
@@ -2401,11 +2745,19 @@ Augment urate excretion & Probenecid \\
 \item Long term use of estrogen (>5 years) increases breast, endometrial cancer risk (cell proliferation), deep venous thrombosis, gallbladder disease \(\rightarrow\) not prescribed for osteoporosis, but effective (eg. when used to treat other conditions)
 \end{itemize}
 \end{itemize}
+See \reffig{d5-drugs-affecting-bone-long-term-estrogen-years}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-long-term-estrogen-years.png}\par\caption{Long term use of estrogen (>5 years) increases breast, endometrial cancer risk (cell proliferation), deep venous thrombosis, gallbladder disease \(\rightarrow\) not prescribe.}\labfig{d5-drugs-affecting-bone-long-term-estrogen-years}\label{fig:appendix-figure-d5-drugs-affecting-bone-long-term-estrogen-years}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-long-term-estrogen-years.png}
+\caption[Estrogen influences osteocytes, osteoblasts, T cells, and osteoclasts, supporting]{Estrogen influences osteocytes, osteoblasts, T cells, and osteoclasts, supporting bone formation and limiting bone resorption.}
+\labfig{d5-drugs-affecting-bone-long-term-estrogen-years}\label{fig:appendix-figure-d5-drugs-affecting-bone-long-term-estrogen-years}
 \end{figure}
+See \reffig{d5-drugs-affecting-bone-mineralization}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-drugs-affecting-bone-mineralization.png}\par\caption{Drugs Affecting Bone Mineralization.}\labfig{d5-drugs-affecting-bone-mineralization}\label{fig:appendix-figure-d5-drugs-affecting-bone-drugs-affecting-bone-mineralization}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-drugs-affecting-bone-mineralization.png}
+\caption[Mechanism by which oestrogen deficiency after menopause increases osteocyte]{Mechanism by which oestrogen deficiency after menopause increases osteocyte and osteoblast apoptosis, reduces osteoclast apoptosis, and promotes RANKL-driven bone resorption and bone loss.}
+\labfig{d5-drugs-affecting-bone-mineralization}\label{fig:appendix-figure-d5-drugs-affecting-bone-drugs-affecting-bone-mineralization}
 \end{figure}
 \begin{itemize}
 \item Antiresorptive drugs
@@ -2440,9 +2792,84 @@ Augment urate excretion & Probenecid \\
 \end{itemize}
 \item Current guideline for treatment of osteoporosis
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-current-guideline-treatment-osteoporosis.png}\par\caption{Current guideline for treatment of osteoporosis.}\labfig{d5-drugs-affecting-bone-current-guideline-treatment-osteoporosis}\label{fig:appendix-figure-d5-drugs-affecting-bone-current-guideline-treatment-osteoporosis}
-\end{figure}
+\begin{itemize}
+\item Nonpharmacological management:
+\begin{itemize}
+\item Calcium
+\item Vitamin D
+\item Exercise
+\item Surgical interventions
+\end{itemize}
+\item Pharmacological management:
+\begin{itemize}
+\item Hormone replacement therapy
+\item Selective estrogen receptor modulators (SERMs)
+\item Calcitonin
+\item Bisphosphonates
+\item Anabolic agents
+\end{itemize}
+\item Oral bisphosphonates should be considered as first-line therapy for those at high fracture risk.
+\end{itemize}
+\FloatBarrier
+\pagelayout{wide}
+See \reftab{appendix-table-d5-osteoporosis-medication-tiers}.
+
+\begin{table}[htbp]
+\centering
+\caption[Summary of medications for osteoporosis by treatment tier]{Summary of medications for osteoporosis by treatment tier.}
+\labtab{appendix-table-d5-osteoporosis-medication-tiers}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{p{0.20\textwidth}p{0.18\textwidth}p{0.17\textwidth}p{0.17\textwidth}X}
+\toprule
+\textbf{Medication} & \textbf{Route} & \textbf{Timing} & \textbf{Treatment duration} & \textbf{Possible side effects} \\
+\midrule
+\multicolumn{5}{l}{\textbf{1st tier drugs (mild to moderate osteoporosis)}} \\
+Bisphosphonates & Oral or IV infusion & Daily or yearly & 3--5 years & GERD, jaw necrosis \\
+Raloxifene (SERM) & Oral & Daily & 3 years & Venous thrombosis \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{2nd tier drugs (moderate osteoporosis)}} \\
+Denosumab & Subcutaneous injection & Every 6 months & Long term & Back pain, jaw necrosis \\
+\addlinespace
+\multicolumn{5}{l}{\textbf{3rd tier drugs (severe osteoporosis)}} \\
+Teriparatide & Subcutaneous injection & Daily & 2 years of lifetime & Nausea, bone pain \\
+Romosozumab & Subcutaneous injection & Monthly & 12 months & Stroke, heart attack \\
+\bottomrule
+\end{tabularx}
+\end{table}
+See \reftab{appendix-table-d5-postmenopausal-osteoporosis-drug-doses}.
+
+\begin{table}[htbp]
+\centering
+\caption[Drug doses listed for postmenopausal osteoporosis in the source slide]{Drug doses listed for postmenopausal osteoporosis in the source slide.}
+\labtab{appendix-table-d5-postmenopausal-osteoporosis-drug-doses}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{p{0.25\textwidth}X}
+\toprule
+\textbf{Drug} & \textbf{Treatment dose} \\
+\midrule
+Abaloparatide & 80 mcg SC daily for 2 years \\
+Alendronate & 70 mg PO once weekly; 10 mg PO daily \\
+Calcitonin & 200 IU intranasally daily; 100 IU SC daily \\
+Denosumab & 60 mg SC every 6 months \\
+Estrogen & No specified dosing recommended \\
+Ibandronate & 150 mg PO once monthly; 3 mg IV every 3 months \\
+Raloxifene & 60 mg PO daily \\
+Risedronate & 150 mg PO once monthly; 35 mg PO once weekly; 5 mg PO daily \\
+Romosozumab & 210 mg SC every month for 1 year \\
+Teriparatide & 20 mcg SC daily for 2 years \\
+Zoledronic acid & 5 mg IV once yearly \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\footnotesize Source: Reference 3, as cited in the original slide.
+\end{table}
+\FloatBarrier
+\pagelayout{margin}
+\textit{Editorial note: The medication tiers and doses above are transcribed from the supplied slide and have not been updated against current osteoporosis guidelines.}
 \begin{itemize}
 \item Phosphate
 \begin{itemize}
@@ -2478,9 +2905,33 @@ Augment urate excretion & Probenecid \\
 \end{itemize}
 \end{itemize}
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-drugs-affecting-bone-taken-meals-bind-phosphate.png}\par\caption{Taken w/ meals to bind phosphate in ingested food.}\labfig{d5-drugs-affecting-bone-taken-meals-bind-phosphate}\label{fig:appendix-figure-d5-drugs-affecting-bone-taken-meals-bind-phosphate}
-\end{figure}
+\FloatBarrier
+\pagelayout{wide}
+See \reftab{appendix-table-d5-phosphate-binder-comparison}.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparison of phosphate binders]{Comparison of phosphate binders by binding method, advantages, and disadvantages.}
+\labtab{appendix-table-d5-phosphate-binder-comparison}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{p{0.24\textwidth}p{0.19\textwidth}p{0.28\textwidth}X}
+\toprule
+\textbf{Binder type} & \textbf{Binding method} & \textbf{Advantages} & \textbf{Disadvantages} \\
+\midrule
+Aluminum salts & Coordination compounds and ionic & Highly effective, inexpensive & Proven toxicity; requires monitoring \\
+Calcium carbonate and acetate & Ionic & Moderately effective, fairly inexpensive & Hypercalcemia common; possible vascular calcification \\
+Magnesium salts & Ionic & Moderately effective, free of calcium and aluminum, fairly inexpensive & Gastrointestinal effects; requires monitoring \\
+Lanthanum carbonate & Ionic & Highly effective, low pill burden & Expensive; gastrointestinal effects \\
+Sevelamer hydrochloride and sevelamer carbonate & Ion exchange & Moderately effective, lipid effects & Expensive, high pill burden, gastrointestinal effects \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\footnotesize Source credit shown in the original image: Medscape; Nat. Rev. Nephrol. (2011), Nature Publishing.
+\end{table}
+\FloatBarrier
+\pagelayout{margin}
 
 \subsection{Arthritis}
 \begin{itemize}
@@ -2490,11 +2941,19 @@ Augment urate excretion & Probenecid \\
 \item Consists of an articular cavity and synovial tissue lining
 \end{itemize}
 \end{itemize}
+See \reffig{d5-arthritis-consists-articular-cavity-synovial}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-consists-articular-cavity-synovial.png}\par\caption{Consists of an articular cavity and synovial tissue lining.}\labfig{d5-arthritis-consists-articular-cavity-synovial}\label{fig:appendix-figure-d5-arthritis-consists-articular-cavity-synovial}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-consists-articular-cavity-synovial.png}
+\caption[Synovial-joint structure and components]{Structure of a synovial joint, showing articular cartilage, the synovial cavity and fluid, synovium, and the joint capsule.}
+\labfig{d5-arthritis-consists-articular-cavity-synovial}\label{fig:appendix-figure-d5-arthritis-consists-articular-cavity-synovial}
 \end{figure}
+See \reffig{d5-arthritis-arthritis}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-arthritis.png}\par\caption{Arthritis.}\labfig{d5-arthritis-arthritis}\label{fig:appendix-figure-d5-arthritis-arthritis}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-arthritis.png}
+\caption[Synovial-joint anatomy and supporting structures]{Anatomy of a synovial joint showing the synovial cavity, articular cartilage, joint capsule and synovial lining, bursa, tendon, ligament, entheses, and flexion.}
+\labfig{d5-arthritis-arthritis}\label{fig:appendix-figure-d5-arthritis-arthritis}
 \end{figure}
 \begin{itemize}
 \item Key features: synovium, synovial fluid, cartilage, tendons, ligaments, bursae
@@ -2537,9 +2996,28 @@ Augment urate excretion & Probenecid \\
 \item Blood test \(\rightarrow\) systemic inflammation indicator. Not specific. Usually WBC count, C-reactive protein, erythrocyte sedimentation rate
 \end{itemize}
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-blood-test-systemic-inflammation.png}\par\caption{Blood test \(\rightarrow\) systemic inflammation indicator. Not specific. Usually WBC count, C-reactive protein, erythrocyte sedimentation rate.}\labfig{d5-arthritis-blood-test-systemic-inflammation}\label{fig:appendix-figure-d5-arthritis-blood-test-systemic-inflammation}
-\end{figure}
+Synovial fluid findings are compared below:
+See \reftab{appendix-table-d5-synovial-fluid-analysis}.
+
+\begin{table}[htbp]
+\centering
+\caption[Synovial fluid findings in normal, non-inflammatory, inflammatory, and septic]{Synovial fluid findings in normal, non-inflammatory, inflammatory, and septic joint effusions.}
+\labtab{appendix-table-d5-synovial-fluid-analysis}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}XXXX}
+\toprule
+\textbf{Appearance} & \textbf{Normal} & \textbf{Non-inflammatory} & \textbf{Inflammatory} & \textbf{Septic} \\
+\midrule
+Viscosity & High & High & Low & Low \\
+Color & Colorless & Straw, yellow & Yellow, cloudy & Yellow, variable \\
+Clarity & Transparent & Transparent & Translucent & Opaque \\
+WBC (/mm\textsuperscript{3}) & $<200$ & 200--2,000 & $>2{,}000$ & $>50{,}000$ \\
+Neutrophils (\%) & $<25$ & $<25$ & $>50$ & $>90$ \\
+Culture & Negative & Negative & Negative & Positive \\
+\bottomrule
+\end{tabularx}
+\end{table}
 \begin{itemize}
 \item Diagnostic approach of arthritis
 \begin{itemize}
@@ -2589,16 +3067,47 @@ Augment urate excretion & Probenecid \\
 \end{itemize}
 \end{itemize}
 \end{itemize}
-\begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-chronic-weeks-osteoarthritis-rheumatoid.png}\par\caption{Chronic (> 6 weeks): osteoarthritis, rheumatoid arthritis.}\labfig{d5-arthritis-chronic-weeks-osteoarthritis-rheumatoid}\label{fig:appendix-figure-d5-arthritis-chronic-weeks-osteoarthritis-rheumatoid}
-\end{figure}
+\FloatBarrier
+\pagelayout{wide}
+See \reftab{appendix-table-d5-arthritis-onset-patterns}.
+
+\begin{table}[htbp]
+\centering
+\caption[Classification of arthritis by pattern of onset]{Classification of arthritis by pattern of onset.}
+\labtab{appendix-table-d5-arthritis-onset-patterns}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{p{0.30\textwidth}X}
+\toprule
+\textbf{Onset} & \textbf{Conditions} \\
+\midrule
+Abrupt onset (hours) & Crystal-induced arthritis: gout, CPPD \\
+ & Trauma \\
+\addlinespace
+Rapid onset (2--3 days) & Septic arthritis \\
+ & Reactive arthritis \\
+ & Acute rheumatic fever \\
+ & Palindromic rheumatism \\
+\addlinespace
+Insidious onset (weeks) & Non-inflammatory: osteoarthritis \\
+ & Inflammatory: rheumatoid arthritis, SLE, psoriatic arthritis \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+\pagelayout{margin}
 \begin{itemize}
 \item Ascertain presence of arthritis
 \item List possible diagnoses
 \item Look for common patterns between diagnoses
 \end{itemize}
+See \reffig{d5-arthritis-look-common-patterns-between}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-look-common-patterns-between.png}\par\caption{Look for common patterns between diagnoses.}\labfig{d5-arthritis-look-common-patterns-between}\label{fig:appendix-figure-d5-arthritis-look-common-patterns-between}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-look-common-patterns-between.png}
+\caption[Arthritis classification and example disorders]{Classification of arthritis into infectious, osteoarthritis, crystal-induced, autoimmune rheumatic, spondyloarthritis, and miscellaneous categories, with example disorders.}
+\labfig{d5-arthritis-look-common-patterns-between}\label{fig:appendix-figure-d5-arthritis-look-common-patterns-between}
 \end{figure}
 \begin{itemize}
 \item Degenerative joint disease (osteoarthritis)
@@ -2608,14 +3117,22 @@ Augment urate excretion & Probenecid \\
 \item Monosodium urate crystal deposition in joints \(\rightarrow\) episodic inflammatory response \(\rightarrow\) joint destruction
 \end{itemize}
 \end{itemize}
+See \reffig{d5-arthritis-monosodium-urate-crystal-deposition}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-monosodium-urate-crystal-deposition.png}\par\caption{Monosodium urate crystal deposition in joints \(\rightarrow\) episodic inflammatory response \(\rightarrow\) joint destruction.}\labfig{d5-arthritis-monosodium-urate-crystal-deposition}\label{fig:appendix-figure-d5-arthritis-monosodium-urate-crystal-deposition}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-arthritis-monosodium-urate-crystal-deposition.png}
+\caption[Monosodium urate crystal deposition in joints to episodic inflammatory]{Monosodium urate crystal deposition in joints \(\rightarrow\) episodic inflammatory response \(\rightarrow\) joint destruction.}
+\labfig{d5-arthritis-monosodium-urate-crystal-deposition}\label{fig:appendix-figure-d5-arthritis-monosodium-urate-crystal-deposition}
 \end{figure}
 \begin{itemize}
 \item Epidemiology: most common inflammatory arthritis, 1-4\% prevalence. Male:female 9:1. Age 30-50 in male, >50 in female
 \end{itemize}
-\begin{center}
-\captionof{table}{Typical clinical pattern of gout.}\labtab{appendix-table-d5-gout-typical-pattern}
+See \reftab{appendix-table-d5-gout-typical-pattern}.
+
+\begin{table}[htbp]
+\centering
+\caption[Typical clinical pattern of gout]{Typical clinical pattern of gout.}
+\labtab{appendix-table-d5-gout-typical-pattern}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.34\textwidth}X}
@@ -2637,7 +3154,7 @@ Synovial fluid & Inflammatory type; monosodium urate crystals \\
 Other investigations & High serum uric acid level (>7~mg/dL) \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \begin{itemize}
 \item Gold standard for diagnosis = joint arthrocentesis +ve for: monosodium urate crystals, cloudy fluid, low viscosity, WBC 2,000-5,000 and -ve culture
 \item Infectious (septic) arthritis
@@ -2670,8 +3187,12 @@ Other investigations & High serum uric acid level (>7~mg/dL) \\
 \end{itemize}
 \end{itemize}
 \end{itemize}
-\begin{center}
-\captionof{table}{Typical pattern of non-gonococcal septic arthritis.}\labtab{appendix-table-d5-septic-arthritis-pattern}
+See \reftab{appendix-table-d5-septic-arthritis-pattern}.
+
+\begin{table}[htbp]
+\centering
+\caption[Typical pattern of non-gonococcal septic arthritis]{Typical pattern of non-gonococcal septic arthritis.}
+\labtab{appendix-table-d5-septic-arthritis-pattern}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.34\textwidth}X}
@@ -2693,7 +3214,7 @@ Synovial fluid & Inflammatory, septic type; positive Gram stain and culture \\
 Other investigations & Positive blood culture \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \begin{itemize}
 \item Gonococcal arthritis
 \begin{itemize}
@@ -2703,8 +3224,12 @@ Other investigations & Positive blood culture \\
 \item Presents with tenosynovitis, pustules, synovial fluid WBC >50,000
 \end{itemize}
 \end{itemize}
-\begin{center}
-\captionof{table}{Typical pattern of gonococcal arthritis.}\labtab{appendix-table-d5-gonococcal-arthritis-pattern}
+See \reftab{appendix-table-d5-gonococcal-arthritis-pattern}.
+
+\begin{table}[htbp]
+\centering
+\caption[Typical pattern of gonococcal arthritis]{Typical pattern of gonococcal arthritis.}
+\labtab{appendix-table-d5-gonococcal-arthritis-pattern}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.34\textwidth}X}
@@ -2726,7 +3251,7 @@ Synovial fluid & Inflammatory, septic type; positive Gram stain and culture \\
 Other investigations & Positive blood culture \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \begin{itemize}
 \item Rheumatoid arthritis
 \begin{itemize}
@@ -2735,8 +3260,12 @@ Other investigations & Positive blood culture \\
 \item Typical presentation:
 \end{itemize}
 \end{itemize}
-\begin{center}
-\captionof{table}{Typical clinical pattern of rheumatoid arthritis.}\labtab{appendix-table-d5-rheumatoid-arthritis-pattern}
+See \reftab{appendix-table-d5-rheumatoid-arthritis-pattern}.
+
+\begin{table}[htbp]
+\centering
+\caption[Typical clinical pattern of rheumatoid arthritis]{Typical clinical pattern of rheumatoid arthritis.}
+\labtab{appendix-table-d5-rheumatoid-arthritis-pattern}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.34\textwidth}X}
@@ -2758,7 +3287,7 @@ Synovial fluid & Inflammatory type, non-specific \\
 Other investigations & Rheumatoid factor, anti-citrullinated protein antibody (anti-CCP), joint erosions on X-ray \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 \begin{itemize}
 \item Osteoarthritis
 \begin{itemize}
@@ -2767,8 +3296,12 @@ Other investigations & Rheumatoid factor, anti-citrullinated protein antibody (a
 \item Presents with pain, stiffness, crepitus, instability and mild swelling
 \end{itemize}
 \end{itemize}
-\begin{center}
-\captionof{table}{Typical clinical pattern of osteoarthritis.}\labtab{appendix-table-d5-osteoarthritis-pattern}
+See \reftab{appendix-table-d5-osteoarthritis-pattern}.
+
+\begin{table}[htbp]
+\centering
+\caption[Typical clinical pattern of osteoarthritis]{Typical clinical pattern of osteoarthritis.}
+\labtab{appendix-table-d5-osteoarthritis-pattern}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{p{0.34\textwidth}X}
@@ -2790,10 +3323,10 @@ Synovial fluid & Non-inflammatory type \\
 Other investigations & X-ray: joint-space narrowing, osteophytes, subchondral bone sclerosis, and cysts \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 \subsection{Sprain, Strain, Fracture}\index{sprain}\index{strain}\index{fracture}
-\subsubsection{Strain\&Sprain}
+\subsubsection{Strain\&Sprain}\index{strain}\index{sprain}
 \begin{itemize}
 \item Clinical approach: history \(\rightarrow\) physical exam \(\rightarrow\) investigation (labs, radiography) \(\rightarrow\) diagnosis, treatment
 \item Sprain = stretched/torn ligament (bone-bone). Most common = ankle sprain
@@ -2837,12 +3370,16 @@ Other investigations & X-ray: joint-space narrowing, osteophytes, subchondral bo
 \item Secondary bone healing \(\rightarrow\) endochondral healing (callus formation). Occurs with non-rigid fixation
 \item Stages of bone healing
 \end{itemize}
+See \reffig{d5-sprain-strain-fracture-stages-bone-healing}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-sprain-strain-fracture-stages-bone-healing.png}\par\caption{Stages of bone healing.}\labfig{d5-sprain-strain-fracture-stages-bone-healing}\label{fig:appendix-figure-d5-sprain-strain-fracture-stages-bone-healing}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-sprain-strain-fracture-stages-bone-healing.png}
+\caption[Stages of bone healing]{Stages of bone healing.}
+\labfig{d5-sprain-strain-fracture-stages-bone-healing}\label{fig:appendix-figure-d5-sprain-strain-fracture-stages-bone-healing}
 \end{figure}
 
 \subsection{Compartment syndrome, Bone tumor}\index{compartment syndrome}\index{bone tumours}
-\subsubsection{Bone tumors}
+\subsubsection{Bone tumors}\index{bone tumours}
 \begin{itemize}
 \item Main types of bone tumor:
 \begin{itemize}
@@ -2850,8 +3387,12 @@ Other investigations & X-ray: joint-space narrowing, osteophytes, subchondral bo
 \item Secondary bone tumor - cancer that spreads away from original site. Usually age >50 yrs. Commonly breast, lung, thyroid, renal or prostate
 \end{itemize}
 \end{itemize}
+See \reffig{d5-compartment-syndrome-bone-secondary-bone-tumor-cancer}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-compartment-syndrome-bone-secondary-bone-tumor-cancer.png}\par\caption{Secondary bone tumor - cancer that spreads away from original site. Usually age >50 yrs. Commonly breast, lung, thyroid, renal or prostate.}\labfig{d5-compartment-syndrome-bone-secondary-bone-tumor-cancer}\label{fig:appendix-figure-d5-compartment-syndrome-bone-secondary-bone-tumor-cancer}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-compartment-syndrome-bone-secondary-bone-tumor-cancer.png}
+\caption[Secondary bone tumor - cancer that spreads away from original site]{Secondary bone tumor - cancer that spreads away from original site. Usually age >50 yrs. Commonly breast, lung, thyroid, renal or prostate.}
+\labfig{d5-compartment-syndrome-bone-secondary-bone-tumor-cancer}\label{fig:appendix-figure-d5-compartment-syndrome-bone-secondary-bone-tumor-cancer}
 \end{figure}
 \begin{itemize}
 \item Osteoid osteoma (benign bone forming)
@@ -2950,7 +3491,7 @@ Other investigations & X-ray: joint-space narrowing, osteophytes, subchondral bo
 \item Treatment: Treatment is generally curettage, adjuvant treatment, and reconstruction depending on the location of the lesion \& staging
 \end{itemize}
 \end{itemize}
-\subsubsection{Compartment Syndrome}
+\subsubsection{Compartment Syndrome}\index{compartment syndrome}
 \begin{itemize}
 \item Osseofascial compartment pressure rises \(\rightarrow\) perfusion decreases
 \item May lead to irreversible muscle and neurovascular damage
@@ -2968,8 +3509,12 @@ Other investigations & X-ray: joint-space narrowing, osteophytes, subchondral bo
 \item Tight cast
 \end{itemize}
 \end{itemize}
+See \reffig{d5-compartment-syndrome-bone-tight-cast}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-compartment-syndrome-bone-tight-cast.png}\par\caption{Tight cast.}\labfig{d5-compartment-syndrome-bone-tight-cast}\label{fig:appendix-figure-d5-compartment-syndrome-bone-tight-cast}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-compartment-syndrome-bone-tight-cast.png}
+\caption[A tight cast as a potential cause of compartment syndrome]{A tight cast as a potential cause of compartment syndrome.}
+\labfig{d5-compartment-syndrome-bone-tight-cast}\label{fig:appendix-figure-d5-compartment-syndrome-bone-tight-cast}
 \end{figure}
 \begin{itemize}
 \item Leg compartments
@@ -3003,16 +3548,20 @@ Other investigations & X-ray: joint-space narrowing, osteophytes, subchondral bo
 \end{itemize}
 \end{itemize}
 
-\subsection{Clinical correlation of head and neck, diseases}
+\subsection{Clinical correlation of head and neck, diseases}\index{head and neck disorders}
 \begin{itemize}
 \item Nope sorry
 \end{itemize}
 
-\subsection{Clinical of degenerative spine and OA knee}
+\subsection{Clinical of degenerative spine and OA knee}\index{spinal degeneration}\index{osteoarthritis!knee}
 See the slides
 
+See \reffig{d5-degenerative-spine-oa-see-slides}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-degenerative-spine-oa-see-slides.png}\par\caption{See the slides.}\labfig{d5-degenerative-spine-oa-see-slides}\label{fig:appendix-figure-d5-degenerative-spine-oa-see-slides}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d5-figure-degenerative-spine-oa-see-slides.png}
+\caption[Degenerative spinal disease and knee osteoarthritis on imaging]{Degenerative spinal disease and knee osteoarthritis on imaging.}
+\labfig{d5-degenerative-spine-oa-see-slides}\label{fig:appendix-figure-d5-degenerative-spine-oa-see-slides}
 \end{figure}
 \begin{itemize}
 \item Stenosis:
@@ -3021,5 +3570,26 @@ See the slides
 \item pain is worsened with extension lumbar spine (standing or walking) and improves with flexion lumbar spine (sitting or stooping forward)
 \end{itemize}
 \end{itemize}
+See \reftab{appendix-table-d5-neurogenic-vascular-claudication}.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparison of neurogenic and vascular claudication]{Comparison of neurogenic and vascular claudication.}
+\labtab{appendix-table-d5-neurogenic-vascular-claudication}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}XX@{}}
+\toprule
+\textbf{Factor} & \textbf{Neurogenic} & \textbf{Vascular}\\
+\midrule
+Evaluation after walking & Increased weakness & Unchanged\\
+Palliative factors & Bending over, sitting & Stopping\\
+Provocative factors & Walking downhill; increased lordosis & Walking uphill; increased metabolic demand\\
+Pulses & Present & Absent\\
+``Shopping cart'' sign & Present & Absent\\
+van Gelderen bicycle test & No leg pain & Leg pain\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \end{document}
