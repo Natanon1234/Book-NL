@@ -69,3 +69,37 @@ Static audit after these edits: D1–D6 contain 282 figure floats and 113 labell
 - The visual text scan found reference-prefix duplication where source text wrote `Figure~\\reffig` or `Table~\\reftab`, although the project macros already output “Figure” and “Table”. Removed the redundant literal prefixes in D1, D4, and D6; a redundant repeated “See Table” sentence before the D6 proteinuria longtable was removed. This was a formatting/reference correction, not a content rewrite.
 - Removed one duplicated article (“the the”) in the HBV paragraph of the virology appendix. No other scientific wording, numerical values, or interpretations were changed in these autocorrect fixes.
 - A full source-archive match remains blocked: the latest ZIP was truncated and is not byte-identical to the historical archive inventory. The manifest's earlier source mapping/counts are audit evidence, not proof that every original asset has been reconciled.
+
+
+## Render-count reconciliation — 9 December 2026
+
+The successful final-head build is [GitHub Actions run #137](https://github.com/Natanon1234/Book-NL/actions/runs/48264609862), on commit `7872e5bbfac17abf93be73fdbd4d6b3458e4f6f0`.
+
+The two page counts describe different scopes and must not be conflated:
+
+- **543 pages** is the page count of the single combined deliverable `dist/Book-NL.pdf`. The downloaded final-head PDF was independently opened with a PDF parser and returned 543 pages.
+- **1,885 pages** is the sum of pages across **all 36 PDF files** included in the render-validation report. This aggregates overlapping outputs and is not the length of the textbook.
+- The 1,885 rendered pages reconcile as:
+  - combined `Book-NL.pdf`: 543 pages (1 PDF);
+  - stand-alone appendix-chapter PDFs: 410 pages (17 PDFs);
+  - appendix-volume PDFs: 875 pages (6 PDFs, including the 440-page `appendix-volume.pdf` and component volumes);
+  - stand-alone main-chapter PDFs: 57 pages (12 PDFs).
+  - Total: 543 + 410 + 875 + 57 = **1,885 pages across build outputs**.
+- The component chapter PDFs are also included in the volume PDFs, and the appendix volumes are included again in the combined book. These are intentional parallel build products for validation/package use. Therefore the page counts overlap; they must not be added to estimate unique textbook pages.
+- The final-head render report states 36/36 PDFs passed validation, 1,885/1,885 pages were rasterised and image-verified, and 181 contact sheets were generated. This says every output PDF page was rendered successfully; it does not mean the textbook contains 1,885 unique pages.
+
+## Re-uploaded source ZIP inspection — 9 December 2026
+
+The currently mounted `own notes.zip` attachment was re-opened and checked independently. It is **206,372,864 bytes**, SHA-256 `5d26f0730cc577deb3d9a8fe41ee68665883503595b44376930129eff5186e7`. It has no ZIP central directory / end-of-central-directory record and is truncated while extracting the seventh DOCX entry. It is not byte-identical to the original 252,706,320-byte archive whose SHA-256 is recorded in the historical inventory.
+
+Sequential local-entry recovery and CRC validation recovered six complete DOCX files. Each DOCX opens correctly, its ZIP CRC matches, and its SHA-256 exactly matches the corresponding historical source-manifest entry:
+- `MD215 summary p3.docx`: 190 non-empty paragraphs, 38 media items.
+- `MD212 Summary P2.docx`: 983 non-empty paragraphs, 59 media items.
+- `CMM127 Midterm.docx`: 422 non-empty paragraphs, 26 media items.
+- `MD215 Summary p2.docx`: 591 non-empty paragraphs, 80 media items.
+- `MD215 Summary_P1.docx`: 437 non-empty paragraphs, 1 source table, 43 media items.
+- `MD215 summary p4.docx`: 410 non-empty paragraphs, 46 media items.
+
+The next entry, `CMM110 Final (Lectures 13-21).docx`, is truncated: only 25,283,933 of its expected 36,012,955 uncompressed bytes were recovered, without a complete stream descriptor or valid DOCX package. The three remaining manifest files (`CMM110 Midterm Review Question.docx`, `CMM127 Midterm.docx` is already listed above, and `CMM233 Summary.docx` / `MD212 Summary P1.docx`) are treated according to the inventory: specifically, the not-yet-reached files are `CMM110 Midterm Review Question.docx`, `CMM233 Summary.docx`, and `MD212 Summary P1.docx`. No complete source claim is made for the partial CMM110 Final or the three entries not reached.
+
+This re-upload confirms the identity of six original DOCX files but does **not** provide a complete, valid source archive. Archive-wide source reconciliation remains blocked pending a complete ZIP containing all ten DOCX entries.
