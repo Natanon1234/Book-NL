@@ -198,3 +198,72 @@ The first six media items are therefore accounted for (five retained figures plu
 The D1 thoracic/heart/mediastinum notes, cardiovascular histology notes, electrical-activity notes, and SUM2 laboratory checklists were compared against `CMM233 Summary.docx` paragraph sequence and adjacent media. D1 continues to list the L3/L5–L19 headings that the source provides without notes rather than inventing content. The active cardiovascular, respiratory, and gross-anatomy lab checklists preserve the source's listed structures. The source-specific details corrected in commit `84ea86b` remain in the TeX: internal/innermost intercostal wording, subcostal and transversus thoracis statements, the repeated “intercostal nerve” sequence, “smooth connective tissue”, ion-channel sentence, “4 phases of heart contraction” label, and the source's “(Aorta)” / “(Vena cava sec.)” annotations. Author-verification notes are present for ambiguous or internally inconsistent source statements.
 
 The six deleted thumbnail JPEGs were unreferenced and are not counted among source DOCX media. The current D1 chapter still has **5 figure environments and 1 labelled table**. Latest post-cleanup build is pending; do not treat run #150 as validation of the later D1 wording and repository cleanup.
+
+
+## CMM127 / CMM110 / MD212 / MD215 source reconciliation checkpoint — 9 December 2026
+
+This checkpoint records the source-to-repository comparisons made from the ten individually recovered DOCX files. It does not certify that every source image is represented or that the B1--B11 outline is complete.
+
+### D2 — CMM127 Midterm.docx
+
+- Source inventory: **422 non-empty paragraphs, 26 embedded images, no DOCX tables**.
+- The 26 image placements have been mapped into the research-methods chapter as **12 retained/recreated figures, 13 transcribed tables, and one sample-size formula**. The sample-size formula from source image 14 is represented as \(n=(1.96/d)^2p(1-p)\).
+- The chapter structure includes epidemiology/research, clinical epidemiology, theoretical design, domain and sample, outcomes, data collection, critical appraisal, study designs, validity, sampling/allocation, sample size, and error.
+- PDF-export instructions, the author's personal introduction/sign-off, test-taking advice, and the “no resources” note are non-course/editorial material and are intentionally not carried into the academic chapter.
+- This establishes a reasonable content mapping for the academic D2 source, but does not mean the 26 original raster images themselves are all embedded unchanged.
+
+### D3 — CMM110 Midterm Review Question.docx
+
+- Source inventory: **387 non-empty paragraphs, two embedded source figures, no DOCX tables**. The two figures show ADH-related aquaporin localization and localization of wild-type/mutant CFTR.
+- The current TeX retains 16 short-answer prompts, 50 multiple-choice questions, both source figures, and the 50-entry source answer list.
+- The source itself labels the multiple-choice material “The Power of CHATGPT” and the response list “CHATGPT ANSWERS”. The source heading and attribution are retained. The 50 answers are now explicitly marked **unverified** and not an approved answer key.
+- Initial consistency spot-check found apparent mismatches: the response to the super-resolution microscopy question describes confocal pinhole imaging; a response about the hydrophilic portion of a phosphoglyceride names a fatty-acid component; and a response about peripheral membrane proteins describes a membrane-spanning protein. The complete 50-item answer list still requires review against the questions and a reliable answer key. The answers have not been silently corrected.
+
+### D4 — CMM110 Final (Lectures 13–21).docx
+
+- Source inventory: **317 non-empty paragraphs**, one empty DOCX table, and **105 media parts**. The document has 108 drawing placements and 104 distinct referenced media targets; one referenced target is a 1×1 transparent placeholder used twice. This leaves 103 meaningful referenced image targets. A separate unreferenced media part, `word/media/image2.png`, is a glycolysis diagram not placed in the document body and is not counted as a source image used in the notes.
+- The D4 image directory contains **96 derivative assets**. The TeX uses **86** as figure images; **10** repository assets are not directly referenced by TeX and have been dispositioned as text/table equivalents:
+  - glucogenic/ketogenic amino-acid classification — represented by the amino-acid metabolic-fate table;
+  - glutamine-synthase recap slides I and II — summarized in the amino-acid metabolism bullets;
+  - human-genetics terminology and Mendelian terminology — represented in Human Genetics / Inheritance text;
+  - hyperammonemia and urea-cycle enzyme overview — represented by prose and urea-cycle tables;
+  - whole pentose-phosphate pathway overview — the oxidative and non-oxidative phases are shown separately;
+  - overview of amino-acid removal by transamination/deamination — represented by separate step-focused figures and explanatory text;
+  - urea-cycle disorder / hyperammonemia summary — represented by text;
+  - transamination amino-acid / alpha-keto-acid pairs — represented by explanatory bullets.
+- The 96 repository assets do not yet reconcile one-to-one with the 103 meaningful referenced DOCX image targets. **Seven source media targets remain without a confirmed image-asset match or explicit equivalent/omit decision.** The unreferenced glycolysis package media part is not a body placement and should not be added merely because it exists in the DOCX ZIP. Do not claim D4 image-level completeness.
+
+#### Lecture headings without source notes
+
+The CMM110 Final DOCX has headings for Lecture 18 (DNA replication and gene expression) and Lecture 19 (regulation of gene expression) followed only by `TODO` placeholders; there is no explanatory content or figure under those headings. Related genetic-material and gene-regulation material appears later in Lecture 21 and is represented in D4's Genome Organization and Human Genetics sections. No notes were invented under the empty Lecture 18/19 headings.
+
+### D5 — MD212 Summary P1.docx and MD212 Summary P2.docx
+
+- Combined source inventory: **1,658 non-empty paragraphs and 75 embedded images** (16 in P1; 59 in P2; no DOCX tables).
+- The current D5 images directory has **63 derivative assets**. TeX uses **49** as figures; the remaining **14 files** have been checked against the chapter rather than treated automatically as omissions:
+  - synovial-fluid findings and arthritis-onset timing graphics are transcribed into labelled comparison tables;
+  - the postmenopausal osteoporosis therapy-tier graphic is represented by separate treatment-tier and dose tables;
+  - the two closely repeated abnormal-calcium / bone-mineral drug-class overview graphics are consolidated into the labelled drug-class table; the associated bone-disorder flowchart remains a figure;
+  - the calcium and vitamin D recommendation graphic is transcribed into a labelled table, including the source note attributing paediatric vitamin D recommendations to the American Academy of Pediatrics;
+  - the phosphate-binder comparison graphic is transcribed into a table (binder, binding method, advantages, disadvantages);
+  - the PTH / 1,25(OH)\(_2\)D\(_3\) / FGF23 comparison is transcribed into a table;
+  - the neuromuscular-blocker pharmacokinetic/dynamic graphic is transcribed into a table, including onset, clearance, duration, and relative potency. The two red asterisks visible in the source have no key and are not reproduced.
+  - the corticosteroid-adverse-effect infographic is represented by the side-effect bullets and the source's “HIGGGH HOMIE” mnemonic;
+  - the respiratory-alkalosis / ionized-calcium graph is represented by the accompanying explanatory text.
+  - two cartilage-growth / epiphyseal-plate images are not included as figures; the corresponding text describes hyaline-cartilage appositional/interstitial growth and the epiphyseal-plate zones. The original visuals are still available among the unreferenced assets and remain possible editorial additions.
+  - the rheumatoid-arthritis treatment algorithm is not reproduced as a figure. General treatment classes and JAK-inhibitor notes are present, together with a separate general RA-treatment figure; the detailed decision-tree is not represented and remains an editorial omission/candidate.
+- The source DOCX has 75 images but only 63 derivative assets are currently in the repository directory. The remaining source-to-asset differences still need individual verification; do not claim complete MD212 media reconciliation on the basis of these counts.
+- Source heading-only or thin-content checks remain: L7 (back/vertebral column), L17 (leg/foot), L18 (neck), L22 (face/infratemporal region), and L27 (development of head and neck) are headings without substantive notes; L31 contains only “Nope sorry”; L32 says “See the slides” but contains retained stenosis notes. L12 includes two clinical points and is represented in D5. These source gaps are recorded, not filled by invention.
+
+### D6 — MD215 Summary P1, P2, P3, and P4
+
+- Combined source inventory: **1,628 non-empty paragraphs, 207 embedded images, and one DOCX table** across four source documents.
+- The D6 images directory contains **207 assets**; **128** are referenced by TeX figure environments and **79** are not directly referenced. The unreferenced assets require individual source-heading and content disposition (included by equivalent table/text, duplicate, intentionally omitted, or still missing); count similarity alone does not prove correspondence.
+- The recovered source parts cover L1--L5, L8--L12, L14--L15, L17--L18, and L21--L22. L6, L7, L13, L16, L19, and L20 do not appear in the four recovered DOCX files. The L22 female-reproductive-drug subheading is followed only by a `TODO`. No material was invented for these absent or placeholder-only source areas.
+- D6 therefore remains incomplete at source-image level even though its chapter text and many tables/figures are present.
+
+### B1--B11 chapter-stub check
+
+The main-book files `chapters/chapter2.tex`, `chapter3.tex`, `chapter8.tex`, and `chapter11.tex` were reopened at current head. Each contains only its chapter title, four B-domain section headings (normal, abnormal, therapeutics, and health/social factors), and empty `\\labsec` placeholders. They contain no substantive chapter prose. These files therefore do not close the B2 (haematopoietic/lymphoreticular), B3 (central/peripheral nervous), B8 (gastrointestinal), or B11 (endocrine) content gaps identified in Appendix E. Related Appendix C/D material remains cross-domain supplementary material, not a substitute for those integrated system chapters.
+
+The latest build run #156 (run ID `48331806095`) at head `a324e410fdf638a3e3434cc20bf17d25555d38c0` was still in progress when this audit was written. The LaTeX formatting job had passed; the full compile/render/package job had not yet completed. Its output must be checked before calling the current head render-validated.
