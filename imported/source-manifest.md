@@ -172,3 +172,29 @@ A second direct comparison of `CMM233 Summary.docx` with the D1 TeX found places
 - The source's parenthetical examples “(Aorta)” and “(Vena cava sec.)” were restored to the large-artery and large-vein checklist entries.
 
 Three bold author-verification notes in D1 flag the source's duplicated/repeated nerve wording, the muscle-origin/insertion statements, the term “smooth connective tissue”, and the mismatch between “4 phases” and the enumerated phases 0–4. These notes preserve the author's source wording and avoid silently fact-correcting it. The edits do not add or remove figures/tables. D1 remains at 5 figures and 1 labelled table. Static label/reference counts remain unchanged; a fresh full build is required to validate the edited D1 wording and the added verification notes.
+
+
+## CMM233 media inventory and orphan-image cleanup — 9 December 2026
+
+A second repository-tree inspection found that six tiny derivative D1 JPEGs had remained in the images directory even though all corresponding `\\includegraphics` references and the six-photo panel had been removed. The files were only 2.1–4.9 KB each and displayed as small, low-resolution thumbnails; they were not present in the rendered D1 PDF. They contradicted the earlier note that interim JPEGs had been removed. All six orphan files were deleted in commit `a79a6a04a7bc0ee24623cb2287b8b5bcd547ab9b`. The current D1 image directory contains only the five assets referenced by the five retained D1 figures. No D1 image path is missing and there are no additional orphan D1 histology JPEGs.
+
+The 40 embedded CMM233 images were re-enumerated by original DOCX media filename and paragraph adjacency:
+
+| Source media | Source use / heading | Current disposition |
+|---|---|---|
+| `image19.png` | Typical rib landmarks | Included as D1 typical-rib figure. |
+| `image13.png` | Atypical rib structures (first/second ribs) | Included in D1 atypical-rib comparison figure. |
+| `image36.png` | Atypical/floating ribs | Included as D1 floating-rib figure. |
+| `image24.png` | Cardiovascular histology; heart-wall layers | Included as D1 heart-wall histology figure. |
+| `image40.png` | Cardiovascular histology; endocardium/Purkinje region | Included as D1 endocardium/Purkinje figure. |
+| `image31.png` | Typical extracellular/intracellular fluid composition graphic/table | Transcribed as labelled Table D1.1; numeric entries and units are retained, and uncertain entries remain marked for author verification. |
+
+The remaining **34 images are source microscope photographs** (19 cardiovascular lab images and 15 respiratory lab images). None is currently included as an image asset in D1. Six are retained as priority candidates for future image import only after high-resolution file transfer and final caption/identity review: `image22.jpg` (myocardium), `image3.jpg` (medium/muscular artery), `image30.jpg` (olfactory epithelium), `image16.jpg` (tracheal wall), `image10.jpg` (type II pneumocyte), and `image26.jpg` (respiratory bronchiole). They appear under the matching adjacent source headings, but are **candidate source mappings, not textbook inclusions**. The other 28 microscope photographs remain unmatched pending final item-by-item disposition; they include repeated examples for the same vessel/epithelial category, additional low-contrast or unclear microscope fields, and images with handwritten/ambiguous pointers. They have not been bulk-added. Do not claim the full 40-image CMM233 inventory is reconciled until all 34 lab photographs receive an explicit include/equivalent/omit/verification decision.
+
+The first six media items are therefore accounted for (five retained figures plus one transcribed table); the remaining 34 are explicitly marked as unrepresented/candidate or pending disposition. This distinction is source-reconciliation status, not a claim that all six candidates must be published.
+
+### D1 source text preservation cross-check
+
+The D1 thoracic/heart/mediastinum notes, cardiovascular histology notes, electrical-activity notes, and SUM2 laboratory checklists were compared against `CMM233 Summary.docx` paragraph sequence and adjacent media. D1 continues to list the L3/L5–L19 headings that the source provides without notes rather than inventing content. The active cardiovascular, respiratory, and gross-anatomy lab checklists preserve the source's listed structures. The source-specific details corrected in commit `84ea86b` remain in the TeX: internal/innermost intercostal wording, subcostal and transversus thoracis statements, the repeated “intercostal nerve” sequence, “smooth connective tissue”, ion-channel sentence, “4 phases of heart contraction” label, and the source's “(Aorta)” / “(Vena cava sec.)” annotations. Author-verification notes are present for ambiguous or internally inconsistent source statements.
+
+The six deleted thumbnail JPEGs were unreferenced and are not counted among source DOCX media. The current D1 chapter still has **5 figure environments and 1 labelled table**. Latest post-cleanup build is pending; do not treat run #150 as validation of the later D1 wording and repository cleanup.
