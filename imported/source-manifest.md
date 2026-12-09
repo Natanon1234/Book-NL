@@ -46,7 +46,7 @@ The raw archive and DOCX files were present and inspected in the working session
 - D6 retains the nephron-architecture, ovarian follicle-stage, sperm-maturation, and seminiferous-tubule cross-sectional schematic diagrams because they are useful structural and process references. The isolated seminiferous-tubule micrograph was removed in the earlier PR update; the retained schematic is not a micrograph and its caption now describes the visible cellular architecture. A second copy of the six-row nephron-segment/transporter/hormone/diuretic table was removed; the source-transcribed table from MD215 Summary_P1 remains in its original location and is now cross-referenced from the later pharmacology section.
 - The D6 image asset named \`d6-figure-histology-urinary-dendritic-cells-mononuclear-phagocyte.png\` is a renin--angiotensin--aldosterone/tubuloglomerular-feedback infographic, not a dendritic-cell histology image. Its in-text caption and semantic label already describe the visible content accurately; the legacy asset filename is retained.
 
-A fresh re-access of the uploaded file \`own notes.zip\` on 9 December 2026 found a **203,522,048-byte** file with a missing ZIP central directory. Six DOCX entries were fully recoverable (MD212 Summary P2, MD215 Summary_P1, CMM127 Midterm, MD215 summary p3, MD215 summary p4, and MD215 Summary p2); a later entry was truncated. This upload is not byte-identical to the 252,706,320-byte archive recorded in the original inventory above, and the remaining files could not be verified from this copy. Do not mark archive-wide reconciliation complete on the basis of this partial upload. The original ZIP/DOCX binaries also remain absent from Git LFS.
+The attachment rechecked in this continuation is the complete original archive described in the inventory above: 252,706,320 bytes with SHA-256 \`2df9fed8577e2509fed5b70c7dceb1d559ebcec5430fc5bd1af2f9e44ea67\`. The ZIP central directory is present and \`ZipFile.testzip()\` reports no corrupt member. All ten DOCX entries extract and open successfully; all ten individual SHA-256 values match the inventory below. The earlier partial-archive observations (203,522,048-byte and 206,372,864-byte snapshots) are superseded by this verified complete attachment and must not be used as the current archive status. The binaries are verified locally in this session but are still not committed to Git LFS in the repository.
 
 ## Additional figure/table reconciliation — 9 December 2026
 
@@ -68,7 +68,7 @@ Static audit after these edits: D1–D6 contain 282 figure floats and 113 labell
 - A first visual pass reviewed all 543 main-book pages via contact sheets and inspected high-resolution pages for the front-matter lists, the six-row nephron-segment/transporters/hormones/diuretics table, proteinuria longtable, semen-composition longtable, pregnancy-effects tables, urinary microscopy/crystal figures, glomerulonephritis comparison, folliculogenesis diagram, ovarian histology plate, and the seminiferous-tubule schematic. No major clipping, overlap, or unreadable layout defect was identified in that pass. The newly corrected sources still require a fresh full build and targeted post-fix render review.
 - The visual text scan found reference-prefix duplication where source text wrote `Figure~\\reffig` or `Table~\\reftab`, although the project macros already output “Figure” and “Table”. Removed the redundant literal prefixes in D1, D4, and D6; a redundant repeated “See Table” sentence before the D6 proteinuria longtable was removed. This was a formatting/reference correction, not a content rewrite.
 - Removed one duplicated article (“the the”) in the HBV paragraph of the virology appendix. No other scientific wording, numerical values, or interpretations were changed in these autocorrect fixes.
-- A full source-archive match remains blocked: the latest ZIP was truncated and is not byte-identical to the historical archive inventory. The manifest's earlier source mapping/counts are audit evidence, not proof that every original asset has been reconciled.
+- The complete source ZIP now passes integrity checks and all ten DOCX checksums match the historical inventory. Archive integrity is certified for this upload; source-to-textbook content reconciliation is still in progress, including a substantive D1 laboratory-content gap.
 
 
 ## Render-count reconciliation — 9 December 2026
@@ -88,18 +88,30 @@ The two page counts describe different scopes and must not be conflated:
 - The component chapter PDFs are also included in the volume PDFs, and the appendix volumes are included again in the combined book. These are intentional parallel build products for validation/package use. Therefore the page counts overlap; they must not be added to estimate unique textbook pages.
 - The final-head render report states 36/36 PDFs passed validation, 1,885/1,885 pages were rasterised and image-verified, and 181 contact sheets were generated. This says every output PDF page was rendered successfully; it does not mean the textbook contains 1,885 unique pages.
 
-## Re-uploaded source ZIP inspection — 9 December 2026
+## Current source ZIP integrity and reconciliation status — 9 December 2026
 
-The currently mounted `own notes.zip` attachment was re-opened and checked independently. It is **206,372,864 bytes**, SHA-256 `5d26f0730cc577deb3d9a8fe41ee68665883503595b44376930129eff5186e7`. It has no ZIP central directory / end-of-central-directory record and is truncated while extracting the seventh DOCX entry. It is not byte-identical to the original 252,706,320-byte archive whose SHA-256 is recorded in the historical inventory.
+The latest mounted \`own notes.zip\` was verified directly. It is **252,706,320 bytes**, SHA-256 \`2df9fed8577e2509fed5b70c7dceb1d559ebcec5430fc5bd1af2f9e44ea67\`. The ZIP central directory is intact, \`ZipFile.testzip()\` returns no corrupt member, all ten DOCX entries extract, and each DOCX opens successfully with python-docx. All ten DOCX SHA-256 hashes match the historical inventory in this manifest.
 
-Sequential local-entry recovery and CRC validation recovered six complete DOCX files. Each DOCX opens correctly, its ZIP CRC matches, and its SHA-256 exactly matches the corresponding historical source-manifest entry:
-- `MD215 summary p3.docx`: 190 non-empty paragraphs, 38 media items.
-- `MD212 Summary P2.docx`: 983 non-empty paragraphs, 59 media items.
-- `CMM127 Midterm.docx`: 422 non-empty paragraphs, 26 media items.
-- `MD215 Summary p2.docx`: 591 non-empty paragraphs, 80 media items.
-- `MD215 Summary_P1.docx`: 437 non-empty paragraphs, 1 source table, 43 media items.
-- `MD215 summary p4.docx`: 410 non-empty paragraphs, 46 media items.
+| Source document | Non-empty paragraphs | Tables | Embedded images |
+|---|---:|---:|---:|
+| \`CMM110 Final (Lectures 13-21).docx\` | 317 | 1 empty | 105 |
+| \`CMM110 Midterm Review Question.docx\` | 387 | 0 | 2 |
+| \`CMM127 Midterm.docx\` | 422 | 0 | 26 |
+| \`CMM233 Summary.docx\` | 258 | 0 | 40 |
+| \`MD212 Summary P1.docx\` | 675 | 0 | 16 |
+| \`MD212 Summary P2.docx\` | 983 | 0 | 59 |
+| \`MD215 Summary p2.docx\` | 591 | 0 | 80 |
+| \`MD215 Summary_P1.docx\` | 437 | 1 six-row source table | 43 |
+| \`MD215 summary p3.docx\` | 190 | 0 | 38 |
+| \`MD215 summary p4.docx\` | 410 | 0 | 46 |
+| **Total** | **4,670** | **2** | **455** |
 
-The next entry, `CMM110 Final (Lectures 13-21).docx`, is truncated: only 25,283,933 of its expected 36,012,955 uncompressed bytes were recovered, without a complete stream descriptor or valid DOCX package. The three manifest files not reached before truncation are `CMM110 Midterm Review Question.docx`, `CMM233 Summary.docx`, and `MD212 Summary P1.docx`. No complete source claim is made for the partial CMM110 Final or the three entries not reached.
+Earlier observations of partial 203,522,048-byte and 206,372,864-byte archive snapshots are superseded by this currently verified complete upload. The raw ZIP/DOCX binaries remain absent from Git LFS; archive integrity does not by itself establish that all their content has been represented in the textbook.
 
-This re-upload confirms the identity of six original DOCX files but does **not** provide a complete, valid source archive. Archive-wide source reconciliation remains blocked pending a complete ZIP containing all ten DOCX entries.
+## Source-to-textbook content audit — 9 December 2026
+
+- A paragraph-level exact/near-exact text comparison against the combined PDF is a screening aid only: transcribed bullet lists, paraphrase, tables, OCR/image text, and formatting changes can cause false negatives. It has nevertheless highlighted an important outlier requiring manual action: CMM233.
+- The D1 source file \`CMM233 Summary.docx\` contains SUM2 laboratory material for cardiovascular histology (P3), respiratory histology (P7), and gross anatomy (P1/P2). In the current D1 TeX source, the corresponding \`Laboratory Review\` block was enclosed in \`\\iffalse ... \\fi\`, so it did not appear in the rendered book.
+- The disabled block includes the source checklists for heart-wall layers, arteries, arterioles, capillaries, veins, respiratory epithelial/cell types, epiglottis surfaces, trachea, bronchus/bronchiole, alveoli, pneumocytes, and thoracic/heart gross-anatomy structures. This block must be restored as live, properly nested editable lists using Chapter 0 conventions. The original terms and source scope must be preserved; the source's own question marks and uncertain annotations should remain verification notes.
+- The source has 40 media items. Existing D1 has five figures (three thoracic/rib illustrations and two cardiac histology images). The remaining source photographs must be reviewed individually for educational value, not added as a bulk set. Clear examples may be retained to demonstrate a distinct structure/cell or a comparison; blurry, redundant, misidentified, or incidental monitor photographs should be omitted with a reason recorded here.
+- D1 content reconciliation is not complete until the lab text is active, its rendered placement and caption/index entries are checked, and all 40 source media items are dispositioned as included, equivalent/transcribed, intentionally omitted, or verification-needed.
