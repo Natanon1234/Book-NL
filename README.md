@@ -1,5 +1,22 @@
 # Book NL project structure
 
+## Published HTML edition
+
+The complete book is also published as a responsive, chapter-navigable HTML edition:
+
+- **[Read the HTML book](https://natanon1234.github.io/Book-NL/)** — built from the same LaTeX sources as the PDF.
+- Equations use MathJax; TikZ diagrams are exported as SVG; original PNG/JPEG figures, tables, bibliography, index, and internal cross-references are retained.
+- The HTML adapter turns kaobook margin figures/tables and margin callouts into readable in-flow content, replaces margin-only chapter TOCs with web navigation, and renders margin citations inline.
+
+Build it locally from the repository root (XeLaTeX, latexmk, Biber, MakeIndex, Lwarp, Poppler, and the project fonts are required):
+
+```sh
+bash scripts/build_html.sh
+```
+
+The script creates `dist/html/index.html` and `dist/Book-NL-html.zip`, and fails on broken local links, missing figures, absent TikZ SVGs, missing MathJax markup, or missing representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages.
+
+
 - `main.tex` — full book entry point; includes the planning and LaTeX-cookbook chapter and the combined appendix collection.
 - `appendices/appendix-volume.tex` — combined appendix entry point; it collects the independent physiology, pharmacology, and medical microbiology and immunology volumes.
 - `appendices/appendix 1-Physiology/physiology-volume.tex` — standalone physiology volume with chapters A1 and A2.

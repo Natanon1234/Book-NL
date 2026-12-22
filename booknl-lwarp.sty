@@ -1,0 +1,61 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{booknl-lwarp}[2026/12/22 HTML adaptations for Book NL]
+\begin{warpHTML}
+\CSSFilename{booknl.css}
+\HTMLTitle{Comprehensive Content Guide for the Thai NL1}
+\HTMLAuthor{Natanon Kittimongkulsuk}
+\HTMLDescription{A comprehensive, chapter-organised guide to the Thai National Licence Examination 1.}
+\HTMLLanguage{en-US}
+\setcounter{FileDepth}{0}
+\setcounter{SideTOCDepth}{2}
+\setcounter{tocdepth}{2}
+
+% Paper geometry and margin-only contents have no direct web equivalent.
+\renewcommand{\pagelayout}[1]{}
+\renewcommand{\setchapterstyle}[1]{}
+\RenewDocumentCommand{\margintoc}{O{}}{}
+
+% Promote kaobook margin floats to full-width HTML floats without losing
+% their captions, labels, graphics, or table contents.
+\RenewDocumentEnvironment{marginfigure}{o}{\begin{figure}}{\end{figure}}
+\RenewDocumentEnvironment{margintable}{o}{\begin{table}}{\end{table}}
+\RenewDocumentEnvironment{widepar}{}{}{}
+\RenewDocumentEnvironment{fullwidthpar}{}{}{}
+\RenewDocumentEnvironment{wideequation}{}{\begin{equation}}{\end{equation}}
+
+% Convert margin callouts to normal reading-flow callouts.
+\RenewDocumentCommand{\marginclinicalcorrelation}{O{} O{} +m}{%
+  \begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}%
+}
+\RenewDocumentCommand{\margintestcorrelation}{O{} +m}{%
+  \begin{testcorrelation}#2\end{testcorrelation}%
+}
+
+% Preserve all custom side-citation variants as inline biblatex citations.
+\RenewDocumentCommand{\sidecite}{o o o m}{%
+  \IfNoValueTF{#2}{\cite{#4}}{%
+    \IfNoValueTF{#3}{\cite[#2]{#4}}{\cite[#2][#3]{#4}}%
+  }%
+}
+\RenewDocumentCommand{\sidesupercite}{o o o m}{%
+  \IfNoValueTF{#2}{\supercite{#4}}{%
+    \IfNoValueTF{#3}{\supercite[#2]{#4}}{\supercite[#2][#3]{#4}}%
+  }%
+}
+\RenewDocumentCommand{\sidetextcite}{o o o m}{%
+  \IfNoValueTF{#2}{\textcite{#4}}{%
+    \IfNoValueTF{#3}{\textcite[#2]{#4}}{\textcite[#2][#3]{#4}}%
+  }%
+}
+\RenewDocumentCommand{\sideparencite}{s o o o m}{%
+  \IfBooleanTF{#1}{%
+    \IfNoValueTF{#3}{\parencite*{#5}}{%
+      \IfNoValueTF{#4}{\parencite*[#3]{#5}}{\parencite*[#3][#4]{#5}}%
+    }%
+  }{%
+    \IfNoValueTF{#3}{\parencite{#5}}{%
+      \IfNoValueTF{#4}{\parencite[#3]{#5}}{\parencite[#3][#4]{#5}}%
+    }%
+  }%
+}
+\end{warpHTML}

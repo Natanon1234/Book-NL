@@ -1,4 +1,4 @@
-name: Book build and package
+name: Book build, HTML edition, and publish
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
   pull_request:
     branches:
       - main
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -74,16 +76,74 @@ jobs:
           kpsewhich latinmodern-math.otf
           kpsewhich tracklang.sty
 
-      - name: Compile and package every book unit
+      - name: Compile and package every PDF book unit
         run: bash scripts/build_book.sh
 
-      - name: Upload PDF and ZIP build package
+      - name: Build and validate the complete HTML edition
+        run: bash scripts/build_html.sh
+
+      - name: Upload PDF, HTML site, and chapter packages
         uses: actions/upload-artifact@v4
         with:
           name: book-nl-build-package
-          path: |
-            dist/Book-NL.pdf
-            dist/Book-NL-chapters-and-appendices.zip
+          path: dist/
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+
+  publish-release:
+    name: Attach PDF and HTML editions to GitHub Release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: book-nl-build-package
+          path: dist/
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Book-NL.pdf
+            dist/Book-NL-chapters-and-appendices.zip
+            dist/Book-NL-html.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-pages:
+    name: Publish HTML edition to GitHub Pages
+    if: github.event_name == 'release' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download validated HTML site
+        uses: actions/download-artifact@v4
+        with:
+          name: book-nl-build-package
+          path: dist/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload HTML site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/html
+
+      - name: Deploy HTML edition
+        id: deployment
+        uses: actions/deploy-pages@v4

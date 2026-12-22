@@ -46,3 +46,19 @@
     \clearpage
 }
 \makeatother
+
+% HTML uses a semantic, responsive cover instead of the print-only TikZ overlay.
+\begin{warpHTML}
+\renewcommand{\makecoverpage}{%
+    \begin{center}
+        \includegraphics[width=0.78\linewidth]{\booknlpath{assets/book-cover-minimal-blue-medical-design.png}}\par
+        \vspace{1.5em}
+        {\Huge\bfseries Comprehensive Content Guide for the Thai NL1\par}
+        \vspace{0.5em}
+        {\Large Natanon Kittimongkulsuk\par}
+        \vspace{0.5em}
+        {\large Thai National Licence Examination 1\par}
+    \end{center}
+    \clearpage
+}
+\end{warpHTML}
