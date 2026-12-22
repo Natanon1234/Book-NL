@@ -60,6 +60,7 @@ jobs:
             texlive-fonts-extra \
             texlive-fonts-recommended \
             texlive-lang-other \
+            texlive-lang-japanese \
             texlive-latex-extra \
             texlive-plain-generic \
             texlive-pictures \
@@ -76,6 +77,7 @@ jobs:
           kpsewhich lmmono10-regular.otf
           kpsewhich latinmodern-math.otf
           kpsewhich tracklang.sty
+          kpsewhich ifptex.sty
 
       - name: Compile and package every PDF book unit
         run: bash scripts/build_book.sh
