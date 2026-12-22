@@ -52,7 +52,6 @@
 % other drawing/style packages. Fontspec and unicode-math are loaded first
 % because this book is compiled with XeLaTeX and uses Unicode fonts/math.
 \RequirePackage{fontspec}
-\RequirePackage{unicode-math}
 \RequirePackage[mathjax,latexmk]{lwarp}
 
 

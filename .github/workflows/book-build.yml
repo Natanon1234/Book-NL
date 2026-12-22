@@ -3,7 +3,7 @@ name: Book build, HTML edition, and publish
 on:
   push:
     branches:
-      - "**"
+      - main
   pull_request:
     branches:
       - main
