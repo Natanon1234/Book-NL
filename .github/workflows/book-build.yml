@@ -55,6 +55,7 @@ jobs:
             fonts-noto-extra \
             fonts-noto-ui-core \
             latexmk \
+            poppler-utils \
             texlive-bibtex-extra \
             texlive-fonts-extra \
             texlive-fonts-recommended \
@@ -137,7 +138,6 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
-          enablement: true
 
       - name: Upload HTML site
         uses: actions/upload-pages-artifact@v3
