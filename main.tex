@@ -83,6 +83,9 @@
 \AtBeginDocument{\ifSubfilesClassLoaded{\nocite{Venter2001c}}{}}
 \usepackage{pdflscape}
 
+% HTML-only adaptations for the book's custom kaobook layout and helpers.
+\usepackage{booknl-lwarp}
+
 \graphicspath{{\booknlpath{assets/}}{\booknlpath{chapters/images/}}{\booknlpath{appendices/appendix 1-Physiology/images/}}{\booknlpath{appendices/appendix 2-Pharmacology/images/}}{\booknlpath{appendices/appendix 3-Medical Microbiology and Immunology/images/}}{\booknlpath{appendices/appendix 4-Review Notes/images/}}{\booknlpath{./}}} % Paths where images are looked for
 \newcommand{\bookrunningtitle}{NL1 Guide --- Natanon Kittimongkulsuk}
 \renewcommand{\chaptermark}[1]{\markboth{\bookrunningtitle}{\thechapter\enspace#1}}
