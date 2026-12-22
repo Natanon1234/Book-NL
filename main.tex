@@ -82,10 +82,8 @@
 \usepackage{subfiles}
 \AtBeginDocument{\ifSubfilesClassLoaded{\nocite{Venter2001c}}{}}
 \usepackage{pdflscape}
-% Lwarp produces a navigable HTML edition from the same source as the PDF.
-% Load it after the typography and graphics packages so its package adapters
-% can preserve the book's Unicode, bibliography, and TikZ features.
-\usepackage[mathjax,latexmk]{lwarp}
+% The HTML-specific kaobook adaptations are loaded after the document
+% preamble has defined the project macros and environments.
 \usepackage{booknl-lwarp}
 
 \graphicspath{{\booknlpath{assets/}}{\booknlpath{chapters/images/}}{\booknlpath{appendices/appendix 1-Physiology/images/}}{\booknlpath{appendices/appendix 2-Pharmacology/images/}}{\booknlpath{appendices/appendix 3-Medical Microbiology and Immunology/images/}}{\booknlpath{appendices/appendix 4-Review Notes/images/}}{\booknlpath{./}}} % Paths where images are looked for

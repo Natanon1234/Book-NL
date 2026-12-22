@@ -53,6 +53,9 @@ from pathlib import Path
 import shutil
 import sys
 source, site = map(Path, sys.argv[1:])
+assets = source / "assets"
+if assets.is_dir():
+    shutil.copytree(assets, site / "assets", dirs_exist_ok=True)
 for image_dir in source.rglob("images"):
     if not image_dir.is_dir() or "archive" in image_dir.parts:
         continue
