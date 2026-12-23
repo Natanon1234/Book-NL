@@ -56,6 +56,9 @@
 % The print template also loads it later; this early load is needed for HTML.
 \RequirePackage{morewrites}
 \RequirePackage[mathjax,latexmk]{lwarp}
+% Lwarp requires amsthm to be available before template/kao loads mdframed.
+% Load it here so the HTML adapter is installed in the correct order.
+\RequirePackage{amsthm}
 % KOMA's cleardoublepage page-style option has no HTML equivalent.
 % Lwarp drops scrextend in HTML mode, so register this one option as a
 % no-op before kaobook applies it; print output keeps the real KOMA option.
