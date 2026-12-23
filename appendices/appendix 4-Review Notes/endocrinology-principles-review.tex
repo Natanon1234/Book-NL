@@ -1,0 +1,193 @@
+% !TEX program = xelatex
+\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
+  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
+    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
+      \documentclass[Book\space NL/main.tex]{subfiles}
+    }
+  }
+}
+\begin{document}
+\ifSubfilesClassLoaded{
+  \ifcsname appendixchapterparent\endcsname
+  \else
+    \standaloneappendixchaptersetup{D}{8}
+  \fi
+}{}
+\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\chapter{Principles of Endocrinology}
+\labch{appendix-d8-endocrinology-principles-review}\index{endocrine system}\index{hormones}
+\margintoc
+\noindent\textit{Transcribed from one handwritten mind-map page supplied as CMM334 (source topic T2); the same page opens the supplied CMM331 scan. Arrows and grouping follow the page. Spelling was corrected only where the word was certain, a question mark in square brackets marks a doubtful reading, and accuracy concerns are flagged in bold.}\par\medskip
+
+\section{Learning Objectives}
+\begin{itemize}
+\item Cell-cell communication by hormones
+\item Types, properties of hormones
+\item Control of hormone level in blood
+\item Hormone interaction
+\item Hormone-receptor signalling
+\end{itemize}
+
+\section{Endocrine Glands}
+\begin{itemize}
+\item Neuroendocrine = driven by neurosecretory
+\item Classic: pituitary, thyroid, parathyroid, pancreas islet, adrenal gland, ovary, testis (w/ islet structure)
+\item Non-traditional: heart (\(\rightarrow\) ANP), kidney (\(\rightarrow\) EPO), adipose (\(\rightarrow\) leptin), bone (\(\rightarrow\) FGF23), intestine (\(\rightarrow\) GLP1)
+\item Signal travels short/long \(\rightarrow\) hormone receptor (many/one in body) = target specificity
+\end{itemize}
+Receptor type: \textbf{[Accuracy check: These are types of \emph{signalling} by distance, not of receptor.]}\par
+\begin{itemize}
+\item Paracrine \(\rightarrow\) nearby\index{paracrine signalling}
+\item Autocrine \(\rightarrow\) self\index{autocrine signalling}
+\item Endocrine \(\rightarrow\) circulation
+\item Intracrine \(\rightarrow\) in own nucleus\index{intracrine signalling}
+\end{itemize}
+
+\section{Hormone Type}
+Determines key parameters (half-life = stability)\par
+\begin{itemize}
+\item Peptide hormones (amino acid) \(\rightarrow\) e.g.~insulin, melanocyte-stimulating [hormone]\index{peptide hormones}
+\begin{itemize}
+\item Production: RER: preprohormone \(\rightarrow\) prohormone \(\rightarrow\) hormone (Golgi, + packing) \(\rightarrow\) store in secretory vesicles \(\rightarrow\) secretion
+\end{itemize}
+\item Steroid hormone (not [illegible]) \(\leftarrow\) dietary chylomicron remnants\index{steroid hormones}
+\begin{itemize}
+\item Through liver, LDL; acetyl CoA \(\rightarrow\) cholesterol \(\rightarrow\) pregnenolone \(\rightarrow\) hormones\index{pregnenolone}
+\end{itemize}
+\end{itemize}
+
+\section{Adrenal Cortex: Steroid Biosynthesis}
+\begin{itemize}
+\item Cholesterol (VLDL, LDL) \(\rightarrow\) adrenal cortex
+\item Steroids \(\rightarrow\) built “on demand” (no storage)
+\item Pregnenolone \(\rightarrow\) progesterone (female sex hormone) \(\rightarrow\) 11-deoxy\-corticosterone \(\rightarrow\) corticosterone \(\rightarrow\) aldosterone (mineralocorticoid) @ adrenal cortex\index{aldosterone}\index{pregnenolone}
+\item Pregnenolone \(\rightarrow\) 17-hydroxy\-pregnenolone; progesterone \(\rightarrow\) 17-hydroxy\-progesterone \(\rightarrow\) deoxycortisol \(\rightarrow\) cortisol\index{cortisol}
+\item 17-hydroxy\-pregnenolone \(\rightarrow\) dehydroepiandrosterone \(\rightarrow\) androstenedione \(\rightarrow\) estrone
+\item 17-hydroxy\-progesterone \(\rightarrow\) testosterone (male sex hormone) \(\rightarrow\) estradiol \textbf{[Accuracy check: The arrow placement is ambiguous on the page. The standard route is 17-hydroxy\-progesterone \(\rightarrow\) androstenedione \(\rightarrow\) testosterone.]}\index{estradiol}
+\item Estrone \(\rightarrow\) estradiol \(\rightarrow\) estriol = estrogen(s) (female sex hormone)
+\end{itemize}
+
+\section{Adrenal Medulla: “Amino-acid Derived” Hormones}
+\begin{itemize}
+\item Most = Tyr based
+\item L-tyrosine \(\rightarrow\) (tyrosine hydroxylase, \textbf{rate limiting}) \(\rightarrow\) L-dopa \(\rightarrow\) dopamine \(\rightarrow\) norepinephrine (20\%) \(\rightarrow\) epinephrine (80\%); released\index{epinephrine}\index{tyrosine hydroxylase}
+\end{itemize}
+
+\section{Regulation of Plasma Hormone Level}
+\begin{itemize}
+\item Stability of signalling ligand \(\rightarrow\) liver/kidney/endothelium [?] metabolized?
+\begin{itemize}
+\item Plasma binding proteins = \(\uparrow\)\(\uparrow\) T\textsubscript{1/2} (slow/controlled release of active form) \(\rightarrow\) allow them to be dissolved in solution (H\textsubscript{2}O)\index{plasma binding proteins}
+\end{itemize}
+\item Feedback mechanisms\index{hormones!feedback regulation}
+\begin{itemize}
+\item Negative feedback, e.g.~thyroid axis: TSH (anterior pituitary) stimulates (+) the thyroid; TH inhibits (\(-\)) the anterior pituitary
+\item Positive feedback, e.g.~pituitary, hypothalamus-ovary: LH (+) \(\rightarrow\) ovary; estradiol (+) \(\rightarrow\) pituitary, hypothalamus\index{estradiol}
+\item Product regulation \(\rightarrow\) e.g.~PTH (+) \(\rightarrow\) Ca\textsuperscript{2+}, which feeds back on PTH
+\end{itemize}
+\end{itemize}
+
+\section{Disturbance of Hormone Control}
+Pituitary hormone level:\par
+\begin{itemize}
+\item High
+\begin{itemize}
+\item Failure of target hormone-producing (endocrine) organ
+\item Autonomous secretion of pituitary hormone
+\item Resistance to hormone action
+\end{itemize}
+\item Low
+\begin{itemize}
+\item Pituitary failure
+\item Autonomous secretion by target endocrine organ
+\end{itemize}
+\end{itemize}
+In cortisol \(\uparrow\)\(\downarrow\):\par\index{cortisol}
+\begin{itemize}
+\item Primary hypocortisol \(\leftarrow\) failure of adrenal cortex response (fail to \(\uparrow\))
+\item Secondary = impaired/overstimulated by ACTH \(\rightarrow\) hyperpigmentation (ACTH\(\uparrow\), melanocyte SH\(\uparrow\))\index{hyperpigmentation}
+\begin{itemize}
+\item Secondary hypercortisol: fail to \(\downarrow\) (adenomas)
+\item Secondary hypocortisol \(\leftarrow\) failure to stimulate ACTH
+\end{itemize}
+\end{itemize}
+\noindent \textbf{[Accuracy check: Hyperpigmentation follows \emph{high} ACTH, so it also occurs in primary hypocortisolism (Addison’s disease) and is absent in secondary hypocortisolism.]}\par\medskip
+
+\section{Hormone Interactions}
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{Types of hormone interaction.}\labtab{appendix-table-d8-hormone-interactions}\index{permissiveness}\index{synergism}\index{epinephrine}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}*{2}{>{\raggedright\arraybackslash}X}}
+\toprule
+\textbf{Interaction} & \textbf{Pattern} & \textbf{Description} & \textbf{Examples} \\
+\midrule
+Permissiveness & +, 0 \(\rightarrow\) ++ & Hormone A activates, hormone B increases effect (to “full effect”) but [has] no effect on its own & Thyroid hormone enhances epinephrine \(\rightarrow\) fat release \\
+
+Synergism & +, + \(\rightarrow\) +++ & Both hormone A \& B have effect, but A+B \(\gg\) A, B & Testosterone + FSH \(\rightarrow\) sperm \\
+
+Antagonism & & One hormone inhibits another’s effect & Progesterone inhibits estrogen response \(\rightarrow\) uterine no contraction; placental estrogen, stim pituitary [?] \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\section{Mechanism \& Actions of Receptors}
+\begin{itemize}
+\item Subtype determines responses
+\item Note: thyroid hormone = similar to steroid action
+\end{itemize}
+
+\subsection{GPCR: cAMP}\index{cyclic AMP}
+\begin{itemize}
+\item ADH, β, PTH, calcitonin, LH, FSH, ACTH, TSH\index{G protein-coupled receptor}
+\item “Rapid” --- one to many at membrane \(\rightarrow\) direct responses
+\item Adenylyl cyclase triggered/inhibited: ATP \(\rightarrow\) cAMP \(\rightarrow\) binds protein kinase \(\rightarrow\) catalytic subunit released\index{adenylyl cyclase}
+\item Stimulatory:
+\begin{itemize}
+\item β\textsubscript{1,2} \(\rightarrow\) epinephrine (inotropy/chronotropy), e.g.~glycogenolysis\index{epinephrine}
+\item D\textsubscript{1} \(\rightarrow\) dopamine
+\end{itemize}
+\item Inhibitory:
+\begin{itemize}
+\item α\textsubscript{2} \(\rightarrow\) norepinephrine \(\rightarrow\) SM relax (opposite α\textsubscript{1}) \textbf{[Accuracy check: Direct α\textsubscript{2} stimulation of vascular smooth muscle causes contraction; relaxation is indirect, through reduced norepinephrine release.]}
+\item D\textsubscript{2} \(\rightarrow\) dopamine
+\end{itemize}
+\end{itemize}
+
+\subsection{GPCR: IP3 (oxytocin)}
+\begin{itemize}
+\item “Phospholipase” \(\rightarrow\) membrane PIP\textsubscript{2} \(\rightarrow\) DAG + IP\textsubscript{3}\index{phospholipase C}
+\item IP\textsubscript{3} \(\rightarrow\) ER/SR \(\rightarrow\) release Ca\textsuperscript{2+} \(\rightarrow\) cytoplasmic Ca\textsuperscript{2+} \(\uparrow\) (+) \(\rightarrow\) PKC
+\item DAG (+) \(\rightarrow\) PKC directly
+\end{itemize}
+
+\subsection{Receptor Tyrosine Kinase}
+\begin{itemize}
+\item Growth hormone/prolactin/IGF2/insulin \textbf{[Accuracy check: Growth hormone and prolactin receptors have no intrinsic kinase; they signal through JAK-STAT.]}
+\item Intrinsic catalytic enzyme in cytosol tail \(\rightarrow\) direct, smaller activity (no amplify directly)\index{receptor tyrosine kinase}
+\item “Slower” --- one to few at membrane \(\rightarrow\) de novo synthesis (except insulin)
+\end{itemize}
+
+\subsection{cGMP}
+\begin{itemize}
+\item Similar \(\rightarrow\) ANP/NO\index{cyclic GMP}
+\item But faster --- generates messenger immediately
+\end{itemize}
+
+\subsection{Steroid Hormone Signalling}
+\begin{itemize}
+\item Lipid = can [enter] cytosolic
+\item Adrenal cortex, sex steroid, D\textsubscript{3}, thyroid hormones
+\item Diffusion based, cytosolic/nuclear receptor \(\rightarrow\) transcription factor activation \(\rightarrow\) translation
+\end{itemize}
+
+\section{Box 2.1}
+\begin{itemize}
+\item Hyperpigmentation as (MSH) collateral path from ACTH in anterior pituitary [with \(\uparrow\)/normal cortisol?] [?]\index{cortisol}\index{hyperpigmentation}
+\item Feedback \(-\), +, product regulation
+\item Prohormones/hormone store \& release \(\rightarrow\) receptor localize \(\rightarrow\) effect duration, onset/effect (peptide = immediate, steroid = no, gene express)
+\item {}[Thai word unclear] “what receptor for ..”
+\end{itemize}
+\end{document}
