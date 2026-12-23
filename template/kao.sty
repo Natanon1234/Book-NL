@@ -1092,7 +1092,6 @@
 	%xetex,
 	%pagebackref=true,
 	%hyperfootnotes=false, % We already use footmisc
-	bookmarksdepth=section,
 	bookmarksopen=true, % Expand the bookmarks as soon as the pdf file is opened
 	%bookmarksopenlevel=4,
 	linktoc=all, % Toc entries and numbers links to pages
@@ -1104,6 +1103,10 @@
     %pagecolor = Blue,
 	urlcolor = OliveGreen,
 }
+
+% Lwarp's HTML hyperref adapter does not implement bookmarksdepth.
+% Retain the section-level PDF bookmark depth in print output only.
+\\warpprintonly{\\hypersetup{bookmarksdepth=section}}
 
 % Define a new color for the footnote marks
 \def\@footnotecolor{black}
