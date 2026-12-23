@@ -1,11 +1,22 @@
 #!/usr/bin/env python3
-"""Validate generated Lwarp HTML pages and all local links/assets."""
+"""Validate generated Lwarp HTML pages, navigation, search, links, and assets."""
 from __future__ import annotations
+
 import argparse
+import json
+import re
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
+CSS_IMPORT = re.compile(
+    r"@import\s+(?:url\()?\s*(['\"])(.*?)\1\s*\)?",
+    re.IGNORECASE,
+)
+EXCLUDED_SEARCH_PAGES = {"404.html", "search.html", "main.html", "main_html.html"}
+
 
 class PageParser(HTMLParser):
     def __init__(self) -> None:
@@ -13,62 +24,254 @@ class PageParser(HTMLParser):
         self.refs: list[tuple[str, str, str]] = []
         self.text: list[str] = []
         self.tags: Counter[str] = Counter()
+        self.anchors: set[str] = set()
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.tags[tag] += 1
-        for key, value in attrs:
-            if value and key in {"href", "src", "poster"}:
+        attributes = dict(attrs)
+
+        for attr in ("id", "name"):
+            value = attributes.get(attr)
+            if value:
+                self.anchors.add(value)
+
+        for key in ("href", "src", "poster", "data", "data-src"):
+            value = attributes.get(key)
+            if value:
                 self.refs.append((tag, key, value))
+
+        srcset = attributes.get("srcset")
+        if srcset:
+            for candidate in srcset.split(","):
+                candidate = candidate.strip()
+                if candidate and not candidate.casefold().startswith("data:"):
+                    self.refs.append((tag, "srcset", candidate.split()[0]))
+
     def handle_data(self, data: str) -> None:
         self.text.append(data)
 
-def local_target(root: Path, page: Path, value: str) -> Path | None:
-    parsed = urlsplit(value.strip())
-    if parsed.scheme or parsed.netloc or not parsed.path:
-        return None
-    path = Path(unquote(parsed.path))
-    candidate = (root / path.as_posix().lstrip("/")) if parsed.path.startswith("/") else (page.parent / path)
+
+def local_target(root: Path, source: Path, value: str) -> tuple[Path, str] | None:
+    """Resolve local URL targets and reject traversal outside the published site."""
     try:
-        candidate.resolve().relative_to(root.resolve())
-    except ValueError:
-        raise RuntimeError(f"Resource escapes the published site: {value} (from {page.name})")
-    return candidate
+        parsed = urlsplit(value.strip())
+    except ValueError as error:
+        raise RuntimeError(
+            f"Invalid URL {value!r} in {source.relative_to(root)}: {error}"
+        ) from error
+
+    if parsed.scheme or parsed.netloc:
+        return None
+
+    decoded_path = unquote(parsed.path)
+    if not decoded_path:
+        candidate = source
+    elif decoded_path.startswith("/"):
+        candidate = root / decoded_path.lstrip("/")
+    else:
+        candidate = source.parent / decoded_path
+
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(root.resolve())
+    except ValueError as error:
+        raise RuntimeError(
+            f"Resource escapes the published site: {value!r} "
+            f"(from {source.relative_to(root)})"
+        ) from error
+
+    if resolved.is_dir():
+        resolved = resolved / "index.html"
+    return resolved, unquote(parsed.fragment)
+
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("site", type=Path)
-    args = parser.parse_args()
+    argument_parser = argparse.ArgumentParser()
+    argument_parser.add_argument("site", type=Path)
+    args = argument_parser.parse_args()
     site = args.site.resolve()
+
+    if not site.is_dir():
+        raise RuntimeError(f"HTML site directory does not exist: {site}")
+
     pages = sorted(site.rglob("*.html"))
     if len(pages) < 2:
-        raise RuntimeError(f"Expected a home page and chapter pages; found {len(pages)} HTML files.")
+        raise RuntimeError(
+            f"Expected a home page and chapter pages; found {len(pages)} HTML files."
+        )
 
-    missing: list[str] = []
-    counts: Counter[str] = Counter()
+    page_data: dict[Path, tuple[str, PageParser]] = {}
     combined_text: list[str] = []
+    html_sources: list[str] = []
+    counts: Counter[str] = Counter()
     image_refs = 0
+
     for page in pages:
         raw = page.read_text(encoding="utf-8", errors="replace")
         audit = PageParser()
         audit.feed(raw)
+        page_data[page.resolve()] = (raw, audit)
         combined_text.extend(audit.text)
+        html_sources.append(raw)
         counts.update(audit.tags)
-        image_refs += raw.lower().count("<img")
+        image_refs += audit.tags["img"]
+
+        if audit.tags["title"] == 0:
+            raise RuntimeError(f"HTML page has no <title>: {page.relative_to(site)}")
+        if audit.tags["body"] == 0:
+            raise RuntimeError(f"HTML page has no <body>: {page.relative_to(site)}")
+
+    missing: list[str] = []
+    broken_anchors: list[str] = []
+
+    for page in pages:
+        _, audit = page_data[page.resolve()]
         for tag, key, value in audit.refs:
-            target = local_target(site, page, value)
-            if target is None:
+            resolved = local_target(site, page, value)
+            if resolved is None:
                 continue
+            target, fragment = resolved
             if not target.is_file():
-                missing.append(f"{page.relative_to(site)}: <{tag} {key}={value!r}>")
-            elif key == "src" or tag in {"img", "source", "video", "audio"}:
-                counts["local_media_resources"] += 1
+                missing.append(
+                    f"{page.relative_to(site)}: <{tag} {key}={value!r}>"
+                )
+                continue
+
+            if fragment and target.suffix.casefold() in {".html", ".htm"}:
+                target_data = page_data.get(target.resolve())
+                if target_data and fragment not in target_data[1].anchors:
+                    broken_anchors.append(
+                        f"{page.relative_to(site)}: <{tag} {key}={value!r}> "
+                        f"(missing #{fragment} in {target.relative_to(site)})"
+                    )
+
+    # Also audit local fonts, images, imports, and other CSS resources.
+    css_refs = 0
+    for stylesheet in sorted(site.rglob("*.css")):
+        content = stylesheet.read_text(encoding="utf-8", errors="replace")
+        css_urls = [match.group(2).strip() for match in CSS_URL.finditer(content)]
+        css_urls.extend(match.group(2).strip() for match in CSS_IMPORT.finditer(content))
+
+        for value in css_urls:
+            if not value or value.startswith("#") or value.casefold().startswith("data:"):
+                continue
+            resolved = local_target(site, stylesheet, value)
+            if resolved is None:
+                continue
+            css_refs += 1
+            target, _ = resolved
+            if not target.is_file():
+                missing.append(
+                    f"{stylesheet.relative_to(site)}: CSS url({value!r})"
+                )
 
     if missing:
-        sample = "\n".join(f"  - {item}" for item in missing[:40])
-        raise RuntimeError(f"{len(missing)} broken local HTML resources:\n{sample}")
+        sample = "\n".join(f"  - {item}" for item in missing[:50])
+        raise RuntimeError(
+            f"{len(missing)} broken local HTML/CSS resources:\n{sample}"
+        )
+    if broken_anchors:
+        sample = "\n".join(f"  - {item}" for item in broken_anchors[:50])
+        raise RuntimeError(
+            f"{len(broken_anchors)} broken local HTML fragment links:\n{sample}"
+        )
+
+    root_pages = sorted(site.glob("*.html"))
+    content_pages = [
+        page for page in root_pages if page.name not in {"404.html", "search.html"}
+    ]
+    for page in content_pages:
+        raw, _ = page_data[page.resolve()]
+        if 'class="book-site-nav"' not in raw:
+            raise RuntimeError(
+                f"Consistent site navigation is missing from {page.name}."
+            )
+        if 'href="search.html"' not in raw or 'href="Book-NL.pdf"' not in raw:
+            raise RuntimeError(
+                f"Search or PDF navigation is missing from {page.name}."
+            )
+
+    required_files = (
+        "index.html",
+        "search.html",
+        "search-index.json",
+        "search.js",
+        "booknl.css",
+        "Book-NL.pdf",
+    )
+    absent_files = [
+        name for name in required_files
+        if not (site / name).is_file() or (site / name).stat().st_size == 0
+    ]
+    if absent_files:
+        raise RuntimeError(
+            "Missing or empty required site files: " + ", ".join(absent_files)
+        )
+
+    search_html, search_page = page_data[(site / "search.html").resolve()]
+    if (
+        search_page.tags["form"] == 0
+        or 'id="search-query"' not in search_html
+        or 'role="search"' not in search_html
+        or "search.js" not in search_html
+    ):
+        raise RuntimeError("Search page is missing its accessible form or client script.")
+
+    try:
+        search_docs = json.loads(
+            (site / "search-index.json").read_text(encoding="utf-8")
+        )
+    except (OSError, json.JSONDecodeError) as error:
+        raise RuntimeError(f"Search index is not valid JSON: {error}") from error
+
+    if not isinstance(search_docs, list) or len(search_docs) < 2:
+        raise RuntimeError(
+            "Search index must contain at least two content-page entries."
+        )
+
+    indexed_urls: list[str] = []
+    for document in search_docs:
+        if not isinstance(document, dict) or not all(
+            isinstance(document.get(field), str) and document[field].strip()
+            for field in ("url", "title", "text")
+        ):
+            raise RuntimeError(
+                "Search index contains an entry missing a non-empty url, title, or text field."
+            )
+        indexed_urls.append(document["url"])
+        target = (site / unquote(document["url"])).resolve()
+        if not target.is_file() or target.suffix.casefold() not in {".html", ".htm"}:
+            raise RuntimeError(
+                f"Search index points to a missing or non-HTML page: {document['url']}"
+            )
+
+    duplicates = sorted(
+        url for url, count in Counter(indexed_urls).items() if count > 1
+    )
+    if duplicates:
+        raise RuntimeError(
+            "Search index contains duplicate page entries: " + ", ".join(duplicates)
+        )
+
+    expected_index = {
+        page.name
+        for page in content_pages
+        if page.name not in EXCLUDED_SEARCH_PAGES
+    }
+    missing_index = sorted(expected_index - set(indexed_urls))
+    if missing_index:
+        raise RuntimeError(
+            "Search index omits generated content pages: "
+            + ", ".join(missing_index[:30])
+        )
+    if any(url in {"main.html", "main_html.html"} for url in indexed_urls):
+        raise RuntimeError(
+            "Search index contains duplicate Lwarp master-page aliases."
+        )
 
     text = " ".join(combined_text)
     lowered = text.casefold()
-    required = {
+    required_text = {
         "book title": "comprehensive content guide",
         "preface": "preface",
         "main chapter": "general principles of medicine",
@@ -76,27 +279,46 @@ def main() -> int:
         "exam callout": "test correlation",
         "theorem/custom math example": "concentration",
     }
-    absent = [label for label, needle in required.items() if needle not in lowered]
-    if absent:
-        raise RuntimeError("Missing expected book/custom-function content: " + ", ".join(absent))
-    if not (site / "search.html").is_file() or not (site / "search-index.json").is_file() or not (site / "search.js").is_file():
-        raise RuntimeError("The offline full-text search page, index, or script is missing.")
+    absent_text = [
+        label for label, needle in required_text.items() if needle not in lowered
+    ]
+    if absent_text:
+        raise RuntimeError(
+            "Missing expected book/custom-function content: " + ", ".join(absent_text)
+        )
+
+    all_html_lower = "\n".join(html_sources).casefold()
     if image_refs == 0:
-        raise RuntimeError("No raster or SVG image elements were found in the HTML pages.")
+        raise RuntimeError("No raster or SVG <img> elements were found in the HTML pages.")
     svg_files = list(site.rglob("*.svg"))
     if not svg_files:
-        raise RuntimeError("No generated SVGs were found; TikZ/Lwarp image conversion may have failed.")
-    if "mathjax" not in lowered and "math/tex" not in lowered and "\\(" not in text:
+        raise RuntimeError(
+            "No generated SVGs were found; TikZ/Lwarp image conversion may have failed."
+        )
+    if (
+        "mathjax" not in all_html_lower
+        and "math/tex" not in all_html_lower
+        and "\\(" not in text
+    ):
         raise RuntimeError("No MathJax or TeX math markup was found in the generated HTML.")
+
     thai_count = sum(1 for char in text if "\u0e00" <= char <= "\u0e7f")
     if thai_count == 0:
         raise RuntimeError("No Thai Unicode text survived the HTML conversion.")
 
-    print(f"HTML validation passed: {len(pages)} pages, {image_refs} image-bearing page(s), "
-          f"{len(svg_files)} SVG(s), {counts['local_media_resources']} local media resources, "
-          f"{thai_count} Thai characters, {counts['a']} links.")
-    print("Validated book text and custom callouts, citations/math markup, Thai text, and graphics.")
+    print(
+        f"HTML validation passed: {len(pages)} pages, {image_refs} image elements, "
+        f"{len(svg_files)} SVG(s), {counts['local_media_resources']} local media "
+        f"resources, {css_refs} local CSS resources, {len(indexed_urls)} indexed pages, "
+        f"{thai_count} Thai characters, {counts['a']} links; all local paths and "
+        "HTML fragments resolve."
+    )
+    print(
+        "Validated expected book text/custom callouts, MathJax, Thai text, graphics, "
+        "navigation, PDF, and offline search."
+    )
     return 0
+
 
 if __name__ == "__main__":
     try:

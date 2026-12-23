@@ -6,7 +6,7 @@ DIST_DIR="$ROOT_DIR/dist"
 WORK_DIR="$BUILD_ROOT/html-source"
 SITE_DIR="$DIST_DIR/html"
 
-for command in xelatex latexmk lwarpmk biber makeindex kpsewhich pdftotext pdftoppm python3; do
+for command in xelatex latexmk lwarpmk biber makeindex kpsewhich pdftotext pdftoppm python3 node; do
   command -v "$command" >/dev/null 2>&1 || { echo "Missing required HTML build tool: $command" >&2; exit 1; }
 done
 kpsewhich lwarp.sty >/dev/null || { echo "The TeX Live Lwarp package is not installed." >&2; exit 1; }
@@ -41,7 +41,7 @@ echo "Converting TikZ and other LaTeX-generated figures to SVG..."
 lwarpmk limages
 lwarpmk html
 
-find "$WORK_DIR" -maxdepth 1 -type f -name '*.html' -exec cp -f {} "$SITE_DIR/" \;
+find "$WORK_DIR" -maxdepth 1 -type f -name '*.html' ! -name 'main_html.html' -exec cp -f {} "$SITE_DIR/" \;
 for asset in booknl.css lwarp.css lwarp_sagebrush.css lwarp_formal.css lwarp_mathjax.txt; do
   if [[ -s "$WORK_DIR/$asset" ]]; then cp -f "$WORK_DIR/$asset" "$SITE_DIR/$asset"; fi
 done
@@ -67,7 +67,11 @@ for image_dir in source.rglob("images"):
     shutil.copytree(image_dir, target)
 PY
 
-if [[ -s "$DIST_DIR/Book-NL.pdf" ]]; then cp "$DIST_DIR/Book-NL.pdf" "$SITE_DIR/Book-NL.pdf"; fi
+if [[ ! -s "$DIST_DIR/Book-NL.pdf" ]]; then
+  echo "The complete PDF build did not produce dist/Book-NL.pdf." >&2
+  exit 1
+fi
+cp "$DIST_DIR/Book-NL.pdf" "$SITE_DIR/Book-NL.pdf"
 if [[ -s "$WORK_DIR/main_html.pdf" ]]; then cp "$WORK_DIR/main_html.pdf" "$SITE_DIR/Book-NL-web-render.pdf"; fi
 if [[ ! -s "$SITE_DIR/main.html" ]]; then echo "Lwarp did not generate main.html." >&2; exit 1; fi
 cp "$SITE_DIR/main.html" "$SITE_DIR/index.html"
@@ -76,6 +80,8 @@ cp "$SITE_DIR/main.html" "$SITE_DIR/index.html"
 python3 "$ROOT_DIR/scripts/inject_site_nav.py" "$SITE_DIR"
 python3 "$ROOT_DIR/scripts/build_search.py" "$SITE_DIR"
 cp "$ROOT_DIR/scripts/search.js" "$SITE_DIR/search.js"
+node --check "$SITE_DIR/search.js"
+node "$ROOT_DIR/scripts/test_search.js" "$SITE_DIR/search.js"
 
 cat > "$SITE_DIR/404.html" <<'HTML'
 <!doctype html>
