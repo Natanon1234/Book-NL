@@ -79,11 +79,14 @@ jobs:
           kpsewhich tracklang.sty
           kpsewhich ifptex.sty
 
-      - name: Compile and package every PDF book unit
-        run: bash scripts/build_book.sh
+      - name: Compile the complete book PDF
+        run: bash scripts/build_book.sh main
 
       - name: Build and validate the complete HTML edition
         run: bash scripts/build_html.sh
+
+      - name: Compile standalone chapters and package the PDF collection
+        run: bash scripts/build_book.sh package
 
       - name: Upload PDF, HTML site, and chapter packages
         uses: actions/upload-artifact@v4

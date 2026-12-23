@@ -8,9 +8,27 @@ BUILD_DIR="${BUILD_DIR:-$ROOT_DIR/build}"
 DIST_DIR="${DIST_DIR:-$ROOT_DIR/dist}"
 PACKAGE_DIR="$BUILD_DIR/package"
 LOG_DIR="$BUILD_DIR/logs"
+MODE="${1:-all}"
 
-rm -rf "$BUILD_DIR" "$DIST_DIR"
-mkdir -p "$BUILD_DIR" "$DIST_DIR" "$PACKAGE_DIR/chapters" "$LOG_DIR"
+case "$MODE" in
+  all|main|package) ;;
+  *)
+    echo "Usage: $0 [all|main|package]" >&2
+    exit 2
+    ;;
+esac
+
+if [[ "$MODE" == "package" ]]; then
+  if [[ ! -s "$DIST_DIR/Book-NL.pdf" || ! -s "$LOG_DIR/main.log" ]]; then
+    echo "Package mode requires a completed main PDF build and build/logs/main.log." >&2
+    exit 1
+  fi
+  rm -rf "$PACKAGE_DIR"
+  mkdir -p "$PACKAGE_DIR/chapters" "$LOG_DIR" "$DIST_DIR"
+else
+  rm -rf "$BUILD_DIR" "$DIST_DIR"
+  mkdir -p "$BUILD_DIR" "$DIST_DIR" "$PACKAGE_DIR/chapters" "$LOG_DIR"
+fi
 
 assert_pdf() {
   local pdf="$1"
@@ -90,8 +108,33 @@ compile_tex() {
   fi
 }
 
-echo "Building the complete book..."
-compile_tex "main.tex" "$DIST_DIR/Book-NL.pdf"
+validate_main_log() {
+  local main_log="$LOG_DIR/main.log"
+  if [[ ! -s "$main_log" ]]; then
+    echo "Expected the complete-book XeLaTeX log at: $main_log" >&2
+    exit 1
+  fi
+
+  if grep -n -E \
+    'There were undefined references|(Citation|Reference) .*undefined|Label .* multiply defined' \
+    "$main_log"; then
+    echo "The complete book contains unresolved references/citations or duplicate labels." >&2
+    exit 1
+  fi
+}
+
+if [[ "$MODE" != "package" ]]; then
+  echo "Building the complete book..."
+  compile_tex "main.tex" "$DIST_DIR/Book-NL.pdf"
+fi
+
+validate_main_log
+assert_pdf "$DIST_DIR/Book-NL.pdf"
+
+if [[ "$MODE" == "main" ]]; then
+  echo "Main book PDF is ready for HTML generation: $DIST_DIR/Book-NL.pdf"
+  exit 0
+fi
 
 echo "Building every numbered main-book chapter..."
 mapfile -t MAIN_CHAPTERS < <(
@@ -143,19 +186,6 @@ for source in "${APPENDIX_VOLUMES[@]}"; do
   volume_name="$(basename "${source%.tex}")"
   compile_tex "$source" "$PACKAGE_DIR/appendices/volumes/$volume_name.pdf"
 done
-
-# Fail on unresolved citations/references or duplicate labels, even if TeX exits
-# successfully. Layout warnings remain in the stored logs for review.
-# Validate cross-references and citations in the complete book, where all
-# chapters and appendices are present. Standalone chapter PDFs are also built
-# intentionally; their logs can contain references to sibling chapters that
-# are not part of an isolated chapter build.
-if grep -n -E \
-  'There were undefined references|(Citation|Reference) .*undefined|Label .* multiply defined' \
-  "$LOG_DIR/main.log"; then
-  echo "The complete book contains unresolved references/citations or duplicate labels." >&2
-  exit 1
-fi
 
 cat > "$PACKAGE_DIR/README.txt" <<'PACKAGE_README'
 Book NL — standalone PDF package
