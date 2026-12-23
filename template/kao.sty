@@ -580,6 +580,9 @@
 }
 
 % Change the position of the captions
+% Lwarp drops floatrow's separator registry; it is print-only spacing metadata.
+% Keep the real floatrow implementation in PDF mode and provide an HTML no-op.
+\providecommand{\DeclareFloatSeparators}[2]{}
 \DeclareFloatSeparators{marginparsep}{\hskip\marginparsep}%
 
 % Detect whether there is a caption in the current environment by switching the kaocaption toggle when \caption is called. If there is no caption, reset the floatsetup. Without this fix, the floatrow package will align the environment to the main text if there is a caption, but to the margin if there is no caption.
