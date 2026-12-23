@@ -14,7 +14,7 @@ Build it locally from the repository root (XeLaTeX, latexmk, Biber, MakeIndex, L
 bash scripts/build_html.sh
 ```
 
-The script creates `dist/html/index.html` and `dist/Book-NL-html.zip`, and fails on broken local links, missing figures, absent TikZ SVGs, missing MathJax markup, or missing representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages. Before the first deployment, a repository administrator must enable **Settings → Pages → Build and deployment → Source → GitHub Actions**. Pages is not enabled on this repository yet; the workflow intentionally does not try to enable it with `GITHUB_TOKEN`, because GitHub's configure-pages action requires a separate PAT or GitHub App token for that one-time administrative change.
+The script creates `dist/html/index.html` and `dist/Book-NL-html.zip`, and fails on broken local links, missing figures, absent TikZ SVGs, missing MathJax markup, or missing representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages. GitHub Pages must be configured under **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow deploys the validated HTML directory after a successful push to `main` or a published GitHub Release; pull-request runs only build and validate the deliverables.
 
 
 - `main.tex` — full book entry point; includes the planning and LaTeX-cookbook chapter and the combined appendix collection.
