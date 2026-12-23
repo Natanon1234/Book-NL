@@ -79,6 +79,8 @@ def main() -> int:
     absent = [label for label, needle in required.items() if needle not in lowered]
     if absent:
         raise RuntimeError("Missing expected book/custom-function content: " + ", ".join(absent))
+    if not (site / "search.html").is_file() or not (site / "search-index.json").is_file() or not (site / "search.js").is_file():
+        raise RuntimeError("The offline full-text search page, index, or script is missing.")
     if image_refs == 0:
         raise RuntimeError("No raster or SVG image elements were found in the HTML pages.")
     svg_files = list(site.rglob("*.svg"))

@@ -75,6 +75,7 @@ cp "$SITE_DIR/main.html" "$SITE_DIR/index.html"
 # Add local search and consistent site navigation.
 python3 "$ROOT_DIR/scripts/inject_site_nav.py" "$SITE_DIR"
 python3 "$ROOT_DIR/scripts/build_search.py" "$SITE_DIR"
+cp "$ROOT_DIR/scripts/search.js" "$SITE_DIR/search.js"
 
 cat > "$SITE_DIR/404.html" <<'HTML'
 <!doctype html>
