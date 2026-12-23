@@ -513,6 +513,10 @@
 \def\floatpagefraction{0.8}%
 
 % Set the space between floats and main text
+% Lwarp's floatrow adapter drops the print package and its spacing commands.
+% Define harmless fallbacks for HTML; real floatrow definitions win in print mode.
+\providecommand\FBaskip{\z@}
+\providecommand\FBbskip{\z@}
 \renewcommand\FBaskip{.4\topskip}%
 \renewcommand\FBbskip{\FBaskip}%
 
