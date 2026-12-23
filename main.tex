@@ -128,6 +128,12 @@
 \makeatletter
 \uppertitleback{\@titlehead} % Header
 
+% KOMA's title-back setters are short macros, but the copyright text contains
+% multiple paragraphs. Lwarp exposes that content while building the HTML
+% edition, so use a long setter only in HTML mode; keep print behaviour intact.
+\warpHTMLonly{%
+  \long\def\lowertitleback#1{\gdef\@lowertitleback{#1}}%
+}
 \lowertitleback{
     \textbf{Notice} \\
     This publication draws in part on the structure of the corresponding page in Ken Arroyo Ohori's thesis, with appropriate modifications. The authors gratefully acknowledge the creators of KMOA-Script and kaobook, whose work provided an essential foundation for this document, as well as the contributions of other referenced works incorporated herein. This text is prepared solely for academic and educational purposes, and no copyright infringement is intended. While reasonable efforts have been made to promote accuracy and completeness, the material is provided without any express or implied warranty. This document is not an official publication of the แพทยสภา; its contents should not be interpreted as authoritative, complete, or error-free. The authors disclaim all liability for errors or omissions, as well as any consequences from the information contained herein. Application in clinical practice remains the responsibility of the practitioner. For any feedback on mistakes, omissions or other contents of the textbook, feel free to contact Natanon Kittimongkolsuk (\href{mailto:natanonkitti@gmail.com}{natanonkitti@gmail.com}).
