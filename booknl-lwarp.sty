@@ -1,6 +1,10 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{booknl-lwarp}[2026/12/22 HTML adaptations for Book NL]
 \begin{warpHTML}
+% KOMA's title-back setter is not long, but the copyright notice contains
+% paragraph breaks. Accept long content in HTML mode without changing print.
+\long\def\lowertitleback#1{\gdef\@lowertitleback{#1}}
+
 \CSSFilename{booknl.css}
 \HTMLTitle{Comprehensive Content Guide for the Thai NL1}
 \HTMLAuthor{Natanon Kittimongkulsuk}
