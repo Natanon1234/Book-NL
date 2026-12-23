@@ -46,6 +46,13 @@ compile_tex() {
   echo "::group::XeLaTeX: $source"
   (
     cd "$ROOT_DIR/$source_dir"
+    # Standalone chapter/appendix sources load the root-level template,
+    # bibliography, and shared style files through paths relative to the
+    # repository root. Keep the source working directory (for image paths)
+    # while adding the repository to TeX's recursive input search path.
+    export TEXINPUTS="$ROOT_DIR//:${TEXINPUTS:-}"
+    export BIBINPUTS="$ROOT_DIR//:${BIBINPUTS:-}"
+    export BSTINPUTS="$ROOT_DIR//:${BSTINPUTS:-}"
     # Compile in the source directory. The book's standalone wrappers calculate
     # relative paths from here; an external output directory can shadow those
     # checks and point image lookups at the wrong location.
