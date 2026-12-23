@@ -1,6 +1,19 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{booknl-lwarp}[2026/12/22 HTML adaptations for Book NL]
 \begin{warpHTML}
+% kaobook wraps \section and \subsection for margin-TOC entries, saving the
+% print-class commands as \oldsection/\oldsubsection. Those saved commands
+% are not Lwarp's HTML section renderer and recurse in the HTML pass.
+% Route HTML headings directly through Lwarp; the extra fourth kaobook
+% argument is a print-only margin title and is intentionally ignored here.
+\makeatletter
+\RenewDocumentCommand\section{s o m o}{%
+  \LWR@section{#1}{#2}{#3}{section}%
+}
+\RenewDocumentCommand\subsection{s o m o}{%
+  \LWR@section{#1}{#2}{#3}{subsection}%
+}
+\makeatother
 % KOMA's title-back setter is not long, but the copyright notice contains
 % paragraph breaks. Accept long content in HTML mode without changing print.
 \long\def\lowertitleback#1{\gdef\@lowertitleback{#1}}
