@@ -295,6 +295,16 @@ def main() -> int:
         raise RuntimeError(
             "No generated SVGs were found; TikZ/Lwarp image conversion may have failed."
         )
+    empty_svg_files = [
+        path.relative_to(site).as_posix()
+        for path in svg_files
+        if path.stat().st_size == 0
+    ]
+    if empty_svg_files:
+        raise RuntimeError(
+            "Generated SVG files are empty (Lwarp image conversion may still be "
+            "running): " + ", ".join(empty_svg_files[:30])
+        )
     if (
         "mathjax" not in all_html_lower
         and "math/tex" not in all_html_lower

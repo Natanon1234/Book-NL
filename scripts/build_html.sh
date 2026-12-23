@@ -39,6 +39,73 @@ fi
 
 echo "Converting TikZ and other LaTeX-generated figures to SVG..."
 lwarpmk limages
+
+# Lwarp starts its per-image PDF crop/SVG conversions in the background and
+# returns before the final batch necessarily completes. Wait for every image
+# recorded in main-images.txt before copying the generated SVG directory.
+python3 - "$WORK_DIR" <<'PY'
+from pathlib import Path
+import re
+import sys
+import time
+
+root = Path(sys.argv[1])
+manifest = root / "main-images.txt"
+if not manifest.is_file():
+    raise SystemExit(f"Lwarp image manifest is missing: {manifest}")
+
+names = set()
+for line in manifest.read_text(encoding="utf-8", errors="replace").splitlines():
+    match = re.fullmatch(r"\|[^|]+\|(true|false)\|([^|]+)\|", line.strip(), re.IGNORECASE)
+    if match:
+        names.add(match.group(2))
+
+if not names:
+    print("No Lwarp-generated SVG images to wait for.")
+else:
+    deadline = time.monotonic() + 300
+    previous_sizes = None
+    stable_checks = 0
+    while time.monotonic() < deadline:
+        sizes = []
+        missing = []
+        for name in sorted(names):
+            image = root / "main-images" / f"{name}.svg"
+            if not image.is_file():
+                missing.append(f"{name}.svg (missing)")
+                continue
+            size = image.stat().st_size
+            if size <= 0:
+                missing.append(f"{name}.svg (empty)")
+                continue
+            sizes.append((name, size))
+
+        if not missing and len(sizes) == len(names):
+            current_sizes = tuple(sizes)
+            if current_sizes == previous_sizes:
+                stable_checks += 1
+            else:
+                stable_checks = 0
+            previous_sizes = current_sizes
+            if stable_checks >= 2:
+                break
+        else:
+            previous_sizes = None
+            stable_checks = 0
+
+        time.sleep(1)
+    else:
+        sample = ", ".join(missing[:20]) if "missing" in locals() else "unknown image files"
+        raise SystemExit(
+            f"Timed out waiting for Lwarp SVG conversion ({len(missing)} file(s) "
+            f"missing or empty): {sample}"
+        )
+
+    print(
+        f"All {len(names)} Lwarp SVG image(s) are present, non-empty, and stable."
+    )
+PY
+
 lwarpmk html
 
 find "$WORK_DIR" -maxdepth 1 -type f -name '*.html' ! -name 'main_html.html' -exec cp -f {} "$SITE_DIR/" \;
