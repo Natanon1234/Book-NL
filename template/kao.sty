@@ -376,6 +376,13 @@
 ]{footmisc} % Required to set up the footnotes
 \RequirePackage{footnotebackref} % Creates back references from footnotes to text
 
+% Lwarp intentionally drops footnotebackref because it has no HTML adapter.
+% Supply the state kaobook expects, while retaining normal HTML footnote layout.
+\warpHTMLonly{%
+  \newcounter{BackrefHyperFootnoteCounter}%
+  \let\BHFN@OldMakefntext\@makefntext%
+}
+
 % Fix the color of the footnote marker when back-referenced
 \patchcmd{\footref}{\ref}{\hypersetup{colorlinks=black}\ref}{}{}%
 % Workaround to fix back references
@@ -1127,6 +1134,10 @@
 	}%
 	\BHFN@OldMakefntext{#1}%
 }
+
+% The dropped back-reference package cannot provide return links in HTML.
+% Restore footmisc/Lwarp's original formatter so footnote markers stay valid.
+\warpHTMLonly{\let\@makefntext\BHFN@OldMakefntext}
 
 %----------------------------------------------------------------------------------------
 %	COLOURS
