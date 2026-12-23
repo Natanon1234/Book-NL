@@ -53,10 +53,11 @@
 % because this book is compiled with XeLaTeX and uses Unicode fonts/math.
 \RequirePackage{fontspec}
 \RequirePackage[mathjax,latexmk]{lwarp}
-% KOMA-Script defines \headfont, while some TeX Live Lwarp releases
-% redeclare it in the scrlayer-scrpage HTML adapter. The adapter uses an
-% empty HTML heading font, so clear the KOMA definition only while warping.
-\warpHTMLonly{\let\headfont\relax}
+% KOMA-Script defines both heading and footer fonts, while the Lwarp
+% scrlayer-scrpage HTML adapter redeclares them with \newcommand. Clear the
+% existing KOMA definitions only during HTML conversion; the adapter then
+% supplies the empty HTML font commands it expects.
+\warpHTMLonly{\let\headfont\relax\let\footfont\relax}
 
 
 % Define kao-specific options
