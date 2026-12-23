@@ -53,6 +53,10 @@
 % because this book is compiled with XeLaTeX and uses Unicode fonts/math.
 \RequirePackage{fontspec}
 \RequirePackage[mathjax,latexmk]{lwarp}
+% Register KOMA's cleardoublepage option before Lwarp loads its
+% scrlayer-scrpage adapter. Lwarp's adapter requests this option while
+% configuring HTML page styles; scrextend provides the KOMA option key.
+\warpHTMLonly{\RequirePackage{scrextend}}
 % KOMA-Script defines both heading and footer fonts, while the Lwarp
 % scrlayer-scrpage HTML adapter redeclares them with \newcommand. Clear the
 % existing KOMA definitions only during HTML conversion; the adapter then
