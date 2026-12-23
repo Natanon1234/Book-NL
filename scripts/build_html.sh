@@ -72,6 +72,10 @@ if [[ -s "$WORK_DIR/main_html.pdf" ]]; then cp "$WORK_DIR/main_html.pdf" "$SITE_
 if [[ ! -s "$SITE_DIR/main.html" ]]; then echo "Lwarp did not generate main.html." >&2; exit 1; fi
 cp "$SITE_DIR/main.html" "$SITE_DIR/index.html"
 
+# Add local search and consistent site navigation.
+python3 "$ROOT_DIR/scripts/inject_site_nav.py" "$SITE_DIR"
+python3 "$ROOT_DIR/scripts/build_search.py" "$SITE_DIR"
+
 cat > "$SITE_DIR/404.html" <<'HTML'
 <!doctype html>
 <html lang="en">
