@@ -52,6 +52,9 @@
 % other drawing/style packages. Fontspec and unicode-math are loaded first
 % because this book is compiled with XeLaTeX and uses Unicode fonts/math.
 \RequirePackage{fontspec}
+% Lwarp requires morewrites to be initialised before its own package hooks.
+% The print template also loads it later; this early load is needed for HTML.
+\RequirePackage{morewrites}
 \RequirePackage[mathjax,latexmk]{lwarp}
 % KOMA's cleardoublepage page-style option has no HTML equivalent.
 % Lwarp drops scrextend in HTML mode, so register this one option as a
