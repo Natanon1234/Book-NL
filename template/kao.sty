@@ -497,7 +497,8 @@
 \RequirePackage{rotating} % Allows tables and figures to be rotated
 \RequirePackage{listings} % Print code listings
 %\RequirePackage{minted}
-\RequirePackage[hypcap=true]{caption} % Correctly placed anchors for hyperlinks
+\RequirePackage{caption} % Lwarp/sidenotes may have loaded the caption adapter already.
+\captionsetup{hypcap=true} % Correctly place hyperlink anchors without a second package-option load.
 % \RequirePackage{atbegshi}
 % \RequirePackage{perpage}
 \let\c@abspage\relax
