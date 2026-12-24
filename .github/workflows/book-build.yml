@@ -74,6 +74,7 @@ jobs:
             latexmk \
             poppler-utils \
             python3-pil \
+            python3-pil \
             texlive-bibtex-extra \
             texlive-extra-utils \
             texlive-fonts-extra \

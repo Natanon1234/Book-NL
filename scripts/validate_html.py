@@ -15,7 +15,7 @@ CSS_IMPORT = re.compile(
     r"@import\s+(?:url\()?\s*(['\"])(.*?)\1\s*\)?",
     re.IGNORECASE,
 )
-EXCLUDED_SEARCH_PAGES = {"404.html", "search.html", "main.html", "main_html.html"}
+EXCLUDED_SEARCH_PAGES = {"404.html", "search.html", "index.html", "main.html", "main_html.html"}
 
 
 class PageParser(HTMLParser):
@@ -242,7 +242,7 @@ def main() -> int:
                 "Search index contains an entry missing a non-empty url, title, or text field."
             )
         indexed_urls.append(document["url"])
-        target = (site / unquote(document["url"])).resolve()
+        target = (site / unquote(document["url"].partition("#")[0])).resolve()
         if not target.is_file() or target.suffix.casefold() not in {".html", ".htm"}:
             raise RuntimeError(
                 f"Search index points to a missing or non-HTML page: {document['url']}"
@@ -261,7 +261,7 @@ def main() -> int:
         for page in content_pages
         if page.name not in EXCLUDED_SEARCH_PAGES
     }
-    missing_index = sorted(expected_index - set(indexed_urls))
+    missing_index = sorted(expected_index - {url.partition("#")[0] for url in indexed_urls})
     if missing_index:
         raise RuntimeError(
             "Search index omits generated content pages: "
@@ -322,7 +322,7 @@ def main() -> int:
     print(
         f"HTML validation passed: {len(pages)} pages, {image_refs} image elements, "
         f"{len(svg_files)} SVG(s), {counts['local_media_resources']} local media "
-        f"resources, {css_refs} local CSS resources, {len(indexed_urls)} indexed pages, "
+        f"resources, {css_refs} local CSS resources, {len(indexed_urls)} indexed sections, "
         f"{thai_count} Thai characters, {counts['a']} links; all local paths and "
         "HTML fragments resolve."
     )

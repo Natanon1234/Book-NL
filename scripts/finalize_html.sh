@@ -22,12 +22,10 @@ else
   exit 1
 fi
 
-if [[ "$PREFLIGHT_ONLY" != "1" && -s "$WORK_DIR/main_html.pdf" ]]; then
-  cp "$WORK_DIR/main_html.pdf" "$SITE_DIR/Book-NL-web-render.pdf"
-fi
 cp "$SITE_DIR/main.html" "$SITE_DIR/index.html"
 
 python3 "$ROOT_DIR/scripts/inject_site_nav.py" "$SITE_DIR"
+python3 "$ROOT_DIR/scripts/optimise_web_images.py" "$SITE_DIR"
 python3 "$ROOT_DIR/scripts/build_search.py" "$SITE_DIR"
 cp "$ROOT_DIR/scripts/search.js" "$SITE_DIR/search.js"
 node --check "$SITE_DIR/search.js"
@@ -43,8 +41,8 @@ cat > "$SITE_DIR/404.html" <<'HTML'
   <link rel="stylesheet" href="booknl.css">
 </head>
 <body>
-  <main class="bodycontainer">
-    <section class="textbody">
+  <main class="search-panel">
+    <section>
       <h1>Page not found</h1>
       <p>This page may have moved in a newer edition of the book.</p>
       <p><a href="index.html">Return to the Book NL contents</a></p>

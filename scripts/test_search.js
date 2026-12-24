@@ -83,7 +83,7 @@ async function main() {
     { filename: "search.js" }
   );
   await new Promise((resolve) => setImmediate(resolve));
-  assert.match(status.textContent, /Ready to search 2 pages\./);
+  assert.match(status.textContent, /Ready to search 2 sections\./);
 
   input.value = "renal";
   let prevented = false;
@@ -93,6 +93,10 @@ async function main() {
   assert.equal(results.children.length, 1, "only the matching page should be shown");
   assert.equal(results.children[0].children[0].children[0].href, "chapter1.html");
   assert.match(status.textContent, /1 result\(s\) for/);
+
+  input.value = "kidney circulation";
+  form.listeners.submit({ preventDefault() {} });
+  assert.equal(results.children.length, 0, "every search term must match");
 
   input.value = "no-such-topic";
   form.listeners.submit({ preventDefault() {} });

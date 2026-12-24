@@ -11,11 +11,22 @@ cat > "$SITE_DIR/main.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>Comprehensive Content Guide</title><link rel="stylesheet" href="booknl.css"></head>
 <body><main><h1>Comprehensive Content Guide</h1><p>Preface and General Principles of Medicine.</p>
 <p>Clinical correlation. Test correlation. Concentration.</p><p>ภาษาไทย MathJax \(x^2+y^2\).</p>
-<img src="main-images/diagram.svg" alt="Example diagram"><a href="chapter1.html#chapter1">Chapter 1</a></main></body></html>
+<nav class="toc">
+<a href="chapter1.html#chapter1" class="tocchapter" ><span class="sectionnumber">D1</span>&#x2003;General Principles of Medicine</a>
+<a href="chapter1.html#s1" class="tocsection" ><span class="sectionnumber">1</span>&#x2003;Cells</a>
+<a href="chapter2.html#chapter2" class="tocchapter" ><span class="sectionnumber">D2</span>&#x2003;Heart</a>
+</nav>
+<img src="main-images/diagram.svg" alt="Example diagram"></main></body></html>
 HTML
 cat > "$SITE_DIR/chapter1.html" <<'HTML'
-<!doctype html><html lang="en"><head><title>General Principles of Medicine</title><link rel="stylesheet" href="booknl.css"></head>
-<body><main id="chapter1"><h1>General Principles of Medicine</h1><p>Clinical correlation and test correlation in chapter text.</p><p>ภาษาไทย</p><a href="index.html">Contents</a></main></body></html>
+<!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="booknl.css"></head>
+<body><main class="bodycontainer"><h1>main</h1><h3 id="chapter1"><span class="sectionnumber">D1&#x2003;</span>General Principles of Medicine</h3><p>Clinical correlation and test correlation in chapter text.</p>
+<h4 id="s1"><span class="sectionnumber">1&#x2003;</span>Cells</h4><p>Organelle \(\rightarrow \) cell \
+(\rightarrow \) tissue ภาษาไทย</p><a href="index.html">Contents</a></main></body></html>
+HTML
+cat > "$SITE_DIR/chapter2.html" <<'HTML'
+<!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="booknl.css"></head>
+<body><main class="bodycontainer"><h3 id="chapter2"><span class="sectionnumber">D2&#x2003;</span>Heart</h3><p>Cardiac output.</p></main></body></html>
 HTML
 cat > "$SITE_DIR/booknl.css" <<'CSS'
 @import url("lwarp_sagebrush.css");
@@ -30,6 +41,13 @@ test ! -e "$SITE_DIR/Book-NL.pdf"
 printf 'PDF smoke fixture\n' > "$DIST_DIR/Book-NL.pdf"
 DIST_DIR="$DIST_DIR" SITE_DIR="$SITE_DIR" WORK_DIR="$WORK_DIR" bash "$ROOT_DIR/scripts/finalize_html.sh"
 test -s "$SITE_DIR/index.html"
+grep -q 'D1.1' "$SITE_DIR/chapter1.html"
+grep -q '<title>D1 General Principles of Medicine' "$SITE_DIR/chapter1.html"
+grep -q 'rel="next" href="chapter2.html"' "$SITE_DIR/chapter1.html"
+grep -q 'Organelle → cell' "$SITE_DIR/chapter1.html"
+grep -q '^→ tissue' "$SITE_DIR/chapter1.html"
+! grep -q '<h1>main</h1>' "$SITE_DIR/chapter1.html"
+grep -q '"url":"chapter1.html#s1"' "$SITE_DIR/search-index.json"
 test -s "$SITE_DIR/search-index.json"
 test -s "$SITE_DIR/Book-NL.pdf"
 test -s "$DIST_DIR/Book-NL-html.zip"

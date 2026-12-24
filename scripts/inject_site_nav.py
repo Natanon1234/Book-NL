@@ -1,15 +1,321 @@
 #!/usr/bin/env python3
-"""Inject consistent navigation into every generated Lwarp page."""
-from pathlib import Path
+"""Turn raw Lwarp pages into the published Book NL site.
+
+Adds the site header, a per-page contents list, previous/next links and a home
+page, and repairs a few conversion artefacts. The book text is never edited.
+"""
+from __future__ import annotations
+
+import html
+import re
 import sys
-root=Path(sys.argv[1])
-nav='<nav class="book-site-nav" aria-label="Book NL site navigation"><a href="index.html">Book contents</a><a href="search.html">Search the book</a><a href="Book-NL.pdf">Download PDF</a></nav>'
-style='<style>.book-site-nav{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:0 auto 1rem;max-width:78rem;padding:.7rem 1rem;background:#eaf2f8;border:1px solid #dbe3eb;border-radius:.65rem;font-weight:650}.book-site-nav a{text-decoration:none}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>'
-for page in root.glob("*.html"):
-    if page.name in {"404.html","search.html"}: continue
-    html=page.read_text(encoding="utf-8",errors="replace")
-    if "book-site-nav" in html: continue
-    if "</head>" in html: html=html.replace("</head>",style+"</head>",1)
-    lower=html.lower(); pos=lower.find(">",lower.find("<body"))
-    if pos>=0: html=html[:pos+1]+nav+html[pos+1:]
-    page.write_text(html,encoding="utf-8")
+from pathlib import Path
+
+SKIP = {"404.html", "search.html"}
+BOOK = "Book NL"
+CORE_TITLE = "Basic Medical Sciences"
+SUBTITLE = "Comprehensive Content Guide for the Thai National Licence Examination 1"
+
+TOC_LINK = re.compile(
+    r'<a href="([^"#]+)(#[^"]*)?" class="toc(part|chapter|section|subsection|subsubsection)"\s*>(.*?)</a>',
+    re.S,
+)
+HEADING = re.compile(r"<h([2-6])((?:\s[^>]*)?)>(.*?)</h\1>", re.S)
+NUMBER = re.compile(r'(<span class="sectionnumber">)(.*?)(</span>)', re.S)
+
+# Single-symbol formulas are printed as text: hundreds of them per chapter would
+# otherwise each be typeset by MathJax while the page loads.
+SYMBOLS = {
+    "rightarrow": "→", "to": "→", "leftarrow": "←", "leftrightarrow": "↔",
+    "Rightarrow": "⇒", "uparrow": "↑", "downarrow": "↓", "times": "×",
+    "geq": "≥", "leq": "≤", "ge": "≥", "le": "≤", "pm": "±", "approx": "≈",
+    "gg": "≫", "ll": "≪", "neq": "≠",
+}
+SIMPLE_MATH = re.compile(r"\\\(\s*\\(" + "|".join(SYMBOLS) + r")\s*\\\)")
+
+
+def plain(fragment: str) -> str:
+    text = html.unescape(re.sub(r"<[^>]+>", "", fragment))
+    text = re.sub(r"\\\((.*?)\\\)", lambda m: m.group(1).replace("\\", ""), text)
+    return " ".join(text.split())
+
+
+def split_number(fragment: str) -> tuple[str, str]:
+    match = NUMBER.search(fragment)
+    if not match:
+        return "", plain(fragment)
+    return plain(match.group(2)), plain(fragment[: match.start()] + fragment[match.end():])
+
+
+def is_decimal(number: str) -> bool:
+    return bool(re.fullmatch(r"\d+(\.\d+)*", number))
+
+
+def read_contents(main_html: str) -> list[dict]:
+    """Return the book contents with full (chapter-prefixed) section numbers."""
+    start = main_html.find('<nav class="toc"')
+    if start < 0:
+        return []
+    block = main_html[start:main_html.find("</nav>", start)]
+    entries, chapter = [], ""
+    for page, anchor, level, label in TOC_LINK.findall(block):
+        number, title = split_number(label)
+        if level in {"part", "chapter"}:
+            chapter = number
+        elif chapter and is_decimal(number):
+            number = f"{chapter}.{number}"
+        entries.append(dict(page=page, anchor=anchor or "", level=level, number=number, title=title))
+    return entries
+
+
+def link_label(entry: dict) -> str:
+    number = f'<span class="sectionnumber">{html.escape(entry["number"])}</span> ' if entry["number"] else ""
+    return number + html.escape(entry["title"])
+
+
+def header() -> str:
+    return (
+        '<header class="site-header"><a class="site-brand" href="index.html">Book NL</a>'
+        '<nav class="book-site-nav" aria-label="Book NL site navigation">'
+        '<a href="index.html">Contents</a><a href="search.html">Search</a>'
+        '<a href="Book-NL.pdf">PDF</a></nav>'
+        '<form class="site-search" action="search.html" role="search">'
+        '<input name="q" type="search" placeholder="Search" aria-label="Search the book"></form></header>'
+    )
+
+
+def page_contents(entries: list[dict], page: str) -> str:
+    local = [e for e in entries if e["page"] == page and e["level"] not in {"part", "subsubsection"}]
+    if len(local) < 3:
+        return ""
+    items = "".join(
+        f'<li class="lvl-{e["level"]}"><a href="{html.escape(e["anchor"] or "#")}">{link_label(e)}</a></li>'
+        for e in local
+    )
+    return (
+        '<aside class="page-toc"><details open><summary>On this page</summary>'
+        f'<nav aria-label="On this page"><ol>{items}</ol></nav></details></aside>'
+        # Collapse on narrow screens so that the text comes first.
+        "<script>if(matchMedia('(max-width:70rem)').matches)"
+        "document.querySelector('.page-toc details').open=false</script>"
+    )
+
+
+def page_order(entries: list[dict]) -> dict[str, dict]:
+    """First chapter (or part) heading on every page, in reading order."""
+    order: dict[str, dict] = {}
+    for e in entries:
+        if e["level"] in {"part", "chapter"} and e["page"] != "main.html":
+            if e["page"] not in order or (order[e["page"]]["level"] == "part" and e["level"] == "chapter"):
+                order[e["page"]] = e
+    return order
+
+
+def pager(order: dict[str, dict], page: str) -> str:
+    pages = list(order)
+    if page not in order:
+        return ""
+    i, parts = pages.index(page), []
+    if i > 0:
+        parts.append(f'<a class="prev" rel="prev" href="{pages[i-1]}"><small>Previous</small>{link_label(order[pages[i-1]])}</a>')
+    parts.append('<a class="up" href="index.html"><small>Up</small>Contents</a>')
+    if i + 1 < len(pages):
+        parts.append(f'<a class="next" rel="next" href="{pages[i+1]}"><small>Next</small>{link_label(order[pages[i+1]])}</a>')
+    return f'<nav class="pager" aria-label="Previous and next chapter">{"".join(parts)}</nav>'
+
+
+def number_headings(text: str) -> str:
+    """Show D7.1 instead of 1, and make the chapter title the page's <h1>."""
+    chapter = ""
+
+    def fix(match: re.Match) -> str:
+        nonlocal chapter
+        level, attrs, body = int(match.group(1)), match.group(2), match.group(3)
+        number, _ = split_number(body)
+        if level <= 3:
+            chapter = number
+        elif chapter and is_decimal(number):
+            body = NUMBER.sub(lambda m: f"{m.group(1)}{chapter}.{m.group(2)}{m.group(3)}", body, count=1)
+        new = max(1, level - 2)
+        kind = {2: "part-title", 3: "chapter-title"}.get(level, "")
+        if kind:
+            attrs = f' class="{kind}"' + attrs
+        return f"<h{new}{attrs}>{body}</h{new}>"
+
+    return HEADING.sub(fix, text)
+
+
+def describe_images(text: str) -> str:
+    """Give figures their caption as alternative text and load them lazily."""
+    def figure(match: re.Match) -> str:
+        block = match.group(0)
+        caption = re.search(r'class="figurecaption">(.*?)</div>', block, re.S)
+        if caption:
+            alt = html.escape(plain(caption.group(1)), quote=True)
+            block = block.replace('alt="(image)"', f'alt="{alt}"')
+        return block
+
+    text = re.sub(r"<figure\b.*?</figure>", figure, text, flags=re.S)
+    return re.sub(r"<img\b(?![^>]*loading=)", '<img loading="lazy" decoding="async"', text)
+
+
+def balance_divs(text: str) -> str:
+    """Drop surplus </div> tags (left by framed boxes) that would end the page grid."""
+    start = text.find('<section class="textbody">')
+    end = text.rfind("</section>")
+    if start < 0 or end < start:
+        return text
+    depth = 0
+
+    def keep(match: re.Match) -> str:
+        nonlocal depth
+        if match.group(0).startswith("<!--"):
+            return match.group(0)
+        if match.group(0).startswith("</"):
+            if depth == 0:
+                return ""
+            depth -= 1
+        else:
+            depth += 1
+        return match.group(0)
+
+    body = re.sub(r"<!--.*?-->|<div\b[^>]*>|</div\s*>", keep, text[start:end], flags=re.S)
+    return text[:start] + body + "</div>" * depth + text[end:]
+
+
+def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
+    text = text.replace("\\\n(", "\n\\(").replace("\\\n)", "\n\\)")
+    text = SIMPLE_MATH.sub(lambda m: SYMBOLS[m.group(1)], text)
+    text = re.sub(r"<h1>\s*main\s*</h1>", "", text, count=1)
+    title = order.get(name, {}).get("title")
+    if title:
+        number = order[name]["number"]
+        text = re.sub(r"<title>.*?</title>",
+                      lambda _: f"<title>{html.escape((number + ' ' if number else '') + title)} — {BOOK}</title>",
+                      text, count=1, flags=re.S)
+    text = re.sub(r'<nav class="(?:top|bot)navigation">.*?</nav>', "", text, flags=re.S)
+    text = re.sub(r'<div class="sidetoccontainer">.*?</nav>\s*</div>', "", text, count=1, flags=re.S)
+    text = balance_divs(text)
+    text = number_headings(text)
+    text = describe_images(text)
+    if '<nav class="toc"' in text and entries:
+        # Same numbers in the detailed contents as on the pages themselves.
+        chapter = ""
+
+        def toc(match: re.Match) -> str:
+            nonlocal chapter
+            number, _ = split_number(match.group(4))
+            if match.group(3) in {"part", "chapter"}:
+                chapter = number
+            elif chapter and is_decimal(number):
+                return match.group(0).replace(
+                    f'<span class="sectionnumber">{number}<', f'<span class="sectionnumber">{chapter}.{number}<', 1)
+            return match.group(0)
+
+        start = text.find('<nav class="toc"')
+        end = text.find("</nav>", start)
+        text = text[:start] + TOC_LINK.sub(toc, text[start:end]) + text[end:]
+    body = re.search(r"<body[^>]*>", text, re.I)
+    if body:
+        text = text[:body.end()] + header() + text[body.end():]
+    local = page_contents(entries, name)
+    if local and '<main class="bodycontainer">' in text:
+        text = text.replace('<main class="bodycontainer">', local + '<main class="bodycontainer">', 1)
+    nav = pager(order, name)
+    if nav:
+        text = text.replace("</main>", nav + "</main>", 1)
+    return text
+
+
+def word_count(path: Path) -> int:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    start = text.find('<section class="textbody">')
+    text = re.sub(r"<(script|style)\b.*?</\1>|<div data-nosnippet.*?</div>", " ", text[max(start, 0):], flags=re.S)
+    return len(plain(text).split())
+
+
+def home_page(root: Path, entries: list[dict]) -> str:
+    # A part whose page holds sections of its own (the LaTeX example code) is a
+    # guide for authors, not a heading for the chapters that follow it.
+    groups: list[tuple[str, list[dict]]] = [("", [])]
+    guides: list[dict] = []
+    for e, following in zip(entries, entries[1:] + [None]):
+        if e["level"] == "part":
+            if following and following["level"] == "section" and following["page"] == e["page"]:
+                guides.append(e)
+                groups.append((CORE_TITLE, []))
+            else:
+                groups.append((e["title"], []))
+        elif e["level"] == "chapter" and e["page"] not in {"main.html", "Bibliography.html"}:
+            if "LaTeX" in e["title"]:
+                guides.insert(0, e)
+            else:
+                groups[-1][1].append(e)
+    groups.append(("For Authors", guides))
+    chapter = None
+    counts: dict[int, int] = {}
+    for e in entries:
+        if e["level"] in {"chapter", "part"}:
+            chapter = id(e)
+            counts[chapter] = 0
+        elif e["level"] == "section" and chapter:
+            counts[chapter] += 1
+    out = []
+    for name, chapters in groups:
+        if not chapters:
+            continue
+        rows = []
+        for e in chapters:
+            n = counts.get(id(e), 0)
+            small = (root / e["page"]).is_file() and word_count(root / e["page"]) < 250
+            size = "outline" if small else f"{n} section{'s' if n != 1 else ''}" if n else ""
+            rows.append(f'<li><a href="{html.escape(e["page"] + e["anchor"])}"><span class="t">{link_label(e)}</span>'
+                        f'<span class="dots" aria-hidden="true"></span><span class="n">{size}</span></a></li>')
+        head = f"<h2>{html.escape(name)}</h2>" if name else ""
+        out.append(f'<section class="home-group">{head}<ul>{"".join(rows)}</ul></section>')
+    extra = "".join(
+        f'<a href="{page}">{label}</a>' for page, label in
+        [("main.html", "Front Matter and Detailed Contents"), ("Bibliography.html", "Bibliography"),
+         ("Book-NL.pdf", "Download PDF"), ("search.html", "Advanced Search")]
+        if page.endswith(".pdf") or page == "search.html" or (root / page).is_file())
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{SUBTITLE}.">
+<title>{BOOK} — {SUBTITLE}</title>
+<link rel="stylesheet" href="booknl.css">
+</head>
+<body class="home">
+<main>
+<h1 class="wordmark">Book NL</h1>
+<p class="subtitle">{SUBTITLE}</p>
+<form class="home-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search" aria-label="Search the book"></form>
+<div class="home-nav"><nav class="book-site-nav" aria-label="Book NL site navigation">{extra}</nav></div>
+<h2 class="toc-heading">Table <i>of</i> Contents</h2>
+{"".join(out)}
+<footer>By Natanon Kittimongkulsuk. Released under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence. Study notes for exam revision, not clinical guidance.</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    root = Path(sys.argv[1])
+    source = root / "main.html"
+    entries = read_contents(source.read_text(encoding="utf-8", errors="replace")) if source.is_file() else []
+    order = page_order(entries)
+    for page in sorted(root.glob("*.html")):
+        if page.name in SKIP or (page.name == "index.html" and entries):
+            continue
+        text = page.read_text(encoding="utf-8", errors="replace")
+        if "book-site-nav" not in text:
+            page.write_text(style_page(text, page.name, entries, order), encoding="utf-8")
+    if entries:
+        (root / "index.html").write_text(home_page(root, entries), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
