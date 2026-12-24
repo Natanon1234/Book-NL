@@ -8,6 +8,8 @@ trap 'rm -rf "$TEST_DIR"' EXIT
 cat > "$TEST_DIR/main.tex" <<'TEX'
 \documentclass{scrbook}
 \usepackage{fontspec}
+\usepackage{enumitem}
+\setlist[description]{noitemsep}
 \usepackage[mathjax,latexmk]{lwarp}
 \usepackage{amsthm}
 \usepackage[dvipsnames,table]{xcolor}
@@ -24,6 +26,11 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \lowertitleback{SMOKE-COPYRIGHT-FIRST.\par SMOKE-COPYRIGHT-SECOND.}
 \makeatother
 \begin{document}
+\warpprintonly{\begin{description}[style=nextline,leftmargin=2.5em]}
+\warpHTMLonly{\begin{description}[leftmargin=2.5em]}
+\item[SMOKE-TERM] A description item must compile in HTML mode.
+\warpprintonly{\end{description}}
+\warpHTMLonly{\end{description}}
 \section{Lwarp compatibility smoke test}\label{sec:smoke}
 \subsection{Section and label}\label{subsec:smoke}
 \makeatletter
@@ -70,7 +77,7 @@ page = Path(sys.argv[1])
 if not page.is_file() or page.stat().st_size == 0:
     raise SystemExit("Lwarp did not generate main.html.")
 html = page.read_text(encoding="utf-8")
-required = ("Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.")
+required = ("Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.")
 missing = [item for item in required if item not in html]
 if missing:
     raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))
