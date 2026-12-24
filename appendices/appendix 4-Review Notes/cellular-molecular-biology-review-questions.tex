@@ -1,16 +1,11 @@
 % Transcribed from CMM110 Midterm Review Question.docx.
-\IfFileExists{Book\space NL/template/kaobook.cls}{
-  \IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-    \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-      \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-        \documentclass[Book\space NL/main.tex]{subfiles}
-      }
+\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
+  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
+    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
+      \documentclass[Book\space NL/main.tex]{subfiles}
     }
   }
-}{
-  \IfFileExists{../../template/kaobook.cls}{\documentclass[../../main.tex]{subfiles}}{\documentclass{book}}
 }
-\IfFileExists{Book\space NL/template/kaobook.cls}{}{\IfFileExists{../../template/kaobook.cls}{}{\InputIfFileExists{review-notes-standalone.tex}{}{\InputIfFileExists{Book\space NL/appendices/appendix 4-Review Notes/review-notes-standalone.tex}{}{}}}}
 \begin{document}
 \ifSubfilesClassLoaded{
   \ifcsname appendixchapterparent\endcsname
@@ -27,7 +22,7 @@
 \labch{appendix-d3-cellular-molecular-biology-review-questions}\index{cell biology!membrane structure and function}\index{cell biology!membrane transport}\index{cell biology!endocytosis}\index{cell biology}\index{cell structure and function}
 
 \margintoc
-\section{Topics Listed Without Review Questions}
+\section{Topics Listed Without Review Questions}\index{cell biology!review topics}
 The supplied review document names these topics but provides no accompanying questions or study notes:
 \begin{itemize}
 \item Cell diversity and visualization.
@@ -52,11 +47,19 @@ The supplied review document names these topics but provides no accompanying que
 \item How would treatment of cells with a drug that disrupts actin filaments affect the mobility of plasma membrane proteins?
 \item What are lipid rafts, and what cellular processes are they involved in?
 \end{enumerate}
+See \reffig{d3-aquaporin-localization-adh-immunofluorescence}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d3-figure-aquaporin-localization-kidney-cells.png}\par\caption{Immunofluorescence micrographs comparing aquaporin localization in untreated and ADH-treated kidney cells.}\labfig{d3-aquaporin-localization-adh-immunofluorescence}\label{fig:appendix-figure-d3-aquaporin-localization-adh-immunofluorescence}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d3-figure-aquaporin-localization-kidney-cells.png}
+\caption[Immunofluorescence micrographs comparing aquaporin localization in untreated and ADH-treated]{Immunofluorescence micrographs comparing aquaporin localization in untreated and ADH-treated kidney cells.}
+\labfig{d3-aquaporin-localization-adh-immunofluorescence}\label{fig:appendix-figure-d3-aquaporin-localization-adh-immunofluorescence}
 \end{figure}
+See \reffig{d3-cftr-wild-type-mutant-localization}.
+
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d3-figure-cftr-localization-wild-type-mutant.png}\par\caption{Electron micrographs comparing mock-infected cells, wild-type CFTR localization, and the delta-F508 CFTR mutant.}\labfig{d3-cftr-wild-type-mutant-localization}\label{fig:appendix-figure-d3-cftr-wild-type-mutant-localization}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d3-figure-cftr-localization-wild-type-mutant.png}
+\caption[CFTR localization in mock-infected, wild-type, and mutant cells]{Electron micrographs comparing mock-infected cells, wild-type CFTR localization, and the delta-F508 CFTR mutant.}
+\labfig{d3-cftr-wild-type-mutant-localization}\label{fig:appendix-figure-d3-cftr-wild-type-mutant-localization}
 \end{figure}
 \subsection{Membrane Transport}\index{membrane transport}
 \begin{enumerate}
@@ -74,7 +77,9 @@ The supplied review document names these topics but provides no accompanying que
 \item What experiment could you perform to determine whether cells have a limited number of specific binding sites for a macromolecule?
 \item How would an inhibitor of the H⁺ pump affect receptor recycling in endocytosis?
 \end{enumerate}
-\section{Cell Biology: Multiple-Choice Review}
+\section{Cell Biology: Multiple-Choice Review}\index{multiple-choice questions!cell biology}
+\noindent\textbf{Source heading: “The Power of CHATGPT.”} The source identifies this multiple-choice section as ChatGPT-generated.
+
 \begin{enumerate}
 \item \textbf{All of the following are true about eukaryotic cells EXCEPT:}
 \begin{itemize}
@@ -553,6 +558,7 @@ The supplied review document names these topics but provides no accompanying que
 \item Allosteric regulation
 \item Methylation\\ 
 \end{itemize}
+\noindent\textbf{Source answer list — unverified.} The following 50 responses are labelled “CHATGPT ANSWERS” in the supplied DOCX and are retained in source order. They have not been independently validated and should not be treated as an approved answer key. An initial consistency check found apparent mismatches, including a response to the super-resolution question that describes confocal pinhole imaging, the response to phosphoglyceride hydrophilicity naming a fatty-acid component, and the response to peripheral membrane proteins describing a membrane-spanning protein. Review all entries before using them for study or assessment.\par\medskip
 CHATGPT ANSWERS\par
 \begin{enumerate}
 \item \textbf{Their DNA is organized into circular chromosomes within the nucleus.}

@@ -1,25 +1,34 @@
-# Book NL project structure
+# Book NL
+
+Book NL is a LaTeX textbook project prepared as a comprehensive study and reference guide for the Thai National Licence Examination 1 (NL1). It is built from modular chapter and appendix sources, with a shared bibliography and a customised kaobook template. The repository supports both a complete-book build and standalone PDFs for individual chapters and appendix volumes.
+
+The book is an educational resource. Its printed notice explains its non-official status, limitations, and responsibility for clinical use.
+
+## Repository layout
 
 - `main.tex` — full book entry point; includes the planning and LaTeX-cookbook chapter and the combined appendix collection.
-- `appendices/appendix-volume.tex` — combined appendix entry point; it collects the independent physiology, pharmacology, and medical microbiology and immunology volumes.
+- `appendices/appendix-volume.tex` — combined appendix entry point; it collects the physiology, pharmacology, medical microbiology and immunology, and integrated topic-review volumes.
 - `appendices/appendix 1-Physiology/physiology-volume.tex` — standalone physiology volume with chapters A1 and A2.
 - `appendices/appendix 2-Pharmacology/pharmacology-volume.tex` — standalone pharmacology volume with chapters B1 and B2.
 - `appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex` — standalone volume with chapters C1–C5 on bacteriology, virology, medical mycology, medical parasitology, and immune responses to bacterial infection.
+- `appendices/appendix 4-Review Notes/review-notes-volume.tex` — standalone integrated review volume, Appendix D, containing chapters D1–D6.
+- `appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex` — Step 1 Basic Medical Sciences outline (B1--B11), the 300-question legacy distribution, the 2024 criteria update, and a crosswalk to the 2027 Part 1 table (Appendix E).
 - `chapters/` — independently compilable main-book chapters, including the active planning and LaTeX-cookbook chapter `chapter0.tex`.
-- `appendices/` — independently compilable appendix chapters and pharmacology topic files.
+- `appendices/` — independently compilable appendix chapters and pharmacology topic files, plus standalone appendix volumes.
 - `chapters/images/` — chapter figures; current B1 examples are `b1-expression-distribution-histogram.png` and `b1-gene-transcription-translation-diagram.png`.
 - `appendices/appendix 1-Physiology/images/` and `appendices/appendix 2-Pharmacology/images/` — figures for their respective appendix chapters; the A1 membrane-transport figure is chapter-prefixed and descriptive.
 - `template/part1a-table-rows.tex` — table-row fragment used by the cookbook chapter; it is not a standalone document.
 - `main.bib` — bibliography database shared by the full book and standalone content files.
 - `assets/` — active book-cover image and other book assets.
 - `archive/unused-covers/` — unused cover designs, named with the `unused-` prefix; duplicates are identified as such.
+- `imported/` — source inventory and staging location for the original Google Docs exports. The binary DOCX/ZIP bundle is inventoried but still requires Git LFS upload; see `imported/source-manifest.md`.
 - `template/` — kaobook class/style support files and custom cover-page definitions.
 
 ## Local setup
 
 Extract the complete ZIP archive and keep its directory structure intact. Compile from the project root (the folder containing `main.tex`). Its local folder name may be `Book-NL`, `Book NL`, or another name. The project relies on the adjacent `template/`, `chapters/`, `appendices/`, `assets/`, image folders, and bibliography files. The `archive/` folder holds unused cover designs and is not required for compilation.
 
-The full book requires XeLaTeX, `latexmk`, Biber, MakeIndex, the LaTeX packages used by the kaobook template, and these fonts:
+The full book requires XeLaTeX, `latexmk`, Biber, MakeIndex, ZIP tools, the LaTeX packages used by the kaobook template, and these fonts. The all-PDF render check additionally uses Poppler utilities (`pdfinfo` and `pdftoppm`) and Python Pillow:
 
 - `Noto Sans Condensed` and `Noto Sans Thai UI` are operating-system fonts. Install both families before compiling; installing only the Latin font causes a missing-font error when Thai text is processed.
 - Latin Modern Mono and Latin Modern Math are TeX-distribution fonts. The project loads them by filename, so they do not need to be installed through the operating-system font manager.
@@ -99,8 +108,9 @@ Run these commands from the project root to compile the combined appendix collec
 - `latexmk -xelatex -outdir=build/pharmacology "appendices/appendix 2-Pharmacology/pharmacology-volume.tex"`
 - `latexmk -xelatex -outdir=build/medical-microbiology "appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex"`
 - `latexmk -xelatex -outdir=build/review-notes "appendices/appendix 4-Review Notes/review-notes-volume.tex"`
+- `latexmk -xelatex -outdir=build/step1-basic-medical-sciences "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"`
 
-The review-notes volume is Appendix D and contains chapters D1–D6.
+The review-notes volume is Appendix D and contains chapters D1–D6. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
 
 #### Preview individual chapters
 
@@ -121,11 +131,51 @@ For rapid previews, compile an individual chapter from the project root:
 
 The cookbook chapter uses self-contained TikZ examples, so it can be compiled to the build folder like other standalone chapters.
 
-Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, and D1–D6. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
+Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D6, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
+
+## Automated compilation and rendered-page validation
+
+The same end-to-end pipeline used by CI can be run locally from the repository root. It includes the complete book, standalone main chapters, appendix topics, and all five individual appendix volumes:
+
+```sh
+bash scripts/build_book.sh
+```
+
+The script rebuilds the complete book, every numbered main-book chapter, each standalone appendix chapter/topic, the combined appendix collection, and all five individual appendix volumes. It then checks the generated PDFs, bibliography/reference log, package contents, and ZIP integrity.
+
+**Note:** the script removes and recreates the local `build/` and `dist/` directories at the start of a run. Move any files you need to keep out of those folders first.
+
+### Render review
+
+After compilation, the renderer processes **every page of every generated PDF**, including the complete book and each standalone output. It uses Poppler to rasterize pages, then verifies that each rendered image is non-empty, decodes successfully, and has valid dimensions. The full-size temporary page images are discarded after verification.
+
+The retained review output is:
+
+- `dist/Book-NL.pdf` — the complete book.
+- `dist/Book-NL-chapters-and-appendices.zip` — the standalone chapter/topic and appendix-volume PDFs.
+- `build/logs/` — saved LaTeX logs for the compiled sources.
+- `build/render-review/render-report.md` and `render-report.json` — per-PDF and whole-build page counts, validation results, and contact-sheet links.
+- `build/render-review/contact-sheets/` — sequential previews of every rendered page, arranged in groups of up to 12 pages for quick visual inspection.
+
+The contact sheets are a visual review aid: inspect them for missing content, unexpected blank pages, clipping, or layout shifts. Successful image decoding proves that the pages rendered; it does not establish the medical accuracy of the text or replace editorial review.
+
+### GitHub Actions and storage
+
+The workflow in `.github/workflows/book-build.yml` runs for relevant pull requests targeting `main` and can also be started manually with `workflow_dispatch`. It does not run on every branch push. Superseded runs for the same pull request are cancelled.
+
+To keep Actions storage use modest, CI retains only the compact contact sheets and render reports as an artifact for three days. The full PDF and ZIP outputs are still created and validated during the job, but are not uploaded as a large, long-lived Actions artifact. A README-only change does not trigger the full LaTeX build.
+
+## Step 1 Basic Medical Sciences (B1--B11) and current examination alignment
+
+Appendix E uses the Step 1 Basic Medical Sciences structure in Medical Council Announcement 12/2555, Part 1A: B1 General Principles followed by B2--B11 organ-system domains. The latest Step 1 weighting is CMA Announcement 6/2567 (23 April 2024), which retains the 2012 competency framework, revises the Table of Specification distribution, and applies from examinations in July 2024 onward. The 300-question B1--B11 allocation is reproduced in Appendix E and confirmed by the November 2026 Step 1 examination notice.
+
+A separate section records the transition to CMA Announcement 2/2569, the new 250-question NMLE Part 1 Table of Specification effective **1 January 2027**. That new Part 1 framework is broader than the Step 1 Basic Medical Sciences outline; it is included as a clearly separate transition reference, not as the replacement structure for the Step 1 textbook.
+
+The existing chapter sequence is retained to avoid renumbering established labels and cross-references. Chapter 0 remains a separate drafting and planning chapter and has not been revised.
 
 ## Part 1A content-planning table
 
-Chapter 0 presents Part 1A of Medical Council Notification 12/2555 in a multi-page landscape table with repeated column headings. Topic rows live in `template/part1a-table-rows.tex` and follow the source numbering hierarchy and order (for example, B1, B1.1, then B1.1.1). The table uses the landscape page width and omits the source PDF page-number column. Its planning columns are competency/topic, weight, items, and author; weights, item counts, and author assignments are editorial fields rather than values stated in the notification. Row colors retain the source learning-priority distinctions.
+Chapter 0 remains in the drafting phase and has intentionally not been revised in this update. It currently presents a planning table based on the historical Part 1A outline in Medical Council Notification 12/2555. Topic rows live in `template/part1a-table-rows.tex` and follow the source numbering hierarchy and order (for example, B1, B1.1, then B1.1.1). The table uses the landscape page width and omits the source PDF page-number column. Its planning columns are competency/topic, weight, items, and author; weights, item counts, and author assignments are editorial fields rather than values stated in the notification. Row colors retain the source learning-priority distinctions. This historical draft table is not the new 2027 examination allocation. Appendix E distinguishes the 2012 Step 1 outline, the 2024 competency revision, and the 2027 Part 1 examination table.
 
 ## Clinical-correlation boxes
 
