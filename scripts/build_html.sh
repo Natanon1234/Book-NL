@@ -6,7 +6,7 @@ DIST_DIR="$ROOT_DIR/dist"
 WORK_DIR="$BUILD_ROOT/html-source"
 SITE_DIR="$DIST_DIR/html"
 
-for command in xelatex latexmk lwarpmk biber makeindex kpsewhich pdftotext pdftoppm python3 node; do
+for command in xelatex latexmk lwarpmk biber makeindex kpsewhich pdfcrop pdftocairo pdftotext pdftoppm python3 node; do
   command -v "$command" >/dev/null 2>&1 || { echo "Missing required HTML build tool: $command" >&2; exit 1; }
 done
 kpsewhich lwarp.sty >/dev/null || { echo "The TeX Live Lwarp package is not installed." >&2; exit 1; }

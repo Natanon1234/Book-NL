@@ -70,10 +70,12 @@ jobs:
             fonts-noto-core \
             fonts-noto-extra \
             fonts-noto-ui-core \
+            ghostscript \
             latexmk \
             poppler-utils \
             python3-pil \
             texlive-bibtex-extra \
+            texlive-extra-utils \
             texlive-fonts-extra \
             texlive-fonts-recommended \
             texlive-lang-other \
@@ -98,6 +100,7 @@ jobs:
           pdftoppm -v
           python3 -c 'from PIL import Image; print("Pillow", Image.__version__ if hasattr(Image, "__version__") else "available")'
           kpsewhich ifptex.sty
+          pdfcrop --version
 
       - name: Run a minimal Lwarp feature smoke test
         run: bash scripts/test_lwarp_html.sh
