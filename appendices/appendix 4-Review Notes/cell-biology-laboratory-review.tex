@@ -835,5 +835,41 @@ During exercise, the energy demand of cells increases, leading to the heightened
 This lab explores the impacts of increased muscle activity on the rate of cellular respiration through three indirect indicators: heart rate, respiratory rate and carbon dioxide production. These three indicators are compared at two points: baseline and after exercise. Heart rate is measured by pulse measurement, respiratory rate by counting and carbon dioxide production by the time taken for bromothymol blue to change from blue to yellow.\par
 Bromothymol blue\index{bromothymol blue} acts as an indicator regarding the concentration of carbonic acid originating from the mixing of carbon dioxide with water (as participants exhale through a straw into the solution). The formation of carbonic acid in water is according to this formula: 6CO\textsubscript{2} + 6H\textsubscript{2}O \(\rightarrow\) 6HCO\textsubscript{3} + 6H\textsuperscript{+}. \textbf{[Accuracy check: The bicarbonate ion is missing its charge, and the carbonic acid step is not shown: CO\textsubscript{2} + H\textsubscript{2}O \(\rightleftharpoons\) H\textsubscript{2}CO\textsubscript{3} \(\rightleftharpoons\) HCO\textsubscript{3}\textsuperscript{\(-\)} + H\textsuperscript{+}. A comment in the source also asks to “check formula”.]} We are able to measure the time taken for the solution to change colour and use it as a tool to quantify the amount of CO\textsubscript{2} produced.\par
 In this experiment, all metrics were measured in three trials before and after exercise, and recorded for all 3 participants. The expected result is that exercise increases the heart rate, respiration and carbon dioxide production because of an increased adenosine triphosphate requirement in myocytes (muscle cells).\par
+
+\section[Bacterial Transformation]{Competent Cell Preparation and Transformation}
+
+\subsection{Overview}
+In this lab, competent cells\index{competent cell} (cells treated so that they take in foreign DNA) were prepared and a plasmid (pRS306) was introduced to transform the target competent cells and induce ampicillin antibiotic resistance. Following this, the cells were cultured on LB (Luria-Bertani) broth and spread on agar plates to ascertain ampicillin resistance. Four plates were prepared in total, two with ampicillin and two without. Transformed cells and typical cells were tested in both conditions, and the remaining two were used as controls. We expect that the plates without ampicillin will show the most growth, while ampicillin plates will only support the growth of transformed bacteria, while fully inhibiting the growth of untransformed bacteria. This indicates a successful transformation.\par
+
+\subsection{Competent Cell Preparation}
+\textbf{Cell inoculation and subculturing:} Bacteria was first inoculated from a single colony of DH5\(\alpha\) on an LB agar plate into 5 mL of LB broth in a sterile culture tube. The colony inoculated was then cultured overnight at 37 °C with agitation to increase the population of cells. This was then diluted by aliquoting 1 mL of solution into 100 mL of fresh LB broth in a sterile flask. This new mixture was then incubated at 37 °C with shaking until an optical density at 600 nm (OD\textsubscript{600}) of between 0.4 to 0.6 (typical duration is between 4-6 hours).\par
+\textbf{Cell harvest:} Cells were transferred to sterile prechilled falcon tubes and chilled on ice for 10 minutes before centrifugation at 3000 rpm for 10 minutes at 4 °C to pellet cells. The pellet cells are then resuspended in 50 mL of ice cold CaCl\textsubscript{2}.\par
+\textbf{Cell preparation:} The solution was then incubated on ice for 30 minutes (suspension in calcium chloride forms transient (temporary) pores which allow for the uptake of foreign DNA). The cells are then respun at 3000 rpm for 10 minutes at 4 °C. The cell pellet (after discarding supernatant) was then resuspended in 2 mL of ice-cold 0.1 M calcium chloride with 15\% glycerol (glycerol serves as a cryoprotectant that inhibits damage from cold storage by decreasing osmotic stress and lowering the freezing point). 100 μL was then pipetted to sterile prechilled microcentrifuge tubes and stored at -80 °C.\par
+
+\subsection{Competent Cell Transformation}
+Competent cells were first thawed on ice, followed by the addition of 5 μL of pRS306 plasmid DNA to the competent cells. The tube was then flicked to mix and incubated for 30 minutes on ice. Cells were then heat shocked\index{heat shock} for 45 seconds at 42 °C. Following the heat shock, cells were transferred back to ice for 2 minutes before the addition of 900 μL LB broth (without ampicillin).\par
+Cells were then incubated at 37 °C with shaking for 1 hour to allow for recovery (to oxygenate the growth medium) and gene expression. Following this incubation, 100 μL of the transformation mixture was placed onto LB agar plates with 100 μg/mL ampicillin and spread using a sterile spreader.\par
+\textbf{Result analysis:} The prepared plates were incubated overnight at 37 °C before counting the number of colonies and selecting a colony for inoculation into ampicillin LB broth to verify antibiotic resistance.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-transformation-one.png}
+\caption[Transformation: heat shock.]{Transformation: heat shock. Competent cells and pRS306: transfer 5 μL plasmid or DI water into the competent cell solution in ice (30 min), brief heat shock (42 °C) treatment for 45 sec, then immediately on ice for 2 min.}
+\labfig{d13-transformation-one}\index{heat shock}\index{competent cell}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-transformation-two.png}
+\caption[Transformation: recovery and plating.]{Transformation: recovery and plating. Add 900 μL LB broth, incubate at 37 °C with shaking for 1 h, pipet 100 μL of transformation mixture onto LB and LB + Amp, spread the mixture using a spreader, then keep at 37 °C for 24 h.}
+\labfig{d13-transformation-two}\index{competent cell}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-prs306-map.png}
+\caption[Map of the plasmid pRS306.]{Map of the plasmid pRS306. The plasmid has 4,381 base pairs. The map marks \emph{Amp}\textsuperscript{r}, \emph{URA3}, \emph{ori} and \emph{lacZ}, the restriction sites and the cloning region between T3 and T7.}
+\labfig{d13-prs306-map}\index{plasmid}\index{restriction enzyme}
+\end{figure}
+
 \setcounter{margintocdepth}{2}
 \end{document}
