@@ -297,3 +297,14 @@ Further comparison of D6 source images with the rendered TeX structure confirms 
 - **Urology:** the source graphics for KUB/U/S/IVP investigations, bladder-injury management (including prolonged catheterization for extraperitoneal injury), and acute urinary retention correspond to the investigation/treatment bullets and retention subsections. The related urology material is also covered by retained figures for urethral anatomy, renal cysts, prostate cancer, torsion, and obstructive uropathy.
 
 The 79 D6 files remain unreferenced at file-path level. These checks show that several are transcribed, duplicates, or alternate views; they do **not** resolve every individual D6 file. Keep all derivative source assets until each remaining image is tagged as equivalent/transcribed, duplicate/alternate, intentionally omitted, or image-import candidate.
+
+## CMM334 and CMM331 (chapter D8) — 24 December 2026
+
+- CMM334 (one handwritten page) is the "Principles of Endocrinology" section of D8.
+- CMM331 is a 104-page scan. Its file name says haematology, but the content is endocrinology. Page log:
+  - Transcribed into D8: 1 (the CMM334 page), 3, 5--7, 9--13, 15--17, 19--27, 29--31, 33, 35--41, 43--49, 59--62 (histology figures), 79--97.
+  - Blank or header only: 2, 4, 8, 14, 18, 28, 42, 50, 98, 104.
+  - Stray sheets already covered in D5: 32, 34.
+  - Not included, teaching handouts or slides that are not the author's own: 51--58, 99--103, and the pineal gland panel on 62.
+  - Not included, not study notes: 63--78.
+- The first practice examination is incomplete in the scan: only questions 1--11 and 20--35 and the explanations for questions 32--50 are present.
