@@ -1109,11 +1109,13 @@ Diagnosis may be made with clinical features in addition to serological methods 
 \setlist[heplist]{nosep, itemsep=1.5pt, leftmargin=1.1em,
   label={\color{hepfld}\textbullet}}
 }
-% Lwarp turns enumitem lists into HTML tags even inside a diagram image.
+% Lwarp turns enumitem lists into HTML tags even inside a diagram image, and a
+% kernel list ending at the node's closing brace breaks TikZ in TeX Live 2025.
+% Set the bullets as hanging paragraphs instead.
 \warpHTMLonly{%
-\newenvironment{heplist}{\begin{list}{{\color{hepfld}\textbullet}}{%
-  \setlength{\leftmargin}{1.1em}\setlength{\labelwidth}{0.6em}\setlength{\labelsep}{0.5em}%
-  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{1.5pt}}}{\end{list}}
+\newenvironment{heplist}{%
+  \renewcommand{\item}{\par\vspace{1.5pt}\noindent\hangindent=1.1em\hangafter=1%
+    \makebox[1.1em][l]{{\color{hepfld}\textbullet}}\ignorespaces}}{\par}
 }
 
 % ---- TikZ styles ----
