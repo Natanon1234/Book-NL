@@ -22,6 +22,10 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \long\def\lowertitleback#1{\gdef\@lowertitleback{#1}}
 \makeatother
 \end{warpHTML}
+\NewDocumentEnvironment{wideequation}{}{\begin{equation}}{\end{equation}}
+\begin{warpHTML}
+\RenewDocumentEnvironment{wideequation}{+b}{\begin{equation}#1\end{equation}}{}
+\end{warpHTML}
 \makeatletter
 \lowertitleback{SMOKE-COPYRIGHT-FIRST.\par SMOKE-COPYRIGHT-SECOND.}
 \makeatother
@@ -36,6 +40,9 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \makeatletter
 \warpHTMLonly{\@lowertitleback}
 \makeatother
+\begin{wideequation}
+  \Delta G = \Delta G^{\circ} + RT\ln Q
+\end{wideequation}
 \begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.68\linewidth}>{\Centering\arraybackslash}p{0.08\linewidth}>{\Centering\arraybackslash}p{0.09\linewidth}>{\RaggedRight\arraybackslash}p{0.12\linewidth}@{}}
 \toprule
 \textbf{Competency / Topic} & \textbf{Weight (\%)} & \textbf{Items} & \textbf{Author} \\
@@ -77,7 +84,7 @@ page = Path(sys.argv[1])
 if not page.is_file() or page.stat().st_size == 0:
     raise SystemExit("Lwarp did not generate main.html.")
 html = page.read_text(encoding="utf-8")
-required = ("Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.")
+required = ("Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q")
 missing = [item for item in required if item not in html]
 if missing:
     raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))

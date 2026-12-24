@@ -39,7 +39,8 @@
 \RenewDocumentEnvironment{margintable}{o}{\begin{table}}{\end{table}}
 \RenewDocumentEnvironment{widepar}{}{}{}
 \RenewDocumentEnvironment{fullwidthpar}{}{}{}
-\RenewDocumentEnvironment{wideequation}{}{\begin{equation}}{\end{equation}}
+% Lwarp equations read ahead to their own \end{equation}, so collect the body.
+\RenewDocumentEnvironment{wideequation}{+b}{\begin{equation}#1\end{equation}}{}
 
 % Convert margin callouts to normal reading-flow callouts.
 \RenewDocumentCommand{\marginclinicalcorrelation}{O{} O{} +m}{%
