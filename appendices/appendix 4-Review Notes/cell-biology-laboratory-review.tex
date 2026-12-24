@@ -71,5 +71,376 @@ Phases of mitosis quiz:\par
 \noindent\url{https://minnstate.pressbooks.pub/bbbiology/wp-admin/admin-ajax.php?action=h5p_embed&id=18}\par
 \noindent\url{https://minnstate.pressbooks.pub/bbbiology/wp-admin/admin-ajax.php?action=h5p_embed&id=10}\par
 Thank you \url{https://minnstate.pressbooks.pub/bbbiology/}!\par
+
+\section[Tools and Techniques]{Laboratory Tools and Techniques}
+
+\subsection{Scientific Calculators}
+Please read the documentation for your calculator before the exam and test out various functions. It may greatly simplify your exam-taking experience. Modern calculators are able to do a lot! From solving equations, to finding averages and perhaps even tabular operations.\par
+Link for the Casio calculator manual search:\par
+\noindent\url{https://www.casio.com/intl/support/calculators/manual/?model=FX-991EX}\par
+FX-991EX calculator instruction manual (a common calculator that most may be using):\par
+Quick Start\par
+\noindent\url{https://edu.casio.com/support/qsg/pdf/991EX_570EX/All_CASIO_QuickStartGuide_fx-991EX_fx-570EX.pdf}\par
+Full Manual\par
+\noindent\url{https://www.casio.com/content/dam/casio/global/support/manuals/calculators/pdf/004-en/f/fx-570_991EX_EN.pdf}\par
+Some highlights for the FX-991EX calculator:\par
+\begin{enumerate}
+\item To convert from fractions to decimal approximations, use the [S\(\Leftrightarrow\)D] button.
+\item For converting units, we press the [SHIFT] [8] (CONV) button and scroll down to select the conversion. Note that we can do this multiple times in order to get the unit we want.
+\item The fx-991EX can elegantly solve an equation for any unknown using Newton’s method with the SOLVE command. To use SOLVE, first input the equation to be solved, then press [SHIFT] [CALC] (SOLVE) and then [=].
+\item The [OPTN] [3] (Engineering Symbols) button can be pressed to type in common engineering symbols.
+\item The [ENG] key can be used to increase (or with the [OPTN] key) decrease the magnitude of engineering notation shown in the solution of an equation.
+\item Many, many more functions! Just \textbf{READ THE MANUAL}. \textbf{[Editorial note: Words in square brackets in this list are the calculator keys shown as pictures in the source.]}
+\end{enumerate}
+
+\subsection{Micropipettes}
+
+\subsubsection{Introduction}
+Micropipettes\index{micropipette} --- the fancy way to get a consistent volume of solution, especially when drawing microliters. Lab pipettes in common use are typically P2-P1000 (P2, P20, P200, P1000). Each pipette is able to dispense a certain range of liquid volumes depending on the set value. The range is typically between the max value \emph{x} (as found in P\emph{x}) and \emph{x}/10 for pipettes in common use. For instance, the P2 is able to deliver between 0.2-2 μL, the P20 2-20 μL and the P1000 100-1000 μL.\par
+A labeled diagram of a typical micropipette without a tip installed is shown.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-micropipette.png}
+\caption[Parts of a micropipette.]{Parts of a micropipette. Two views of a micropipette without a tip, labelled plunger, tip eject button, volume adjustment, volume readout, tip eject shaft and tip attachment.}
+\labfig{d13-micropipette}\index{micropipette}
+\end{figure}
+
+
+\subsubsection{Techniques}
+
+\paragraph{Setting Pipette Volume}
+To set a pipette volume in order to draw the correct amount of a solution, first select the correct pipette with appropriate volume capability. Then, turn the knob to increase or decrease the selected volume. Turning clockwise increases the volume, and turning counterclockwise decreases the volume. The pipette volume window shows only a set number of digits (typically 3/4), and it shows the most significant digits. This means that only the first 3 or 4 digits are shown, while the remaining are assumed to be zero. This means that a P1000 when set to 1000 will only show “100” in the display window, when the true value being dispensed is “1000.” Meanwhile, for a P2, the inverse is also true, with the first digit being the ones place, and the remaining two places behind the decimal (in most pipettes, these places are coloured red). The diagram below expresses this relationship in the most commonly found pipette volumes.\par
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{How the volume window is read on common pipettes. The digits are listed from the top of the window to the bottom.}\labtab{appendix-table-d13-pipette-windows}\index{micropipette}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.18\textwidth}}
+\toprule
+\textbf{Pipette} & \textbf{Range} & \textbf{Digits} & \textbf{Place values, in order} & \textbf{Example} \\
+\midrule
+p10 & 0.5--10 μL & 0, 1, 5 & Tens, ones, tenths & 1.5 μL \\
+p20 & 2--20 μL & 0, 5, 5 & Tens, ones, tenths & 5.5 μL \\
+p50 & 5--50 μL & 2, 1, 5 & Tens, ones, tenths & 21.5 μL \\
+p100 & 10--100 μL & 0, 7, 5 & Hundreds, tens, ones & 75 μL \\
+p200 & 20--200 μL & 1, 5, 0 & Hundreds, tens, ones & 150 μL \\
+p1000 & 100--1,000 μL & 0, 9, 5, 0 & Thousands, hundreds, tens, ones & 950 μL \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+
+\subsubsection{Pipetting Techniques}
+There are several pipetting techniques. The main techniques used (in biochemistry experimental laboratories) are: forwards, reverse and repetitive pipetting techniques. \textbf{ONLY FORWARDS PIPETTING IS COVERED IN THE COURSE.}\par
+Pipettes typically have 2 stops as the plunger is pressed down. The first stop is a soft stop, which allows the user to continue pushing to the second hard (absolute) stop. The distance from the plunger rest position and the first stop is the typical dispensing volume for liquids, which can be adjusted. The stops are represented in the following diagrams as stops 1 and 2.\par
+
+\paragraph{(Standard) Forwards Pipetting Technique}
+Recommended for aqueous solutions, such as buffers, diluted acids, or alkalis, this technique is commonly used when pipetting and mixing a sample or reagent into another liquid.\par
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{Button movements in forwards pipetting.}\labtab{appendix-table-d13-forward-pipetting}\index{}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
+\toprule
+\textbf{Step} & \textbf{Starts at} & \textbf{Moves} & \textbf{Ends at} \\
+\midrule
+1 & Ready position & Down & First stop \\
+2 & First stop & Up & Ready position \\
+3 & Ready position & Down & Second stop \\
+4 & Second stop & Up & Ready position \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\begin{enumerate}
+\item Press the operating button to the first stop.
+\item Dip the tip into the solution to a depth of 1 cm, and \textbf{slowly} release the operating button. Withdraw the tip from the liquid, touching it against the edge of the reservoir to remove excess liquid.
+\item Dispense the liquid [into the] receiving vessel by gently (and slowly) pressing the operating button to the second stop. This action will empty the tip. Remove the tip from the vessel, sliding it along the wall of the vessel.
+\item Release the operating button to the ready position.
+\end{enumerate}
+
+\paragraph{Reverse Pipetting Technique}
+This technique is commonly used with air displacement pipettes, and is recommended for precisely pipetting small volumes. Reverse pipetting avoids the risk of sample splash, foaming, or bubble formation (it is also my personal favorite for biochemical and polymer sciences).\par
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{Button movements in reverse pipetting.}\labtab{appendix-table-d13-reverse-pipetting}\index{}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
+\toprule
+\textbf{Step} & \textbf{Starts at} & \textbf{Moves} & \textbf{Ends at} \\
+\midrule
+1 & Ready position & Down & Second stop \\
+2 & Second stop & Up & Ready position \\
+3 & Ready position & Down & First stop \\
+4 & First stop & Down & Second stop \\
+5 & Second stop & Up & Ready position \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\begin{enumerate}
+\item Press the operating button to the second stop/slightly beyond the first stop depending on pipette tip used (for smaller tips and large volumes press less, and vice versa to avoid liquid ingestion).
+\item Dip the tip to a depth of 1 cm, and \textbf{slowly} release the operating button. This action will fill the tip. Withdraw the tip from the liquid, touching it against the edge of the reservoir to remove excess liquid.
+\item Dispense the liquid into the receiving vessel by depressing the operating button gently and steadily to the first stop. Hold the button in this position and tap the tip lightly. Some liquid will remain in the tip, and this should not be dispensed. Remove the tip by sliding it along the wall of the vessel.
+\item The liquid remaining in the tip can be pipetted back into the original solution or thrown away with the tip.
+\item Release the operating button to the ready position.
+\end{enumerate}
+
+\paragraph{Repetitive Pipetting Technique}
+Also known as the reverse pipetting repeat, this technique is intended for repeat dispensing of the same volume, and is ideal for adding reagents into tubes or wells of microplates. It helps with repeatability!\par
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{Button movements in repetitive pipetting.}\labtab{appendix-table-d13-repetitive-pipetting}\index{}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
+\toprule
+\textbf{Step} & \textbf{Starts at} & \textbf{Moves} & \textbf{Ends at} \\
+\midrule
+1 & Ready position & Down & Second stop \\
+2 & Second stop & Up & Ready position \\
+3 & Ready position & Down & First stop \\
+4 & First stop & Up & Ready position \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\begin{enumerate}
+\item Press the operating button to the second stop/a bit beyond the first stop (see reverse pipetting).
+\item Dip the tip into the solution to a depth of 1 cm, and \textbf{slowly} release the operating button. Withdraw the tip from the liquid.
+\item Dispense the liquid into the receiving vessel by gently pressing the operating button to the first stop. Hold the button in this position. Some liquid will remain in the tip, and this should not be dispensed. Remove the tip by sliding it along the wall of the vessel.
+\item Continue pipetting by repeating steps 2 and 3.
+\end{enumerate}
+
+\subsection{The Microscope}
+Microscopes are a method to view things which are too small to be seen by the naked human eye (or glasses if you are particularly blind, just kidding). The common lab microscope [is] also known as the compound light microscope\index{light microscope}. Microscopes have a variety of uses, but they are most commonly utilized to view microorganisms and cells from tissue. In general, lab microscopes have a range of magnification settings which allow the user to easily focus the microscope and view specimens or tissue of various sizes. The total magnification of microscopes is the product of eyepiece and objective lens magnification. Typically, the objective lens magnification is variable (common microscopes have 4X, 10X, 40X and 100X), while the eyepiece magnification is typically 10X. This results in common microscopes having the following magnifications: 40X, 100X, 400X,1000X (side note: 100X objective lens and \textbf{sometimes} 40X lens need lens oil to operate properly and display a clear image).\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-marram-grass-leaf.png}
+\caption[“Happy Grass!”]{“Happy Grass!” Cross section through a stained, closed (unraveled) marram grass leaf, dyed light micrograph, \emph{Ammophila arenaria}.}
+\labfig{d13-marram-grass-leaf}\index{light microscope}
+\end{figure}
+
+
+\subsubsection{Resolution}
+A key concept for microscopy (and the reason that lens oil is needed for higher magnifications) is the resolving power\index{resolving power}; the ability for a microscope to distinguish two close points, as seen below.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-resolution.png}
+\caption[Resolution of two close points.]{Resolution of two close points. Left to right: well resolved, just resolved and not resolved.}
+\labfig{d13-resolution}\index{resolving power}
+\end{figure}
+
+The smallest distance a configuration of microscope is able to resolve can be expressed by the Rayleigh formula as shown below (the value of \emph{n} sin(\(\alpha\)) is often shown on lenses, and is commonly referred to as the numerical aperture).\par
+\[ d = \frac{0.61\,\lambda}{n \sin \alpha} \]
+Where:\par
+\begin{itemize}
+\item \emph{d} = resolution (minimum resolvable distance)
+\item \(\lambda\) = wavelength of energy source
+\item \emph{n} = refractive index of the medium
+\item \(\alpha\) = aperture angle \textbf{[Accuracy check: \(\alpha\) is half of the angle of the cone of light that enters the lens.]}
+\end{itemize}
+As the value of d decreases, the minimum distance between two points decreases, resulting in a better minimum distance (resolution). We can either decrease the minimum distance by decreasing the wavelength (such as by using electrons) or increasing the refractive index (by lens oil, as it has a higher refractive index than air) and adjusting the aperture.\par
+
+\subsubsection{Components of a Light Microscope}
+Compound light microscopes have a set of components to produce, focus and magnify objects being observed, including:\par
+\begin{enumerate}
+\item An eyepiece to magnify the image (10\(\times\)) and allow the user to view it.
+\item A diopter adjustment on one of the eyepieces to allow for adjusting the relative focus between eyes (to eliminate the need for glasses).
+\item The body tube/head which connects the eyepiece assembly to the objective lenses.
+\item The objective lenses which perform the majority of magnification. They are located directly above the specimen.
+\item The arm which holds the eyepiece and objective lens assembly above the stage, and secures it to the base.
+\item The stage which holds the slide for viewing, allowing the user to move and adjust the sample. It contains the stage clip and stage motion dials, which allow the specimen (located on a slide with a coverslip) to be moved around precisely. It also has an aperture (a fancy word for hole) which allows light to pass through.
+\item The iris/diaphragm is located below the stage and is used to control the amount of contrast in the image.
+\item The base, which holds the arm and lighting assembly.
+\item The light source (typically a light bulb) illuminates the image shown.
+\item The condenser gathers and focuses light before it is sent to the stage aperture.
+\item The brightness control knob allows for adjustment of the brightness of the light source.
+\item The on/off switch allows the microscope bulb to be turned on or off.
+\item The coarse and fine focus adjustment dials allow for the user to move the stage vertically to access the sample or bring the specimen into focus.
+\end{enumerate}
+\noindent \textbf{[Editorial note: The source has a labelled photograph of a typical compound light microscope here. It carries a company copyright notice, so only its labels are given: ocular lens (eyepiece), head, diopter adjustment, nose piece, objective lens, frame (arm), mechanical stage, stage control, condenser, illumination, coarse adjustment, fine adjustment, brightness adjustment, light switch and base.]}\par
+
+\subsubsection{Setup and Use}
+\begin{enumerate}
+\item Check the cleanliness of the microscope, including the ocular lenses, stage, and light source. Clean with lens paper or a suitable solution if necessary.
+\item Check the cable and plug the microscope in.
+\item Turn on the light and adjust the brightness to a suitable level using the intensity knob (typically, this is approximately ¼ of the way to full intensity).
+\item Select the 4\(\times\) objective lens by rotating the nosepiece until it clicks into place.
+\item Lower the stage to the bottom using the coarse adjustment knob.
+\item Open the iris diaphragm to its widest position.
+\item Place the slide on the stage and secure it with stage clips, and center the specimen by moving the slide using the adjustment knobs.
+\item Raise the stage using the coarse adjustment knob until the specimen comes into view, and refine the focus using the fine adjustment knob to sharpen the image.
+\item Adjust the diaphragm to increase the image contrast as needed to observe the specimen.
+\item Increase the magnification, refocus and adjust illumination as needed.
+\item (If oil is needed) rotate the lens out of the way and place a drop of oil on the slide. (after finishing with the oil, wipe down the lens with alcohol and a lens cloth)
+\item When finished, return to the 4\(\times\) objective lens by rotating the nosepiece, lower the stage to the bottom using the coarse adjustment knob and remove the slide from the stage.
+\item Reduce the light intensity to its minimum setting, turn off and clean the microscope lenses and stage with lens paper or a cleaning cloth if needed.
+\end{enumerate}
+
+\subsubsection{Additional Information}
+There is a number at the side of the objective lens which shows N.A. (numerical aperture). The N.A. is the ability of a lens to gather light rays that pass through an object, and this is related to resolving power.\par
+\[ R = \frac{0.6\,\lambda}{\mathrm{N.A.}} \]
+(R = resolving power \(\lambda\) = wavelength of light N.A. = numerical aperture)\par
+The larger the N.A., the higher the resolving power (meaning the numerical value of R reduces). The greater the resolving power, the smaller the minimum distance between 2 lines or points that can be still distinguished.\par
+
+\subsection{Eyepiece Graticules and Stage Micrometers}
+Stage micrometers are utilized in order to ‘calibrate’ eyepiece graticules\index{stage micrometer}\index{eyepiece graticule}, determining the length of each division of the eyepiece micrometer in the real world. In order to do so, it is possible to count the number of eyepiece graticule divisions in each division of the stage micrometer. We can then find the length of each division by use of the following formula:\par
+\emph{1 graticule division = number of micrometers \(\div\) number of graticule divisions}\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-graticule-calibration.png}
+\caption[Calibrating an eyepiece graticule.]{Calibrating an eyepiece graticule. The stage micrometer (top scale, 0.1 mm per division) lies over the eyepiece graticule (bottom scale, 0 to 100). One stage division spans 40 graticule divisions.}
+\labfig{d13-graticule-calibration}\index{eyepiece graticule}\index{stage micrometer}
+\end{figure}
+
+If each division of the stage micrometer corresponds to 0.1 mm, and 1 division of the stage micrometer corresponds to 20 divisions of the eyepiece reticle \textbf{[Accuracy check: The figure and the calculation below use 40 eyepiece divisions for each 0.1 mm stage division, not 20. With 40 divisions the answer is 0.0025 mm (2.5 μm) per division; with 20 it would be 0.005 mm.]}, we can set up the calculation as follows:\par
+\begin{align*}
+\text{Total mm for 1 stage micrometer division} &= 0.1~\text{mm}\\
+\text{Since 1 EPG division} &= 20~\text{SM divisions}\\
+\text{there are 0.1 mm in 40 eyepiece} &\ \text{graticule divisions}\\
+\text{mm per EPG div} = \frac{0.1~\text{mm}}{40~\text{div}} &= 0.0025~\text{mm/div}
+\end{align*}
+To find the length of an object in the microscope, we can count the number of eyepiece graticule divisions before substituting into the following formula if we know the magnification factor as calculated above.\par
+\emph{graticule divisions (μm/div) \(\times\) magnification factor = measurement (μm)} \textbf{[Accuracy check: As labelled, the units do not work out. The number of divisions is multiplied by the calibration value (μm per division, here 2.5 μm) to give the size in μm.]}\par
+
+\subsection{Spectrophotometers}
+
+\subsubsection{Overview}
+Spectrophotometers\index{spectrophotometer} are a tool utilized to measure the absorbance of a solution at given wavelengths of light. They are often used as a tool to quantitatively measure changes in reactions and polymerizations or to measure substance concentrations (for coloured/light-absorbing or reflective substances). A typical UV-Visible spectrophotometer is able to measure between 190-900 nm. At the simplest level, a wavelength controllable light source (typically by using a light filter) pointed towards a cuvette (a type of container of standardized size for use with spectrophotometers) of sample material with a photodetector (light sensor) behind it to measure the amount of absorbed light. This is illustrated in the diagram below. \textbf{[Accuracy check: The diagram in the source is a spectrofluorometer. It has separate excitation and emission monochromators and reads emitted light at an angle to the beam. In an absorbance spectrophotometer the detector sits in line with the beam, behind the cuvette, as the text says.]}\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-spectrophotometer.png}
+\caption[Light path in a spectrophotometer.]{Light path in a spectrophotometer. Diagram as given in the source: xenon lamp, excitation monochromator, excitation laser, lens, sample in the sample cell chamber, emitted photon signal, emission monochromator and display. See the accuracy check in the text.}
+\labfig{d13-spectrophotometer}\index{spectrophotometer}
+\end{figure}
+
+Incident light is the light that falls on a material. When light passes through the solution in a cuvette, the intensity of the incident light decreases due to absorption. The transmitted light is split into its different wavelengths by a diffraction grating and measured by the detector. If the intensity of the incident light is represented by \emph{I}\textsubscript{o} and the intensity of the transmitted light is represented by \emph{I}, transmittance (\emph{T})\index{transmittance} is defined as the ratio:\par
+\[ T = \frac{I}{I_o} \]
+Light absorption can also be represented as absorbance (\emph{A})\index{absorbance}. Absorbance is the negative logarithm of the transmittance, which is typically the value displayed by spectrophotometers:\par
+\[ A = -\log\left(\frac{I}{I_o}\right) \]
+In order to use a spectrophotometer, a cuvette of sample solution (or multiple) and one of blank solutions should be prepared, taking care to not touch the measurement side of many of the cuvettes used (blank solution refers to the solvents used and other factors that need to be controlled for). An example of a typical blank solution is deionized water (DI) (it is possible to either automatically or manually offset measured absorbance values, depending on the equipment utilized). After preparation of the solutions, they can be inserted into the slots, taking care to always face the clear (often with arrows) side of the cuvette towards the direction of beam travel before closing the lid and starting the measurement (always keep the lid closed during measurement to prevent any external light from skewing readings).\par
+
+\subsubsection{Beer Lambert’s Law}
+Beer Lambert’s law\index{Beer-Lambert law} refers to the direct relationship between the absorbance of a substance, the length of the optical path through the solution and its concentration. Beer Lambert’s law unites the two with the equation as shown below.\par
+\[ A = \varepsilon c l \]
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{Terms in the Beer Lambert equation.}\labtab{appendix-table-d13-beer-lambert}\index{Beer-Lambert law}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.25\textwidth}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Unit} \\
+\midrule
+\emph{A} & Absorbance &  \\
+\(\varepsilon\) & Molar absorption coefficient & M\textsuperscript{-1}cm\textsuperscript{-1} \\
+\emph{c} & Molar concentration & M \\
+\emph{l} & Optical path length & cm \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+The equation indicates that for any one substance where the molar absorption coefficient (at a given wavelength) is constant, and the optical path remains the same (as it would for substances poured into standard cuvettes), we are able to determine the molar concentration in solution of the aforementioned substance accurately by substituting values into the equation.\par
+In order to find the absorption coefficient, it is possible to take a known concentration of substance and measure the absorbance in order to substitute into the equation. Note that for the best results, it is possible to perform a series of measurements with varying quantities of the unknown in order to determine a line of best fit equation which can represent the absorbance of the unknown effectively. This is known as an experimentally determined equation. In a general pattern, as the concentration of a substance increases, the absorbance of the substance increases in a linear manner following the concentration.\par
+Molar absorbance is a physical property of a compound. When working in concentration units of molarity, the unit of \(\varepsilon\) is M\textsuperscript{-1}cm\textsuperscript{-1}, so absorbance is unitless. Examining the absorbance of Allura Red over the visible spectrum, you can see that the highest absorbance occurs at 504 nm (shown below). This wavelength is called the absorbance maximum or \(\lambda\)\textsubscript{max}, and is read as lambda max.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-allura-red-spectrum.png}
+\caption[Absorbance of Allura red.]{Absorbance of Allura red. Absorbance against wavelength from 300 to 700 nm, with \(\lambda\)\textsubscript{max} at 504 nm.}
+\labfig{d13-allura-red-spectrum}\index{Allura red}\index{absorbance}
+\end{figure}
+
+On the spectrophotometer in the lab, you are able to measure absorbance at only one wavelength at a time, so you will measure the absorbance at \(\lambda\)\textsubscript{max} (which will show the clearest results). The path length and the molar absorptivity will be kept constant. The experimentally determined absorbance curve for Allura red to be used is displayed below.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-allura-red-standard-curve.png}
+\caption[Standard curve for Allura red.]{Standard curve for Allura red. Absorbance at 504 nm rises in a straight line with concentration (M), y = \emph{m}x + b.}
+\labfig{d13-allura-red-standard-curve}\index{Allura red}
+\end{figure}
+
+
+\subsection{Dilutions}
+Dilutions are a method to decrease the concentration of a reagent by adding a known quantity of the reagent to a solvent (often water). We are able to calculate the Molarity (concentration) of a solution by the formula \emph{c}\textsubscript{1}\emph{v}\textsubscript{1} = \emph{c}\textsubscript{2}\emph{v}\textsubscript{2}, where c is the concentration of the reagent in moles \textbf{[Accuracy check: Concentration here is in moles per litre (M), not moles.]}, and v is the volume of the solution. A common type of dilution is the serial dilution\index{serial dilution}, where one part of the reagent or diluted reagent is mixed with nine parts of buffer or solvent to decrease concentration of substances. Each time a serial dilution is performed, the concentration of reagent decreases by tenfold. For instance, a 1:10 mixture subsequently becomes 1:[1]00, and then 1:1000.\par
+
+\subsection{Experiments and Lab Reports}
+Experimental design often starts with research of existing studies or experiments in order to develop a better understanding of the various aspects of the research. This includes choosing appropriate apparatus and techniques, identifying variables of concern (dependent, independent and control), recording, collecting, processing and presenting data. In general, good experiments are repeatable; in order to evaluate an experiment, it is therefore prudent to repeat the experiment independently with the instructions provided and evaluating if similar results could be obtained. Alternatively, there are also factors which may assist in evaluating experiments: method limitations, accuracy, precision, reliability and validity.\par
+Key terms in experimental design include:\par
+\begin{itemize}
+\item Independent variables --- Variables which are changed in order to observe results.
+\item Control/confounding variables --- Variables which are kept constant in order to keep the results of the experiment consistent. \textbf{[Accuracy check: These are not the same. A control variable is one the experimenter holds constant. A confounding variable is related to both the independent and the dependent variable and distorts the result if it is not controlled.]}
+\item Dependent variables --- Variables which are observed and measured when independent variables are changed. They are the result of the experiment.
+\item Accuracy --- How close a measured value is to the real value. Systematic errors are consistent deviations in accuracy (such as instrument faults), while random errors are errors which occur due to variable factors that change during the experiment.
+\item Precision --- How close a series of measured values are to each other. Measurements to a greater number of decimal places are more precise.
+\item Reliability --- The extent to which the findings of repeated experiments, conducted under identical or similar conditions, agree with each other.
+\item Validity --- How accurately a method measures what it is intended to measure.
+\end{itemize}
+The difference between accuracy and precision is illustrated in the diagram below.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.62\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-accuracy-precision.png}
+\caption[Accuracy and precision.]{Accuracy and precision. Dartboards and probability curves for the four combinations. Columns: precise and not precise. Rows: accurate and not accurate. Accuracy is the distance of the mean from the reference value, and precision is the width of the spread.}
+\labfig{d13-accuracy-precision}\index{accuracy}\index{precision}
+\end{figure}
+
+
+\subsection{Data Analysis and Presentation}
+
+\subsubsection{Graphs}
+Experimental data may be evaluated and presented in a variety of different ways. However, there are several common methods. Among them are bar charts (which may contain error bars to represent the range of data gathered) and line graphs. Bar charts are often utilized to describe discrete data, and line graphs to describe continuous data. Examples are shown below.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-example-graphs.png}
+\caption[Example graphs.]{Example graphs. Left: a bar chart with error bars. Right: a line graph.}
+\labfig{d13-example-graphs}\index{bar chart}\index{line graph}
+\end{figure}
+
+Another aspect of data analysis is the identification of anomalous data, or data which does not match with the pattern established by the rest of the data. A common method of identifying anomalies is by graphical representation. When a dot plot or other plot showing all data elements are made, anomalous data becomes apparent. An example anomaly is illustrated below.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-anomaly.png}
+\caption[An anomalous data point.]{An anomalous data point. A dot plot with two clusters and one point anomaly that belongs to neither.}
+\labfig{d13-anomaly}\index{anomalous data}
+\end{figure}
+
+
+\subsubsection{The T-test}
+One of the most commonly utilized statistical tests in research is the T-test. It is a test\index{t-test} utilized to find correlations, often in social science, of a set of populations. \textbf{[Accuracy check: A t-test compares means. It does not measure correlation, which needs a different test such as Pearson correlation.]} There are three main types of T- tests: one sample, paired and independent sample T-tests. One sample T-tests are used to determine the difference between the population and a selected group. An example use is if we want to determine if a cream increases the risk of skin cancer versus the general population. \textbf{[Accuracy check: Skin cancer risk is a yes/no outcome, so it is compared with a test for proportions, such as chi-square. A one-sample t-test suits a continuous measurement, such as mean blood pressure against a known population mean.]} Paired sample T-tests are used in order to study changes in a population over time within each subject, such as a before-after relationship. Independent sample T-tests are utilized in order to evaluate differences between two different populations, such as a population on a drug and one on a placebo.\par
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{Three types of t-test.}\labtab{appendix-table-d13-t-tests}\index{t-test}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Test} & \textbf{Question} \\
+\midrule
+One sample t-test & Is there a \textbf{difference} between a \textbf{group} and the \textbf{population}? \\
+Independent samples t-test & Is there a \textbf{difference} between \textbf{two groups}? \\
+Paired samples t-test & Is there a \textbf{difference} in a \textbf{group} between \textbf{two points in time}? \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+
+\subsubsection{Lab Reports}
+Lab reports are a way for students to record and report on the result of their experiments done during class time. They are a simplified version of the format expected in research papers. Lab reports start with a title and introduction before moving on to reporting on the materials and methods used. After the title and introduction, the lab report should cover the results of the experiment performed.\par
+The results section should contain a clear and thorough overview of data which was gathered in the experiment. This data should be represented without any interpretations or personal thoughts. All figures in the report should also contain a clear label and reference in the report where it is analyzed.\par
+Following the result, the discussion section should be written. It is where the interpretation and analysis of the result and implications should be written. Following the interpretation, a comparison with the expected results and findings, or values found by other papers should be covered. Finally, errors, limitations or any potential mistakes should be covered, along with their potential impact on the results and potential suggestions for improvement in future trials.\par
+Finally, there should be a conclusion. The conclusion should be concise and summarize the main aspects of the experiment. Finally, the conclusion should also briefly restate the significance of the findings before moving on to the references.\par
 \setcounter{margintocdepth}{2}
 \end{document}
