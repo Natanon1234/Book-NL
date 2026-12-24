@@ -691,5 +691,121 @@ In the second step, the student performs the cell cytotoxicity assay. After the 
 \subsection{Key Equations}
 \[ \text{Cell viability (\%)} = \frac{A_{\text{treated}}}{A_{\text{control}}} \times 100 \]
 Standard absorbance equation (the linear regression)\par
+
+\section{Enzyme Activity}
+
+\subsection{Key Concepts}
+Hydrogen peroxide (also known as H\textsubscript{2}O\textsubscript{2}) is a strong reactive oxygen species\index{reactive oxygen species}. It is a strong oxidiser and also antibacterial solution. It is also produced as a cellular byproduct during metabolic processes (it also serves as a signaling molecule at low concentrations). This means that cells need to quickly and efficiently break down Hydrogen Peroxide in order to prevent damage to cellular components through oxidative stress potentially resulting in cell death. One of the key ways that cells break down hydrogen peroxide is by the use of catalase, an enzyme\index{catalase} which catalyzes the breakdown of hydrogen peroxide into water and oxygen (2H\textsubscript{2}O\textsubscript{2} \(\rightarrow\) 2H\textsubscript{2}O + O\textsubscript{2}) in most living organisms. In eukaryotes, catalase is typically located in peroxisomes (cellular organelles dedicated to the breakdown of metabolites).\par
+In yeast (\emph{Saccharomyces cerevisiae}), catalase activity is encoded by multiple genes, including the CTT1 gene, which encodes catalase T. Mutations or deletions in genes encoding catalase can significantly affect a cell’s ability to handle oxidative stress. For instance, yeast cells with a mutated or deleted CTT1 gene lack functional catalase T and thus have reduced capacity to decompose hydrogen peroxide.\par
+\begin{itemize}
+\item H\textsubscript{2}O\textsubscript{2} \(\rightarrow\) oxidative stress \(\downarrow\); catalase \(\uparrow\) blocks this step \textbf{[Editorial note: Transcribed from a small diagram.]}
+\end{itemize}
+
+\subsection{Overview}
+In the first step, the staff prepares yeast cultures by inoculating one colony each of the wild-type and \(\Delta\)\emph{ctt1} mutant yeast strains into separate flasks containing 100 mL of YPD medium. These cultures are incubated overnight at 30 °C with shaking. The following day, the staff transfers the cultures into fresh flasks containing 50 mL of YPD medium, with and without 0.2 mM H\textsubscript{2}O\textsubscript{2}, and adjusts them to an OD\textsubscript{600} of 0.8. The cultures are then incubated at 30 °C with shaking for 1.5 hours. After the incubation, 5 mL of cells are harvested from each culture by centrifugation at 5000 rpm for 2 minutes in 1.5 mL microcentrifuge tubes. The cell pellets are washed with dH\textsubscript{2}O, centrifuged again under the same conditions, and stored on ice.\par
+Next, the student performs the cell disruption. To each cell pellet, the student adds 0.1 g of glass beads and 300 μL of solution E into tubes labeled A-D (with A-C previously prepared by staff). The tubes are vortexed vigorously for 15 minutes to ensure complete cell lysis. Once the cells are disrupted, the student prepares the lysates by centrifuging the samples at 13,000 \(\times\) g for 10 minutes. A 200 μL aliquot of the supernatant (lysate) from each sample is then transferred into new 1.5 mL Eppendorf tubes labeled A-D. Protein concentration is measured by mixing 10 μL of each lysate with 1 mL of Bradford reagent and measuring absorbance at 595 nm. The protein concentration for each lysate is determined using a standard curve.\par
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-protein-standard-curve.png}
+\caption[Protein standard curve.]{Protein standard curve. Absorbance at 595 nm against protein concentration (μg/μL), y = 0.8938x, R\textsuperscript{2} = 0.999. The inset shows the cuvettes used.}
+\labfig{d13-protein-standard-curve}\index{Bradford assay}
+\end{figure}
+
+For the catalase activity assay, the student adds a volume of lysate containing 10 μg (0.01 mg) of protein into a 1.5 mL Eppendorf tube, followed by the addition of 1 mL of solution F. This mixture is transferred to a quartz cuvette and placed immediately into the spectrophotometer. Absorbance is recorded at 240 nm at 0 and 1 minute, with dH\textsubscript{2}O used as a blank. Catalase activity is expressed in units per milligram of protein (U/mg), calculated using the following equation:\par
+\[ \text{Catalase activity (U/mg)} = \frac{(\Delta A_{240}/\text{min}) \times 1000}{43.6 \times \text{mg protein}} \]
+where one unit of catalase activity corresponds to the degradation of 1 μmol of H\textsubscript{2}O\textsubscript{2} per minute.\par
+
+\subsection{Purpose}
+To compare the catalase activity in wild-type yeast cells and \(\Delta\)\emph{ctt1} mutant yeast cells, which lack the CTT1 gene encoding for catalase T. This experiment will help students understand the role of catalase in protecting cells from oxidative damage and the impact of genetic mutations on enzyme activity.\par
+
+\subsection{Hypothesis \& Expected Results}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-catalase-activity.png}
+\caption[Expected catalase activity.]{Expected catalase activity. Catalase activity (U/mg) in wild-type (WT) and \(\Delta\)\emph{ctt1} yeast grown without (\(-\)) and with (+) 0.2 mM H\textsubscript{2}O\textsubscript{2}. The approximate values are 10 and 18 for WT, and 0.5 and 1 for \(\Delta\)\emph{ctt1}.}
+\labfig{d13-catalase-activity}\index{catalase}
+\end{figure}
+
+\begin{itemize}
+\item The wild-type yeast strain is expected to show significant catalase activity, as indicated by a rapid decrease in absorbance at 240 nm (the + referring to cells cultured in the presence of hydrogen peroxide, should express significantly greater catalase activity).
+\item \(\Delta\)\emph{ctt1} mutant strain is expected to show reduced or no catalase activity (even in the presence of hydrogen peroxide), as the [CTT1] gene responsible for catalase T production is absent. \textbf{[Accuracy check: Yeast has a second catalase, catalase A, encoded by CTA1. A strain missing only CTT1 can keep some catalase activity, which fits the small bars in the graph.]}
+\end{itemize}
+
+\subsection{Organisms Involved}
+\begin{itemize}
+\item Wild-type (WT) yeast strain (\emph{S. cerevisiae} BY4742) --- Typical yeast strain with catalase enzyme present in cell, no atypical mutations.
+\item \(\Delta\)\emph{ctt1} mutant yeast strain --- Yeast with missing CTT1 gene (encoding for catalase). Expected to not be able to break down hydrogen peroxide.
+\end{itemize}
+
+\subsection{Key Chemicals \& Uses}
+\begin{itemize}
+\item KPi buffer (pH 7) + 1\(\times\) protease inhibitor cocktail (freshly prepared) --- Phosphate buffer with protease inhibitors, used to maintain protein stability during experiments.
+\item Hydrogen peroxide (H\textsubscript{2}O\textsubscript{2}) in 50 mM KPi buffer (pH 7) (freshly prepared) --- Oxidizing agent for inducing oxidative stress in yeast cells.
+\item Yeast extract peptone dextrose (Y(E)PD) --- A nutrient-rich medium composed of yeast extract, peptone, and dextrose, used to culture yeast cells.
+\item Bio-Rad Protein Assay Reagent (Bradford reagent) --- Chemical reagent used to quantify protein concentrations in samples.
+\item BSA protein standard --- Standard solution of bovine serum albumin used as a reference in protein quantification assays.
+\end{itemize}
+
+\subsection{Solution Preparations}
+
+\subsubsection{Yeast Cultures}
+
+\paragraph{Day 0}
+\begin{enumerate}
+\item Inoculate one colony of wild-type and \(\Delta\)\emph{ctt1} mutant yeast strains into separate flasks containing 100 mL of YPD medium.
+\item Incubate the cultures at 30 °C with shaking overnight.
+\end{enumerate}
+
+\paragraph{Day 1}
+\begin{enumerate}
+\item Inoculate wild-type and \(\Delta\)\emph{ctt1} mutant yeast strains into separate flasks containing 50 mL of YPD medium with and without 0.2 mM H\textsubscript{2}O\textsubscript{2} at OD\textsubscript{600} = 0.8.
+\item Incubate the cultures at 30 °C with shaking for 1.5 hours.
+\item Harvest the yeast cells (5 mL) by centrifuging the cultures at 5000 rpm for 2 minutes using 1.5 mL microcentrifuge tubes.
+\item Wash the cell pellets with dH\textsubscript{2}O then harvest the yeast cells by centrifuging the cultures at 5000 rpm for 2 minutes.
+\item Store cell pellets on ice.
+\end{enumerate}
+
+\subsubsection{Cell Supernatant / Lysate}
+
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item Add 0.1 g of glass beads into the cell pellet.
+\item Add 300 μL solution E to tube A-D.
+\item Vortex vigorously for 15 min to break the cells.
+\item Centrifuge at 13,000 \(\times\) g for 10 min and transfer 200 μL of lysate to the new 1.5 mL Eppendorf tubes labeled A-D.
+\end{enumerate}
+
+\subsubsection{Protein Solution}
+
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item Measure the protein in the lysates:
+\begin{itemize}
+\item Mix 10 μL of lysate with 1 mL of Bradford reagent in 1.5 mL Eppendorf tube.
+\item Measure absorbance at 595 nm.
+\item Calculate the protein concentration in the lysate using the provided standard curve.
+\end{itemize}
+\end{enumerate}
+
+\subsubsection{Reaction Solution}
+
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item Add a volume of lysate (A-D) containing 10 μg (or 0.01 mg) of protein into 1.5 mL Eppendorf tube.
+\item Add 1 mL solution F and mix properly.
+\item Transfer the mixture to a quartz cuvette and place it into the spectrophotometer immediately, then record the absorbance at 240 nm at 0 and 1 min (using dH\textsubscript{2}O as a blank).
+\end{enumerate}
+
+\subsection{Wavelengths Measured}
+\begin{itemize}
+\item 595 nm --- Wavelength peak of protein under Bradford reagent being measured to assay concentration.
+\item 240 nm --- Wavelength peak of hydrogen peroxide which is being broken down. \textbf{[Accuracy check: 240 nm is the wavelength used to follow hydrogen peroxide, not its absorption peak. Its absorbance keeps rising at shorter wavelengths.]}
+\end{itemize}
+
+\subsection{Key Equations}
+\begin{itemize}
+\item To find the concentration of protein: y = 0.8938x
+\item To find catalase activity (U/mg) = ((\(\Delta\)A\textsubscript{240}/min) \(\times\) 1000) / (43.6 \(\times\) mg protein)
+\end{itemize}
 \setcounter{margintocdepth}{2}
 \end{document}
