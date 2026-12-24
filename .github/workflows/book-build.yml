@@ -1,22 +1,15 @@
-name: Book build and package
+name: Book build, HTML edition, and publish
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - '**.tex'
-      - '**.sty'
-      - '**.cls'
-      - '**.bib'
-      - '.gitattributes'
-      - '.github/workflows/book-build.yml'
-      - 'assets/**'
-      - 'chapters/**'
-      - 'appendices/**'
-      - 'scripts/**'
-      - 'template/**'
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -42,6 +35,21 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "$BASE_REF"
           python3 scripts/check_tex_formatting.py --base "origin/$BASE_REF"
+
+      - name: Run cheap source and site-finalization preflight checks
+        run: |
+          python3 scripts/check_lwarp_compat.py
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          for path in sorted(Path("scripts").glob("*.py")):
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          print("Python syntax preflight passed.")
+          PY
+          bash -n scripts/build_book.sh scripts/build_html.sh scripts/finalize_html.sh scripts/test_lwarp_html.sh scripts/test_finalize_html.sh
+          node --check scripts/search.js
+          node scripts/test_search.js scripts/search.js
+          bash scripts/test_finalize_html.sh
 
   build:
     name: Compile, render, and package the book
@@ -69,6 +77,7 @@ jobs:
             texlive-fonts-extra \
             texlive-fonts-recommended \
             texlive-lang-other \
+            texlive-lang-japanese \
             texlive-latex-extra \
             texlive-plain-generic \
             texlive-pictures \
@@ -88,23 +97,38 @@ jobs:
           pdfinfo -v
           pdftoppm -v
           python3 -c 'from PIL import Image; print("Pillow", Image.__version__ if hasattr(Image, "__version__") else "available")'
+          kpsewhich ifptex.sty
 
-      - name: Compile, validate, and render every book unit
-        run: bash scripts/build_book.sh
+      - name: Run a minimal Lwarp feature smoke test
+        run: bash scripts/test_lwarp_html.sh
+
+      - name: Convert the complete book to HTML
+        run: bash scripts/build_html.sh
+
+      - name: Preflight the complete HTML site before PDF compilation
+        run: PREFLIGHT_ONLY=1 bash scripts/finalize_html.sh
+
+      - name: Compile the complete book PDF
+        run: bash scripts/build_book.sh main
+
+      - name: Finalize and validate the HTML site
+        run: bash scripts/finalize_html.sh
+
+      - name: Compile standalone chapters and package the PDF collection
+        run: bash scripts/build_book.sh package
 
       - name: Add render results to the workflow summary
         run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload complete book PDF and chapter package
+      - name: Upload PDF, HTML site, and chapter packages
         uses: actions/upload-artifact@v4
         with:
-          name: book-nl-full-build
-          path: |
-            dist/Book-NL.pdf
-            dist/Book-NL-chapters-and-appendices.zip
+          name: book-nl-build-package
+          path: dist/
           if-no-files-found: error
           compression-level: 0
-          retention-days: 7
+          retention-days: 30
+
       - name: Upload compact render-review contact sheets
         uses: actions/upload-artifact@v4
         with:
@@ -113,3 +137,57 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
+
+  publish-release:
+    name: Attach PDF and HTML editions to GitHub Release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: book-nl-build-package
+          path: dist/
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Book-NL.pdf
+            dist/Book-NL-chapters-and-appendices.zip
+            dist/Book-NL-html.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-pages:
+    name: Publish HTML edition to GitHub Pages
+    if: github.event_name == 'release' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download validated HTML site
+        uses: actions/download-artifact@v4
+        with:
+          name: book-nl-build-package
+          path: dist/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload HTML site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/html
+
+      - name: Deploy HTML edition
+        id: deployment
+        uses: actions/deploy-pages@v4
