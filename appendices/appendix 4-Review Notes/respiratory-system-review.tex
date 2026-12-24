@@ -1,0 +1,314 @@
+% !TEX program = xelatex
+\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
+  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
+    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
+      \documentclass[Book\space NL/main.tex]{subfiles}
+    }
+  }
+}
+\begin{document}
+\ifSubfilesClassLoaded{
+  \ifcsname appendixchapterparent\endcsname
+  \else
+    \standaloneappendixchaptersetup{D}{11}
+  \fi
+}{}
+\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\chapter{Respiratory System}
+\labch{appendix-d11-respiratory-system-review}\index{respiratory system}
+\setcounter{margintocdepth}{1}
+\margintoc
+\noindent\textit{Transcribed from the first part of the handwritten notes supplied as CMM233: the author's written-up review summary. The notes taken in each lecture of the same course follow in the next chapter; topics that appear in both are kept in both, because the two versions differ. Cardiovascular notes and the respiratory laboratory checklists are in Chapter D1. Arrows and grouping follow the pages. Spelling was corrected only where the word was certain, a question mark in square brackets marks a doubtful reading, supplied words are in square brackets, and accuracy concerns are flagged in bold.}\par\medskip
+
+
+\section{Mechanics of Breathing}\index{breathing!mechanics}
+\begin{itemize}
+\item Organ system \(\rightarrow\) systemic, pulmonic circulations\index{pulmonary circulation}
+\begin{itemize}
+\item Systemic: highest/lowest pressure
+\item Pulmonic: high pressure deoxygenated artery, low pressure oxygenated vein
+\end{itemize}
+\item Components of respiratory system: nose, mouth, oral cavity, larynx, pharynx, trachea, bronchi, lungs, diaphragm, intercostals (internal, external)
+\begin{itemize}
+\item Divided into: conducting path (trachea \(\rightarrow\) bronchioles), respiratory zone (resp. bronchiole \(\rightarrow\) alveoli)\index{conducting zone}\index{respiratory zone}
+\end{itemize}
+\item Pathway for oxygen delivery: (1) pulmonary ventilation \(\rightarrow\) diffusion \(\rightarrow\) transportation \(\rightarrow\) cellular respiration\index{oxygen delivery}
+\begin{itemize}
+\item Pulmonary ventilation \(\rightarrow\) movement of air in-out of lungs \(\leftarrow\) measure lung volume (spirometry)\index{spirometry}
+\end{itemize}
+\item Note: airflow velocity \(\propto\) 1/area \(\therefore\) alveolar have low air velocity
+\end{itemize}
+
+\subsection{Lung Volumes and Capacities}\index{lung volumes}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-spirogram.png}
+\caption[Lung volumes on a spirogram.]{Lung volumes on a spirogram. The author’s tracing shows inspiratory capacity (IC), vital capacity, inspiratory reserve volume (IRV), tidal volume (V\textbackslash{}textsubscript{T}), expiratory reserve volume (ERV), residual volume, total lung capacity (TLC), and functional residual capacity (FRC).}
+\labfig{d11-spirogram}\index{spirogram}
+\end{figure}
+
+\begin{itemize}
+\item Inspiratory capacity \(\rightarrow\) IC\index{inspiratory capacity}
+\item Lowest V\textsubscript{T} value during normal expiration \} FRC (functional residual capacity)\index{functional residual capacity}
+\end{itemize}
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{Typical lung volumes and capacities.}\labtab{appendix-table-d11-typical-lung-volumes}\index{tidal volume}\index{vital capacity}\index{total lung capacity}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Volume} & \textbf{Value} & \textbf{Capacity} & \textbf{Value} \\
+\midrule
+V\textsubscript{T} & 500 mL & VC & 4,700 mL \\
+IRV & 3,000 mL & IC & 3,500 mL \\
+ERV & 1,200 mL & FRC & 2,400 mL \\
+Residual & 1,200 mL & TLC & 5,900 mL \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-flow-volume-fev1.png}
+\caption[Flow--volume loop and forced expiration curves.]{Flow--volume loop and forced expiration curves. Left: flow against volume, with peak expiratory flow, FEV1 (volume expired forcibly in the first second), and vital capacity. Right: volume against time for the normal lung, obstructive disease, and restrictive lung disease, with FEV1 and FVC.}
+\labfig{d11-flow-volume-fev1}\index{flow-volume loop}\index{peak expiratory flow}
+\end{figure}
+
+\begin{itemize}
+\item FEV1 = volume expired forcibly in first second\index{FEV1}
+\item Normal lung: FEV1/FVC \(\geq\)80\%\index{FEV1/FVC ratio}
+\item Obstructive disease: FEV1/FVC low (50\%)
+\item Restrictive lung disease: FEV1/FVC unchanged or \(\uparrow\)ed
+\item Obstructive lung disease (asthma/COPD) \(\rightarrow\) \(\uparrow\) RV (residual volume), \(\uparrow\) FRC (functional residual capacity; air trapping), ERV (expiratory reserve volume) \(\downarrow\)\index{obstructive lung disease}\index{air trapping}
+\item Restrictive lung disease \(\rightarrow\) \(\downarrow\) TLC, \(\downarrow\) VC, \(\downarrow\) IRV\index{restrictive lung disease}
+\end{itemize}
+
+\subsubsection{Examples of Respiratory Diseases}
+\begin{itemize}
+\item Obstructive respiratory disease:
+\begin{itemize}
+\item Lower respiratory tract
+\begin{itemize}
+\item Asthma
+\item Chronic bronchitis
+\item Emphysema
+\item Cystic fibrosis
+\end{itemize}
+\item Upper respiratory tract
+\begin{itemize}
+\item Laryngotracheobronchitis
+\item Epiglottitis
+\item Tumors
+\item Severe cough/cold w/ phlegm
+\end{itemize}
+\end{itemize}
+\item Restrictive respiratory disease:
+\begin{itemize}
+\item Poliomyelitis \(\rightarrow\) CNS
+\item Myasthenia gravis \(\rightarrow\) CNS, thoracic cavity \textbf{[Accuracy check: Myasthenia gravis is a disease of the neuromuscular junction, not of the CNS.]}
+\item Flail chest \(\rightarrow\) thoracic cavity (ribs)
+\item Diaphragm paralysis \(\rightarrow\) CNS
+\item Spinal cord diseases \(\rightarrow\) CNS
+\item Pleural effusion \(\rightarrow\) thoracic cavity
+\end{itemize}
+\end{itemize}
+
+\subsection{Phases of Breathing}\index{inspiration}\index{expiration}
+\begin{itemize}
+\item Inspiration, expiration
+\begin{itemize}
+\item Inspiration: active diaphragm contraction; diaphragm contract \(\rightarrow\) \(-\)ve pressure, air flows in
+\item Expiration: +ve pressure, air flows out
+\begin{itemize}
+\item Passive relaxation of inspiratory muscle/relaxation and lung recoil
+\item Diaphragm relax, lung recoil, chest + abdomen compress
+\end{itemize}
+\end{itemize}
+\item P\textsubscript{1}V\textsubscript{1} = P\textsubscript{2}V\textsubscript{2} \(\rightarrow\) Boyle’s law\index{Boyle’s law}
+\item \(\Delta\)P/R = flow \(\rightarrow\) Ohm’s law\index{Ohm’s law}
+\item Muscles used in ventilation\index{respiratory muscles}
+\begin{itemize}
+\item Quiet inspiration: ext. intercostals, diaphragm
+\item Forced inspiration: sternocleidomastoid, scalenes
+\item Forced expiration: internal intercostals, abdominal muscles
+\end{itemize}
+\item Events during inspiration
+\begin{enumerate}
+\item Diaphragm, external intercostals contract
+\item Thorax expands
+\item P\textsubscript{ip} (intrapulmonary pressure) decreases (\(-\)4 \(\rightarrow\) \(-\)6) \textbf{[Accuracy check: P\textsubscript{ip} is the \emph{intrapleural} pressure; intrapulmonary (alveolar) pressure is P\textsubscript{alv}.]}
+\item \(\uparrow\) Transpulmonary pressure (4 \(\rightarrow\) 5) \textbf{[Accuracy check: With intrapleural pressure falling to \(-\)6 mmHg, textbooks usually give the rise as 4 \(\rightarrow\) 6 mmHg by the end of inspiration.]}
+\item Lungs expand
+\item P\textsubscript{alv} becomes subatmospheric
+\item Air enters alveoli
+\end{enumerate}
+\end{itemize}
+
+\subsection{Prevention of Lung Collapse}\index{lung collapse!prevention}
+\begin{itemize}
+\item (Mechanisms)
+\item Pressure gradient: transpulmonary pressure/transmural pressure = \(\Delta\) between intrapulmonary \(-\) intrapleural pressure\index{transpulmonary pressure}
+\begin{itemize}
+\item P\textsubscript{alv} \(-\) P\textsubscript{ip}: 0 (atm) \(-\) (\(-\)4) = 4 mmHg
+\item Typ. transpulmonary pressure; increase = lung inflation
+\end{itemize}
+\item Intrapleural pressure < than pressure outside \(\rightarrow\) P\textsubscript{atm} \(-\) 4\index{intrapleural pressure}
+\begin{itemize}
+\item Sucking balanced by lung elastic recoil
+\end{itemize}
+\item Chest wall injury = \(\downarrow\) function\index{tension pneumothorax}
+\begin{enumerate}
+\item P\textsubscript{ip} decreases = impair lung function \textbf{[Accuracy check: When air enters the pleural space, intrapleural pressure \emph{rises} towards or above atmospheric pressure.]}
+\item Air accumulates in thorax (inhale = air in, exhale = air trapped) \(\rightarrow\) “one way valve”
+\item Lung collapses \(\rightarrow\) tension pneumothorax
+\end{enumerate}
+\begin{itemize}
+\item + Intercostal bulge
+\item + Compressed great vessels (vena cava, aorta), heart, lung
+\end{itemize}
+\end{itemize}
+
+\subsection{Elastic Properties of the Lung}\index{lung compliance}\index{elastic recoil}
+\begin{itemize}
+\item Elastic property of the lung \(\rightarrow\) compliance, elastic recoil
+\item Compliance = ability to stretch/expand (distensibility)
+\begin{itemize}
+\item Decreased = more force req. to expand \(\leftarrow\) difficulty to inhale
+\item Increased = poor elastic recoil \(\leftarrow\) inhaling difficulty (by collapsed alveoli) \textbf{[Accuracy check: High compliance with poor recoil mainly makes \emph{exhalation} difficult.]}
+\item Determined by pressure-volume curve; compliance = \(\Delta\)V/\(\Delta\)P
+\end{itemize}
+\item Factors influencing elastance (1/compliance)\index{elastance}
+\begin{itemize}
+\item Aging lungs, emphysema \} FRC \(\uparrow\), loss of elastic recoil, hyperinflation
+\begin{itemize}
+\item \(\rightarrow\) “Barrel shape chest”\index{barrel chest}
+\begin{itemize}
+\item A-P diameter/transverse diameter = 2/1 (normal = 1/2) \textbf{[Accuracy check: In barrel chest the ratio approaches 1:1, not 2:1.]}
+\end{itemize}
+\end{itemize}
+\item Compliance \(\downarrow\) by: fibrosis, atelectasis (lung collapse), pleural effusion, pneumonia\index{atelectasis}
+\end{itemize}
+\end{itemize}
+
+\subsection{Respiratory Resistance}\index{airway resistance}
+\begin{itemize}
+\item Elastic resistance (2/3)
+\begin{itemize}
+\item Elastic recoil (1/3)
+\item Surface tension (2/3)\index{surface tension}
+\begin{itemize}
+\item Tendency of a fluid to minimize surface area
+\item \(\downarrow\) by alveolar surface surfactant, by type II pneumocyte\index{surfactant}\index{type II pneumocytes}
+\item Laplace law: P = 2T/r (T = tension at surface)\index{Laplace’s law}
+\item 34+ weeks post gestation well develop (pre 34 wks = acute respiratory distress syndrome) \textbf{[Accuracy check: Surfactant deficiency in the preterm baby is \emph{neonatal} respiratory distress syndrome; ARDS is a different condition.]}\index{neonatal respiratory distress syndrome}
+\item \(\therefore\) \(\downarrow\) surfactant = alveolar instability (small alveoli have \(\uparrow\) surface tension) \textbf{[Accuracy check: By Laplace’s law, small alveoli without surfactant have a higher collapsing \emph{pressure}; the surface tension itself is the same.]}
+\item Surfactant functions: reduce overinflated alveoli collapse, ensure even ventilation in alveoli, \(\uparrow\) compliance, reduce force to breath[e]
+\end{itemize}
+\end{itemize}
+\item Nonelastic resistance (1/3)
+\begin{itemize}
+\item Airway resistance (80\%)
+\item Tissue resistance (20\%) (friction in lung tissue, pleura, other resistance) or chest deform
+\end{itemize}
+\item Airway resistance
+\begin{itemize}
+\item Primary determinant = radius (Poiseuille’s law, R = 8ηl/πr\textsuperscript{4})\index{Poiseuille’s law}
+\begin{itemize}
+\item Highest at segmental bronchi, decreases before/after --- terminal bronchioles last = \(\downarrow\) resistance (c[ross] sec. area \(\uparrow\))
+\end{itemize}
+\item Other determinants
+\begin{itemize}
+\item Autonomic nervous system
+\begin{itemize}
+\item Parasympathetic \(\downarrow\) radius
+\item Sympathetic \(\uparrow\) radius
+\end{itemize}
+\item Inflammation, irritant, anaphylaxis \(\downarrow\) radius
+\item Density of inspired gas (\(\uparrow\) density \(\rightarrow\) \(\uparrow\) AW resistance): high inertial force during turbulent flow
+\item Lung volume \(\rightarrow\) increase = radial traction \(\uparrow\) --- lung tissue pull/stretch small airways \(\rightarrow\) \(\downarrow\) AW resistance\index{radial traction}
+\item Local response: CO\textsubscript{2} causes bronchoconstriction \textbf{[Accuracy check: A \emph{low} airway CO\textsubscript{2} causes bronchoconstriction; a high CO\textsubscript{2} dilates bronchioles.]}
+\end{itemize}
+\end{itemize}
+\end{itemize}
+
+\subsection{Emphysema}\index{emphysema}
+\begin{itemize}
+\item Smoking leads to alveoli particle trapping \(\rightarrow\) inflammatory response \(\rightarrow\) alveolar septum dissolved \(\rightarrow\) air cavity w/ carbon deposits
+\end{itemize}
+
+\subsection{Measurement of Pulmonary Ventilation}\index{pulmonary ventilation}
+\begin{itemize}
+\item Minute ventilation = total volume entering lungs in 1 min (tidal volume \(\times\) respiration rate)\index{minute ventilation}
+\item Alveolar ventilation (V̇a) \(\rightarrow\) rate of airflow that gas exchange areas experience\index{alveolar ventilation}
+\begin{itemize}
+\item (V\textsubscript{T} \(-\) V\textsubscript{D}) \(\times\) RR; V\textsubscript{D} = dead space
+\end{itemize}
+\item Lung perfusion (Q)
+\item “Dead space” --- vol. of air not participating in gas exchange\index{dead space}
+\begin{itemize}
+\item Anatomical, 120 mL [?]
+\item Functional (not working alveoli)
+\item Sum = physiological dead space
+\end{itemize}
+\item Normal vent values in pulm. med.:
+\begin{itemize}
+\item Total pulmonary ventilation = 6 L/min
+\item Total alveolar ventilation = 4.2 L/min
+\end{itemize}
+\end{itemize}
+
+\subsection{Ventilatory Patterns}\index{breathing patterns}
+\begin{itemize}
+\item Eupnea \(\rightarrow\) normal silent breathing\index{eupnea}
+\item Hyperpnea \(\rightarrow\) increased RR \(\pm\) volume of breath in response to exercise\index{hyperpnea}
+\item Hyperventilation \(\rightarrow\) increased RR/volume w/o \(\uparrow\) metabolism\index{hyperventilation}
+\item Hypoventilation \(\rightarrow\) \(\downarrow\) alveolar ventilation \(\rightarrow\) shallow/restrictive diseases\index{hypoventilation}
+\item Tachypnea \(\rightarrow\) increased RR, decreased depth of breath\index{tachypnea}
+\item Dyspnea \(\rightarrow\) difficulty breathing\index{dyspnea}
+\item Apnea \(\rightarrow\) cessation of breathing\index{apnea}
+\end{itemize}
+
+\subsection{Lung Perfusion}\index{lung perfusion}
+\begin{itemize}
+\item BP \(\approx\) 25/8
+\item Low resistance, low pressure vessels \} bc. thin wall; 16x less than systemic
+\item Hypoxia causes vasoconstriction\index{hypoxic pulmonary vasoconstriction}
+\item Some bronchial veins shunt into pulmonary vein = PAO\textsubscript{2} (alveolar) > PaO\textsubscript{2} (arterial)
+\item Base perfusion > apex perfusion\index{ventilation-perfusion ratio}
+\begin{itemize}
+\item Top = lowest perfusion, highest ventilation \textbf{[Accuracy check: The apex has the highest V/Q \emph{ratio}; in absolute terms ventilation is also greatest at the base.]}
+\item Uneven V/Q ratio across lung \(\rightarrow\) typical = 0.8
+\end{itemize}
+\item Result of V/Q mismatch\index{V/Q mismatch}
+\begin{itemize}
+\item Wasted perfusion (absolute shunt) (V/Q = 0): V = 0, no ventilation\index{shunt!pulmonary}
+\item Wasted ventilation (absolute dead space) V/Q = \(\infty\) (x/0): no perfusion
+\end{itemize}
+\end{itemize}
+
+\subsection{Gas Partial Pressures}\index{partial pressures!alveolar gas}
+\begin{itemize}
+\item O\textsubscript{2} (\(\times\)) increases w/ \(\uparrow\) ventilation; CO\textsubscript{2} (\(\circ\)) decreases w/ \(\uparrow\) vent
+\end{itemize}
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{Alveolar gas partial pressures read from the author’s graph.}\labtab{appendix-table-d11-gas-pressures-ventilation}\index{carbon dioxide!partial pressure}\index{oxygen!partial pressure}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Gas} & \textbf{Hypoventilation} & \textbf{Normal} & \textbf{Hypervent[ilation]} \\
+\midrule
+O\textsubscript{2} (\(\times\)) & 40 & 90 & 115 \\
+CO\textsubscript{2} (\(\circ\)) & 80 & 40 & 20 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\setcounter{margintocdepth}{2}
+\end{document}
