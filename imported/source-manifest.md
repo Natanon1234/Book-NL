@@ -38,6 +38,18 @@ The ten original Google Docs exports supplied in \`own notes.zip\` were inspecte
 The raw archive and DOCX files were present and inspected in the working session, but the current GitHub connection supports text-file commits and does not provide binary Git LFS object upload. The repository's \`.gitattributes\` now configures \`.docx\` and \`.zip\` files for Git LFS. The raw binary archive itself is **not yet committed** in this repository; it must be added under \`imported/\` when an LFS-capable upload path is available. This status is explicit so the source archive is not mistakenly described as already versioned.
 
 
+## Picture and wording check of D2, D4, D5, D6 and D7 — 24 December 2026
+
+Every picture in the CMM231 (75), CMM235 (207) and CMM335 (17) Word files was matched against the repository images, and every picture not shown as a figure was looked at and its text searched for in the chapter. The nine CMM110 Final pictures kept as files but not shown were checked the same way. The CMM110 Final pictures that had no match are eight tables (enzyme classes, glucose transporters, coenzymes, lipoproteins, fatty acid degradation and synthesis, essential amino acids, amino acid disorders, and urea cycle disorders); their text was found in D4.
+
+- **D4 wording.** 62 lines had been reworded or silently corrected before the first commit of this repository. They are back to the author's words. Where the author's statement looks wrong, an accuracy check follows it.
+- **D4 pictures.** The blood-glucose and epigenetics summary slides are typed out. The purine/pyrimidine slide was already a table, so the picture is removed. The nitrogen-excretion diagram is added.
+- **D5.** Two lost lines and the histology laboratory list are restored. The primary bone tumour table, compartment-syndrome sequence, corticosteroid effects, rheumatoid arthritis treatment (summary and 2019 EULAR algorithm), arthritis groups, epiphyseal plate zones and PTH/calcium graph are typed out. The claudication picture was already a table.
+- **D6.** One lost line is restored. New typed tables: fluid shifts, ADH disorders, electrolytes, acid and base sources, laboratory values in acid--base imbalance, urine specimen types, urine colours, urine changes on standing, spermatogenesis duration, undescended and ectopic testis, and bladder injury scale. New typed lists: urine strip, liver disease and urine sediment, testosterone in adult life, postmenopausal symptoms, and renal injury grades. Seven source diagrams that had been left out are shown again.
+- **D2.** The study-design component slide was text only and already typed, so the picture is removed.
+- **D7.** All 17 pictures are present as figures, tables or text. The Hardy--Weinberg square is typed.
+- **Not shown.** The hyaline cartilage and epiphyseal plate micrographs, the Lehninger pentose phosphate overview and the Britannica and TeachMeAnatomy ovary drawings carry a copyright mark. Their content is in the text.
+
 ## Editorial and source reconciliation update — 9 December 2026
 
 - D1 now uses two existing CMM233 source photos with clear exam value: the histologic layers of the heart wall and the endocardium/subendocardial Purkinje-fibre region. Together with the three existing thoracic-anatomy images, D1 references five image assets. No external histology images were introduced.
@@ -297,15 +309,3 @@ Further comparison of D6 source images with the rendered TeX structure confirms 
 - **Urology:** the source graphics for KUB/U/S/IVP investigations, bladder-injury management (including prolonged catheterization for extraperitoneal injury), and acute urinary retention correspond to the investigation/treatment bullets and retention subsections. The related urology material is also covered by retained figures for urethral anatomy, renal cysts, prostate cancer, torsion, and obstructive uropathy.
 
 The 79 D6 files remain unreferenced at file-path level. These checks show that several are transcribed, duplicates, or alternate views; they do **not** resolve every individual D6 file. Keep all derivative source assets until each remaining image is tagged as equivalent/transcribed, duplicate/alternate, intentionally omitted, or image-import candidate.
-
-## Picture and wording check of D2, D4, D5, D6 and D7 — 24 December 2026
-
-Every picture in the CMM231 (75), CMM235 (207) and CMM335 (17) Word files was matched against the repository images, and every picture not shown as a figure was looked at and its text searched for in the chapter. The nine CMM110 Final pictures kept as files but not shown were checked the same way. The CMM110 Final pictures that had no match are eight tables (enzyme classes, glucose transporters, coenzymes, lipoproteins, fatty acid degradation and synthesis, essential amino acids, amino acid disorders, and urea cycle disorders); their text was found in D4.
-
-- **D4 wording.** 62 lines had been reworded or silently corrected before the first commit of this repository. They are back to the author's words. Where the author's statement looks wrong, an accuracy check follows it.
-- **D4 pictures.** The blood-glucose and epigenetics summary slides are typed out. The purine/pyrimidine slide was already a table, so the picture is removed. The nitrogen-excretion diagram is added.
-- **D5.** Two lost lines and the histology laboratory list are restored. The primary bone tumour table, compartment-syndrome sequence, corticosteroid effects, rheumatoid arthritis treatment (summary and 2019 EULAR algorithm), arthritis groups, epiphyseal plate zones and PTH/calcium graph are typed out. The claudication picture was already a table.
-- **D6.** One lost line is restored. New typed tables: fluid shifts, ADH disorders, electrolytes, acid and base sources, laboratory values in acid--base imbalance, urine specimen types, urine colours, urine changes on standing, spermatogenesis duration, undescended and ectopic testis, and bladder injury scale. New typed lists: urine strip, liver disease and urine sediment, testosterone in adult life, postmenopausal symptoms, and renal injury grades. Seven source diagrams that had been left out are shown again.
-- **D2.** The study-design component slide was text only and already typed, so the picture is removed.
-- **D7.** All 17 pictures are present as figures, tables or text. The Hardy--Weinberg square is typed.
-- **Not shown.** The hyaline cartilage and epiphyseal plate micrographs, the Lehninger pentose phosphate overview and the Britannica and TeachMeAnatomy ovary drawings carry a copyright mark. Their content is in the text.
