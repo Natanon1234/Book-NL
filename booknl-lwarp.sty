@@ -7,6 +7,11 @@
 % Route HTML headings directly through Lwarp; the extra fourth kaobook
 % argument is a print-only margin title and is intentionally ignored here.
 \makeatletter
+% KOMA's \RedeclareSectionCommand in kaobook.cls also replaces Lwarp's \chapter,
+% which would leave chapter titles as plain text without anchors or own pages.
+\RenewDocumentCommand\chapter{s o m}{%
+  \LWR@section{#1}{#2}{#3}{chapter}%
+}
 \RenewDocumentCommand\section{s o m o}{%
   \LWR@section{#1}{#2}{#3}{section}%
 }
