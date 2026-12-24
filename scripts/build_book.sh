@@ -25,6 +25,12 @@ if [[ "$MODE" == "package" ]]; then
   fi
   rm -rf "$PACKAGE_DIR"
   mkdir -p "$PACKAGE_DIR/chapters" "$LOG_DIR" "$DIST_DIR"
+elif [[ "$MODE" == "main" ]]; then
+  # Build HTML first so an Lwarp failure does not consume the full PDF build.
+  # Preserve build/html-source and dist/html for the finalization step.
+  rm -rf "$LOG_DIR" "$PACKAGE_DIR"
+  rm -f "$DIST_DIR/Book-NL.pdf" "$DIST_DIR/Book-NL-chapters-and-appendices.zip" "$DIST_DIR/Book-NL-html.zip"
+  mkdir -p "$LOG_DIR" "$PACKAGE_DIR/chapters" "$DIST_DIR"
 else
   rm -rf "$BUILD_DIR" "$DIST_DIR"
   mkdir -p "$BUILD_DIR" "$DIST_DIR" "$PACKAGE_DIR/chapters" "$LOG_DIR"
@@ -213,7 +219,7 @@ fi
 
 (
   cd "$BUILD_DIR"
-  zip -q -r -9 "$DIST_DIR/Book-NL-chapters-and-appendices.zip" package
+  zip -q -r -0 "$DIST_DIR/Book-NL-chapters-and-appendices.zip" package
 )
 unzip -t "$DIST_DIR/Book-NL-chapters-and-appendices.zip"
 assert_pdf "$DIST_DIR/Book-NL.pdf"

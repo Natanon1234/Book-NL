@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+for command in xelatex lwarpmk python3; do
+  command -v "$command" >/dev/null 2>&1 || { echo "Missing Lwarp smoke-test tool: $command" >&2; exit 1; }
+done
+TEST_DIR="$(mktemp -d "${TMPDIR:-/tmp}/booknl-lwarp-smoke.XXXXXX")"
+trap 'rm -rf "$TEST_DIR"' EXIT
+cat > "$TEST_DIR/main.tex" <<'TEX'
+\documentclass{scrbook}
+\usepackage{fontspec}
+\usepackage[mathjax,latexmk]{lwarp}
+\usepackage{amsthm}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{booktabs,array,ragged2e,longtable}
+\definecolor{alignmentblue}{HTML}{DCEAF7}
+\begin{warpHTML}
+\makeatletter
+\RenewDocumentCommand\section{s o m o}{\LWR@section{#1}{#2}{#3}{section}}
+\RenewDocumentCommand\subsection{s o m o}{\LWR@section{#1}{#2}{#3}{subsection}}
+\long\def\lowertitleback#1{\gdef\@lowertitleback{#1}}
+\makeatother
+\end{warpHTML}
+\makeatletter
+\lowertitleback{SMOKE-COPYRIGHT-FIRST.\par SMOKE-COPYRIGHT-SECOND.}
+\makeatother
+\begin{document}
+\section{Lwarp compatibility smoke test}\label{sec:smoke}
+\subsection{Section and label}\label{subsec:smoke}
+\makeatletter
+\warpHTMLonly{\@lowertitleback}
+\makeatother
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.68\linewidth}>{\Centering\arraybackslash}p{0.08\linewidth}>{\Centering\arraybackslash}p{0.09\linewidth}>{\RaggedRight\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Competency / Topic} & \textbf{Weight (\%)} & \textbf{Items} & \textbf{Author} \\
+\textit{Part 1A: Basic Medical Sciences} & & & \textit{Lead author} \\
+\midrule
+\endfirsthead
+\warpprintonly{%
+\toprule
+\textbf{Competency / Topic} & \textbf{Weight (\%)} & \textbf{Items} & \textbf{Author} \\
+\textit{Part 1A: Basic Medical Sciences} & & & \textit{Lead author} \\
+\midrule
+\endhead
+}
+\warpprintonly{%
+\midrule
+\multicolumn{4}{r}{\footnotesize Continued on next page} \\
+\endfoot
+}
+\warpprintonly{%
+\bottomrule
+\endlastfoot
+}
+\cellcolor{alignmentblue}\textbf{B1 General Principles} & \cellcolor{alignmentblue}\textbf{10} & \cellcolor{alignmentblue}\textbf{30} & \cellcolor{alignmentblue}TBD \\
+\rowcolor{alignmentblue}
+B1.1 Biochemistry and molecular biology & & & \\
+\warpHTMLonly{\bottomrule}
+\end{longtable}
+\end{document}
+TEX
+(
+  cd "$TEST_DIR"
+  xelatex -no-pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+  lwarpmk html
+)
+python3 - "$TEST_DIR/main.html" <<'PY'
+from pathlib import Path
+import sys
+page = Path(sys.argv[1])
+if not page.is_file() or page.stat().st_size == 0:
+    raise SystemExit("Lwarp did not generate main.html.")
+html = page.read_text(encoding="utf-8")
+required = ("Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.")
+missing = [item for item in required if item not in html]
+if missing:
+    raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))
+if "Continued on next page" in html:
+    raise SystemExit("Print-only longtable footer leaked into HTML.")
+if html.count("Competency / Topic") != 1:
+    raise SystemExit("HTML table repeated its first-page heading.")
+print("Lwarp HTML smoke test passed: sectioning, longtable, print/HTML split, and multiline copyright.")
+PY

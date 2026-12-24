@@ -1,10 +1,10 @@
 # Book NL project structure
 
-## Published HTML edition
+## HTML edition
 
-The complete book is also published as a responsive, chapter-navigable HTML edition:
+The project includes a responsive, chapter-navigable HTML edition intended for GitHub Pages:
 
-- **[Read the HTML book](https://natanon1234.github.io/Book-NL/)** — built from the same LaTeX sources as the PDF.
+- Intended public URL after successful deployment: https://natanon1234.github.io/Book-NL/
 - Equations use MathJax; TikZ diagrams are exported as SVG; original PNG/JPEG figures, tables, bibliography, index, and internal cross-references are retained.
 - The HTML adapter turns kaobook margin figures/tables and margin callouts into readable in-flow content, replaces margin-only chapter TOCs with web navigation, and renders margin citations inline.
 
@@ -12,9 +12,12 @@ Build it locally from the repository root (XeLaTeX, latexmk, Biber, MakeIndex, L
 
 ```sh
 bash scripts/build_html.sh
+bash scripts/build_book.sh main
+bash scripts/finalize_html.sh
+bash scripts/build_book.sh package
 ```
 
-The script creates `dist/html/index.html` and `dist/Book-NL-html.zip`, and fails on broken local links, missing figures, absent TikZ SVGs, missing MathJax markup, or missing representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages. GitHub Pages must be configured under **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow deploys the validated HTML directory after a successful push to `main` or a published GitHub Release; pull-request runs only build and validate the deliverables.
+The HTML conversion step creates `dist/html/main.html`; after the PDF build, the finalization step creates `dist/html/index.html` and `dist/Book-NL-html.zip`, and fails on broken local links, missing figures, absent TikZ SVGs, missing MathJax markup, or missing representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages. GitHub Pages must be configured under **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow deploys the validated HTML directory after a successful push to `main` or a published GitHub Release; pull-request runs only build and validate the deliverables.
 
 
 - `main.tex` — full book entry point; includes the planning and LaTeX-cookbook chapter and the combined appendix collection.

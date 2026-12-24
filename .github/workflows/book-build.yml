@@ -35,6 +35,21 @@ jobs:
           git fetch --no-tags --depth=1 origin "$BASE_REF"
           python3 scripts/check_tex_formatting.py --base "origin/$BASE_REF"
 
+      - name: Run cheap source and site-finalization preflight checks
+        run: |
+          python3 scripts/check_lwarp_compat.py
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          for path in sorted(Path("scripts").glob("*.py")):
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          print("Python syntax preflight passed.")
+          PY
+          bash -n scripts/build_book.sh scripts/build_html.sh scripts/finalize_html.sh scripts/test_lwarp_html.sh scripts/test_finalize_html.sh
+          node --check scripts/search.js
+          node scripts/test_search.js scripts/search.js
+          bash scripts/test_finalize_html.sh
+
   build:
     name: Compile book and export package
     needs: formatting
@@ -79,11 +94,20 @@ jobs:
           kpsewhich tracklang.sty
           kpsewhich ifptex.sty
 
+      - name: Run a minimal Lwarp feature smoke test
+        run: bash scripts/test_lwarp_html.sh
+
+      - name: Convert the complete book to HTML
+        run: bash scripts/build_html.sh
+
+      - name: Preflight the complete HTML site before PDF compilation
+        run: PREFLIGHT_ONLY=1 bash scripts/finalize_html.sh
+
       - name: Compile the complete book PDF
         run: bash scripts/build_book.sh main
 
-      - name: Build and validate the complete HTML edition
-        run: bash scripts/build_html.sh
+      - name: Finalize and validate the HTML site
+        run: bash scripts/finalize_html.sh
 
       - name: Compile standalone chapters and package the PDF collection
         run: bash scripts/build_book.sh package

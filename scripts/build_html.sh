@@ -26,8 +26,8 @@ shutil.copytree(source, destination, dirs_exist_ok=True, ignore=ignored)
 PY
 
 cd "$WORK_DIR"
-echo "Initial XeLaTeX pass (creates the Lwarp project configuration)..."
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+echo "Initial no-PDF XeLaTeX pass (creates the Lwarp project configuration)..."
+xelatex -no-pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 echo "Building chapter-level HTML and resolving references/bibliography..."
 lwarpmk html
@@ -134,45 +134,9 @@ for image_dir in source.rglob("images"):
     shutil.copytree(image_dir, target)
 PY
 
-if [[ ! -s "$DIST_DIR/Book-NL.pdf" ]]; then
-  echo "The complete PDF build did not produce dist/Book-NL.pdf." >&2
+if [[ ! -s "$SITE_DIR/main.html" ]]; then
+  echo "Lwarp did not generate dist/html/main.html." >&2
   exit 1
 fi
-cp "$DIST_DIR/Book-NL.pdf" "$SITE_DIR/Book-NL.pdf"
-if [[ -s "$WORK_DIR/main_html.pdf" ]]; then cp "$WORK_DIR/main_html.pdf" "$SITE_DIR/Book-NL-web-render.pdf"; fi
-if [[ ! -s "$SITE_DIR/main.html" ]]; then echo "Lwarp did not generate main.html." >&2; exit 1; fi
-cp "$SITE_DIR/main.html" "$SITE_DIR/index.html"
 
-# Add local search and consistent site navigation.
-python3 "$ROOT_DIR/scripts/inject_site_nav.py" "$SITE_DIR"
-python3 "$ROOT_DIR/scripts/build_search.py" "$SITE_DIR"
-cp "$ROOT_DIR/scripts/search.js" "$SITE_DIR/search.js"
-node --check "$SITE_DIR/search.js"
-node "$ROOT_DIR/scripts/test_search.js" "$SITE_DIR/search.js"
-
-cat > "$SITE_DIR/404.html" <<'HTML'
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found — Book NL</title>
-  <link rel="stylesheet" href="booknl.css">
-</head>
-<body>
-  <main class="bodycontainer">
-    <section class="textbody">
-      <h1>Page not found</h1>
-      <p>This page may have moved in a newer edition of the book.</p>
-      <p><a href="index.html">Return to the Book NL contents</a></p>
-    </section>
-  </main>
-</body>
-</html>
-HTML
-
-python3 "$ROOT_DIR/scripts/validate_html.py" "$SITE_DIR"
-(cd "$DIST_DIR" && zip -q -r -9 Book-NL-html.zip html)
-unzip -t "$DIST_DIR/Book-NL-html.zip" >/dev/null
-test -s "$DIST_DIR/Book-NL-html.zip"
-echo "HTML edition built successfully: $SITE_DIR/index.html"
+echo "HTML conversion files are ready for site finalization: $SITE_DIR"

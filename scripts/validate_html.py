@@ -67,7 +67,10 @@ def local_target(root: Path, source: Path, value: str) -> tuple[Path, str] | Non
     if not decoded_path:
         candidate = source
     elif decoded_path.startswith("/"):
-        candidate = root / decoded_path.lstrip("/")
+        raise RuntimeError(
+            f"Root-absolute local URL {value!r} is incompatible with the "
+            "GitHub Pages project path /Book-NL/; use a relative URL."
+        )
     else:
         candidate = source.parent / decoded_path
 

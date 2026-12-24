@@ -13,10 +13,11 @@
 \RenewDocumentCommand\subsection{s o m o}{%
   \LWR@section{#1}{#2}{#3}{subsection}%
 }
-\makeatother
+
 % KOMA's title-back setter is not long, but the copyright notice contains
 % paragraph breaks. Accept long content in HTML mode without changing print.
 \long\def\lowertitleback#1{\gdef\@lowertitleback{#1}}
+\makeatother
 
 \CSSFilename{booknl.css}
 \HTMLTitle{Comprehensive Content Guide for the Thai NL1}
