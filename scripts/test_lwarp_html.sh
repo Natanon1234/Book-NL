@@ -8,10 +8,10 @@ trap 'rm -rf "$TEST_DIR"' EXIT
 cat > "$TEST_DIR/main.tex" <<'TEX'
 \documentclass{scrbook}
 \usepackage{fontspec}
-\usepackage{enumitem}
-\setlist[description]{noitemsep}
 \usepackage[mathjax,latexmk]{lwarp}
 \usepackage{amsthm}
+\usepackage{enumitem}
+\setlist[description]{noitemsep}
 \usepackage[dvipsnames,table]{xcolor}
 \usepackage{booktabs,array,ragged2e,longtable}
 \definecolor{alignmentblue}{HTML}{DCEAF7}
