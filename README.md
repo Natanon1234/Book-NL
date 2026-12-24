@@ -130,7 +130,7 @@ Run these commands from the project root to compile the combined appendix collec
 - `latexmk -xelatex -outdir=build/review-notes "appendices/appendix 4-Review Notes/review-notes-volume.tex"`
 - `latexmk -xelatex -outdir=build/step1-basic-medical-sciences "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"`
 
-The review-notes volume is Appendix D and contains chapters D1–D6. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
+The review-notes volume is Appendix D and contains chapters D1–D8. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
 
 #### Preview individual chapters
 
@@ -151,7 +151,7 @@ For rapid previews, compile an individual chapter from the project root:
 
 The cookbook chapter uses self-contained TikZ examples, so it can be compiled to the build folder like other standalone chapters.
 
-Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D6, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
+Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D8, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
 
 ## Automated compilation and rendered-page validation
 
@@ -181,9 +181,9 @@ The contact sheets are a visual review aid: inspect them for missing content, un
 
 ### GitHub Actions and storage
 
-The workflow in `.github/workflows/book-build.yml` runs for relevant pull requests targeting `main` and can also be started manually with `workflow_dispatch`. It does not run on every branch push. Superseded runs for the same pull request are cancelled.
+The workflow in `.github/workflows/book-build.yml` runs for pull requests targeting `main` and for pushes to `main` and published releases, and can also be started manually with `workflow_dispatch`. A push to `main` or a published release also deploys the HTML edition to GitHub Pages. It does not run on other branch pushes. Superseded runs for the same pull request are cancelled.
 
-To keep Actions storage use modest, CI retains only the compact contact sheets and render reports as an artifact for three days. The full PDF and ZIP outputs are still created and validated during the job, but are not uploaded as a large, long-lived Actions artifact. A README-only change does not trigger the full LaTeX build.
+To keep Actions storage use modest, CI retains the compact contact sheets and render reports as an artifact for three days. The full PDF, ZIP, and HTML outputs are kept for 30 days because the release and Pages jobs download them.
 
 ## Step 1 Basic Medical Sciences (B1--B11) and current examination alignment
 
