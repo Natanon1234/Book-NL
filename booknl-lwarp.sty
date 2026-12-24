@@ -26,6 +26,8 @@
   % adjustbox typesets its content in a box, where Lwarp cannot start a new
   % page for the diagram. Sizing to the paper has no meaning on the web.
   \DeclareDocumentEnvironment{adjustbox}{m}{}{}%
+  % \path marks file names in the text, not web addresses: do not link them.
+  \DeclareDocumentCommand{\path}{m}{\texttt{\detokenize{#1}}}%
 }
 \makeatother
 
