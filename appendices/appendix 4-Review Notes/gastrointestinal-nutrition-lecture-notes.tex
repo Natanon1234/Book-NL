@@ -1,0 +1,45 @@
+% !TEX program = xelatex
+\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
+  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
+    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
+      \documentclass[Book\space NL/main.tex]{subfiles}
+    }
+  }
+}
+\begin{document}
+\ifSubfilesClassLoaded{
+  \ifcsname appendixchapterparent\endcsname
+  \else
+    \standaloneappendixchaptersetup{D}{10}
+  \fi
+}{}
+\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\chapter[Gastroenterology and Nutrition: Lecture Notes]{Gastrointestinal System and Nutrition: Lecture Notes}
+\labch{appendix-d10-gastrointestinal-nutrition-lecture-notes}\index{gastrointestinal tract}\index{nutrition}
+\setcounter{margintocdepth}{1}
+\margintoc
+\noindent\textit{Transcribed from the second part of the handwritten notes supplied as CMM232: the notes taken in each lecture. The written-up summary of the same course is in the previous chapter; topics that appear in both are kept in both, because the two versions differ. Arrows and grouping follow the pages. Spelling was corrected only where the word was certain, a question mark in square brackets marks a doubtful reading, supplied words are in square brackets, and accuracy concerns are flagged in bold.}\par\medskip
+
+
+\section{Orientation}
+\noindent \textbf{[Editorial note: This chapter holds the author’s quick notes taken in class. They repeat many of the topics of the previous chapter in a rougher form and are kept in full. “??” marks a word the author missed in class.]}\par
+\begin{itemize}
+\item MCQ 60\%, rest = 40\%
+\begin{itemize}
+\item Qs {\thaifont ออกตามจำนวนเวลา} \(\approx\) 2Q/Hr \(\pm\) \textbf{[Editorial note: Thai: “questions are set according to the number of hours”.]}
+\item {\thaifont ดู} Moodle {\thaifont ได้} [?] \textbf{[Editorial note: Thai: “can be seen on”.]}
+\end{itemize}
+\item Spot test 12\% (4\%, 4\%, 4\%) --- anat., histo, patho
+\item TBL 5 ea \(\rightarrow\) \textbf{TBL {\thaifont ไม่ออกสอบ}} \textbf{[Editorial note: Thai: “not in the exam”.]}
+\item PBL 5 [ea] [?] \(\rightarrow\) score {\thaifont ไม่ออกสอบ แต่ช่วยสอบ} [?] \textbf{[Editorial note: Thai: “not in the exam but helps with the exam”.]}
+\item Posttest 6\%
+\item Attendance 2\% \(\rightarrow\) leave {\thaifont ตามของ} CICM \textbf{[Editorial note: Thai: “according to the rules of”.]}
+\item Rubric TBL/PBL
+\item Groups TBL, PBL {\thaifont เหมือนกัน} (1 list) \textbf{[Editorial note: Thai: “the same”.]}
+\item Lecture attendance \(\rightarrow\) random attendance for 2\%
+\item Lab/active learning = {\thaifont ต้องมา} (100\% attendance), 15 mins \textbf{[Editorial note: Thai: “must come”.]}
+\item Formative \(\rightarrow\) {\thaifont วันที่} 30, 1 hr examples \textbf{[Editorial note: Thai: “on the 30th”.]}
+\item Summative 13th February: MCQ \(\rightarrow\) practical
+\end{itemize}
+\setcounter{margintocdepth}{2}
+\end{document}
