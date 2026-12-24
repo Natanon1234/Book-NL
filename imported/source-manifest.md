@@ -220,6 +220,13 @@ The six deleted thumbnail JPEGs were unreferenced and are not counted among sour
   - Blank: 22.
 - Nine of the author's drawings are kept as figures (`d11-figure-*` and `d12-figure-*`), cropped from the scan at 400 dpi. Neighbouring handwriting that is transcribed in the text was painted out of the crops.
 
+## CMM111 (chapter D13) — 24 December 2026
+
+- CMM111 is two typed summaries of the cell biology laboratory course: midterm (53 pages) and final (14 pages). Both are in chapter D13. The introduction and test-taking advice are almost the same in both files and are given once.
+- Not reproduced: a mitosis diagram and set of micrographs from a published textbook (midterm page 35), a microscope photograph with a company copyright notice (midterm page 17, its labels are listed instead), and a link to a shared working document (final page 5). Each has an editorial note in the text.
+- Pictures typed out as text, tables or equations (midterm pages): 8, 10, 11, 12, 13, 15, 19, 22, 28, 46, 47. Final: page 10.
+- 23 source pictures are kept as 21 figures (`d13-figure-*`). Their origin is not recorded in the source, so image rights still need checking.
+
 ## CMM127 / CMM110 / MD212 / MD215 source reconciliation checkpoint — 9 December 2026
 
 This checkpoint records the source-to-repository comparisons made from the ten individually recovered DOCX files. It does not certify that every source image is represented or that the B1--B11 outline is complete.
