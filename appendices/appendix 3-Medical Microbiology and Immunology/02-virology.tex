@@ -1104,9 +1104,17 @@ Diagnosis may be made with clinical features in addition to serological methods 
 \newcolumntype{K}[1]{>{\centering\arraybackslash}p{#1}}
 
 % ---- private bullet list ----
+\warpprintonly{%
 \newlist{heplist}{itemize}{1}
 \setlist[heplist]{nosep, itemsep=1.5pt, leftmargin=1.1em,
   label={\color{hepfld}\textbullet}}
+}
+% Lwarp turns enumitem lists into HTML tags even inside a diagram image.
+\warpHTMLonly{%
+\newenvironment{heplist}{\begin{list}{{\color{hepfld}\textbullet}}{%
+  \setlength{\leftmargin}{1.1em}\setlength{\labelwidth}{0.6em}\setlength{\labelsep}{0.5em}%
+  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{1.5pt}}}{\end{list}}
+}
 
 % ---- TikZ styles ----
 \tikzset{
