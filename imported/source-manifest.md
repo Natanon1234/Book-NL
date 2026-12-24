@@ -200,6 +200,16 @@ The D1 thoracic/heart/mediastinum notes, cardiovascular histology notes, electri
 The six deleted thumbnail JPEGs were unreferenced and are not counted among source DOCX media. The current D1 chapter still has **5 figure environments and 1 labelled table**. Latest post-cleanup build is pending; do not treat run #150 as validation of the later D1 wording and repository cleanup.
 
 
+## CMM232 (chapters D9 and D10) — 24 December 2026
+
+- CMM232 is a 142-page handwritten scan. It holds two sets of notes on the same course: a written-up review summary and the notes taken in each lecture. The summary is chapter D9 and the lecture notes are chapter D10. Where both cover a topic, both versions are kept.
+- Page log:
+  - Transcribed into D9: 1, 3--37, 41--44.
+  - Transcribed into D10: 47--85, 87--141.
+  - Blank: 2, 38, 40, 46, 142.
+  - Not included, not study notes: 39, 45, 86.
+- 21 of the author's drawings are kept as figures (`d9-figure-*` and `d10-figure-*`). They are cropped from the scan at 400 dpi, and neighbouring handwriting that is transcribed in the text was painted out of the crops.
+
 ## CMM127 / CMM110 / MD212 / MD215 source reconciliation checkpoint — 9 December 2026
 
 This checkpoint records the source-to-repository comparisons made from the ten individually recovered DOCX files. It does not certify that every source image is represented or that the B1--B11 outline is complete.
