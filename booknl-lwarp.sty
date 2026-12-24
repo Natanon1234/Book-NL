@@ -17,6 +17,16 @@
 % KOMA's title-back setter is not long, but the copyright notice contains
 % paragraph breaks. Accept long content in HTML mode without changing print.
 \long\def\lowertitleback#1{\gdef\@lowertitleback{#1}}
+
+% Drop only the two size arguments of \resizebox, so the diagram that follows
+% runs in place. Capturing it as an argument breaks on blank lines and freezes
+% Lwarp's active $ before TikZ can restore it for coordinate calculations.
+\AtBeginDocument{%
+  \RenewDocumentCommand{\LWR@HTML@resizebox}{s m m}{}%
+  % adjustbox typesets its content in a box, where Lwarp cannot start a new
+  % page for the diagram. Sizing to the paper has no meaning on the web.
+  \DeclareDocumentEnvironment{adjustbox}{m}{}{}%
+}
 \makeatother
 
 \CSSFilename{booknl.css}

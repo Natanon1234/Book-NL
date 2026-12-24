@@ -1113,6 +1113,7 @@
 \define@key{Hyp}{footnotecolor}{%
 	\HyColor@HyperrefColor{#1}\@footnotecolor%
 }
+\warpHTMLonly{\let\BookNL@HTMLfootnotemark\@footnotemark}
 \def\@footnotemark{%
 	\leavevmode
 	\ifhmode\edef\@x@sf{\the\spacefactor}\nobreak\fi
@@ -1149,6 +1150,8 @@
 % The dropped back-reference package cannot provide return links in HTML.
 % Restore footmisc/Lwarp's original formatter so footnote markers stay valid.
 \warpHTMLonly{\let\@makefntext\BHFN@OldMakefntext}
+% The footnote-mark override above calls hyperref internals that Lwarp does not provide.
+\warpHTMLonly{\let\@footnotemark\BookNL@HTMLfootnotemark}
 
 %----------------------------------------------------------------------------------------
 %	COLOURS
