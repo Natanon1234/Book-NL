@@ -200,6 +200,33 @@ The D1 thoracic/heart/mediastinum notes, cardiovascular histology notes, electri
 The six deleted thumbnail JPEGs were unreferenced and are not counted among source DOCX media. The current D1 chapter still has **5 figure environments and 1 labelled table**. Latest post-cleanup build is pending; do not treat run #150 as validation of the later D1 wording and repository cleanup.
 
 
+## CMM232 (chapters D9 and D10) — 24 December 2026
+
+- CMM232 is a 142-page handwritten scan. It holds two sets of notes on the same course: a written-up review summary and the notes taken in each lecture. The summary is chapter D9 and the lecture notes are chapter D10. Where both cover a topic, both versions are kept.
+- Page log:
+  - Transcribed into D9: 1, 3--37, 41--44.
+  - Transcribed into D10: 47--85, 87--141.
+  - Blank: 2, 38, 40, 46, 142.
+  - Not included, not study notes: 39, 45, 86.
+- 21 of the author's drawings are kept as figures (`d9-figure-*` and `d10-figure-*`). They are cropped from the scan at 400 dpi, and neighbouring handwriting that is transcribed in the text was painted out of the crops.
+
+## CMM233 (chapters D11 and D12) — 24 December 2026
+
+- CMM233 is a 60-page handwritten scan of the respiratory half of the cardiovascular and respiratory course. It holds a written-up review summary (chapter D11) and the notes taken in each lecture (chapter D12). Where both cover a topic, both versions are kept.
+- Chapter D1 holds the cardiovascular notes and the laboratory checklists and had no respiratory notes. It is unchanged.
+- Page log:
+  - Transcribed into D11: 1--21. Page 20 comes before page 19, following the author's own page numbers.
+  - Transcribed into D12: 23--60.
+  - Blank: 22.
+- Nine of the author's drawings are kept as figures (`d11-figure-*` and `d12-figure-*`), cropped from the scan at 400 dpi. Neighbouring handwriting that is transcribed in the text was painted out of the crops.
+
+## CMM111 (chapter D13) — 24 December 2026
+
+- CMM111 is two typed summaries of the cell biology laboratory course: midterm (53 pages) and final (14 pages). Both are in chapter D13. The introduction and test-taking advice are almost the same in both files and are given once.
+- Not reproduced: a mitosis diagram and set of micrographs from a published textbook (midterm page 35), a microscope photograph with a company copyright notice (midterm page 17, its labels are listed instead), and a link to a shared working document (final page 5). Each has an editorial note in the text.
+- Pictures typed out as text, tables or equations (midterm pages): 8, 10, 11, 12, 13, 15, 19, 22, 28, 46, 47. Final: page 10.
+- 23 source pictures are kept as 21 figures (`d13-figure-*`). Their origin is not recorded in the source, so image rights still need checking.
+
 ## CMM127 / CMM110 / MD212 / MD215 source reconciliation checkpoint — 9 December 2026
 
 This checkpoint records the source-to-repository comparisons made from the ten individually recovered DOCX files. It does not certify that every source image is represented or that the B1--B11 outline is complete.
