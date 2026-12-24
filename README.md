@@ -130,7 +130,7 @@ Run these commands from the project root to compile the combined appendix collec
 - `latexmk -xelatex -outdir=build/review-notes "appendices/appendix 4-Review Notes/review-notes-volume.tex"`
 - `latexmk -xelatex -outdir=build/step1-basic-medical-sciences "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"`
 
-The review-notes volume is Appendix D and contains chapters D1–D10. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
+The review-notes volume is Appendix D and contains chapters D1–D12. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
 
 #### Preview individual chapters
 
@@ -151,7 +151,7 @@ For rapid previews, compile an individual chapter from the project root:
 
 The cookbook chapter uses self-contained TikZ examples, so it can be compiled to the build folder like other standalone chapters.
 
-Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D10, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
+Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D12, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
 
 ## Automated compilation and rendered-page validation
 

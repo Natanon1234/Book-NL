@@ -210,6 +210,16 @@ The six deleted thumbnail JPEGs were unreferenced and are not counted among sour
   - Not included, not study notes: 39, 45, 86.
 - 21 of the author's drawings are kept as figures (`d9-figure-*` and `d10-figure-*`). They are cropped from the scan at 400 dpi, and neighbouring handwriting that is transcribed in the text was painted out of the crops.
 
+## CMM233 (chapters D11 and D12) — 24 December 2026
+
+- CMM233 is a 60-page handwritten scan of the respiratory half of the cardiovascular and respiratory course. It holds a written-up review summary (chapter D11) and the notes taken in each lecture (chapter D12). Where both cover a topic, both versions are kept.
+- Chapter D1 holds the cardiovascular notes and the laboratory checklists and had no respiratory notes. It is unchanged.
+- Page log:
+  - Transcribed into D11: 1--21. Page 20 comes before page 19, following the author's own page numbers.
+  - Transcribed into D12: 23--60.
+  - Blank: 22.
+- Nine of the author's drawings are kept as figures (`d11-figure-*` and `d12-figure-*`), cropped from the scan at 400 dpi. Neighbouring handwriting that is transcribed in the text was painted out of the crops.
+
 ## CMM127 / CMM110 / MD212 / MD215 source reconciliation checkpoint — 9 December 2026
 
 This checkpoint records the source-to-repository comparisons made from the ten individually recovered DOCX files. It does not certify that every source image is represented or that the B1--B11 outline is complete.
