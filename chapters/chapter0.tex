@@ -41,18 +41,25 @@ This table organizes the Part 1A (Basic Medical Sciences) competencies in Medica
 \textbf{Competency / Topic} & \textbf{Weight (\%)} & \textbf{Items} & \textbf{Author} \\
 \textit{Part 1A: Basic Medical Sciences} & & & \textit{Lead author} \\
 \midrule
-\endfirsthead
+\endfirsthead\warpprintonly{%
+
 \toprule
 \textbf{Competency / Topic} & \textbf{Weight (\%)} & \textbf{Items} & \textbf{Author} \\
 \textit{Part 1A: Basic Medical Sciences} & & & \textit{Lead author} \\
 \midrule
 \endhead
+}\warpprintonly{%
+
 \midrule
 \multicolumn{4}{r}{\footnotesize Continued on next page} \\
 \endfoot
+}\warpprintonly{%
+
 \bottomrule
 \endlastfoot
-\input{\booknlroot template/part1a-table-rows.tex}
+}
+\input{\booknlpath{template/part1a-table-rows.tex}}
+\warpHTMLonly{\bottomrule}
 \end{longtable}
 \endgroup
 \end{landscape}
@@ -316,10 +323,12 @@ Use \texttt{\string\section[short title]\{full title\}} when a long heading need
   \item Use numbered steps when order matters.
   \item Continue with the next action or consequence.
 \end{enumerate}
-\begin{description}[style=nextline,leftmargin=2.5em]
+\warpprintonly{\begin{description}[style=nextline,leftmargin=2.5em]}
+\warpHTMLonly{\begin{description}[leftmargin=2.5em]}
   \item[Term] Explain a defined term or a short item-label pair.
   \item[Second term] Keep descriptions concise and parallel.
-\end{description}
+\warpprintonly{\end{description}}
+\warpHTMLonly{\end{description}}
 
 An ordinary margin note can be placed with \texttt{\string\marginnote}. Pass an optional vertical offset in square brackets and the note text in braces. A numbered sidenote uses \texttt{\string\sidenote}; for example, \sidenote{A short note in the outer margin.} Use margin notes sparingly; longer explanations belong in the main text or a box.
 

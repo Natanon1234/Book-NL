@@ -92,17 +92,23 @@ The following table consolidates the virus notes in the accompanying review work
 \toprule
 \textbf{Virus / genome} & \textbf{Transmission / incubation} & \textbf{Clinical features / diagnostic clues} & \textbf{Treatment / prevention} \\
 \midrule
-\endfirsthead
+\endfirsthead\warpprintonly{%
+
 \caption[]{Selected viruses: high-yield reference (continued).}\\
 \toprule
 \textbf{Virus / genome} & \textbf{Transmission / incubation} & \textbf{Clinical features / diagnostic clues} & \textbf{Treatment / prevention} \\
 \midrule
 \endhead
+}\warpprintonly{%
+
 \midrule
 \multicolumn{4}{r}{\footnotesize Continued on next page}\\
 \endfoot
+}\warpprintonly{%
+
 \bottomrule
 \endlastfoot
+}
 \textbf{Variola virus}\index{variola virus}\index{virus families!Orthopoxvirus} (Orthopoxvirus); enveloped linear dsDNA & Respiratory exposure and direct contact with lesions or contaminated materials; typically 10--12 days. No animal reservoir. & Febrile prodrome followed by deep-seated vesicles or pustules, usually at the same stage of development and with centrifugal distribution. Vesicle fluid or scabs: NAAT. Chickenpox is an important differential. & Smallpox has been eradicated. Vaccination is reserved for specific public-health or occupational indications.\\
 \textbf{Mpox virus}\index{mpox virus}\index{virus families!Orthopoxvirus} (Orthopoxvirus); enveloped linear dsDNA & Direct contact with lesions, body fluids, or contaminated materials; zoonotic and human-to-human transmission; typically 6--13 days. & Fever, lymphadenopathy, and a rash 1--3 days after fever onset, with firm, deep-seated, well-circumscribed and often umbilicated lesions. Clades I and II differ in their epidemiology and reported severity; outbreak case-fatality varies by setting. Lesion swabs, vesicle fluid, or crusts: NAAT. & Most patients receive supportive care and pain control. Tecovirimat may be considered for patients with severe disease or at high risk under specialist/public-health guidance; brincidofovir is an additional option in selected severe cases. Vaccination is recommended for eligible risk groups according to local guidance.\\
 \textbf{Molluscum contagiosum virus}\index{molluscum contagiosum virus}\index{virus families!Molluscipoxvirus} (Molluscipoxvirus); enveloped linear dsDNA & Direct skin-to-skin or sexual contact; incubation approximately 2 weeks to 6 months. & Painless, pearly or flesh-coloured umbilicated papules, particularly in children and immunocompromised people. Biopsy may show Henderson-Patterson (molluscum) bodies in keratinocytes. \textcolor{black!55}{The workbook notes that this diagnostic detail was not included in the class materials.} & Usually self-limiting. Treatment is generally reserved for selected symptomatic, extensive, or persistent lesions.\\
@@ -127,6 +133,7 @@ The following table consolidates the virus notes in the accompanying review work
 \textbf{Influenza A (H1N1)}\index{influenza A(H1N1)}\index{virus families!Orthomyxoviridae}; enveloped, segmented negative-sense ssRNA & Respiratory droplets and aerosols; incubation is commonly 1--4 days. & Influenza-like illness, including fever, myalgia, cough, and respiratory symptoms. NAAT is used for confirmation when indicated. The H1N1 subtype includes the 2009 pandemic strain and seasonal descendants. & Annual influenza vaccination and antivirals for selected patients according to current guidance.\\
 \textbf{Avian influenza A (H7N9)}\index{avian influenza A(H7N9)}\index{virus families!Orthomyxoviridae}; enveloped, segmented negative-sense ssRNA & Mainly zoonotic exposure to infected birds or contaminated environments. & May cause severe lower-respiratory disease. Diagnosis requires molecular testing and public-health assessment. & Infection prevention, exposure control, and specialist/public-health management.\\
 \textbf{Dengue virus}\index{dengue virus}\index{virus families!Flavivirus} (Flavivirus); enveloped $+$ssRNA & Aedes mosquitoes; incubation commonly 4--10 days. & Fever, severe headache, retro-orbital pain, myalgia, arthralgia, and rash; severe disease may involve plasma leakage or bleeding. During days 0--7, use NAAT plus IgM or NS1 antigen plus IgM; after day 7, IgM is the primary test. CBC supports monitoring. & No specific antiviral treatment. Supportive care, fluid assessment, and avoidance of aspirin and NSAIDs. Vector control and vaccination for eligible groups according to local guidance. \\
+\warpHTMLonly{\bottomrule}
 \end{longtable}
 \endgroup
 \pagelayout{margin}
@@ -952,15 +959,15 @@ The \textbf{Poxviridae}\index{Poxviridae} family are complex, enveloped dsDNA vi
     & Humans
     & Smallpox (now eliminated) \\
 
-    & Vaccinia
+    \mrowcell & Vaccinia
     & Humans
     & Localised lesion; used for smallpox vaccination \\
 
-    & Mpox (Monkeypox) (Jan, 2022 outbreak)
+    \mrowcell & Mpox (Monkeypox) (Jan, 2022 outbreak)
     & Rodents, monkeys
     & Human infections rare; generalised disease \\
 
-    & Cowpox
+    \mrowcell & Cowpox
     & Cows
     & Human infections rare; localised ulcerating lesion \\
 
@@ -972,13 +979,13 @@ The \textbf{Poxviridae}\index{Poxviridae} family are complex, enveloped dsDNA vi
     & \multirow{3}{0.39\textwidth}{\RaggedRight
       Human infections rare; localised lesion} \\
 
-    & Pseudocowpox
+    \mrowcell & Pseudocowpox
     & Cows
-    & \\
+    & \mrowcell \\
 
-    & Bovine papular stomatitis
+    \mrowcell & Bovine papular stomatitis
     & Cows
-    & \\
+    & \mrowcell \\
 
     \midrule
 
@@ -994,7 +1001,7 @@ The \textbf{Poxviridae}\index{Poxviridae} family are complex, enveloped dsDNA vi
     & Monkeys
     & Human infections rare; localised lesion \\
 
-    & Yabapox
+    \mrowcell & Yabapox
     & Monkeys
     & Human infections very rare and accidental;
       localised skin tumours \\
@@ -1097,9 +1104,19 @@ Diagnosis may be made with clinical features in addition to serological methods 
 \newcolumntype{K}[1]{>{\centering\arraybackslash}p{#1}}
 
 % ---- private bullet list ----
+\warpprintonly{%
 \newlist{heplist}{itemize}{1}
 \setlist[heplist]{nosep, itemsep=1.5pt, leftmargin=1.1em,
   label={\color{hepfld}\textbullet}}
+}
+% Lwarp turns enumitem lists into HTML tags even inside a diagram image, and a
+% kernel list ending at the node's closing brace breaks TikZ in TeX Live 2025.
+% Set the bullets as hanging paragraphs instead.
+\warpHTMLonly{%
+\newenvironment{heplist}{%
+  \renewcommand{\item}{\par\vspace{1.5pt}\noindent\hangindent=1.1em\hangafter=1%
+    \makebox[1.1em][l]{{\color{hepfld}\textbullet}}\ignorespaces}}{\par}
+}
 
 % ---- TikZ styles ----
 \tikzset{
@@ -1701,7 +1718,7 @@ The \textbf{Merkel cell virus}\index{Merkel cell virus} is a cause of Merkel cel
 
 \section{The Hepatitis Viruses}
 
-\textbf{HBV} is capable of integrating into the host genome and establishing a persistent infection (defined as < 6 months), which may lead to cirrhosis or hepatocellular carcinoma. This is a result of genome instability\footnote{Induced by the integration of viral genetic material into the host genome.} in addition to the the HBx gene, which modulates gene transcription of the host and prevents p53 mediated apoptosis.
+\textbf{HBV} is capable of integrating into the host genome and establishing a persistent infection (defined as < 6 months), which may lead to cirrhosis or hepatocellular carcinoma. This is a result of genome instability\footnote{Induced by the integration of viral genetic material into the host genome.} in addition to the HBx gene, which modulates gene transcription of the host and prevents p53 mediated apoptosis.
 
 \textbf{HCV} possesses structural and nonstructural proteins as discussed earlier (see:~\refsec{hepatitis-c-virus}). These proteins, in addition to chronic infection leads to the activation of TGF beta and subsequent mutations and genome instability, in addition to the inhibition of apoptosis.
 

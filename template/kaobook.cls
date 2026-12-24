@@ -48,6 +48,27 @@
 \ProcessOptions\relax % Process the options
 
 \LoadClass{\@baseclass} % Load the base class
+% Lwarp must initialise before template/kao loads xcolor, TikZ, and
+% other drawing/style packages. Fontspec and unicode-math are loaded first
+% because this book is compiled with XeLaTeX and uses Unicode fonts/math.
+\RequirePackage{fontspec}
+% Lwarp requires morewrites to be initialised before its own package hooks.
+% The print template also loads it later; this early load is needed for HTML.
+\RequirePackage{morewrites}
+\RequirePackage[mathjax,latexmk]{lwarp}
+% Lwarp requires amsthm to be available before template/kao loads mdframed.
+% Load it here so the HTML adapter is installed in the correct order.
+\RequirePackage{amsthm}
+% KOMA's cleardoublepage page-style option has no HTML equivalent.
+% Lwarp drops scrextend in HTML mode, so register this one option as a
+% no-op before kaobook applies it; print output keeps the real KOMA option.
+\warpHTMLonly{\csname KOMA@key\endcsname{cleardoublepage}{\relax}}
+% KOMA-Script defines both heading and footer fonts, while the Lwarp
+% scrlayer-scrpage HTML adapter redeclares them with \newcommand. Clear the
+% existing KOMA definitions only during HTML conversion; the adapter then
+% supplies the empty HTML font commands it expects.
+\warpHTMLonly{\let\headfont\relax\let\footfont\relax}
+
 
 % Define kao-specific options
 %\DeclareStringOption[1]{secnumdepth}

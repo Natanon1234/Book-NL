@@ -8,9 +8,33 @@ BUILD_DIR="${BUILD_DIR:-$ROOT_DIR/build}"
 DIST_DIR="${DIST_DIR:-$ROOT_DIR/dist}"
 PACKAGE_DIR="$BUILD_DIR/package"
 LOG_DIR="$BUILD_DIR/logs"
+MODE="${1:-all}"
 
-rm -rf "$BUILD_DIR" "$DIST_DIR"
-mkdir -p "$BUILD_DIR" "$DIST_DIR" "$PACKAGE_DIR/chapters" "$LOG_DIR"
+case "$MODE" in
+  all|main|package) ;;
+  *)
+    echo "Usage: $0 [all|main|package]" >&2
+    exit 2
+    ;;
+esac
+
+if [[ "$MODE" == "package" ]]; then
+  if [[ ! -s "$DIST_DIR/Book-NL.pdf" || ! -s "$LOG_DIR/main.log" ]]; then
+    echo "Package mode requires a completed main PDF build and build/logs/main.log." >&2
+    exit 1
+  fi
+  rm -rf "$PACKAGE_DIR"
+  mkdir -p "$PACKAGE_DIR/chapters" "$LOG_DIR" "$DIST_DIR"
+elif [[ "$MODE" == "main" ]]; then
+  # Build HTML first so an Lwarp failure does not consume the full PDF build.
+  # Preserve build/html-source and dist/html for the finalization step.
+  rm -rf "$LOG_DIR" "$PACKAGE_DIR"
+  rm -f "$DIST_DIR/Book-NL.pdf" "$DIST_DIR/Book-NL-chapters-and-appendices.zip" "$DIST_DIR/Book-NL-html.zip"
+  mkdir -p "$LOG_DIR" "$PACKAGE_DIR/chapters" "$DIST_DIR"
+else
+  rm -rf "$BUILD_DIR" "$DIST_DIR"
+  mkdir -p "$BUILD_DIR" "$DIST_DIR" "$PACKAGE_DIR/chapters" "$LOG_DIR"
+fi
 
 assert_pdf() {
   local pdf="$1"
@@ -30,61 +54,76 @@ compile_tex() {
   local source_dir
   local filename
   local stem
+  local output_dir
   local pdf_path
   local log_path
-  local log_destination
 
   source_dir="$(dirname "$source")"
   filename="$(basename "$source")"
   stem="${filename%.tex}"
-  pdf_path="$source_dir/$stem.pdf"
-  log_path="$source_dir/$stem.log"
-  log_destination="$LOG_DIR/$source_dir/$stem.log"
+  output_dir="$BUILD_DIR/tex/$source_dir"
+  pdf_path="$output_dir/$stem.pdf"
+  log_path="$output_dir/$stem.log"
 
-  mkdir -p "$(dirname "$destination")" "$(dirname "$log_destination")"
+  mkdir -p "$output_dir" "$(dirname "$destination")" "$LOG_DIR/$source_dir"
 
   echo "::group::XeLaTeX: $source"
   (
-    cd "$ROOT_DIR/$source_dir"
-    # Compile in the source directory. The book's standalone wrappers calculate
-    # relative paths from here; an external output directory can shadow those
-    # checks and point image lookups at the wrong location.
+    # Keep the working directory at the project root so the master preamble,
+    # class files, images, bibliography, and shared fragments resolve with
+    # the same root-relative paths for both the full book and subfiles.
+    cd "$ROOT_DIR"
     latexmk \
-      -cd \
       -xelatex \
+      -outdir="$output_dir" \
       -interaction=nonstopmode \
       -halt-on-error \
       -file-line-error \
-      "$filename"
+      "$source"
   )
   echo "::endgroup::"
 
-  assert_pdf "$ROOT_DIR/$pdf_path"
-  if [[ ! -s "$ROOT_DIR/$log_path" ]]; then
-    echo "Expected a XeLaTeX log at: $ROOT_DIR/$log_path" >&2
+  assert_pdf "$pdf_path"
+  if [[ ! -s "$log_path" ]]; then
+    echo "Expected a XeLaTeX log at: $log_path" >&2
     exit 1
   fi
 
-  cp "$ROOT_DIR/$pdf_path" "$destination"
-  cp "$ROOT_DIR/$log_path" "$log_destination"
+  cp "$pdf_path" "$destination"
+  cp "$log_path" "$LOG_DIR/$source_dir/$stem.log"
 
-  # Remove auxiliary files without deleting the PDF that has just been copied.
-  (
-    cd "$ROOT_DIR/$source_dir"
-    latexmk -c "$filename" >/dev/null
-  )
+  # Remove auxiliary files from the isolated output directory while keeping
+  # the compiled PDF and saved diagnostic log.
+  latexmk -c -outdir="$output_dir" "$source" >/dev/null
+}
 
-  # Some legacy source PDFs are tracked placeholders. Restore tracked files;
-  # remove only PDFs created by this build from untracked source directories.
-  if git ls-files --error-unmatch -- "$pdf_path" >/dev/null 2>&1; then
-    git restore --worktree -- "$pdf_path"
-  else
-    rm -f "$ROOT_DIR/$pdf_path"
+validate_main_log() {
+  local main_log="$LOG_DIR/main.log"
+  if [[ ! -s "$main_log" ]]; then
+    echo "Expected the complete-book XeLaTeX log at: $main_log" >&2
+    exit 1
+  fi
+
+  if grep -n -E \
+    'There were undefined references|(Citation|Reference) .*undefined|Label .* multiply defined' \
+    "$main_log"; then
+    echo "The complete book contains unresolved references/citations or duplicate labels." >&2
+    exit 1
   fi
 }
 
-echo "Building the complete book..."
-compile_tex "main.tex" "$DIST_DIR/Book-NL.pdf"
+if [[ "$MODE" != "package" ]]; then
+  echo "Building the complete book..."
+  compile_tex "main.tex" "$DIST_DIR/Book-NL.pdf"
+fi
+
+validate_main_log
+assert_pdf "$DIST_DIR/Book-NL.pdf"
+
+if [[ "$MODE" == "main" ]]; then
+  echo "Main book PDF is ready for HTML generation: $DIST_DIR/Book-NL.pdf"
+  exit 0
+fi
 
 echo "Building every numbered main-book chapter..."
 mapfile -t MAIN_CHAPTERS < <(
@@ -131,24 +170,12 @@ APPENDIX_VOLUMES=(
   "appendices/appendix 2-Pharmacology/pharmacology-volume.tex"
   "appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex"
   "appendices/appendix 4-Review Notes/review-notes-volume.tex"
+  "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"
 )
 for source in "${APPENDIX_VOLUMES[@]}"; do
   volume_name="$(basename "${source%.tex}")"
   compile_tex "$source" "$PACKAGE_DIR/appendices/volumes/$volume_name.pdf"
 done
-
-# Fail on unresolved citations/references or duplicate labels, even if TeX exits
-# successfully. Layout warnings remain in the stored logs for review.
-# Validate cross-references and citations in the complete book, where all
-# chapters and appendices are present. Standalone chapter PDFs are also built
-# intentionally; their logs can contain references to sibling chapters that
-# are not part of an isolated chapter build.
-if grep -n -E \
-  'There were undefined references|(Citation|Reference) .*undefined|Label .* multiply defined' \
-  "$LOG_DIR/main.log"; then
-  echo "The complete book contains unresolved references/citations or duplicate labels." >&2
-  exit 1
-fi
 
 cat > "$PACKAGE_DIR/README.txt" <<'PACKAGE_README'
 Book NL — standalone PDF package
@@ -161,7 +188,7 @@ appendices/chapters/
   directory structure.
 
 appendices/volumes/
-  The combined appendix collection and the four individual appendix volumes.
+  The combined appendix collection and the five individual appendix volumes.
 
 The complete book, including front matter, main chapters, appendices,
 bibliography, and index, is distributed separately as Book-NL.pdf.
@@ -176,11 +203,24 @@ fi
 
 (
   cd "$BUILD_DIR"
-  zip -q -r -9 "$DIST_DIR/Book-NL-chapters-and-appendices.zip" package
+  zip -q -r -0 "$DIST_DIR/Book-NL-chapters-and-appendices.zip" package
 )
 unzip -t "$DIST_DIR/Book-NL-chapters-and-appendices.zip"
 assert_pdf "$DIST_DIR/Book-NL.pdf"
 test -s "$DIST_DIR/Book-NL-chapters-and-appendices.zip"
+
+# Rasterize every page from the complete book and every standalone PDF. The
+# contact sheets are retained for visual review; full-size page renders are
+# temporary so the CI artifact stays compact.
+mapfile -t PACKAGE_PDFS < <(find "$PACKAGE_DIR" -type f -name '*.pdf' -print | sort)
+if [[ "${#PACKAGE_PDFS[@]}" -eq 0 ]]; then
+  echo "No standalone PDFs were produced for render validation." >&2
+  exit 1
+fi
+python3 scripts/render_pdf_review.py \
+  --output "$BUILD_DIR/render-review" \
+  "$DIST_DIR/Book-NL.pdf" \
+  "${PACKAGE_PDFS[@]}"
 
 echo
 echo "Build package created successfully:"

@@ -1,19 +1,22 @@
-name: Book build and package
+name: Book build, HTML edition, and publish
 
 on:
   push:
     branches:
-      - "**"
+      - main
   pull_request:
     branches:
       - main
+    types: [opened, synchronize, reopened, ready_for_review]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: book-build-${{ github.ref }}
+  group: book-build-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -33,8 +36,23 @@ jobs:
           git fetch --no-tags --depth=1 origin "$BASE_REF"
           python3 scripts/check_tex_formatting.py --base "origin/$BASE_REF"
 
+      - name: Run cheap source and site-finalization preflight checks
+        run: |
+          python3 scripts/check_lwarp_compat.py
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          for path in sorted(Path("scripts").glob("*.py")):
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          print("Python syntax preflight passed.")
+          PY
+          bash -n scripts/build_book.sh scripts/build_html.sh scripts/finalize_html.sh scripts/test_lwarp_html.sh scripts/test_finalize_html.sh
+          node --check scripts/search.js
+          node scripts/test_search.js scripts/search.js
+          bash scripts/test_finalize_html.sh
+
   build:
-    name: Compile book and export package
+    name: Compile, render, and package the book
     needs: formatting
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -44,7 +62,7 @@ jobs:
         with:
           lfs: true
 
-      - name: Install TeX Live, fonts, and packaging tools
+      - name: Install TeX Live, fonts, rendering, and packaging tools
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends --yes \
@@ -52,11 +70,16 @@ jobs:
             fonts-noto-core \
             fonts-noto-extra \
             fonts-noto-ui-core \
+            ghostscript \
             latexmk \
+            poppler-utils \
+            python3-pil \
             texlive-bibtex-extra \
+            texlive-extra-utils \
             texlive-fonts-extra \
             texlive-fonts-recommended \
             texlive-lang-other \
+            texlive-lang-japanese \
             texlive-latex-extra \
             texlive-plain-generic \
             texlive-pictures \
@@ -66,24 +89,108 @@ jobs:
             zip
           sudo fc-cache --force --verbose
 
-      - name: Verify required system fonts
+      - name: Verify required fonts and renderer
         run: |
-          fc-match -f '%{family}\n' "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
-          fc-match -f '%{family}\n' "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
+          fc-match -f '%{family}' "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
+          fc-match -f '%{family}' "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
           kpsewhich lmmono10-regular.otf
           kpsewhich latinmodern-math.otf
           kpsewhich tracklang.sty
+          pdfinfo -v
+          pdftoppm -v
+          python3 -c 'from PIL import Image; print("Pillow", Image.__version__ if hasattr(Image, "__version__") else "available")'
+          kpsewhich ifptex.sty
+          pdfcrop --version
 
-      - name: Compile and package every book unit
-        run: bash scripts/build_book.sh
+      - name: Run a minimal Lwarp feature smoke test
+        run: bash scripts/test_lwarp_html.sh
 
-      - name: Upload PDF and ZIP build package
+      - name: Convert the complete book to HTML
+        run: bash scripts/build_html.sh
+
+      - name: Preflight the complete HTML site before PDF compilation
+        run: PREFLIGHT_ONLY=1 bash scripts/finalize_html.sh
+
+      - name: Compile the complete book PDF
+        run: bash scripts/build_book.sh main
+
+      - name: Finalize and validate the HTML site
+        run: bash scripts/finalize_html.sh
+
+      - name: Compile standalone chapters and package the PDF collection
+        run: bash scripts/build_book.sh package
+
+      - name: Add render results to the workflow summary
+        run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload PDF, HTML site, and chapter packages
         uses: actions/upload-artifact@v4
         with:
           name: book-nl-build-package
-          path: |
-            dist/Book-NL.pdf
-            dist/Book-NL-chapters-and-appendices.zip
+          path: dist/
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+
+      - name: Upload compact render-review contact sheets
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-nl-render-review
+          path: build/render-review/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish-release:
+    name: Attach PDF and HTML editions to GitHub Release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: book-nl-build-package
+          path: dist/
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Book-NL.pdf
+            dist/Book-NL-chapters-and-appendices.zip
+            dist/Book-NL-html.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-pages:
+    name: Publish HTML edition to GitHub Pages
+    if: github.event_name == 'release' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download validated HTML site
+        uses: actions/download-artifact@v4
+        with:
+          name: book-nl-build-package
+          path: dist/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload HTML site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/html
+
+      - name: Deploy HTML edition
+        id: deployment
+        uses: actions/deploy-pages@v4
