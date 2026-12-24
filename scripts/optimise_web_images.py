@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Show smaller WebP copies of large raster figures on the web pages.
 
-Only <img src> changes. The link around each figure still opens the untouched
+Only <img src> changes, and every raster figure gets its size written in so the
+text does not move while figures load. The link around each figure still opens the untouched
 original, so no detail is lost.
 """
 from __future__ import annotations
@@ -39,11 +40,18 @@ def convert(job: tuple[str, str]) -> tuple[str, tuple[int, int] | None]:
 
 def main() -> None:
     root = Path(sys.argv[1])
+    from PIL import Image
+
+    Image.MAX_IMAGE_PIXELS = None
     pages = {page: page.read_text(encoding="utf-8") for page in root.glob("*.html")}
     wanted: dict[str, str] = {}
+    originals: dict[str, tuple[int, int]] = {}
     for text in pages.values():
         for _, src, _ in IMG.findall(text):
             path = root / unquote(html.unescape(src))
+            if path.is_file() and src not in originals:
+                with Image.open(path) as image:
+                    originals[src] = image.size
             if path.is_file() and path.stat().st_size >= MIN_BYTES:
                 wanted[src] = "web-images/" + re.sub(r"[^A-Za-z0-9-]+", "-", Path(unquote(src)).with_suffix("").as_posix()) + ".webp"
     jobs = [(str(root / unquote(html.unescape(src))), str(root / new)) for src, new in wanted.items()]
@@ -60,9 +68,10 @@ def main() -> None:
             after += (root / new).stat().st_size
     for page, text in pages.items():
         def swap(match: re.Match) -> str:
-            if match.group(2) not in replace:
+            src = match.group(2)
+            if src not in originals:
                 return match.group(0)
-            new, (width, height) = replace[match.group(2)]
+            new, (width, height) = replace.get(src, (src, originals[src]))
             return f'{match.group(1)}{new}" width="{width}" height="{height}"'
         updated = IMG.sub(swap, text)
         if updated != text:
