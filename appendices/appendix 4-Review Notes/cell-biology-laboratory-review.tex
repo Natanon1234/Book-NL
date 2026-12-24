@@ -1,0 +1,39 @@
+% !TEX program = xelatex
+\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
+  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
+    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
+      \documentclass[Book\space NL/main.tex]{subfiles}
+    }
+  }
+}
+\begin{document}
+\ifSubfilesClassLoaded{
+  \ifcsname appendixchapterparent\endcsname
+  \else
+    \standaloneappendixchaptersetup{D}{13}
+  \fi
+}{}
+\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\chapter{Cell Biology Laboratory}
+\labch{appendix-d13-cell-biology-laboratory-review}\index{laboratory techniques}
+\setcounter{margintocdepth}{1}
+\margintoc
+\noindent\textit{Adapted from two typed summaries supplied as CMM111, one for the midterm and one for the final exam (Tai’s edition). Wording is kept as written; only clear spelling, grammar and punctuation slips are corrected. Supplied words are in square brackets and accuracy concerns are flagged in bold. Tables, equations and short diagrams that were pictures in the source are typed out. Numbers are left out of the lab titles, which follow the order of the course. The cell biology lecture review is in Chapters D3 and D4.}\par\medskip
+
+
+\section[Midterm Key Topics]{Key Topics for the Midterm Exam}
+What you should know:\par
+\(\checkmark\) = Covered Content (highlighted green)\par
+\begin{itemize}
+\item important chemicals and [what they are] used for \(\checkmark\)
+\item specific wavelengths \(\checkmark\)
+\item how to prepare solution \(\checkmark\)
+\item how to use a microscope \(\checkmark\)
+\item important components of microscope and its functions \(\checkmark\)
+\item studied organisms/cells and its structures \(\checkmark\)
+\item how to calculate from equation \(\checkmark\)
+\item control/reliability/validity/… \(\checkmark\)
+\item purpose/hypothesis/expected results of each experiment \(\checkmark\)
+\end{itemize}
+\setcounter{margintocdepth}{2}
+\end{document}
