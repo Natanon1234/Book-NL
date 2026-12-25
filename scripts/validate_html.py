@@ -189,10 +189,31 @@ def main() -> int:
             raise RuntimeError(
                 f"Consistent site navigation is missing from {page.name}."
             )
-        if 'href="search.html"' not in raw or 'href="Book-NL.pdf"' not in raw:
+        if (
+            'href="index.html"' not in raw
+            or 'href="search.html"' not in raw
+            or 'href="Book-NL.pdf"' not in raw
+            or 'src="site.js" defer' not in raw
+        ):
             raise RuntimeError(
-                f"Search or PDF navigation is missing from {page.name}."
+                f"Home, search, PDF, or menu navigation is missing from {page.name}."
             )
+
+    not_found_raw, _ = page_data[(site / "404.html").resolve()]
+    if (
+        'class="site-header"' not in not_found_raw
+        or 'href="index.html"' not in not_found_raw
+        or 'src="site.js" defer' not in not_found_raw
+    ):
+        raise RuntimeError("The 404 page must provide home navigation and the menu script.")
+
+    main_html_path = site / "main.html"
+    if main_html_path.is_file():
+        main_html_raw = main_html_path.read_text(encoding="utf-8", errors="replace")
+        if 'class="title-block"' not in main_html_raw:
+            raise RuntimeError("The HTML front matter is missing its typographic title block.")
+    if any("book-cover-minimal-blue-medical-design.png" in raw for raw in html_sources):
+        raise RuntimeError("The print cover image must not be included in the HTML edition.")
 
     required_files = (
         "index.html",
