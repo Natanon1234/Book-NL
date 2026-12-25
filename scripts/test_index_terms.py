@@ -49,7 +49,7 @@ class IndexTermTests(unittest.TestCase):
             root = Path(temp)
             (root / "chapters").mkdir()
             (root / "appendices").mkdir()
-            (root / "main.tex").write_text(r"\\index{front matter term}" + "\\n", encoding="utf-8")
+            (root / "main.tex").write_text(r"\index{front matter term}" + "\n", encoding="utf-8")
             (root / "chapters" / "demo.tex").write_text(
                 "% \\index{commented out}\n"
                 r"\index{membrane transport!active transport}" + "\n"
