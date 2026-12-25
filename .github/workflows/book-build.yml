@@ -40,6 +40,7 @@ jobs:
         run: |
           python3 scripts/check_lwarp_compat.py
           python3 scripts/test_index_terms.py
+          python3 scripts/test_site_nav.py
           python3 - <<'PY'
           import ast
           from pathlib import Path

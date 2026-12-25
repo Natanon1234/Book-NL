@@ -139,7 +139,7 @@ def pager(order: dict[str, dict], page: str, prefix: str = "") -> str:
     i, parts = pages.index(page), []
     if i > 0:
         parts.append(f'<a class="prev" rel="prev" href="{prefix}{pages[i-1]}"><small>Previous</small>{link_label(order[pages[i-1]])}</a>')
-    parts.append('<a class="up" href="{prefix}index.html"><small>Up</small>Contents</a>')
+    parts.append(f'<a class="up" href="{prefix}index.html"><small>Up</small>Contents</a>')
     if i + 1 < len(pages):
         parts.append(f'<a class="next" rel="next" href="{prefix}{pages[i+1]}"><small>Next</small>{link_label(order[pages[i+1]])}</a>')
     return f'<nav class="pager" aria-label="Previous and next chapter">{"".join(parts)}</nav>'
@@ -180,30 +180,6 @@ def describe_images(text: str) -> str:
     return re.sub(r"<img\b(?![^>]*loading=)", '<img loading="lazy" decoding="async"', text)
 
 
-def balance_divs(text: str) -> str:
-    """Drop surplus </div> tags (left by framed boxes) that would end the page grid."""
-    start = text.find('<section class="textbody">')
-    end = text.rfind("</section>")
-    if start < 0 or end < start:
-        return text
-    depth = 0
-
-    def keep(match: re.Match) -> str:
-        nonlocal depth
-        if match.group(0).startswith("<!--"):
-            return match.group(0)
-        if match.group(0).startswith("</"):
-            if depth == 0:
-                return ""
-            depth -= 1
-        else:
-            depth += 1
-        return match.group(0)
-
-    body = re.sub(r"<!--.*?-->|<div\b[^>]*>|</div\s*>", keep, text[start:end], flags=re.S)
-    return text[:start] + body + "</div>" * depth + text[end:]
-
-
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
     prefix = root_prefix(name)
     text = text.replace("\\\n(", "\n\\(").replace("\\\n)", "\n\\)")
@@ -217,7 +193,6 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
                       text, count=1, flags=re.S)
     text = re.sub(r'<nav class="(?:top|bot)navigation">.*?</nav>', "", text, flags=re.S)
     text = re.sub(r'<div class="sidetoccontainer">.*?</nav>\s*</div>', "", text, count=1, flags=re.S)
-    text = balance_divs(text)
     text = number_headings(text)
     text = describe_images(text)
     if '<nav class="toc"' in text and entries:
@@ -241,7 +216,8 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
     if body:
         text = text[:body.end()] + header(prefix) + text[body.end():]
     text = text.replace("</head>", head_script(prefix) + "</head>", 1)
-    text = re.sub(r'(<link\\b[^>]*href=")(booknl\\.css)(")', lambda m: m.group(1) + prefix + m.group(2) + m.group(3), text)
+    if prefix:
+        text = text.replace('href="booknl.css"', f'href="{prefix}booknl.css"')
     if name == "main.html":
         text = text.replace('<section class="textbody">', '<section class="textbody">' + TITLE_BLOCK, 1)
     local = page_contents(entries, name)

@@ -112,13 +112,14 @@ def main() -> None:
             if not text.strip():
                 continue
             heading = section["heading"] or title
+            normal_text = unicodedata.normalize("NFKC", text).casefold()
             documents.append(
                 {
                     "url": page_url + (f"#{section['id']}" if section["id"] else ""),
                     "title": heading,
                     "headings": [title],
                     "text": text,
-                    "terms": [t for t, p in patterns if p.search(unicodedata.normalize("NFKC", text).casefold())],
+                    "terms": [term for term, pattern in patterns if pattern.search(normal_text)],
                 }
             )
             found = True
