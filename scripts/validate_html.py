@@ -207,6 +207,14 @@ def main() -> int:
     ):
         raise RuntimeError("The 404 page must provide home navigation and the menu script.")
 
+    search_raw, _ = page_data[(site / "search.html").resolve()]
+    if (
+        'class="site-header"' not in search_raw
+        or 'href="index.html"' not in search_raw
+        or 'src="site.js" defer' not in search_raw
+    ):
+        raise RuntimeError("The search page must provide home navigation and the menu script.")
+
     main_html_path = site / "main.html"
     if main_html_path.is_file():
         main_html_raw = main_html_path.read_text(encoding="utf-8", errors="replace")
