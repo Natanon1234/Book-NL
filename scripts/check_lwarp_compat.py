@@ -178,7 +178,7 @@ def check_adapter(root: Path) -> list[str]:
     margin_make_at = adapter.rfind(r"\makeatletter", warp_start, margin_start)
     margin_make_other = adapter.find(r"\makeatother", margin_start, warp_end)
     if not (0 <= margin_make_at < margin_start < margin_make_other):
-        errors.append("The \LWR@htmltagc margin-note adapter must be declared inside makeatletter/makeatother.")
+        errors.append(r"The \LWR@htmltagc margin-note adapter must be declared inside makeatletter/makeatother.")
     if r"\HCode" in adapter:
         errors.append("booknl-lwarp.sty must use Lwarp's \\LWR@htmltagc, not the undefined \\HCode helper.")
 

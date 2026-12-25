@@ -79,8 +79,8 @@ def display_text(value: str) -> str:
     value = re.sub(r"\\[A-Za-z@]+\*?", " ", value)
     # Join mathematical subscript/superscript content to its base token:
     # TCID$_{50}$ -> TCID50, CO$_2$ -> CO2.
-    value = re.sub(r"[_^]\\s*\\{([^{}]*)\\}", r"\\1", value)
-    value = re.sub(r"[_^]([A-Za-z0-9]+)", r"\\1", value)
+    value = re.sub(r"[_^]\s*\{([^{}]*)\}", r"\1", value)
+    value = re.sub(r"[_^]([A-Za-z0-9]+)", r"\1", value)
     value = value.replace("{", "").replace("}", "").replace("$", "")
     value = value.replace("~", " ")
     value = unicodedata.normalize("NFKC", value)
