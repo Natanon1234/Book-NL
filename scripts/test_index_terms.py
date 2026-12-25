@@ -28,6 +28,7 @@ class IndexTermTests(unittest.TestCase):
 
     def test_short_but_meaningful_medical_terms_are_kept(self):
         self.assertEqual(parse_index_entry("pH"), {"pH"})
+        self.assertEqual(parse_index_entry("C"), {"C"})
         self.assertEqual(parse_index_entry("K+"), {"K+"})
         self.assertEqual(parse_index_entry("Na+"), {"Na+"})
 
