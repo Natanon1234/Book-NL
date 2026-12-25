@@ -94,7 +94,7 @@ def term_pattern(term: str) -> re.Pattern[str]:
             if previous.isalpha() != char.isalpha():
                 pieces.append(r"\s*")
         pieces.append(re.escape(char))
-    return re.compile(r"(?<!\w)" + "".join(pieces) + r"(?!\w)")
+    return re.compile(r"(?<!\w)" + "".join(pieces) + r"(?!\w)", re.IGNORECASE)
 
 
 def main() -> None:
