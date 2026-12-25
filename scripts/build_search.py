@@ -77,6 +77,11 @@ class Extract(HTMLParser):
             self.heading.append(value)
 
 
+def is_excluded_page(page_url: str) -> bool:
+    """Exclude generated special pages only at the site root."""
+    return page_url in EXCLUDED_PAGES
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("Usage: build_search.py SITE_DIRECTORY")
@@ -98,9 +103,9 @@ def main() -> None:
         patterns.append((term, pattern))
     pages = 0
     for page in sorted(root.rglob("*.html")):
-        if page.name in EXCLUDED_PAGES:
-            continue
         page_url = page.relative_to(root).as_posix()
+        if is_excluded_page(page_url):
+            continue
         parser = Extract()
         parser.feed(page.read_text(encoding="utf-8", errors="replace"))
         parser.close()

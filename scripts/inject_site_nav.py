@@ -94,6 +94,17 @@ def head_script(prefix: str = "") -> str:
 HEAD_SCRIPT = head_script()
 
 
+def rebase_existing_page_links(text: str, prefix: str) -> str:
+    """Rebase shared-site navigation and assets in existing nested HTML pages."""
+    if not prefix:
+        return text
+    for local in ("index.html", "search.html", "Book-NL.pdf", "downloads.html", "booknl.css"):
+        text = text.replace(f'href="{local}"', f'href="{prefix}{local}"')
+    text = text.replace('action="search.html"', f'action="{prefix}search.html"')
+    text = text.replace('src="site.js"', f'src="{prefix}site.js"')
+    return text
+
+
 def header(prefix: str = "") -> str:
     return (
         f'<header class="site-header"><a class="site-brand" href="{prefix}index.html">Book NL</a>'
@@ -354,8 +365,7 @@ def main() -> None:
             prefix = root_prefix(page_name)
             if 'src="site.js" defer' not in text:
                 text = text.replace("</head>", head_script(prefix) + "</head>", 1)
-            if prefix and 'href="booknl.css"' in text:
-                text = text.replace('href="booknl.css"', f'href="{prefix}booknl.css"')
+            text = rebase_existing_page_links(text, prefix)
             page.write_text(text, encoding="utf-8")
     if entries:
         (root / "index.html").write_text(home_page(root, entries), encoding="utf-8")

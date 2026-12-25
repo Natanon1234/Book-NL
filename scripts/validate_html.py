@@ -179,9 +179,10 @@ def main() -> int:
             f"{len(broken_anchors)} broken local HTML fragment links:\n{sample}"
         )
 
+    root_special_pages = {"404.html", "search.html", "downloads.html", "index.html"}
     content_pages = [
         page for page in pages
-        if page.name not in {"404.html", "search.html", "downloads.html", "index.html"}
+        if page.relative_to(site).as_posix() not in root_special_pages
     ]
     for page in pages:
         raw, _ = page_data[page.resolve()]
@@ -309,7 +310,7 @@ def main() -> int:
     expected_index = {
         page.relative_to(site).as_posix()
         for page in content_pages
-        if page.name not in EXCLUDED_SEARCH_PAGES
+        if page.relative_to(site).as_posix() not in EXCLUDED_SEARCH_PAGES
     }
     missing_index = sorted(expected_index - {url.partition("#")[0] for url in indexed_urls})
     if missing_index:

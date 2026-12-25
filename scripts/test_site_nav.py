@@ -24,6 +24,26 @@ class SiteNavigationTests(unittest.TestCase):
     def test_nested_page_loads_root_shared_script(self):
         self.assertIn('src="../../site.js" defer', head_script("../../"))
 
+    def test_existing_nested_header_links_and_assets_are_rebased(self):
+        from inject_site_nav import rebase_existing_page_links
+        source = (
+            '<link rel="stylesheet" href="booknl.css">'
+            '<script src="site.js" defer></script>'
+            '<header><a href="index.html">Home</a>'
+            '<a href="search.html">Search</a><a href="Book-NL.pdf">PDF</a>'
+            '<form action="search.html"></form></header>'
+        )
+        result = rebase_existing_page_links(source, "../../")
+        for expected in (
+            'href="../../booknl.css"',
+            'src="../../site.js"',
+            'href="../../index.html"',
+            'href="../../search.html"',
+            'href="../../Book-NL.pdf"',
+            'action="../../search.html"',
+        ):
+            self.assertIn(expected, result)
+
     def test_pager_links_are_relative_to_nested_page(self):
         order = {
             "chapters/a.html": {"number": "D1", "title": "One", "level": "chapter"},
