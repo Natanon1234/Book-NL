@@ -113,7 +113,7 @@ missing = [item for item in required if item not in html]
 if missing:
     raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))
 visible_text = html_module.unescape(re.sub(r"<[^>]+>", " ", html))
-if not re.search(r"\\bBox\\s+1\\b", visible_text):
+if not re.search(r"\bBox\s+1\b", visible_text):
     raise SystemExit("Lwarp smoke output is missing the visible numbered callout label Box 1.")
 if "Continued on next page" in html:
     raise SystemExit("Print-only longtable footer leaked into HTML.")
