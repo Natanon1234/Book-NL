@@ -143,6 +143,21 @@ def check_adapter(root: Path) -> list[str]:
     for command in (r"\RenewDocumentCommand\section", r"\RenewDocumentCommand\subsection"):
         if adapter.find(command, warp_start, warp_end) < 0:
             errors.append(f"booknl-lwarp.sty is missing {command}.")
+
+    required_html_adapters = (
+        r"\LWR@formattedenv{clinicalcorrelation}",
+        r"\LWR@formattedenv{testcorrelation}",
+        r"\LWR@formattedenv{kaobox}",
+        r"\BookNL@HTML@calloutstart",
+        r"\RenewDocumentCommand{\marginnote}",
+        r"\RenewDocumentCommand{\sidenote}",
+        r"\RenewDocumentCommand{\sidenotetext}",
+        r"\RenewDocumentCommand{\marginclinicalcorrelation}",
+        r"\RenewDocumentCommand{\margintestcorrelation}",
+    )
+    for required in required_html_adapters:
+        if adapter.find(required, warp_start, warp_end) < 0:
+            errors.append(f"booknl-lwarp.sty is missing HTML adapter {required}.")
     return errors
 
 

@@ -245,3 +245,72 @@ h1[id], h2[id], h3[id], h4[id], h5[id], h6[id], a[id] { scroll-margin-top: calc(
 .to-top[hidden] { display: none; }
 @media (max-width: 40rem) { .site-header { gap: .6rem; } .site-header .book-site-nav { display: none; } }
 @media print { .to-top, .crumbs { display: none !important; } .site-header { position: static; } }
+
+/* Thai combining marks: keep OpenType mark positioning enabled and provide
+   generous line space so stacked vowels and tone marks are not clipped. */
+body {
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
+  line-height: 1.7;
+}
+[lang="th"], :lang(th), .thai-text {
+  font-family: "Book Thai", "Noto Serif Thai", serif;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "mark" 1, "mkmk" 1;
+  line-height: 1.95;
+  overflow: visible;
+}
+
+/* Semantic HTML callouts replace the print-only mdframed/TikZ wrapper. */
+.booknl-callout {
+  --callout-accent: #426b51;
+  --callout-surface: #f3f8f4;
+  --callout-heading: #e2eee5;
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+  padding: 0;
+  color: var(--ink);
+  background: var(--callout-surface);
+  border: 1px solid var(--hair);
+  border-inline-start: 4px solid var(--callout-accent);
+  border-radius: .35rem;
+  overflow: visible;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.booknl-callout-title {
+  margin: 0;
+  padding: .55rem .9rem;
+  color: var(--ink);
+  background: var(--callout-heading);
+  border-bottom: 1px solid var(--hair);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.booknl-callout-body { padding: .7rem 1rem; }
+.booknl-callout-body > :first-child { margin-top: 0; }
+.booknl-callout-body > :last-child { margin-bottom: 0; }
+.booknl-callout-body p { margin: .5rem 0; }
+.booknl-callout-clinical { --callout-accent: #39734c; --callout-surface: #f1f8f2; --callout-heading: #dceee0; }
+.booknl-callout-exam { --callout-accent: #a45a32; --callout-surface: #fff6f0; --callout-heading: #f7e3d6; }
+.booknl-callout-note { --callout-accent: #42668d; --callout-surface: #f2f6fb; --callout-heading: #dfe9f4; }
+.booknl-marginnote {
+  display: block;
+  margin: 1rem 0;
+  padding: .55rem .9rem;
+  border-inline-start: 3px solid var(--link);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: .96em;
+}
+:root[data-theme="dark"] .booknl-callout-clinical { --callout-surface: #1b2a20; --callout-heading: #243a2b; }
+:root[data-theme="dark"] .booknl-callout-exam { --callout-surface: #30231d; --callout-heading: #423027; }
+:root[data-theme="dark"] .booknl-callout-note { --callout-surface: #1c2838; --callout-heading: #28394e; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .booknl-callout-clinical { --callout-surface: #1b2a20; --callout-heading: #243a2b; }
+  :root:not([data-theme="light"]) .booknl-callout-exam { --callout-surface: #30231d; --callout-heading: #423027; }
+  :root:not([data-theme="light"]) .booknl-callout-note { --callout-surface: #1c2838; --callout-heading: #28394e; }
+}

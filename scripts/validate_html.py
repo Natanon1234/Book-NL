@@ -326,6 +326,14 @@ def main() -> int:
         )
 
     all_html_lower = "\n".join(html_sources).casefold()
+    for callout in (
+        'class="booknl-callout booknl-callout-clinical"',
+        'class="booknl-callout booknl-callout-exam"',
+        'class="booknl-callout booknl-callout-note"',
+        'class="booknl-marginnote"',
+    ):
+        if callout not in all_html_lower:
+            raise RuntimeError(f"Missing semantic HTML callout markup: {callout}")
     if image_refs == 0:
         raise RuntimeError("No raster or SVG <img> elements were found in the HTML pages.")
     svg_files = list(site.rglob("*.svg"))

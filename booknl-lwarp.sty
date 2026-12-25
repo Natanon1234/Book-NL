@@ -67,6 +67,65 @@
   \begin{testcorrelation}#2\end{testcorrelation}%
 }
 
+% Render kaobook callouts as semantic HTML instead of exposing mdframed's
+% TikZ-based print div structure. The title option is preserved. Colors and
+% spacing remain controlled by the accessible HTML palette in booknl.css.
+\makeatletter
+\pgfkeys{
+  /booknl/html-callout/.is family,
+  /booknl/html-callout/frametitle/.store in=\BookNL@HTML@callouttitle,
+  /booknl/html-callout/backgroundcolor/.code={},
+  /booknl/html-callout/frametitlebackgroundcolor/.code={},
+  /booknl/html-callout/nobreak/.code={},
+  /booknl/html-callout/skipabove/.code={},
+  /booknl/html-callout/skipbelow/.code={},
+  /booknl/html-callout/.unknown/.code={},
+}
+\newcommand{\BookNL@HTML@calloutstart}[3]{%
+  \begingroup
+  \def\BookNL@HTML@callouttitle{#2}%
+  \pgfkeys{/booknl/html-callout/.cd,#3}%
+  \HCode{<aside class="booknl-callout booknl-callout-#1" role="note"><div class="booknl-callout-title">}%
+  \BookNL@HTML@callouttitle
+  \HCode{</div><div class="booknl-callout-body">}%
+}
+\newcommand{\BookNL@HTML@calloutend}{%
+  \HCode{</div></aside>}%
+  \endgroup
+}
+\newenvironment{\LWR@HTML@clinicalcorrelation}[1][]{%
+  \BookNL@HTML@calloutstart{clinical}{Clinical correlation}{#1}%
+}{\BookNL@HTML@calloutend}
+\LWR@formattedenv{clinicalcorrelation}
+\newenvironment{\LWR@HTML@testcorrelation}[1][]{%
+  \BookNL@HTML@calloutstart{exam}{Test correlation}{#1}%
+}{\BookNL@HTML@calloutend}
+\LWR@formattedenv{testcorrelation}
+\newenvironment{\LWR@HTML@kaobox}[1][]{%
+  \BookNL@HTML@calloutstart{note}{Note}{#1}%
+}{\BookNL@HTML@calloutend}
+\LWR@formattedenv{kaobox}
+\makeatother
+
+% Margin notes and sidenotes become accessible reading-flow notes on the web.
+% Print offsets are layout metadata and do not carry meaning online.
+\RenewDocumentCommand{\marginnote}{O{} +m}{%
+  \HCode{<aside class="booknl-marginnote" role="note">}#2\HCode{</aside>}%
+}
+\RenewDocumentCommand{\sidenote}{O{} O{} +m}{%
+  \IfNoValueOrEmptyTF{#1}{\footnote{#3}}{\footnote[#1]{#3}}%
+}
+\RenewDocumentCommand{\sidenotetext}{o o +m}{%
+  \IfNoValueOrEmptyTF{#1}{\footnotetext{#3}}{\footnotetext[#1]{#3}}%
+}
+\RenewDocumentCommand{\sidenotemark}{o}{%
+  \IfNoValueOrEmptyTF{#1}{\footnotemark}{\footnotemark[#1]}%
+}
+
+% These print helpers only control inline spacing/overlap; use normal text on web.
+\RenewDocumentCommand{\hangp}{m}{(#1)}
+\RenewDocumentCommand{\hangstar}{}{\textsuperscript{*}}
+
 % Preserve all custom side-citation variants as inline biblatex citations.
 \RenewDocumentCommand{\sidecite}{o o o m}{%
   \IfNoValueTF{#2}{\cite{#4}}{%
