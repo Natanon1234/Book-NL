@@ -227,7 +227,7 @@ The web edition is generated from the LaTeX sources; do not hand-edit files unde
 - booknl.css controls typography, layout, responsive rules, dark mode, and callout styles.
 - booknl-lwarp.sty is the adapter layer for custom LaTeX environments and commands.
 - scripts/inject_site_nav.py and scripts/site.js generate shared navigation and reader controls.
-- scripts/index_terms.py, scripts/build_search.py, and scripts/search.js define ranked search over explicitly indexed key terms and section headings; body text is retained for result excerpts, not as an unrestricted keyword vocabulary.
+- `scripts/index_terms.py` extracts every explicit key term from the main book, chapters, and appendices. `scripts/build_search.py` creates section-level records containing full body text and matched index terms; `scripts/search.js` ranks exact, prefix, substring, and typo-tolerant matches across the complete text, headings, and curated index terms.
 - scripts/validate_html.py and the smoke tests check generated links, anchors, callouts, navigation, search, Thai text, and assets.
 
 Edit the sources and regenerate the website; this keeps output reproducible and future changes reviewable.
