@@ -51,6 +51,7 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \begin{booknlcallout}
 Lwarp semantic callout body.
 \end{booknlcallout}%
+\typeout{SMOKEBOOKNLCOUNTER=\thebooknlbox}%
 }
 \warpprintonly{\begin{description}[style=nextline,leftmargin=2.5em]}
 \warpHTMLonly{\begin{description}[leftmargin=2.5em]}
@@ -114,6 +115,9 @@ if missing:
     raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))
 visible_text = html_module.unescape(re.sub(r"<[^>]+>", " ", html))
 if not re.search(r"\bBox\s+1\b", visible_text):
+    callouts = re.findall(r"<aside\b.*?</aside>", html, flags=re.DOTALL)
+    print("Lwarp callout HTML fragment:", callouts, file=sys.stderr)
+    print("Lwarp visible text:", visible_text[:1800], file=sys.stderr)
     raise SystemExit("Lwarp smoke output is missing the visible numbered callout label Box 1.")
 if "Continued on next page" in html:
     raise SystemExit("Print-only longtable footer leaked into HTML.")
