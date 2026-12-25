@@ -102,7 +102,8 @@ async function main() {
 
   input.value = "kidney";
   form.listeners.submit({ preventDefault() {} });
-  assert.equal(results.children.length, 0, "ordinary body words must not enter the key-term index");
+  assert.equal(results.children.length, 1, "ordinary body words must be searchable across the full content");
+  assert.equal(results.children[0].children[0].children[0].href, "chapter1.html");
 
   input.value = "cardiac";
   form.listeners.submit({ preventDefault() {} });
