@@ -82,6 +82,21 @@ def is_excluded_page(page_url: str) -> bool:
     return page_url in EXCLUDED_PAGES
 
 
+def term_pattern(term: str) -> re.Pattern[str]:
+    """Match curated key terms, including HTML-separated subscript text."""
+    normal = unicodedata.normalize("NFKC", term).casefold()
+    if any("\u0e00" <= char <= "\u0e7f" for char in normal):
+        return re.compile(re.escape(normal))
+    pieces = []
+    for index, char in enumerate(normal):
+        if index and normal[index - 1].isalnum() and char.isalnum():
+            previous = normal[index - 1]
+            if previous.isalpha() != char.isalpha():
+                pieces.append(r"\s*")
+        pieces.append(re.escape(char))
+    return re.compile(r"(?<!\w)" + "".join(pieces) + r"(?!\w)")
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("Usage: build_search.py SITE_DIRECTORY")
@@ -93,14 +108,7 @@ def main() -> None:
     key_terms = sorted(index_terms(), key=str.casefold)
     patterns: list[tuple[str, re.Pattern[str]]] = []
     for term in key_terms:
-        normal = unicodedata.normalize("NFKC", term).casefold()
-        # Thai is not whitespace-delimited like English; match curated Thai
-        # index terms as substrings, and use word boundaries for Latin terms.
-        if any("\u0e00" <= char <= "\u0e7f" for char in normal):
-            pattern = re.compile(re.escape(normal))
-        else:
-            pattern = re.compile(r"(?<!\w)" + re.escape(normal) + r"(?!\w)")
-        patterns.append((term, pattern))
+        patterns.append((term, term_pattern(term)))
     pages = 0
     for page in sorted(root.rglob("*.html")):
         page_url = page.relative_to(root).as_posix()

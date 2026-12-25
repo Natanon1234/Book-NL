@@ -31,6 +31,12 @@ class IndexTermTests(unittest.TestCase):
         self.assertEqual(parse_index_entry("K+"), {"K+"})
         self.assertEqual(parse_index_entry("Na+"), {"Na+"})
 
+    def test_math_subscripts_are_joined_to_the_base_term(self):
+        self.assertEqual(parse_index_entry(r"TCID@TCID$_{50}$"), {"TCID50"})
+        self.assertEqual(parse_index_entry(r"LD@LD$_{50}$"), {"LD50"})
+        self.assertEqual(parse_index_entry(r"ID@ID$_{50}$"), {"ID50"})
+        self.assertEqual(parse_index_entry(r"oxygen@O$_2$"), {"O2"})
+
     def test_thai_index_terms_are_preserved(self):
         self.assertEqual(parse_index_entry("เม็ดเลือด!เม็ดเลือดขาว"), {"เม็ดเลือด", "เม็ดเลือดขาว"})
 
