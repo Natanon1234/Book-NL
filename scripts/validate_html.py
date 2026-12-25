@@ -179,24 +179,27 @@ def main() -> int:
             f"{len(broken_anchors)} broken local HTML fragment links:\n{sample}"
         )
 
-    root_pages = sorted(site.glob("*.html"))
     content_pages = [
-        page for page in root_pages if page.name not in {"404.html", "search.html"}
+        page for page in pages
+        if page.name not in {"404.html", "search.html", "downloads.html", "index.html"}
     ]
-    for page in content_pages:
+    for page in pages:
         raw, _ = page_data[page.resolve()]
-        if 'class="book-site-nav"' not in raw:
+        rel = page.relative_to(site)
+        prefix = "../" * len(rel.parent.parts)
+        if 'class="site-header"' not in raw or 'class="book-site-nav"' not in raw:
             raise RuntimeError(
-                f"Consistent site navigation is missing from {page.name}."
+                f"Consistent site header/navigation is missing from {rel.as_posix()}."
             )
-        if (
-            'href="index.html"' not in raw
-            or 'href="search.html"' not in raw
-            or 'href="Book-NL.pdf"' not in raw
-            or 'src="site.js" defer' not in raw
-        ):
+        expected_links = (
+            f'href="{prefix}index.html"',
+            f'href="{prefix}search.html"',
+            f'href="{prefix}Book-NL.pdf"',
+            f'src="{prefix}site.js" defer',
+        )
+        if any(item not in raw for item in expected_links):
             raise RuntimeError(
-                f"Home, search, PDF, or menu navigation is missing from {page.name}."
+                f"Home, search, PDF, or shared menu script is missing/correctly rooted on {rel.as_posix()}."
             )
 
     not_found_raw, _ = page_data[(site / "404.html").resolve()]
@@ -286,7 +289,7 @@ def main() -> int:
         )
 
     expected_index = {
-        page.name
+        page.relative_to(site).as_posix()
         for page in content_pages
         if page.name not in EXCLUDED_SEARCH_PAGES
     }

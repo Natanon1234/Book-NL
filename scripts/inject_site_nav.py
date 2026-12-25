@@ -78,19 +78,29 @@ def link_label(entry: dict) -> str:
     return number + html.escape(entry["title"])
 
 
-HEAD_SCRIPT = (
-    "<script>try{var t=localStorage.getItem('booknl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
-    '<script src="site.js" defer></script>'
-)
+def root_prefix(page_name: str) -> str:
+    """Relative prefix from an output page back to the HTML site root."""
+    depth = len(Path(page_name).parent.parts)
+    return "../" * depth
 
 
-def header() -> str:
+def head_script(prefix: str = "") -> str:
     return (
-        '<header class="site-header"><a class="site-brand" href="index.html">Book NL</a>'
+        "<script>try{var t=localStorage.getItem('booknl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
+        f'<script src="{prefix}site.js" defer></script>'
+    )
+
+
+HEAD_SCRIPT = head_script()
+
+
+def header(prefix: str = "") -> str:
+    return (
+        f'<header class="site-header"><a class="site-brand" href="{prefix}index.html">Book NL</a>'
         '<nav class="book-site-nav" aria-label="Book NL site navigation">'
-        '<a href="index.html">Contents</a><a href="search.html">Search</a>'
-        '<a href="Book-NL.pdf">PDF</a></nav>'
-        '<form class="site-search" action="search.html" role="search">'
+        f'<a href="{prefix}index.html">Contents</a><a href="{prefix}search.html">Search</a>'
+        f'<a href="{prefix}Book-NL.pdf">PDF</a></nav>'
+        f'<form class="site-search" action="{prefix}search.html" role="search">'
         '<input name="q" type="search" placeholder="Search" aria-label="Search the book"></form></header>'
     )
 
@@ -122,16 +132,16 @@ def page_order(entries: list[dict]) -> dict[str, dict]:
     return order
 
 
-def pager(order: dict[str, dict], page: str) -> str:
+def pager(order: dict[str, dict], page: str, prefix: str = "") -> str:
     pages = list(order)
     if page not in order:
         return ""
     i, parts = pages.index(page), []
     if i > 0:
-        parts.append(f'<a class="prev" rel="prev" href="{pages[i-1]}"><small>Previous</small>{link_label(order[pages[i-1]])}</a>')
-    parts.append('<a class="up" href="index.html"><small>Up</small>Contents</a>')
+        parts.append(f'<a class="prev" rel="prev" href="{prefix}{pages[i-1]}"><small>Previous</small>{link_label(order[pages[i-1]])}</a>')
+    parts.append('<a class="up" href="{prefix}index.html"><small>Up</small>Contents</a>')
     if i + 1 < len(pages):
-        parts.append(f'<a class="next" rel="next" href="{pages[i+1]}"><small>Next</small>{link_label(order[pages[i+1]])}</a>')
+        parts.append(f'<a class="next" rel="next" href="{prefix}{pages[i+1]}"><small>Next</small>{link_label(order[pages[i+1]])}</a>')
     return f'<nav class="pager" aria-label="Previous and next chapter">{"".join(parts)}</nav>'
 
 
@@ -195,6 +205,7 @@ def balance_divs(text: str) -> str:
 
 
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
+    prefix = root_prefix(name)
     text = text.replace("\\\n(", "\n\\(").replace("\\\n)", "\n\\)")
     text = SIMPLE_MATH.sub(lambda m: SYMBOLS[m.group(1)], text)
     text = re.sub(r"<h1>\s*main\s*</h1>", "", text, count=1)
@@ -228,14 +239,15 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
         text = text[:start] + TOC_LINK.sub(toc, text[start:end]) + text[end:]
     body = re.search(r"<body[^>]*>", text, re.I)
     if body:
-        text = text[:body.end()] + header() + text[body.end():]
-    text = text.replace("</head>", HEAD_SCRIPT + "</head>", 1)
+        text = text[:body.end()] + header(prefix) + text[body.end():]
+    text = text.replace("</head>", head_script(prefix) + "</head>", 1)
+    text = re.sub(r'(<link\\b[^>]*href=")(booknl\\.css)(")', lambda m: m.group(1) + prefix + m.group(2) + m.group(3), text)
     if name == "main.html":
         text = text.replace('<section class="textbody">', '<section class="textbody">' + TITLE_BLOCK, 1)
     local = page_contents(entries, name)
     if local and '<main class="bodycontainer">' in text:
         text = text.replace('<main class="bodycontainer">', local + '<main class="bodycontainer">', 1)
-    nav = pager(order, name)
+    nav = pager(order, name, prefix)
     if nav:
         text = text.replace("</main>", nav + "</main>", 1)
     return text
@@ -355,12 +367,20 @@ def main() -> None:
     (root / "downloads.html").write_text(
         simple_page("Chapter PDFs", "<p>Chapter PDFs are added when the site is packaged. "
                     '<a href="Book-NL.pdf">Download the complete book.</a></p>'), encoding="utf-8")
-    for page in sorted(root.glob("*.html")):
-        if page.name in SKIP | {"downloads.html"} or (page.name == "index.html" and entries):
+    for page in sorted(root.rglob("*.html")):
+        page_name = page.relative_to(root).as_posix()
+        if page_name in SKIP | {"downloads.html"} or (page_name == "index.html" and entries):
             continue
         text = page.read_text(encoding="utf-8", errors="replace")
         if "book-site-nav" not in text:
-            page.write_text(style_page(text, page.name, entries, order), encoding="utf-8")
+            page.write_text(style_page(text, page_name, entries, order), encoding="utf-8")
+        else:
+            prefix = root_prefix(page_name)
+            if 'src="site.js" defer' not in text:
+                text = text.replace("</head>", head_script(prefix) + "</head>", 1)
+            if prefix and 'href="booknl.css"' in text:
+                text = text.replace('href="booknl.css"', f'href="{prefix}booknl.css"')
+            page.write_text(text, encoding="utf-8")
     if entries:
         (root / "index.html").write_text(home_page(root, entries), encoding="utf-8")
 

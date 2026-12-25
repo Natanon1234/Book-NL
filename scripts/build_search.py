@@ -118,7 +118,7 @@ def main() -> None:
                     "title": heading,
                     "headings": [title],
                     "text": text,
-                    "terms": [t for t, p in patterns if t.lower() in text.lower() and p.search(text.lower())],
+                    "terms": [t for t, p in patterns if p.search(unicodedata.normalize("NFKC", text).casefold())],
                 }
             )
             found = True

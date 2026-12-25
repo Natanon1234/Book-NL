@@ -22,7 +22,7 @@ class IndexTermTests(unittest.TestCase):
             {"membrane transport", "active transport"},
         )
         self.assertEqual(
-            parse_index_entry(r"ATPase@\\textit{Na-K ATPase}"),
+            parse_index_entry(r"ATPase@\textit{Na-K ATPase}"),
             {"Na-K ATPase"},
         )
 
@@ -39,7 +39,7 @@ class IndexTermTests(unittest.TestCase):
                 "% \\index{commented out}\n"
                 r"\index{membrane transport!active transport}" + "\n"
                 r"\index{cardiac output|see{stroke volume}}" + "\n"
-                r"\index{Na-K ATPase@\\textit{Na-K ATPase}}" + "\n",
+                r"\index{Na-K ATPase@\textit{Na-K ATPase}}" + "\n",
                 encoding="utf-8",
             )
             terms = index_terms(root)
