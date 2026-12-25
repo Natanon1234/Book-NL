@@ -19,12 +19,12 @@
   --serif: "Libertinus", "Book Thai", "Linux Libertine O", "Times New Roman", serif;
 }
 * { box-sizing: border-box; }
-html { height: auto; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { height: auto; -webkit-text-size-adjust: 100%; }
 body {
   height: auto; margin: 0; overflow: visible;
   color: var(--ink); background: #fff;
   font-family: var(--serif); font-size: 1.19rem; line-height: 1.55;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizeLegibility; overflow-wrap: break-word;
 }
 a, a:link { color: var(--link); text-decoration: none; }
 a:visited { color: #4d3a66; text-shadow: none; }
@@ -177,7 +177,6 @@ a.tocsubsection { display: block; margin-left: 3.2rem; font-weight: 400; font-si
   table { display: block; overflow-x: auto; }
   table td, table th { min-width: 7.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .site-header, .page-toc, .pager { display: none; } }
 
 /* Clinical, exam and note boxes. */
