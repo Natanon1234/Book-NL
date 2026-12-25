@@ -108,7 +108,12 @@ PY
 
 lwarpmk html
 
-find "$WORK_DIR" -maxdepth 1 -type f -name '*.html' ! -name 'main_html.html' -exec cp -f {} "$SITE_DIR/" \;
+while IFS= read -r -d '' page; do
+  relative="${page#"$WORK_DIR"/}"
+  destination="$SITE_DIR/$relative"
+  mkdir -p "$(dirname "$destination")"
+  cp -f "$page" "$destination"
+done < <(find "$WORK_DIR" -type f -name '*.html' ! -name 'main_html.html' -print0)
 for asset in booknl.css lwarp.css lwarp_sagebrush.css lwarp_formal.css lwarp_mathjax.txt; do
   if [[ -s "$WORK_DIR/$asset" ]]; then cp -f "$WORK_DIR/$asset" "$SITE_DIR/$asset"; fi
 done

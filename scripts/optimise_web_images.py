@@ -8,11 +8,12 @@ original, so no detail is lost.
 from __future__ import annotations
 
 import html
+import os
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote, urlsplit
 
 MAX_WIDTH = 1400
 MIN_BYTES = 60_000
@@ -38,16 +39,35 @@ def convert(job: tuple[str, str]) -> tuple[str, tuple[int, int] | None]:
     return job[0], size
 
 
+def source_path(root: Path, page: Path, src: str) -> Path | None:
+    """Resolve an image URL relative to its HTML page, confined to the site."""
+    parsed = urlsplit(html.unescape(src.strip()))
+    if parsed.scheme or parsed.netloc or not parsed.path:
+        return None
+    candidate = (page.parent / unquote(parsed.path)).resolve()
+    try:
+        candidate.relative_to(root.resolve())
+    except ValueError:
+        return None
+    return candidate if candidate.is_file() else None
+
+
+def relative_web_path(target: Path, page: Path) -> str:
+    """Return a URL from an HTML page to a site-root WebP output."""
+    relative = Path(os.path.relpath(target, page.parent)).as_posix()
+    return quote(relative, safe="/-._~")
+
+
 def main() -> None:
-    root = Path(sys.argv[1])
-    pages = {page: page.read_text(encoding="utf-8") for page in root.glob("*.html")}
-    raster_sources = {
-        src
-        for text in pages.values()
+    root = Path(sys.argv[1]).resolve()
+    pages = {page: page.read_text(encoding="utf-8") for page in root.rglob("*.html")}
+    sources = {
+        source
+        for page, text in pages.items()
         for _, src, _ in IMG.findall(text)
-        if (root / unquote(html.unescape(src))).is_file()
+        if (source := source_path(root, page, src)) is not None
     }
-    if not raster_sources:
+    if not sources:
         print("Web images: no raster figures to optimise.")
         return
 
@@ -59,38 +79,46 @@ def main() -> None:
         ) from error
 
     Image.MAX_IMAGE_PIXELS = None
-    wanted: dict[str, str] = {}
-    originals: dict[str, tuple[int, int]] = {}
-    for text in pages.values():
-        for _, src, _ in IMG.findall(text):
-            path = root / unquote(html.unescape(src))
-            if path.is_file() and src not in originals:
-                with Image.open(path) as image:
-                    originals[src] = image.size
-            if path.is_file() and path.stat().st_size >= MIN_BYTES:
-                wanted[src] = "web-images/" + re.sub(r"[^A-Za-z0-9-]+", "-", Path(unquote(src)).with_suffix("").as_posix()) + ".webp"
-    jobs = [(str(root / unquote(html.unescape(src))), str(root / new)) for src, new in wanted.items()]
+    originals: dict[Path, tuple[int, int]] = {}
+    wanted: dict[Path, Path] = {}
+    for source in sorted(sources):
+        with Image.open(source) as image:
+            originals[source] = image.size
+        if source.stat().st_size >= MIN_BYTES:
+            relative = source.relative_to(root)
+            wanted[source] = root / "web-images" / relative.with_suffix(".webp")
+
+    jobs = [(str(source), str(target)) for source, target in wanted.items()]
     with ProcessPoolExecutor() as pool:
         sizes = dict(pool.map(convert, jobs, chunksize=4))
+
+    replace: dict[Path, tuple[Path, tuple[int, int]]] = {}
     before = after = 0
-    replace: dict[str, tuple[str, tuple[int, int]]] = {}
-    for src, new in wanted.items():
-        original = root / unquote(html.unescape(src))
-        size = sizes[str(original)]
+    for source, target in wanted.items():
+        size = sizes[str(source)]
         if size:
-            replace[src] = (new, size)
-            before += original.stat().st_size
-            after += (root / new).stat().st_size
+            replace[source] = (target, size)
+            before += source.stat().st_size
+            after += target.stat().st_size
+
     for page, text in pages.items():
         def swap(match: re.Match) -> str:
             src = match.group(2)
-            if src not in originals:
+            source = source_path(root, page, src)
+            if source is None:
                 return match.group(0)
-            new, (width, height) = replace.get(src, (src, originals[src]))
-            return f'{match.group(1)}{new}" width="{width}" height="{height}"'
+            if source in replace:
+                target, (width, height) = replace[source]
+                new_src = relative_web_path(target, page)
+            else:
+                width, height = originals[source]
+                new_src = src
+            return f'{match.group(1)}{new_src}" width="{width}" height="{height}"'
+
         updated = IMG.sub(swap, text)
         if updated != text:
             page.write_text(updated, encoding="utf-8")
+
     print(f"Web images: {len(replace)} figures, {before/1e6:.0f} MB -> {after/1e6:.0f} MB.")
 
 
