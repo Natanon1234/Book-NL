@@ -7,6 +7,20 @@ import unicodedata
 from pathlib import Path
 
 
+def strip_verbatim_environments(source: str) -> str:
+    """Remove code/listing environments so example commands are not indexed."""
+    pattern = re.compile(
+        r"\\begin\{(?P<name>verbatim\*?|Verbatim\*?|lstlisting\*?|minted|comment)\}"
+        r"(?:\[[^\]]*\])?(?:\{[^{}]*\})?.*?"
+        r"\\end\{(?P=name)\}",
+        re.DOTALL,
+    )
+    return pattern.sub(
+        lambda match: "".join("\\n" if char == "\\n" else " " for char in match.group()),
+        source,
+    )
+
+
 def strip_latex_comments(source: str) -> str:
     """Remove unescaped TeX comments while preserving line breaks."""
     output = []
@@ -107,7 +121,8 @@ def index_terms(root: Path | None = None) -> set[str]:
     sources = ([project / "main.tex"] if (project / "main.tex").is_file() else [])
     sources += [*project.glob("chapters/*.tex"), *project.glob("appendices/**/*.tex")]
     for path in sources:
-        source = strip_latex_comments(path.read_text(encoding="utf-8", errors="replace"))
+        raw_source = path.read_text(encoding="utf-8", errors="replace")
+        source = strip_latex_comments(strip_verbatim_environments(raw_source))
         for match in re.finditer(r"\\index\s*\{", source):
             opening = source.find("{", match.start(), match.end())
             closing = group_end(source, opening)

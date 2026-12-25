@@ -24,6 +24,7 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \end{warpHTML}
 \newcounter{booknlbox}
 \renewcommand*{\thebooknlbox}{\arabic{booknlbox}}
+\newenvironment{booknlcallout}{}{}
 \begin{warpHTML}
 \makeatletter
 \newenvironment*{LWR@HTML@booknlcallout}{%

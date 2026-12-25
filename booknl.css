@@ -234,7 +234,6 @@ h1 a.chapter-pdf { font-size: 1rem; font-style: italic; margin-left: .6em; white
 
 /* The header stays in reach on long pages. */
 .site-header { position: sticky; top: 0; z-index: 15; background: var(--paper); padding-top: .6rem; }
-.home .site-header { position: static; }
 .page-toc details { top: var(--header-h, 4rem); max-height: calc(100vh - var(--header-h, 4rem)); }
 h1[id], h2[id], h3[id], h4[id], h5[id], h6[id], a[id] { scroll-margin-top: calc(var(--header-h, 4rem) + .5rem); }
 .crumbs { flex-basis: 100%; font-size: .9rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
