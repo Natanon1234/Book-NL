@@ -352,6 +352,7 @@ def main() -> int:
         'class="booknl-callout booknl-callout-exam"',
         'class="booknl-callout booknl-callout-note"',
         'class="booknl-marginnote"',
+        'class="booknl-marginnote booknl-marginlisting"',
     ):
         if callout not in all_html_lower:
             raise RuntimeError(f"Missing semantic HTML callout markup: {callout}")

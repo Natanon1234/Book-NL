@@ -295,6 +295,13 @@ See \reffig{tikz-flow} for a numbered figure reference. Store external images in
   {\booknlroot chapters/images/chapter-0-example-diagram.png}
 \end{lstlisting}
 
+A short code fragment can be moved into the outer margin with \texttt{marginlisting}:
+\begin{marginlisting}
+\begin{lstlisting}[breaklines=true]
+\includegraphics[width=\linewidth]{diagram.png}
+\end{lstlisting}
+\end{marginlisting}
+
 \begin{marginfigure}
   \centering
   \begin{tikzpicture}
