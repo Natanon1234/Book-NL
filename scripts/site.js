@@ -29,3 +29,59 @@
   r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("booknl-theme",r.dataset.theme);}catch(e){}});
  header.prepend(menu);header.append(theme);document.body.append(drawer);
 })();
+
+/* Wayfinding: breadcrumb, menu filter, current section, back to top, arrow keys. */
+(() => {
+ const header=document.querySelector(".site-header"), drawer=document.getElementById("book-drawer"); if(!header||!drawer)return;
+ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
+ const here=location.pathname.split("/").pop()||"index.html";
+ const height=()=>document.documentElement.style.setProperty("--header-h",header.offsetHeight+"px");
+ height();addEventListener("resize",height);
+
+ /* Breadcrumb: Home > chapter > section being read. */
+ const chapter=(window.BOOK_NAV||[]).find(c=>c.u.split("#")[0]===here);
+ let section=null;
+ if(chapter){
+  const crumbs=make("nav","crumbs");crumbs.setAttribute("aria-label","Breadcrumb");
+  const home=make("a",null,"Home");home.href="index.html";
+  const top=make("a",null,chapter.t);top.href=chapter.u;
+  section=make("span","crumb-section");
+  crumbs.append(home,make("span",null," \u203a "),top,section);header.append(crumbs);height();
+ }
+
+ /* Type to filter the menu: chapters and sections. */
+ const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Filter chapters and sections";
+ filter.setAttribute("aria-label",filter.placeholder);
+ const list=drawer.querySelector("ul"), empty=make("p","drawer-empty","Nothing matches.");empty.hidden=true;
+ drawer.insertBefore(filter,list);drawer.append(empty);
+ filter.addEventListener("input",()=>{const q=filter.value.trim().toLowerCase();let any=false;
+  for(const li of list.children){const d=li.querySelector("details"), own=(d?d.querySelector("summary"):li).textContent.toLowerCase().includes(q);
+   let inside=false;for(const x of li.querySelectorAll("li")){const m=!q||own||x.textContent.toLowerCase().includes(q);x.hidden=!m;if(m&&q&&!own)inside=true;}
+   li.hidden=!!q&&!own&&!inside;if(!li.hidden)any=true;
+   if(d)d.open=q?inside:li.classList.contains("current");}
+  empty.hidden=any;});
+
+ /* Mark the section being read, in the page contents and the breadcrumb. */
+ const marks=[...document.querySelectorAll(".page-toc a[href^='#']")].map(a=>{
+  const t=a.getAttribute("href").length>1&&document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+  return t?{a,t}:null;}).filter(Boolean);
+ const up=make("button","to-top","\u2191 Top");up.type="button";up.hidden=true;
+ up.addEventListener("click",()=>scrollTo({top:0}));document.body.append(up);
+ let waiting=false;
+ const update=()=>{waiting=false;up.hidden=scrollY<600;
+  let now=null;for(const m of marks){if(m.t.getBoundingClientRect().top<=header.offsetHeight+40)now=m;else break;}
+  for(const m of marks){if(m===now)m.a.setAttribute("aria-current","location");else m.a.removeAttribute("aria-current");}
+  if(section)section.textContent=now&&now.a.getAttribute("href")!==chapter.u.slice(here.length)?" \u203a "+now.a.textContent:"";};
+ addEventListener("scroll",()=>{if(!waiting){waiting=true;requestAnimationFrame(update);}},{passive:true});update();
+
+ /* Keys: m menu, / search, left and right arrows for previous and next chapter. */
+ document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey&&e.key!=="/"||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  const go=rel=>{const a=document.querySelector(".pager a[rel="+rel+"]");if(a)location.href=a.getAttribute("href");};
+  if(e.key==="ArrowLeft"&&scrollX===0&&!e.target.closest(".table-scroll,pre,mjx-container"))go("prev");
+  else if(e.key==="ArrowRight"&&scrollX===0&&!e.target.closest(".table-scroll,pre,mjx-container"))go("next");
+  else if(e.key==="m"){header.querySelector(".menu-button").click();if(!drawer.hidden)filter.focus();}
+  else if(e.key==="/"){e.preventDefault();const s=document.querySelector("#search-query,.site-search input,.home-search input");
+   if(s&&s.offsetParent)s.focus();else location.href="search.html";}
+ });
+})();

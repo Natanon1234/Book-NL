@@ -231,3 +231,17 @@ table td { border-color: var(--hair); }
 .downloads li { margin: .35rem 0; }
 h1 a.chapter-pdf { font-size: 1rem; font-style: italic; margin-left: .6em; white-space: nowrap; }
 @media print { .drawer, .menu-button, .theme-button { display: none !important; } }
+
+/* The header stays in reach on long pages. */
+.site-header { position: sticky; top: 0; z-index: 15; background: var(--paper); padding-top: .6rem; }
+.home .site-header { position: static; }
+.page-toc details { top: var(--header-h, 4rem); max-height: calc(100vh - var(--header-h, 4rem)); }
+h1[id], h2[id], h3[id], h4[id], h5[id], h6[id], a[id] { scroll-margin-top: calc(var(--header-h, 4rem) + .5rem); }
+.crumbs { flex-basis: 100%; font-size: .9rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page-toc a[aria-current="location"] { font-weight: 700; border-left: 3px solid var(--link); margin-left: -.6rem; padding-left: .4rem; }
+.drawer-filter { margin: .6rem 0; }
+.drawer [hidden] { display: none; }
+.to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 14; font: inherit; font-size: .95rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: .3rem .7rem; cursor: pointer; }
+.to-top[hidden] { display: none; }
+@media (max-width: 40rem) { .site-header { gap: .6rem; } .site-header .book-site-nav { display: none; } }
+@media print { .to-top, .crumbs { display: none !important; } .site-header { position: static; } }
