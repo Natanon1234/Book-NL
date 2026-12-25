@@ -13,6 +13,7 @@ Automated compilation and rendering do not establish medical accuracy or source 
 ## The online edition
 
 - The home page lists one line per chapter; select the section count to expand its sections.
+- The printed table of contents lists parts and chapters only; the online edition retains the detailed, expandable section hierarchy.
 - **Menu** (every page) opens a two-level list of all chapters. **Theme** switches light and dark mode.
 - **Search** is ranked and tolerates typing errors; it covers headings, body text and index terms.
 - **Chapter PDFs** lists a separate download for each chapter. These are added in CI after `build_book.sh package`
