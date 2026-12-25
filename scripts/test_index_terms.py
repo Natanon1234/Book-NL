@@ -12,14 +12,14 @@ from index_terms import index_terms, parse_index_entry, strip_latex_comments, st
 class IndexTermTests(unittest.TestCase):
     def test_verbatim_and_listing_examples_are_not_indexed(self):
         source = (
-            r"\\begin{lstlisting}[language=tex]" + "\\n"
-            r"\\index{example-only term}" + "\\n"
-            r"\\end{lstlisting}" + "\\n"
-            r"\\index{real textbook term}" + "\\n"
+            r"\begin{lstlisting}[language=tex]" + "\n"
+            r"\index{example-only term}" + "\n"
+            r"\end{lstlisting}" + "\n"
+            r"\index{real textbook term}" + "\n"
         )
         cleaned = strip_verbatim_environments(source)
         self.assertNotIn("example-only term", cleaned)
-        self.assertIn(r"\\index{real textbook term}", cleaned)
+        self.assertIn(r"\index{real textbook term}", cleaned)
 
     def test_comment_stripping_preserves_escaped_percent(self):
         source = "% \\index{commented term}\nText \\% retained.\n"

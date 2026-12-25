@@ -16,7 +16,7 @@ def strip_verbatim_environments(source: str) -> str:
         re.DOTALL,
     )
     return pattern.sub(
-        lambda match: "".join("\\n" if char == "\\n" else " " for char in match.group()),
+        lambda match: "".join("\n" if char == "\n" else " " for char in match.group()),
         source,
     )
 
