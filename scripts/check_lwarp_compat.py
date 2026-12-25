@@ -156,7 +156,7 @@ def check_adapter(root: Path) -> list[str]:
         r"\RenewDocumentCommand{\margintestcorrelation}",
         r"\RenewDocumentEnvironment{marginfigure}",
         r"\RenewDocumentEnvironment{margintable}",
-        r"\newenvironment{\\LWR@HTML@marginlisting}",
+        r"\newenvironment{\LWR@HTML@marginlisting}",
         r"\LWR@formattedenv{marginlisting}",
         r"\RenewDocumentEnvironment{kaofloating}",
         r"\RenewDocumentEnvironment{widepar}",

@@ -26,6 +26,14 @@ class IndexTermTests(unittest.TestCase):
             {"Na-K ATPase"},
         )
 
+    def test_short_but_meaningful_medical_terms_are_kept(self):
+        self.assertEqual(parse_index_entry("pH"), {"pH"})
+        self.assertEqual(parse_index_entry("K+"), {"K+"})
+        self.assertEqual(parse_index_entry("Na+"), {"Na+"})
+
+    def test_thai_index_terms_are_preserved(self):
+        self.assertEqual(parse_index_entry("เม็ดเลือด!เม็ดเลือดขาว"), {"เม็ดเลือด", "เม็ดเลือดขาว"})
+
     def test_see_alias_is_not_a_search_term(self):
         self.assertEqual(parse_index_entry(r"cardiac output|see{stroke volume}"), set())
         self.assertEqual(parse_index_entry(r"kidney|seealso{renal system}"), set())

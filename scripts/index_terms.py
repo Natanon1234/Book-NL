@@ -93,7 +93,7 @@ def parse_index_entry(raw: str) -> set[str]:
     levels = [display_text(level) for level in split_top_level(display, "!")]
     return {
         term for term in levels
-        if len(term) > 2 and any(char.isalnum() for char in term)
+        if len(term) >= 2 and any(char.isalnum() for char in term)
     }
 
 
