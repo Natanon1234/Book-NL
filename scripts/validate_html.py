@@ -295,6 +295,10 @@ def main() -> int:
 
     text = " ".join(combined_text)
     lowered = text.casefold()
+    if re.search(r"(?<![A-Za-z\\])oindent(?![A-Za-z])", text, re.IGNORECASE):
+        raise RuntimeError(
+            "Stray 'oindent' text found in generated HTML; check the source for a missing noindent command backslash."
+        )
     required_text = {
         "book title": "comprehensive content guide",
         "preface": "preface",

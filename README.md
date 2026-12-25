@@ -8,7 +8,7 @@ The book is an educational resource. Its printed notice explains its non-officia
 
 The source build version is **V0.4b** (recorded in the copyright page generated from `main.tex`). The GitHub Actions workflow is the release gate: it checks source formatting and HTML tooling, builds the HTML edition, compiles the complete book and standalone chapter/appendix PDFs, validates links and search, and rasterises every PDF page for render checks.
 
-Automated compilation and rendering do not establish medical accuracy or source completeness. The outstanding source-reconciliation items are tracked in [`imported/source-manifest.md`](imported/source-manifest.md). In particular, the D3 answer list remains unverified, some source-image mappings still need editorial disposition, and the B2, B3, B8, and B11 main-book chapters remain outlines rather than complete teaching chapters. Treat those areas as known editorial gaps, not as validated content.
+Automated compilation and rendering do not establish medical accuracy or source completeness. Uncertain transcribed fragments are marked inline as **Editorial query** items instead of being completed by guesswork. The outstanding source-reconciliation items are tracked in [`imported/source-manifest.md`](imported/source-manifest.md). In particular, the D3 answer list remains unverified, some source-image mappings still need editorial disposition, and the B2, B3, B8, and B11 main-book chapters remain outlines rather than complete teaching chapters. Treat those areas as known editorial gaps, not as validated content.
 
 ## The online edition
 
