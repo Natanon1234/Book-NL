@@ -108,7 +108,7 @@ async function main() {
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 1, "curated index terms should be searchable");
 
-  input.value = "kidny";
+  input.value = "renl";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 1, "a one-letter typo should still match");
 
