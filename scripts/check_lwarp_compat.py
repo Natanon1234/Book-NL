@@ -149,6 +149,7 @@ def check_adapter(root: Path) -> list[str]:
         r"\LWR@formattedenv{testcorrelation}",
         r"\LWR@formattedenv{kaobox}",
         r"\BookNL@HTML@calloutstart",
+        r"\refstepcounter{kaoboxcounter}",
         r"\LWR@htmltagc",
         r"\RenewDocumentCommand{\marginnote}",
         r"\RenewDocumentCommand{\sidenote}",
