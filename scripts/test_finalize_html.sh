@@ -9,14 +9,14 @@ WORK_DIR="$TEST_DIR/build/html-source"
 mkdir -p "$SITE_DIR/main-images" "$WORK_DIR"
 cat > "$SITE_DIR/main.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>Comprehensive Content Guide</title><link rel="stylesheet" href="booknl.css"></head>
-<body><main><h1>Comprehensive Content Guide</h1><p>Preface and General Principles of Medicine.</p>
+<body><section class="textbody"><main><h1>Comprehensive Content Guide</h1><p>Preface and General Principles of Medicine.</p>
 <p>Clinical correlation. Test correlation. Concentration.</p><p>ภาษาไทย MathJax \(x^2+y^2\).</p>
 <nav class="toc">
 <a href="chapter1.html#chapter1" class="tocchapter" ><span class="sectionnumber">D1</span>&#x2003;General Principles of Medicine</a>
 <a href="chapter1.html#s1" class="tocsection" ><span class="sectionnumber">1</span>&#x2003;Cells</a>
 <a href="chapter2.html#chapter2" class="tocchapter" ><span class="sectionnumber">D2</span>&#x2003;Heart</a>
 </nav>
-<img src="main-images/diagram.svg" alt="Example diagram"></main></body></html>
+<img src="main-images/diagram.svg" alt="Example diagram"></main></section></body></html>
 HTML
 cat > "$SITE_DIR/chapter1.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="booknl.css"></head>
