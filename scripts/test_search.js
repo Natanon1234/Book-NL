@@ -43,12 +43,14 @@ async function main() {
       title: "Renal physiology",
       headings: ["Glomerular filtration"],
       text: "The kidney filters plasma and regulates acid base balance.",
+      terms: ["renal function"],
     },
     {
       url: "chapter2.html",
       title: "Cardiology",
       headings: ["Cardiac output"],
       text: "The heart pumps blood through the circulation.",
+      terms: ["cardiac output"],
     },
   ];
   const historyCalls = [];
@@ -97,6 +99,14 @@ async function main() {
   input.value = "kidney circulation";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 0, "every search term must match");
+
+  input.value = "kidney";
+  form.listeners.submit({ preventDefault() {} });
+  assert.equal(results.children.length, 0, "ordinary body words must not enter the key-term index");
+
+  input.value = "cardiac";
+  form.listeners.submit({ preventDefault() {} });
+  assert.equal(results.children.length, 1, "curated index terms should be searchable");
 
   input.value = "kidny";
   form.listeners.submit({ preventDefault() {} });

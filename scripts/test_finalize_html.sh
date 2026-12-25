@@ -6,7 +6,7 @@ trap 'rm -rf "$TEST_DIR"' EXIT
 DIST_DIR="$TEST_DIR/dist"
 SITE_DIR="$DIST_DIR/html"
 WORK_DIR="$TEST_DIR/build/html-source"
-mkdir -p "$SITE_DIR/main-images" "$WORK_DIR"
+mkdir -p "$SITE_DIR/main-images" "$SITE_DIR/appendices/review" "$WORK_DIR"
 cat > "$SITE_DIR/main.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>Comprehensive Content Guide</title><link rel="stylesheet" href="booknl.css"></head>
 <body><section class="textbody"><main><h1>Comprehensive Content Guide</h1><p>Preface and General Principles of Medicine.</p>
@@ -32,6 +32,10 @@ HTML
 cat > "$SITE_DIR/chapter2.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="booknl.css"></head>
 <body><main class="bodycontainer"><h3 id="chapter2"><span class="sectionnumber">D2&#x2003;</span>Heart</h3><p>Cardiac output.</p></main></body></html>
+HTML
+cat > "$SITE_DIR/appendices/review/review.html" <<'HTML'
+<!doctype html><html lang="en"><head><title>Nested review</title><link rel="stylesheet" href="../../booknl.css"></head>
+<body><main class="bodycontainer"><h1 id="review">Nested review</h1><p>Renal function.</p><a href="../../index.html">Contents</a></main></body></html>
 HTML
 cat > "$SITE_DIR/booknl.css" <<'CSS'
 @import url("lwarp_sagebrush.css");
@@ -61,6 +65,9 @@ grep -q 'Organelle → cell' "$SITE_DIR/chapter1.html"
 grep -q '^→ tissue' "$SITE_DIR/chapter1.html"
 ! grep -q '<h1>main</h1>' "$SITE_DIR/chapter1.html"
 grep -q '"url":"chapter1.html#s1"' "$SITE_DIR/search-index.json"
+grep -q '"url":"appendices/review/review.html#review"' "$SITE_DIR/search-index.json"
+grep -q 'href="../../index.html"' "$SITE_DIR/appendices/review/review.html"
+grep -q 'src="../../site.js" defer' "$SITE_DIR/appendices/review/review.html"
 test -s "$SITE_DIR/search-index.json"
 test -s "$SITE_DIR/Book-NL.pdf"
 test -s "$DIST_DIR/Book-NL-html.zip"

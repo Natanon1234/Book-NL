@@ -31,8 +31,10 @@
  fetch("search-index.json").then(r=>{if(!r.ok)throw Error("index unavailable");return r.json();}).then(data=>{
   docs=data.map(d=>{const counts=new Map();
    const add=(text,weight)=>{for(const w of words(text)){counts.set(w,(counts.get(w)||0)+weight);vocab.set(w,true);}};
-   add(d.text,1);add(d.title,25);add((d.headings||[]).join(" "),6);add((d.terms||[]).join(" "),10);
-   return {d,counts,phrase:norm(d.title+" "+d.text)};});
+   // Keep the searchable vocabulary curated: body text is retained only
+   // for the result excerpt, not tokenised into arbitrary search terms.
+   add(d.title,25);add((d.headings||[]).join(" "),6);add((d.terms||[]).join(" "),10);
+   return {d,counts,phrase:norm([d.title,(d.headings||[]).join(" "),(d.terms||[]).join(" ")].join(" "))};});
   status.textContent="Ready to search "+docs.length+" sections.";
   const q=new URLSearchParams(location.search).get("q");if(q){input.value=q;run(q);}
  }).catch(()=>{status.textContent="The search index could not be loaded. Return to the contents page.";});
