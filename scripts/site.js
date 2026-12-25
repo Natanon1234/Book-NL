@@ -7,6 +7,12 @@
  const siteHref=href=>new URL(href,siteBase).href;
  const sitePath=href=>new URL(href,siteBase).pathname;
  const header=document.querySelector(".site-header"); if(!header)return;
+ /* Apply the Thai fallback font and larger line box to real text blocks which
+    contain Thai code points, without requiring authors to add HTML classes. */
+ const thai = /[\\u0E00-\\u0E7F]/u;
+ for (const node of document.querySelectorAll("p,li,td,th,dd,dt,blockquote,figcaption,caption,h1,h2,h3,h4,h5,h6,span")) {
+  if (thai.test(node.textContent)) node.classList.add("thai-text");
+ }
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
  const link=(text,href)=>{const a=make("a",null,text);a.href=siteHref(href);return a;};
  const here=location.pathname;

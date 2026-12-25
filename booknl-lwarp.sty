@@ -54,6 +54,14 @@
 % their captions, labels, graphics, or table contents.
 \RenewDocumentEnvironment{marginfigure}{o}{\begin{figure}}{\end{figure}}
 \RenewDocumentEnvironment{margintable}{o}{\begin{table}}{\end{table}}
+% These two kaobook environments are layout/float wrappers around normal
+% listing and figure content. Preserve their content, captions and anchors in HTML.
+\newenvironment{\LWR@HTML@marginlisting}[1][]{%
+  \HCode{<aside class="booknl-marginnote booknl-marginlisting">}%
+  \captionsetup{type=lstlisting}%
+}{\HCode{</aside>}}
+\LWR@formattedenv{marginlisting}
+\RenewDocumentEnvironment{kaofloating}{}{\begin{figure}}{\end{figure}}
 \RenewDocumentEnvironment{widepar}{}{}{}
 \RenewDocumentEnvironment{fullwidthpar}{}{}{}
 % Lwarp equations read ahead to their own \end{equation}, so collect the body.

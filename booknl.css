@@ -254,7 +254,7 @@ body {
   line-height: 1.7;
 }
 [lang="th"], :lang(th), .thai-text {
-  font-family: "Book Thai", "Noto Serif Thai", serif;
+  font-family: "Book Thai", var(--serif);
   font-kerning: normal;
   font-feature-settings: "kern" 1, "mark" 1, "mkmk" 1;
   line-height: 1.95;
@@ -314,3 +314,7 @@ body {
   :root:not([data-theme="light"]) .booknl-callout-exam { --callout-surface: #30231d; --callout-heading: #423027; }
   :root:not([data-theme="light"]) .booknl-callout-note { --callout-surface: #1c2838; --callout-heading: #28394e; }
 }
+
+/* Margin listings retain their code/caption but flow in the main reading column. */
+.booknl-marginlisting { margin-block: 1rem; }
+.booknl-marginlisting pre, .booknl-marginlisting .verbatim { max-width: 100%; }

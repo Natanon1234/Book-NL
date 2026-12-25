@@ -154,6 +154,20 @@ def check_adapter(root: Path) -> list[str]:
         r"\RenewDocumentCommand{\sidenotetext}",
         r"\RenewDocumentCommand{\marginclinicalcorrelation}",
         r"\RenewDocumentCommand{\margintestcorrelation}",
+        r"\RenewDocumentEnvironment{marginfigure}",
+        r"\RenewDocumentEnvironment{margintable}",
+        r"\RenewDocumentEnvironment{marginlisting}",
+        r"\LWR@formattedenv{marginlisting}",
+        r"\RenewDocumentEnvironment{kaofloating}",
+        r"\RenewDocumentEnvironment{widepar}",
+        r"\RenewDocumentEnvironment{fullwidthpar}",
+        r"\RenewDocumentEnvironment{wideequation}",
+        r"\RenewDocumentCommand{\sidecite}",
+        r"\RenewDocumentCommand{\sidesupercite}",
+        r"\RenewDocumentCommand{\sidetextcite}",
+        r"\RenewDocumentCommand{\sideparencite}",
+        r"\RenewDocumentCommand{\hangp}",
+        r"\RenewDocumentCommand{\hangstar}",
     )
     for required in required_html_adapters:
         if adapter.find(required, warp_start, warp_end) < 0:
