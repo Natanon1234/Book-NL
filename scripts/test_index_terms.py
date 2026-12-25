@@ -63,7 +63,8 @@ class IndexTermTests(unittest.TestCase):
             self.assertIn("Na-K ATPase", terms)
             self.assertIn("front matter term", terms)
             self.assertNotIn("commented out", terms)
-            self.assertNotIn("cardiac output", terms)
+            self.assertIn("cardiac output", terms)
+            self.assertNotIn("stroke volume", terms)
 
 
 if __name__ == "__main__":
