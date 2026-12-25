@@ -41,14 +41,15 @@ class IndexTermTests(unittest.TestCase):
         self.assertEqual(parse_index_entry("เม็ดเลือด!เม็ดเลือดขาว"), {"เม็ดเลือด", "เม็ดเลือดขาว"})
 
     def test_see_alias_is_not_a_search_term(self):
-        self.assertEqual(parse_index_entry(r"cardiac output|see{stroke volume}"), set())
-        self.assertEqual(parse_index_entry(r"kidney|seealso{renal system}"), set())
+        self.assertEqual(parse_index_entry(r"cardiac output|see{stroke volume}"), {"cardiac output"})
+        self.assertEqual(parse_index_entry(r"kidney|seealso{renal system}"), {"kidney"})
 
     def test_source_comments_do_not_leak_terms(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "chapters").mkdir()
             (root / "appendices").mkdir()
+            (root / "main.tex").write_text(r"\\index{front matter term}" + "\\n", encoding="utf-8")
             (root / "chapters" / "demo.tex").write_text(
                 "% \\index{commented out}\n"
                 r"\index{membrane transport!active transport}" + "\n"
@@ -60,6 +61,7 @@ class IndexTermTests(unittest.TestCase):
             self.assertIn("membrane transport", terms)
             self.assertIn("active transport", terms)
             self.assertIn("Na-K ATPase", terms)
+            self.assertIn("front matter term", terms)
             self.assertNotIn("commented out", terms)
             self.assertNotIn("cardiac output", terms)
 
