@@ -15,7 +15,7 @@ CSS_IMPORT = re.compile(
     r"@import\s+(?:url\()?\s*(['\"])(.*?)\1\s*\)?",
     re.IGNORECASE,
 )
-EXCLUDED_SEARCH_PAGES = {"404.html", "search.html", "index.html", "main.html", "main_html.html"}
+EXCLUDED_SEARCH_PAGES = {"404.html", "search.html", "downloads.html", "index.html", "main.html", "main_html.html"}
 
 
 class PageParser(HTMLParser):

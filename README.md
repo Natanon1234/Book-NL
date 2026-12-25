@@ -4,6 +4,22 @@ Book NL is a LaTeX textbook project prepared as a comprehensive study and refere
 
 The book is an educational resource. Its printed notice explains its non-official status, limitations, and responsibility for clinical use.
 
+## The online edition
+
+- The home page lists one line per chapter; select the section count to expand its sections.
+- **Menu** (every page) opens a two-level list of all chapters. **Theme** switches light and dark mode.
+- **Search** is ranked and tolerates typing errors; it covers headings, body text and index terms.
+- **Chapter PDFs** lists a separate download for each chapter. These are added in CI after `build_book.sh package`
+  by `python3 scripts/publish_chapter_pdfs.py dist`.
+
+## Editing a single chapter
+
+Every chapter and appendix `.tex` file compiles on its own from the repository root:
+
+```bash
+latexmk -xelatex "chapters/chapter1.tex"
+```
+
 ## Repository layout
 
 ## HTML edition

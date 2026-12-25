@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Copy the standalone chapter PDFs into the site and link them from each page."""
+from __future__ import annotations
+
+import html
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from inject_site_nav import simple_page
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def title_of(source: Path) -> str:
+    text = re.sub(r"(?m)(?<!\\)%.*$", "", source.read_text(encoding="utf-8", errors="replace"))
+    found = re.search(r"\\chapter\*?(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})+)\}", text)
+    title = found.group(1) if found else source.stem.replace("-", " ").title()
+    return " ".join(title.replace("\\&", "&").replace("--", "–").split())
+
+
+def main() -> None:
+    dist = Path(sys.argv[1])
+    package, site = dist / "package", dist / "html"
+    pdfs = sorted(p for p in package.rglob("*.pdf") if "volumes" not in p.parts)
+    if not pdfs:
+        raise SystemExit(f"No chapter PDFs found under {package}")
+    links: dict[str, str] = {}
+    rows = []
+    for pdf in pdfs:
+        relative = pdf.relative_to(package)
+        if relative.parts[0] == "chapters":
+            source = ROOT / "chapters" / (pdf.stem + ".tex")
+        else:
+            source = ROOT / "appendices" / Path(*relative.parts[2:]).with_suffix(".tex")
+        name = re.sub(r"[^A-Za-z0-9.]+", "-", pdf.name)
+        (site / "downloads").mkdir(exist_ok=True)
+        shutil.copy(pdf, site / "downloads" / name)
+        title = title_of(source)
+        links[title.casefold()] = f"downloads/{name}"
+        rows.append(f'<li><a href="downloads/{name}" download>{html.escape(title)}</a></li>')
+    (site / "downloads.html").write_text(
+        simple_page("Chapter PDFs", f'<ul class="downloads">{"".join(rows)}</ul>'), encoding="utf-8")
+    linked = 0
+    for page in site.glob("*.html"):
+        text = page.read_text(encoding="utf-8", errors="replace")
+        title = re.search(r"<title>(.*?) — Book NL</title>", text, re.S)
+        if not title:
+            continue
+        key = re.sub(r"^\S*\d\S*\s+|^[A-E]\s+", "", html.unescape(title.group(1))).casefold()
+        if key in links and 'class="chapter-pdf"' not in text:
+            anchor = f' <a class="chapter-pdf" href="{links[key]}" download>Download PDF</a></h1>'
+            text, n = re.subn(r"</h1>", anchor, text, count=1)
+            linked += n
+            page.write_text(text, encoding="utf-8")
+    print(f"Published {len(rows)} chapter PDFs; linked {linked} chapter pages.")
+
+
+if __name__ == "__main__":
+    main()

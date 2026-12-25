@@ -1,23 +1,57 @@
 "use strict";
+/* Ranked, typo-tolerant search over every section, its headings and index terms. */
 (() => {
  const form=document.getElementById("search-form"); if(!form)return;
  const input=document.getElementById("search-query"), status=document.getElementById("search-status"), results=document.getElementById("search-results");
- let docs=[];
+ let docs=[], vocab=new Map();
  const norm=s=>String(s).toLocaleLowerCase().normalize("NFKC");
+ const words=s=>norm(s).match(/[\p{L}\p{M}\p{N}]+/gu)||[];
+ /* Damerau-Levenshtein distance, abandoned once it exceeds max. */
+ function distance(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let two=[], prev=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){const cur=[i];let low=i;
+   for(let j=1;j<=b.length;j++){let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,two[j-2]+1);
+    cur[j]=v;if(v<low)low=v;}
+   if(low>max)return max+1;two=prev;prev=cur;}
+  return prev[b.length];
+ }
+ /* Words of the book that match a query word, with a weight for each. */
+ function expand(t){
+  const found=new Map(), max=t.length>=8?2:t.length>=4?1:0;
+  for(const w of vocab.keys()){
+   if(w===t)found.set(w,1);
+   else if(t.length>=3&&w.startsWith(t))found.set(w,.8);
+   else if(t.length>=4&&w.includes(t))found.set(w,.5);
+  }
+  if(!found.size&&max)for(const w of vocab.keys()){const d=distance(t,w,max);if(d<=max)found.set(w,d===1?.4:.25);}
+  return found;
+ }
  fetch("search-index.json").then(r=>{if(!r.ok)throw Error("index unavailable");return r.json();}).then(data=>{
-  docs=data;status.textContent="Ready to search "+docs.length+" sections.";
+  docs=data.map(d=>{const counts=new Map();
+   const add=(text,weight)=>{for(const w of words(text)){counts.set(w,(counts.get(w)||0)+weight);vocab.set(w,true);}};
+   add(d.text,1);add(d.title,25);add((d.headings||[]).join(" "),6);add((d.terms||[]).join(" "),10);
+   return {d,counts,phrase:norm(d.title+" "+d.text)};});
+  status.textContent="Ready to search "+docs.length+" sections.";
   const q=new URLSearchParams(location.search).get("q");if(q){input.value=q;run(q);}
  }).catch(()=>{status.textContent="The search index could not be loaded. Return to the contents page.";});
  function run(q){
-  const terms=norm(q).split(/\s+/).filter(Boolean);results.replaceChildren();
+  const terms=words(q);results.replaceChildren();
   if(!terms.length){status.textContent="Enter one or more search terms.";return;}
-  const ranked=docs.map(d=>{const title=norm(d.title),heads=norm((d.headings||[]).join(" ")),body=norm(d.text);let score=0;
-   for(const t of terms){const s0=score;if(title.includes(t))score+=12;if(heads.includes(t))score+=3;let i=0,n=0;while((i=body.indexOf(t,i))!==-1&&n<30){score++;n++;i+=t.length;}if(score===s0)return {d,score:0};}
-   return {d,score};
-  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,40);
-  status.textContent=ranked.length+" result(s) for “"+q+"”.";
-  for(const item of ranked){const li=document.createElement("li");li.className="search-result";const h=document.createElement("h2"),a=document.createElement("a");a.href=item.d.url;a.textContent=item.d.title;h.append(a);const w=document.createElement("p");w.className="where";w.textContent=(item.d.headings||[]).join(" ");const p=document.createElement("p");const pos=Math.max(0,norm(item.d.text).indexOf(terms[0]));p.textContent=item.d.text.slice(Math.max(0,pos-100),pos+220).replace(/\s+/g," ")+"…";li.append(h,w,p);results.append(li);}
-  if(!ranked.length)status.textContent+=" Try broader terms.";
+  const sets=terms.map(expand), phrase=norm(q).trim();
+  const ranked=[];
+  for(const x of docs){let score=0, hit="", ok=true;
+   for(const set of sets){let best=0;for(const [w,c] of x.counts){const k=set.get(w);if(k){const v=k*(Math.min(c,60));if(v>best){best=v;hit=hit||w;}}}
+    if(!best){ok=false;break;}score+=best;}
+   if(!ok)continue;
+   if(terms.length>1&&x.phrase.includes(phrase))score+=40;
+   ranked.push({d:x.d,score,hit});}
+  ranked.sort((a,b)=>b.score-a.score);
+  const shown=ranked.slice(0,40);
+  status.textContent=shown.length+" result(s) for “"+q+"”.";
+  for(const item of shown){const li=document.createElement("li");li.className="search-result";const h=document.createElement("h2"),a=document.createElement("a");a.href=item.d.url;a.textContent=item.d.title;h.append(a);const w=document.createElement("p");w.className="where";w.textContent=(item.d.headings||[]).join(" ");const p=document.createElement("p");const pos=Math.max(0,norm(item.d.text).indexOf(item.hit));p.textContent=item.d.text.slice(Math.max(0,pos-100),pos+220).replace(/\s+/g," ")+"…";li.append(h,w,p);results.append(li);}
+  if(!shown.length)status.textContent+=" Try broader terms.";
  }
  form.addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();history.replaceState(null,"",q?"?q="+encodeURIComponent(q):location.pathname);run(q);});
 })();

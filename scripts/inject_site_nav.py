@@ -7,6 +7,7 @@ page, and repairs a few conversion artefacts. The book text is never edited.
 from __future__ import annotations
 
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -16,6 +17,10 @@ BOOK = "Book NL"
 CORE_TITLE = "Basic Medical Sciences"
 SUBTITLE = "Comprehensive Content Guide for the Thai National Licence Examination 1"
 
+TITLE_BLOCK = (
+    '<div class="title-block"><h1>Comprehensive Content Guide</h1>'
+    '<p>for the Thai National Licence Examination 1</p><p><i>Natanon Kittimongkolsuk</i></p></div>'
+)
 TOC_LINK = re.compile(
     r'<a href="([^"#]+)(#[^"]*)?" class="toc(part|chapter|section|subsection|subsubsection)"\s*>(.*?)</a>',
     re.S,
@@ -71,6 +76,12 @@ def read_contents(main_html: str) -> list[dict]:
 def link_label(entry: dict) -> str:
     number = f'<span class="sectionnumber">{html.escape(entry["number"])}</span> ' if entry["number"] else ""
     return number + html.escape(entry["title"])
+
+
+HEAD_SCRIPT = (
+    "<script>try{var t=localStorage.getItem('booknl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
+    '<script src="site.js" defer></script>'
+)
 
 
 def header() -> str:
@@ -218,6 +229,9 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
     body = re.search(r"<body[^>]*>", text, re.I)
     if body:
         text = text[:body.end()] + header() + text[body.end():]
+    text = text.replace("</head>", HEAD_SCRIPT + "</head>", 1)
+    if name == "main.html":
+        text = text.replace('<section class="textbody">', '<section class="textbody">' + TITLE_BLOCK, 1)
     local = page_contents(entries, name)
     if local and '<main class="bodycontainer">' in text:
         text = text.replace('<main class="bodycontainer">', local + '<main class="bodycontainer">', 1)
@@ -253,13 +267,16 @@ def home_page(root: Path, entries: list[dict]) -> str:
                 groups[-1][1].append(e)
     groups.append(("For Authors", guides))
     chapter = None
+    sections: dict[int, list[dict]] = {}
     counts: dict[int, int] = {}
     for e in entries:
         if e["level"] in {"chapter", "part"}:
             chapter = id(e)
             counts[chapter] = 0
+            sections[chapter] = []
         elif e["level"] == "section" and chapter:
             counts[chapter] += 1
+            sections[chapter].append(e)
     out = []
     for name, chapters in groups:
         if not chapters:
@@ -269,15 +286,20 @@ def home_page(root: Path, entries: list[dict]) -> str:
             n = counts.get(id(e), 0)
             small = (root / e["page"]).is_file() and word_count(root / e["page"]) < 250
             size = "outline" if small else f"{n} section{'s' if n != 1 else ''}" if n else ""
-            rows.append(f'<li><a href="{html.escape(e["page"] + e["anchor"])}"><span class="t">{link_label(e)}</span>'
-                        f'<span class="dots" aria-hidden="true"></span><span class="n">{size}</span></a></li>')
+            link = f'<a href="{html.escape(e["page"] + e["anchor"])}">{link_label(e)}</a>'
+            subs = "".join(
+                f'<li><a href="{html.escape(x["page"] + x["anchor"])}">{link_label(x)}</a></li>'
+                for x in sections.get(id(e), []))
+            more = (f'<details><summary>{html.escape(size)}<span class="visually-hidden"> in {html.escape(e["title"])}</span></summary>'
+                    f'<ol>{subs}</ol></details>') if subs else f'<span class="n">{html.escape(size)}</span>'
+            rows.append(f'<li>{link}{more}</li>')
         head = f"<h2>{html.escape(name)}</h2>" if name else ""
         out.append(f'<section class="home-group">{head}<ul>{"".join(rows)}</ul></section>')
     extra = "".join(
         f'<a href="{page}">{label}</a>' for page, label in
         [("main.html", "Front Matter and Detailed Contents"), ("Bibliography.html", "Bibliography"),
-         ("Book-NL.pdf", "Download PDF"), ("search.html", "Advanced Search")]
-        if page.endswith(".pdf") or page == "search.html" or (root / page).is_file())
+         ("Book-NL.pdf", "Download PDF"), ("downloads.html", "Chapter PDFs"), ("search.html", "Advanced Search")]
+        if page.endswith(".pdf") or page in ("search.html", "downloads.html") or (root / page).is_file())
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -286,8 +308,10 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <meta name="description" content="{SUBTITLE}.">
 <title>{BOOK} — {SUBTITLE}</title>
 <link rel="stylesheet" href="booknl.css">
+{HEAD_SCRIPT}
 </head>
 <body class="home">
+{header()}
 <main>
 <h1 class="wordmark">Book NL</h1>
 <p class="subtitle">{SUBTITLE}</p>
@@ -295,11 +319,31 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <div class="home-nav"><nav class="book-site-nav" aria-label="Book NL site navigation">{extra}</nav></div>
 <h2 class="toc-heading">Table <i>of</i> Contents</h2>
 {"".join(out)}
-<footer>By Natanon Kittimongkulsuk. Released under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence. Study notes for exam revision, not clinical guidance.</footer>
+<footer>By Natanon Kittimongkolsuk. Released under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence. Study notes for exam revision, not clinical guidance.</footer>
 </main>
 </body>
 </html>
 """
+
+
+def simple_page(title: str, body: str) -> str:
+    return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — {BOOK}</title>'
+            f'<link rel="stylesheet" href="booknl.css">{HEAD_SCRIPT}</head><body>{header()}'
+            f'<main class="search-panel"><h1>{title}</h1>{body}</main></body></html>\n')
+
+
+def write_site_js(root: Path, entries: list[dict]) -> None:
+    tree: list[dict] = []
+    for e in entries:
+        if e["level"] == "chapter" and e["page"] != "main.html":
+            tree.append({"t": (e["number"] + " " + e["title"]).strip(), "u": e["page"] + e["anchor"], "s": []})
+        elif e["level"] == "section" and tree and e["page"] != "main.html":
+            tree[-1]["s"].append([(e["number"] + " " + e["title"]).strip(), e["page"] + e["anchor"]])
+    source = (Path(__file__).with_name("site.js")).read_text(encoding="utf-8")
+    (root / "site.js").write_text(
+        "window.BOOK_NAV=" + json.dumps(tree, ensure_ascii=False, separators=(",", ":")) + ";\n" + source,
+        encoding="utf-8")
 
 
 def main() -> None:
@@ -307,8 +351,12 @@ def main() -> None:
     source = root / "main.html"
     entries = read_contents(source.read_text(encoding="utf-8", errors="replace")) if source.is_file() else []
     order = page_order(entries)
+    write_site_js(root, entries)
+    (root / "downloads.html").write_text(
+        simple_page("Chapter PDFs", "<p>Chapter PDFs are added when the site is packaged. "
+                    '<a href="Book-NL.pdf">Download the complete book.</a></p>'), encoding="utf-8")
     for page in sorted(root.glob("*.html")):
-        if page.name in SKIP or (page.name == "index.html" and entries):
+        if page.name in SKIP | {"downloads.html"} or (page.name == "index.html" and entries):
             continue
         text = page.read_text(encoding="utf-8", errors="replace")
         if "book-site-nav" not in text:

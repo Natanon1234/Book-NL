@@ -87,7 +87,7 @@
 \usepackage{booknl-lwarp}
 
 \graphicspath{{\booknlpath{assets/}}{\booknlpath{chapters/images/}}{\booknlpath{appendices/appendix 1-Physiology/images/}}{\booknlpath{appendices/appendix 2-Pharmacology/images/}}{\booknlpath{appendices/appendix 3-Medical Microbiology and Immunology/images/}}{\booknlpath{appendices/appendix 4-Review Notes/images/}}{\booknlpath{./}}} % Paths where images are looked for
-\newcommand{\bookrunningtitle}{NL1 Guide --- Natanon Kittimongkulsuk}
+\newcommand{\bookrunningtitle}{NL1 Guide --- Natanon Kittimongkolsuk}
 \renewcommand{\chaptermark}[1]{\markboth{\bookrunningtitle}{\thechapter\enspace#1}}
 \renewcommand{\sectionmark}[1]{\markright{\thesection\enspace#1}}
 \renewcommand{\subsectionmark}[1]{}
@@ -146,7 +146,7 @@
     \medskip
 
     \textbf{Build Version} \\
-    V0.2a --- \@date%
+    V0.4a --- \@date%
 
     \medskip
     
@@ -174,7 +174,7 @@
 %----------------------------------------------------------------------------------------
 
 \pagenumbering{roman}
-\makecoverpage%
+\warpprintonly{\makecoverpage}% the web edition has a text title header instead
 \makeatletter
 \@mainmatterfalse%
 \makeatother

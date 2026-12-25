@@ -98,6 +98,10 @@ async function main() {
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 0, "every search term must match");
 
+  input.value = "kidny";
+  form.listeners.submit({ preventDefault() {} });
+  assert.equal(results.children.length, 1, "a one-letter typo should still match");
+
   input.value = "no-such-topic";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 0);

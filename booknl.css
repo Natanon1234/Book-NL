@@ -182,3 +182,52 @@ a.tocsubsection { display: block; margin-left: 3.2rem; font-weight: 400; font-si
 /* Clinical, exam and note boxes. */
 .mdframedtitle, .mdframedsubtitle { border-radius: 0 !important; padding: .35rem .8rem !important; }
 .mdframedtitle p, .mdframedtitle * { margin: 0; font-family: var(--serif); font-size: 1.08rem; }
+
+/* Surfaces as variables so that both modes share the rules above. */
+:root { --paper: #fff; --panel: #fafafa; }
+body, input[type="search"] { background: var(--paper); }
+.mdframed, div.framed, blockquote, pre, .verbatim, .programlisting { background: var(--panel); }
+table td { border-color: var(--hair); }
+
+/* Dark mode: follows the system unless the reader chooses. */
+:root[data-theme="dark"] {
+  --ink: #e8e6e3; --muted: #a9a6a0; --rule: #8d8a85; --hair: #3d3d40; --link: #9cc3f0;
+  --paper: #151517; --panel: #1f1f22; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ink: #e8e6e3; --muted: #a9a6a0; --rule: #8d8a85; --hair: #3d3d40; --link: #9cc3f0;
+  --paper: #151517; --panel: #1f1f22; color-scheme: dark;
+} }
+:root[data-theme="dark"] a:visited { color: #c6b3e6; }
+:root[data-theme="dark"] a:hover { color: #fff; }
+:root[data-theme="dark"] figure img, :root[data-theme="dark"] img.lateximage { background: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) a:visited { color: #c6b3e6; } :root:not([data-theme="light"]) a:hover { color: #fff; } :root:not([data-theme="light"]) figure img, :root:not([data-theme="light"]) img.lateximage { background: #fff; } }
+
+/* Menu drawer and theme switch. */
+.menu-button, .theme-button { font: inherit; font-size: 1rem; color: var(--ink); background: none; border: 1px solid var(--hair); padding: .1rem .6rem; cursor: pointer; white-space: nowrap; }
+.site-header { flex-wrap: wrap; }
+.drawer { position: fixed; inset: 0 auto 0 0; width: min(22rem, 90vw); overflow-y: auto; z-index: 20; padding: 1rem 1.2rem 3rem; background: var(--paper); border-right: 1px solid var(--rule); box-shadow: 4px 0 18px rgba(0,0,0,.25); font-size: 1rem; line-height: 1.35; }
+.drawer[hidden] { display: none; }
+.drawer-top { display: flex; gap: 1rem; font-style: italic; border-bottom: 1px solid var(--rule); padding-bottom: .6rem; }
+.drawer ul { list-style: none; margin: 0; padding: 0; }
+.drawer ul ul { padding-left: 1.3rem; color: var(--muted); }
+.drawer li { margin: .45rem 0; }
+.drawer a, .drawer a:visited { color: var(--ink); }
+.drawer .current > a, .drawer .current > details > summary a { font-weight: 700; }
+
+/* Home page: one line per chapter; sections open on demand. */
+.home .site-header .book-site-nav, .home .site-search { display: none; }
+.home .site-header { border-bottom: 0; }
+.home .wordmark { margin-top: 1.2rem; font-size: clamp(3rem, 9vw, 5.5rem); }
+.home-group { text-align: left; }
+.home-group li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 1rem; align-items: baseline; margin: 0; padding: .4rem 0; border-bottom: 1px solid var(--hair); font-size: 1.15rem; }
+.home-group li > a, .home-group li > a:visited { display: block; }
+.home-group details { display: contents; }
+.home-group summary { cursor: pointer; font-size: .95rem; color: var(--muted); white-space: nowrap; justify-self: end; }
+.home-group details > ol { grid-column: 1 / -1; columns: 18rem; margin: .5rem 0 .2rem; padding-left: 2.2em; list-style: none; font-size: 1rem; }
+.home-group details > ol li { display: block; border: 0; padding: .15rem 0; font-size: 1rem; break-inside: avoid; }
+.home-group .sectionnumber { position: static; margin-right: .45em; }
+.title-block { text-align: center; border-bottom: 2px solid var(--rule); margin-bottom: 2rem; }
+.downloads li { margin: .35rem 0; }
+h1 a.chapter-pdf { font-size: 1rem; font-style: italic; margin-left: .6em; white-space: nowrap; }
+@media print { .drawer, .menu-button, .theme-button { display: none !important; } }

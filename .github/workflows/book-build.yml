@@ -121,6 +121,12 @@ jobs:
       - name: Compile standalone chapters and package the PDF collection
         run: bash scripts/build_book.sh package
 
+      - name: Add chapter downloads to the website
+        run: |
+          python3 scripts/publish_chapter_pdfs.py dist
+          python3 scripts/validate_html.py dist/html
+          (cd dist && rm -f Book-NL-html.zip && zip -q -r -0 Book-NL-html.zip html)
+
       - name: Add render results to the workflow summary
         run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
 
