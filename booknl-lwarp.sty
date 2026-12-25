@@ -59,9 +59,9 @@
 % The Lwarp adapter name contains @, so define and register it while @ is a letter.
 \makeatletter
 \newenvironment*{LWR@HTML@marginlisting}[1][]{%
-  \HCode{<aside class="booknl-marginnote booknl-marginlisting">}%
+  \LWR@htmltagc{aside class=\textquotedbl booknl-marginnote booknl-marginlisting\textquotedbl}%
   \captionsetup{type=lstlisting}%
-}{\HCode{</aside>}}
+}{\LWR@htmltagc{/aside}}
 \LWR@formattedenv{marginlisting}
 \makeatother
 \RenewDocumentEnvironment{kaofloating}{}{\begin{figure}}{\end{figure}}
@@ -96,12 +96,12 @@
   \begingroup
   \def\BookNL@HTML@callouttitle{#2}%
   \pgfkeys{/booknl/html-callout/.cd,#3}%
-  \HCode{<aside class="booknl-callout booknl-callout-#1" role="note"><div class="booknl-callout-title">}%
+  \LWR@htmltagc{aside class=\textquotedbl booknl-callout booknl-callout-#1\textquotedbl role=\textquotedbl note\textquotedbl}\LWR@htmltagc{div class=\textquotedbl booknl-callout-title\textquotedbl}%
   \BookNL@HTML@callouttitle
-  \HCode{</div><div class="booknl-callout-body">}%
+  \LWR@htmltagc{/div}\LWR@htmltagc{div class=\textquotedbl booknl-callout-body\textquotedbl}%
 }
 \newcommand{\BookNL@HTML@calloutend}{%
-  \HCode{</div></aside>}%
+  \LWR@htmltagc{/div}\LWR@htmltagc{/aside}%
   \endgroup
 }
 \newenvironment*{LWR@HTML@clinicalcorrelation}[1][]{%
@@ -121,7 +121,7 @@
 % Margin notes and sidenotes become accessible reading-flow notes on the web.
 % Print offsets are layout metadata and do not carry meaning online.
 \RenewDocumentCommand{\marginnote}{O{} +m}{%
-  \HCode{<aside class="booknl-marginnote" role="note">}#2\HCode{</aside>}%
+  \LWR@htmltagc{aside class=\textquotedbl booknl-marginnote\textquotedbl role=\textquotedbl note\textquotedbl}#2\LWR@htmltagc{/aside}%
 }
 \RenewDocumentCommand{\sidenote}{O{} O{} +m}{%
   \IfNoValueOrEmptyTF{#1}{\footnote{#3}}{\footnote[#1]{#3}}%

@@ -149,6 +149,7 @@ def check_adapter(root: Path) -> list[str]:
         r"\LWR@formattedenv{testcorrelation}",
         r"\LWR@formattedenv{kaobox}",
         r"\BookNL@HTML@calloutstart",
+        r"\LWR@htmltagc",
         r"\RenewDocumentCommand{\marginnote}",
         r"\RenewDocumentCommand{\sidenote}",
         r"\RenewDocumentCommand{\sidenotetext}",
@@ -172,6 +173,8 @@ def check_adapter(root: Path) -> list[str]:
     for required in required_html_adapters:
         if adapter.find(required, warp_start, warp_end) < 0:
             errors.append(f"booknl-lwarp.sty is missing HTML adapter {required}.")
+    if r"\HCode" in adapter:
+        errors.append("booknl-lwarp.sty must use Lwarp's \\LWR@htmltagc, not the undefined \\HCode helper.")
 
     marginlisting_start = adapter.find("LWR@HTML@marginlisting", warp_start, warp_end)
     if marginlisting_start >= 0:
