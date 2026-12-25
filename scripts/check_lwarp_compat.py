@@ -173,6 +173,11 @@ def check_adapter(root: Path) -> list[str]:
     for required in required_html_adapters:
         if adapter.find(required, warp_start, warp_end) < 0:
             errors.append(f"booknl-lwarp.sty is missing HTML adapter {required}.")
+    margin_start = adapter.find(r"\RenewDocumentCommand{\marginnote}", warp_start, warp_end)
+    margin_make_at = adapter.rfind(r"\makeatletter", warp_start, margin_start)
+    margin_make_other = adapter.find(r"\makeatother", margin_start, warp_end)
+    if not (0 <= margin_make_at < margin_start < margin_make_other):
+        errors.append("The \LWR@htmltagc margin-note adapter must be declared inside makeatletter/makeatother.")
     if r"\HCode" in adapter:
         errors.append("booknl-lwarp.sty must use Lwarp's \\LWR@htmltagc, not the undefined \\HCode helper.")
 

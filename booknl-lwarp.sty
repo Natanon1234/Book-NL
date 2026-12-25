@@ -120,9 +120,11 @@
 
 % Margin notes and sidenotes become accessible reading-flow notes on the web.
 % Print offsets are layout metadata and do not carry meaning online.
+\makeatletter
 \RenewDocumentCommand{\marginnote}{O{} +m}{%
   \LWR@htmltagc{aside class=\textquotedbl booknl-marginnote\textquotedbl role=\textquotedbl note\textquotedbl}#2\LWR@htmltagc{/aside}%
 }
+\makeatother
 \RenewDocumentCommand{\sidenote}{O{} O{} +m}{%
   \IfNoValueOrEmptyTF{#1}{\footnote{#3}}{\footnote[#1]{#3}}%
 }
