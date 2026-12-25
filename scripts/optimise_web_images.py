@@ -40,10 +40,25 @@ def convert(job: tuple[str, str]) -> tuple[str, tuple[int, int] | None]:
 
 def main() -> None:
     root = Path(sys.argv[1])
-    from PIL import Image
+    pages = {page: page.read_text(encoding="utf-8") for page in root.glob("*.html")}
+    raster_sources = {
+        src
+        for text in pages.values()
+        for _, src, _ in IMG.findall(text)
+        if (root / unquote(html.unescape(src))).is_file()
+    }
+    if not raster_sources:
+        print("Web images: no raster figures to optimise.")
+        return
+
+    try:
+        from PIL import Image
+    except ImportError as error:
+        raise SystemExit(
+            "Pillow is required to optimise raster figures; install python3-pil."
+        ) from error
 
     Image.MAX_IMAGE_PIXELS = None
-    pages = {page: page.read_text(encoding="utf-8") for page in root.glob("*.html")}
     wanted: dict[str, str] = {}
     originals: dict[str, tuple[int, int]] = {}
     for text in pages.values():
