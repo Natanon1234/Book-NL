@@ -307,6 +307,8 @@ def main() -> int:
         raise RuntimeError(
             "Stray 'oindent' text found in generated HTML; check the source for a missing noindent command backslash."
         )
+    if re.search(r"\[\s*todo\s*\]", text, re.IGNORECASE):
+        raise RuntimeError("Unresolved [todo] placeholder found in generated HTML; replace it with content or an editorial query.")
     required_text = {
         "book title": "comprehensive content guide",
         "preface": "preface",
