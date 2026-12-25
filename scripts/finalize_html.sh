@@ -39,8 +39,15 @@ cat > "$SITE_DIR/404.html" <<'HTML'
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — Book NL</title>
   <link rel="stylesheet" href="booknl.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Book NL</a>
+    <nav class="book-site-nav" aria-label="Book NL site navigation">
+      <a href="index.html">Contents</a><a href="search.html">Search</a><a href="Book-NL.pdf">PDF</a>
+    </nav>
+  </header>
   <main class="search-panel">
     <section>
       <h1>Page not found</h1>
