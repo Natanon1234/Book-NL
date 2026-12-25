@@ -10,7 +10,12 @@ mkdir -p "$SITE_DIR/main-images" "$WORK_DIR"
 cat > "$SITE_DIR/main.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>Comprehensive Content Guide</title><link rel="stylesheet" href="booknl.css"></head>
 <body><section class="textbody"><main><h1>Comprehensive Content Guide</h1><p>Preface and General Principles of Medicine.</p>
-<p>Clinical correlation. Test correlation. Concentration.</p><p>ภาษาไทย MathJax \(x^2+y^2\).</p>
+<p>Clinical correlation. Test correlation. Concentration.</p>
+<aside class="booknl-callout booknl-callout-clinical" role="note"><div class="booknl-callout-title">Clinical correlation</div><div class="booknl-callout-body"><p>Clinical example body and Thai marks: กิ่ กุ้ เกี๊ยะ</p></div></aside>
+<aside class="booknl-callout booknl-callout-exam" role="note"><div class="booknl-callout-title">Test correlation</div><div class="booknl-callout-body"><p>Exam example body.</p></div></aside>
+<aside class="booknl-callout booknl-callout-note" role="note"><div class="booknl-callout-title">General note</div><div class="booknl-callout-body"><p>Note example body.</p></div></aside>
+<aside class="booknl-marginnote" role="note">Margin note example body.</aside>
+<p>ภาษาไทย MathJax \(x^2+y^2\).</p>
 <nav class="toc">
 <a href="chapter1.html#chapter1" class="tocchapter" ><span class="sectionnumber">D1</span>&#x2003;General Principles of Medicine</a>
 <a href="chapter1.html#s1" class="tocsection" ><span class="sectionnumber">1</span>&#x2003;Cells</a>
@@ -61,3 +66,8 @@ test -s "$SITE_DIR/Book-NL.pdf"
 test -s "$DIST_DIR/Book-NL-html.zip"
 unzip -t "$DIST_DIR/Book-NL-html.zip" >/dev/null
 echo "HTML site preflight and finalization smoke tests passed."
+
+grep -q 'class="booknl-callout booknl-callout-clinical"' "$SITE_DIR/main.html"
+grep -q 'class="booknl-callout booknl-callout-exam"' "$SITE_DIR/main.html"
+grep -q 'class="booknl-callout booknl-callout-note"' "$SITE_DIR/main.html"
+grep -q 'class="booknl-marginnote"' "$SITE_DIR/main.html"

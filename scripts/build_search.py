@@ -5,13 +5,16 @@ from __future__ import annotations
 import json
 import re
 import sys
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
+
+from index_terms import index_terms
 
 EXCLUDED_PAGES = {"downloads.html", "404.html", "search.html", "index.html", "main.html", "main_html.html"}
 
 
-SUPPRESSED = {"script", "style", "header", "aside", "nav"}
+SUPPRESSED = {"script", "style", "header", "nav", "footer"}
 VOID = {"br", "hr", "img", "input", "link", "meta", "source", "wbr", "col"}
 
 
@@ -33,7 +36,13 @@ class Extract(HTMLParser):
                 self.hidden_depth += 1
             return
         # data-nosnippet marks Lwarp's block of MathJax macro definitions.
-        if tag in SUPPRESSED or (tag == "div" and "data-nosnippet" in attributes):
+        classes = set((attributes.get("class") or "").split())
+        # Hide only the page contents aside; callout and margin-note text is content.
+        if (
+            tag in SUPPRESSED
+            or (tag == "aside" and "page-toc" in classes)
+            or (tag == "div" and "data-nosnippet" in attributes)
+        ):
             self.hidden_depth = 1
             return
         if tag == "title":
@@ -68,19 +77,6 @@ class Extract(HTMLParser):
             self.heading.append(value)
 
 
-def index_terms() -> set[str]:
-    """Key terms marked with \\index in the LaTeX sources."""
-    root = Path(__file__).resolve().parent.parent
-    terms: set[str] = set()
-    for path in [*root.glob("chapters/*.tex"), *root.glob("appendices/**/*.tex")]:
-        for raw in re.findall(r"\\index\{((?:[^{}]|\{[^{}]*\})+)\}", path.read_text(encoding="utf-8", errors="replace")):
-            for part in raw.split("|")[0].split("!"):
-                term = re.sub(r"\\[a-zA-Z]+|[{}$]", "", part.split("@")[-1]).strip()
-                if len(term) > 2:
-                    terms.add(term)
-    return terms
-
-
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("Usage: build_search.py SITE_DIRECTORY")
@@ -89,11 +85,22 @@ def main() -> None:
         raise SystemExit(f"HTML site directory does not exist: {root}")
 
     documents: list[dict[str, object]] = []
-    patterns = [(t, re.compile(r"(?<!\w)" + re.escape(t.lower()) + r"(?!\w)")) for t in sorted(index_terms())]
+    key_terms = sorted(index_terms(), key=str.casefold)
+    patterns: list[tuple[str, re.Pattern[str]]] = []
+    for term in key_terms:
+        normal = unicodedata.normalize("NFKC", term).casefold()
+        # Thai is not whitespace-delimited like English; match curated Thai
+        # index terms as substrings, and use word boundaries for Latin terms.
+        if any("\u0e00" <= char <= "\u0e7f" for char in normal):
+            pattern = re.compile(re.escape(normal))
+        else:
+            pattern = re.compile(r"(?<!\w)" + re.escape(normal) + r"(?!\w)")
+        patterns.append((term, pattern))
     pages = 0
-    for page in sorted(root.glob("*.html")):
+    for page in sorted(root.rglob("*.html")):
         if page.name in EXCLUDED_PAGES:
             continue
+        page_url = page.relative_to(root).as_posix()
         parser = Extract()
         parser.feed(page.read_text(encoding="utf-8", errors="replace"))
         parser.close()
@@ -107,7 +114,7 @@ def main() -> None:
             heading = section["heading"] or title
             documents.append(
                 {
-                    "url": page.name + (f"#{section['id']}" if section["id"] else ""),
+                    "url": page_url + (f"#{section['id']}" if section["id"] else ""),
                     "title": heading,
                     "headings": [title],
                     "text": text,
@@ -116,7 +123,7 @@ def main() -> None:
             )
             found = True
         if not found:
-            documents.append({"url": page.name, "title": title, "headings": [title], "text": title})
+            documents.append({"url": page_url, "title": title, "headings": [title], "text": title, "terms": []})
         pages += 1
 
     if pages < 2:
@@ -135,6 +142,7 @@ def main() -> None:
     (root / "search.html").write_text(SEARCH_HTML, encoding="utf-8")
     print(
         f"Built offline search index: {len(documents)} sections on {pages} pages "
+        f"{sum(len(d.get('terms', [])) for d in documents)} key-term matches "
         f"({index_path.stat().st_size:,} bytes)."
     )
 

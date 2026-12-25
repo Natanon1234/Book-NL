@@ -39,6 +39,7 @@ jobs:
       - name: Run cheap source and site-finalization preflight checks
         run: |
           python3 scripts/check_lwarp_compat.py
+          python3 -m unittest scripts/test_index_terms.py
           python3 - <<'PY'
           import ast
           from pathlib import Path

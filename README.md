@@ -220,6 +220,18 @@ The existing chapter sequence is retained to avoid renumbering established label
 
 Chapter 0 remains in the drafting phase and has intentionally not been revised in this update. It currently presents a planning table based on the historical Part 1A outline in Medical Council Notification 12/2555. Topic rows live in `template/part1a-table-rows.tex` and follow the source numbering hierarchy and order (for example, B1, B1.1, then B1.1.1). The table uses the landscape page width and omits the source PDF page-number column. Its planning columns are competency/topic, weight, items, and author; weights, item counts, and author assignments are editorial fields rather than values stated in the notification. Row colors retain the source learning-priority distinctions. This historical draft table is not the new 2027 examination allocation. Appendix E distinguishes the 2012 Step 1 outline, the 2024 competency revision, and the 2027 Part 1 examination table.
 
+## Website architecture and editing
+
+The web edition is generated from the LaTeX sources; do not hand-edit files under dist/html/. Main authoring points:
+
+- booknl.css controls typography, layout, responsive rules, dark mode, and callout styles.
+- booknl-lwarp.sty is the adapter layer for custom LaTeX environments and commands.
+- scripts/inject_site_nav.py and scripts/site.js generate shared navigation and reader controls.
+- scripts/index_terms.py, scripts/build_search.py, and scripts/search.js define the curated key-term vocabulary and ranked whole-text search.
+- scripts/validate_html.py and the smoke tests check generated links, anchors, callouts, navigation, search, Thai text, and assets.
+
+Edit the sources and regenerate the website; this keeps output reproducible and future changes reviewable.
+
 ## Clinical-correlation boxes
 
 Use `clinicalcorrelation` for an in-text box. With no options, it uses the default “Clinical correlation” title and green colors. Override the title with `frametitle`, and set the body and title-bar colors with `backgroundcolor` and `frametitlebackgroundcolor`:

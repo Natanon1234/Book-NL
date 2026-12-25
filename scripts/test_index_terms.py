@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Tests for extracting curated index terms from LaTeX."""
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from index_terms import index_terms, parse_index_entry, strip_latex_comments
+
+
+class IndexTermTests(unittest.TestCase):
+    def test_comment_stripping_preserves_escaped_percent(self):
+        source = "% \\index{commented term}\nText \\% retained.\n"
+        cleaned = strip_latex_comments(source)
+        self.assertNotIn("commented term", cleaned)
+        self.assertIn("\\% retained", cleaned)
+
+    def test_hierarchy_and_display_sort_keys(self):
+        self.assertEqual(
+            parse_index_entry(r"membrane transport!active transport"),
+            {"membrane transport", "active transport"},
+        )
+        self.assertEqual(
+            parse_index_entry(r"ATPase@\\textit{Na-K ATPase}"),
+            {"Na-K ATPase"},
+        )
+
+    def test_see_alias_is_not_a_search_term(self):
+        self.assertEqual(parse_index_entry(r"cardiac output|see{stroke volume}"), set())
+        self.assertEqual(parse_index_entry(r"kidney|seealso{renal system}"), set())
+
+    def test_source_comments_do_not_leak_terms(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "chapters").mkdir()
+            (root / "appendices").mkdir()
+            (root / "chapters" / "demo.tex").write_text(
+                "% \\index{commented out}\n"
+                r"\index{membrane transport!active transport}" + "\n"
+                r"\index{cardiac output|see{stroke volume}}" + "\n"
+                r"\index{Na-K ATPase@\\textit{Na-K ATPase}}" + "\n",
+                encoding="utf-8",
+            )
+            terms = index_terms(root)
+            self.assertIn("membrane transport", terms)
+            self.assertIn("active transport", terms)
+            self.assertIn("Na-K ATPase", terms)
+            self.assertNotIn("commented out", terms)
+            self.assertNotIn("cardiac output", terms)
+
+
+if __name__ == "__main__":
+    unittest.main()
