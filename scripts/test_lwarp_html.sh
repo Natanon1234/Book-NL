@@ -46,9 +46,11 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \lowertitleback{SMOKE-COPYRIGHT-FIRST.\par SMOKE-COPYRIGHT-SECOND.}
 \makeatother
 \begin{document}
+\warpHTMLonly{%
 \begin{booknlcallout}
 Lwarp semantic callout body.
-\end{booknlcallout}
+\end{booknlcallout}%
+}
 \warpprintonly{\begin{description}[style=nextline,leftmargin=2.5em]}
 \warpHTMLonly{\begin{description}[leftmargin=2.5em]}
 \item[SMOKE-TERM] A description item must compile in HTML mode.
