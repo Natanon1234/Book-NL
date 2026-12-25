@@ -58,7 +58,7 @@
 % listing and figure content. Preserve their content, captions and anchors in HTML.
 % The Lwarp adapter name contains @, so define and register it while @ is a letter.
 \makeatletter
-\newenvironment{\LWR@HTML@marginlisting}[1][]{%
+\newenvironment*{LWR@HTML@marginlisting}[1][]{%
   \HCode{<aside class="booknl-marginnote booknl-marginlisting">}%
   \captionsetup{type=lstlisting}%
 }{\HCode{</aside>}}
@@ -104,15 +104,15 @@
   \HCode{</div></aside>}%
   \endgroup
 }
-\newenvironment{\LWR@HTML@clinicalcorrelation}[1][]{%
+\newenvironment*{LWR@HTML@clinicalcorrelation}[1][]{%
   \BookNL@HTML@calloutstart{clinical}{Clinical correlation}{#1}%
 }{\BookNL@HTML@calloutend}
 \LWR@formattedenv{clinicalcorrelation}
-\newenvironment{\LWR@HTML@testcorrelation}[1][]{%
+\newenvironment*{LWR@HTML@testcorrelation}[1][]{%
   \BookNL@HTML@calloutstart{exam}{Test correlation}{#1}%
 }{\BookNL@HTML@calloutend}
 \LWR@formattedenv{testcorrelation}
-\newenvironment{\LWR@HTML@kaobox}[1][]{%
+\newenvironment*{LWR@HTML@kaobox}[1][]{%
   \BookNL@HTML@calloutstart{note}{Note}{#1}%
 }{\BookNL@HTML@calloutend}
 \LWR@formattedenv{kaobox}
