@@ -15,6 +15,7 @@ cat > "$SITE_DIR/main.html" <<'HTML'
 <aside class="booknl-callout booknl-callout-exam" role="note"><div class="booknl-callout-title">Test correlation</div><div class="booknl-callout-body"><p>Exam example body.</p></div></aside>
 <aside class="booknl-callout booknl-callout-note" role="note"><div class="booknl-callout-title">General note</div><div class="booknl-callout-body"><p>Note example body.</p></div></aside>
 <aside class="booknl-marginnote" role="note">Margin note example body.</aside>
+<aside class="booknl-marginnote booknl-marginlisting"><pre>\includegraphics{diagram.png}</pre></aside>
 <p>ภาษาไทย MathJax \(x^2+y^2\).</p>
 <nav class="toc">
 <a href="chapter1.html#chapter1" class="tocchapter" ><span class="sectionnumber">D1</span>&#x2003;General Principles of Medicine</a>
@@ -78,3 +79,4 @@ grep -q 'class="booknl-callout booknl-callout-clinical"' "$SITE_DIR/main.html"
 grep -q 'class="booknl-callout booknl-callout-exam"' "$SITE_DIR/main.html"
 grep -q 'class="booknl-callout booknl-callout-note"' "$SITE_DIR/main.html"
 grep -q 'class="booknl-marginnote"' "$SITE_DIR/main.html"
+grep -q 'class="booknl-marginnote booknl-marginlisting"' "$SITE_DIR/main.html"
