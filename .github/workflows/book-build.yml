@@ -46,7 +46,7 @@ jobs:
           css = Path('booknl.css').read_text(encoding='utf-8')
           js = Path('scripts/site.js').read_text(encoding='utf-8')
           assert 'U+0E00-0E7F' in css and '"mkmk" 1' in css and '"mark" 1' in css
-          assert 'classList.add("thai-text")' in js and '\\u0E00' in js
+          assert 'classList.add("thai-text")' in js and '\\u0E00-\\u0E7F' in js
           print('Thai web font and combining-mark safeguards passed.')
           PY
           python3 - <<'PY'

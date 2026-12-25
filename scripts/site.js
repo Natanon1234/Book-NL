@@ -9,7 +9,7 @@
  const header=document.querySelector(".site-header"); if(!header)return;
  /* Apply the Thai fallback font and larger line box to real text blocks which
     contain Thai code points, without requiring authors to add HTML classes. */
- const thai = /[\\u0E00-\\u0E7F]/u;
+ const thai = /[\u0E00-\u0E7F]/u;
  for (const node of document.querySelectorAll("p,li,td,th,dd,dt,blockquote,figcaption,caption,h1,h2,h3,h4,h5,h6,span")) {
   if (thai.test(node.textContent)) node.classList.add("thai-text");
  }
