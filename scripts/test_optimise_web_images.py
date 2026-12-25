@@ -31,7 +31,7 @@ class WebImagePathTests(unittest.TestCase):
             target = root / "web-images" / "assets" / "diagram.webp"
             self.assertEqual(
                 relative_web_path(target, page),
-                "../../../web-images/assets/diagram.webp",
+                "../../web-images/assets/diagram.webp",
             )
 
     def test_external_and_out_of_site_images_are_ignored(self):
