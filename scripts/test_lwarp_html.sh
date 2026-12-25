@@ -101,15 +101,20 @@ TEX
 )
 python3 - "$TEST_DIR/main.html" <<'PY'
 from pathlib import Path
+import html as html_module
+import re
 import sys
 page = Path(sys.argv[1])
 if not page.is_file() or page.stat().st_size == 0:
     raise SystemExit("Lwarp did not generate main.html.")
 html = page.read_text(encoding="utf-8")
-required = ("booknl-callout booknl-callout-clinical","booknl-callout-title","Box 1","Lwarp semantic callout body","Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q")
+required = ("booknl-callout booknl-callout-clinical","booknl-callout-title","Lwarp semantic callout body","Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q")
 missing = [item for item in required if item not in html]
 if missing:
     raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))
+visible_text = html_module.unescape(re.sub(r"<[^>]+>", " ", html))
+if not re.search(r"\\bBox\\s+1\\b", visible_text):
+    raise SystemExit("Lwarp smoke output is missing the visible numbered callout label Box 1.")
 if "Continued on next page" in html:
     raise SystemExit("Print-only longtable footer leaked into HTML.")
 if html.count("Competency / Topic") != 1:
