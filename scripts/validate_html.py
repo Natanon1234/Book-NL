@@ -273,6 +273,24 @@ def main() -> int:
             raise RuntimeError(
                 "Search index contains an entry missing a non-empty url, title, or text field."
             )
+        headings = document.get("headings")
+        terms = document.get("terms")
+        if not isinstance(headings, list) or any(
+            not isinstance(value, str) or not value.strip() for value in headings
+        ):
+            raise RuntimeError(
+                f"Search index has invalid headings for {document['url']}."
+            )
+        if not isinstance(terms, list) or any(
+            not isinstance(value, str) or not value.strip() for value in terms
+        ):
+            raise RuntimeError(
+                f"Search index has invalid curated key terms for {document['url']}."
+            )
+        if len({term.casefold() for term in terms}) != len(terms):
+            raise RuntimeError(
+                f"Search index repeats a key term for {document['url']}."
+            )
         indexed_urls.append(document["url"])
         target = (site / unquote(document["url"].partition("#")[0])).resolve()
         if not target.is_file() or target.suffix.casefold() not in {".html", ".htm"}:

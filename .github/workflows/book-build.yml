@@ -58,6 +58,7 @@ jobs:
           PY
           bash -n scripts/build_book.sh scripts/build_html.sh scripts/finalize_html.sh scripts/test_lwarp_html.sh scripts/test_finalize_html.sh
           node --check scripts/search.js
+          node --check scripts/site.js
           node scripts/test_search.js scripts/search.js
           bash scripts/test_finalize_html.sh
 
