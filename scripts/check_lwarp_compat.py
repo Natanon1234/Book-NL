@@ -172,6 +172,14 @@ def check_adapter(root: Path) -> list[str]:
     for required in required_html_adapters:
         if adapter.find(required, warp_start, warp_end) < 0:
             errors.append(f"booknl-lwarp.sty is missing HTML adapter {required}.")
+
+    marginlisting_start = adapter.find("LWR@HTML@marginlisting", warp_start, warp_end)
+    if marginlisting_start >= 0:
+        prior_make_at = adapter.rfind(r"\makeatletter", warp_start, marginlisting_start)
+        prior_make_other = adapter.rfind(r"\makeatother", warp_start, marginlisting_start)
+        next_make_other = adapter.find(r"\makeatother", marginlisting_start, warp_end)
+        if not (prior_make_at > prior_make_other and next_make_other > marginlisting_start):
+            errors.append("The @-named marginlisting HTML adapter must be defined inside makeatletter/makeatother.")
     return errors
 
 

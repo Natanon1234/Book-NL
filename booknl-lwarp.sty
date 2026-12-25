@@ -56,11 +56,14 @@
 \RenewDocumentEnvironment{margintable}{o}{\begin{table}}{\end{table}}
 % These two kaobook environments are layout/float wrappers around normal
 % listing and figure content. Preserve their content, captions and anchors in HTML.
+% The Lwarp adapter name contains @, so define and register it while @ is a letter.
+\makeatletter
 \newenvironment{\LWR@HTML@marginlisting}[1][]{%
   \HCode{<aside class="booknl-marginnote booknl-marginlisting">}%
   \captionsetup{type=lstlisting}%
 }{\HCode{</aside>}}
 \LWR@formattedenv{marginlisting}
+\makeatother
 \RenewDocumentEnvironment{kaofloating}{}{\begin{figure}}{\end{figure}}
 \RenewDocumentEnvironment{widepar}{}{}{}
 \RenewDocumentEnvironment{fullwidthpar}{}{}{}
