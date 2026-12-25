@@ -91,8 +91,7 @@ def parse_index_entry(raw: str) -> set[str]:
     """Return display terms in one MakeIndex entry; discard see/seealso aliases."""
     components = split_top_level(raw, "|")
     main = components[0]
-    if any(re.match(r"\s*see(?:also)?\s*\{", part) for part in components[1:]):
-        return set()
+    # Ignore cross-reference targets, but retain the actual indexed term.
     display = split_top_level(main, "@")[-1]
     levels = [display_text(level) for level in split_top_level(display, "!")]
     return {
@@ -105,7 +104,8 @@ def index_terms(root: Path | None = None) -> set[str]:
     """Return only non-commented, explicitly marked key terms."""
     project = root or Path(__file__).resolve().parent.parent
     terms: dict[str, str] = {}
-    sources = [*project.glob("chapters/*.tex"), *project.glob("appendices/**/*.tex")]
+    sources = ([project / "main.tex"] if (project / "main.tex").is_file() else [])
+    sources += [*project.glob("chapters/*.tex"), *project.glob("appendices/**/*.tex")]
     for path in sources:
         source = strip_latex_comments(path.read_text(encoding="utf-8", errors="replace"))
         for match in re.finditer(r"\\index\s*\{", source):
