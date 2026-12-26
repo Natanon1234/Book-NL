@@ -100,7 +100,7 @@
  const update=()=>{waiting=false;up.hidden=scrollY<600;
   let now=null;for(const m of marks){if(m.t.getBoundingClientRect().top<=header.offsetHeight+40)now=m;else break;}
   for(const m of marks){if(m===now)m.a.setAttribute("aria-current","location");else m.a.removeAttribute("aria-current");}
-  if(section)section.textContent=now?" \u203a "+now.a.textContent:"";};
+  if(section)section.textContent=now&&!now.a.closest("li.lvl-chapter")?" \u203a "+now.a.textContent:"";};
  addEventListener("scroll",()=>{if(!waiting){waiting=true;requestAnimationFrame(update);}},{passive:true});update();
 
  /* Keys: m menu, / search, left and right arrows for previous and next chapter. */
