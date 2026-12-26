@@ -51,8 +51,7 @@ mark { background: var(--mark); color: var(--ink); }
 nav, nav p, nav a { font-family: var(--serif); }
 
 /* Header: where you are on the left, search and settings on the right. */
-.site-header {
-  position: sticky; top: 0; z-index: 15;
+.site-header { position: sticky; top: 0; z-index: 15;
   display: flex; align-items: center; gap: .8rem;
   margin: 0; padding: .45rem 1.5rem; background: var(--paper); border-bottom: 1px solid var(--rule);
   font-size: 1.05rem; line-height: 1.35;
