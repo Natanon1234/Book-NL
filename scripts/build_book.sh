@@ -237,6 +237,12 @@ if [[ "$ACTUAL_PDFS" -ne "$EXPECTED_PDFS" ]]; then
   exit 1
 fi
 
+# Publish the standalone package alongside the release artifacts. Keep the
+# build/package tree for ZIP assembly and render review, and expose the same
+# package contents at dist/package for the website publisher.
+rm -rf "$DIST_DIR/package"
+cp -a "$PACKAGE_DIR" "$DIST_DIR/package"
+
 (
   cd "$BUILD_DIR"
   zip -q -r -0 "$DIST_DIR/Book-NL-chapters-and-appendices.zip" package

@@ -13,6 +13,16 @@ from inject_site_nav import simple_page
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def package_dir(dist: Path) -> Path:
+    published = dist / "package"
+    if published.is_dir():
+        return published
+    build = dist.parent / "build" / "package"
+    if build.is_dir():
+        return build
+    return published
+
+
 def title_of(source: Path) -> str:
     text = re.sub(r"(?m)(?<!\\)%.*$", "", source.read_text(encoding="utf-8", errors="replace"))
     found = re.search(r"\\chapter\*?(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})+)\}", text)
@@ -22,7 +32,7 @@ def title_of(source: Path) -> str:
 
 def main() -> None:
     dist = Path(sys.argv[1])
-    package, site = dist / "package", dist / "html"
+    package, site = package_dir(dist), dist / "html"
     pdfs = sorted(p for p in package.rglob("*.pdf") if "volumes" not in p.parts)
     if not pdfs:
         raise SystemExit(f"No chapter PDFs found under {package}")
