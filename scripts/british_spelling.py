@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 NESTED = r"\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
 PROTECT = re.compile(
     r"(?<!\\)%.*$|\\(?:label|lab[a-z]+|ref[a-z]*|[a-zA-Z]*ref|[a-z]*cite[a-z]*|url|href|includegraphics|input|subfile|"
-    r"documentclass|usepackage|begin|end|texttt|verb|path|color|textcolor|colorbox|definecolor|pagecolor|graphicspath)"
+    r"documentclass|usepackage|begin|end|texttt|verb|path|color|textcolor|colorbox|definecolor|pagecolor|graphicspath|newlist|setlist|rowcolor|rowcolors|cellcolor|columncolor|arrayrulecolor|newtcolorbox|tcbset|pgfplotsset)"
     r"\*?(?:\[[^\]]*\])?(?:" + NESTED + r")?|\\[a-zA-Z@]+|\S+\.(?:png|jpe?g|pdf|tex|bib|sty)\b|\S+/\S+\.\w+|"
     r"https?://\S+|Centers for Disease Control(?: and Prevention)?|World Health Organization|"
     r"National [A-Z][a-z]+ Center|[A-Z][a-z]+ Center for [A-Z][a-z]+")
