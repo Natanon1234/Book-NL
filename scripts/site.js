@@ -34,10 +34,23 @@
  menu.addEventListener("click",()=>toggle(drawer.hidden));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!drawer.hidden){toggle(false);menu.focus();}});
  drawer.addEventListener("click",e=>{if(e.target.closest("a"))toggle(false);});
- const theme=make("button","theme-button","\u25D0 Theme");theme.type="button";theme.setAttribute("aria-label","Switch between light and dark mode");
- theme.addEventListener("click",()=>{const r=document.documentElement;
-  const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-  r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("booknl-theme",r.dataset.theme);}catch(e){}});
+ const root=document.documentElement;
+ const stored=(key)=>{try{return localStorage.getItem(key);}catch(e){return null;}};
+ const store=(key,value)=>{try{localStorage.setItem(key,value);}catch(e){}};
+ const theme=make("button","theme-button");theme.type="button";
+ const paint=mode=>{root.dataset.theme=mode;theme.textContent=mode==="dark"?"\u2600 Light":"\u263E Dark";theme.setAttribute("aria-label","Switch to "+(mode==="dark"?"light":"dark")+" mode");};
+ paint(stored("booknl-theme")==="dark"?"dark":"light");
+ theme.addEventListener("click",()=>{const mode=root.dataset.theme==="dark"?"light":"dark";store("booknl-theme",mode);paint(mode);});
+ /* Keep the choice when returning with the Back button or using another tab. */
+ addEventListener("pageshow",()=>paint(stored("booknl-theme")==="dark"?"dark":"light"));
+ addEventListener("storage",e=>{if(e.key==="booknl-theme")paint(e.newValue==="dark"?"dark":"light");});
+ if(document.querySelector(".page-toc")){
+  const toggleToc=make("button","toc-button");toggleToc.type="button";
+  const show=hidden=>{if(hidden)root.dataset.toc="hidden";else delete root.dataset.toc;toggleToc.textContent=hidden?"Show contents":"Hide contents";toggleToc.setAttribute("aria-pressed",String(hidden));};
+  show(stored("booknl-toc")==="hidden");
+  toggleToc.addEventListener("click",()=>{const hidden=root.dataset.toc!=="hidden";store("booknl-toc",hidden?"hidden":"shown");show(hidden);});
+  header.append(toggleToc);
+ }
  header.prepend(menu);header.append(theme);document.body.append(drawer);
 })();
 
@@ -56,12 +69,13 @@
  /* Breadcrumb: Home > chapter > section being read. */
  const chapter=(window.BOOK_NAV||[]).find(c=>sitePath(c.u)===here);
  let section=null;
- if(chapter){
+ if(!document.body.classList.contains("home")){
   const crumbs=make("nav","crumbs");crumbs.setAttribute("aria-label","Breadcrumb");
-  const home=make("a",null,"Home");home.href=siteHref("index.html");
-  const top=make("a",null,chapter.t);top.href=siteHref(chapter.u);
-  section=make("span","crumb-section");
-  crumbs.append(home,make("span",null," \u203a "),top,section);header.append(crumbs);height();
+  const home=make("a",null,"Home");home.href=(document.querySelector(".site-brand")?.getAttribute("href"))||"index.html";
+  crumbs.append(home);
+  if(chapter){const top=make("a",null,chapter.t);top.href=chapter.u;section=make("span","crumb-section");crumbs.append(make("span",null," \u203a "),top,section);}
+  else crumbs.append(make("span",null," \u203a "+document.title.split(" \u2014 ")[0]));
+  const menu=header.querySelector(".menu-button");menu.after(crumbs);height();
  }
 
  /* Type to filter the menu: chapters and sections. */

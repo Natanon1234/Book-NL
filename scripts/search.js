@@ -4,7 +4,9 @@
  const form=document.getElementById("search-form"); if(!form)return;
  const input=document.getElementById("search-query"), status=document.getElementById("search-status"), results=document.getElementById("search-results");
  let docs=[], vocab=new Map();
- const norm=s=>String(s).toLocaleLowerCase().normalize("NFKC");
+ /* One spelling for both sides, so that "anemia" finds "anaemia". */
+ const fold=s=>s.replace(/ae|oe/g,"e").replace(/our/g,"or").replace(/([a-z])is(e|ed|es|ing|ation)(?![a-z])/g,"$1iz$2").replace(/tre(?![a-z])/g,"ter").replace(/bre(?![a-z])/g,"ber");
+ const norm=s=>fold(String(s).toLocaleLowerCase().normalize("NFKC"));
  const words=s=>norm(s).match(/[\p{L}\p{M}\p{N}]+/gu)||[];
  /* Damerau-Levenshtein distance, abandoned once it exceeds max. */
  function distance(a,b,max){
@@ -38,22 +40,35 @@
   status.textContent="Ready to search "+docs.length+" sections.";
   const q=new URLSearchParams(location.search).get("q");if(q){input.value=q;run(q);}
  }).catch(()=>{status.textContent="The search index could not be loaded. Return to the contents page.";});
+ /* Excerpt around the first matching word, with every match highlighted. */
+ function mark(p,text,found){
+  const set=new Set(found), parts=String(text).replace(/\s+/g," ").split(/([\p{L}\p{M}\p{N}]+)/u);
+  const first=parts.findIndex((part,i)=>i%2&&set.has(norm(part)));
+  const from=Math.max(0,first<0?0:first-30), shown=parts.slice(from,from+90);
+  if(from)p.append("\u2026 ");
+  shown.forEach((part,i)=>{if((from+i)%2&&set.has(norm(part))){const m=document.createElement("mark");m.textContent=part;p.append(m);}else if(part)p.append(part);});
+  p.append("\u2026");
+ }
  function run(q){
   const terms=words(q);results.replaceChildren();
   if(!terms.length){status.textContent="Enter one or more search terms.";return;}
   const sets=terms.map(expand), phrase=norm(q).trim();
   const ranked=[];
-  for(const x of docs){let score=0, hit="", ok=true;
+  for(const x of docs){let score=0, hit="", matched=0;
    for(const set of sets){let best=0;for(const [w,c] of x.counts){const k=set.get(w);if(k){const v=k*(Math.min(c,60));if(v>best){best=v;hit=hit||w;}}}
-    if(!best){ok=false;break;}score+=best;}
-   if(!ok)continue;
+    if(best){matched++;score+=best;}}
+   if(!matched||matched<Math.ceil(sets.length*.6))continue;
+   score+=matched===sets.length?1000:0;
    if(terms.length>1&&x.phrase.includes(phrase))score+=40;
-   ranked.push({d:x.d,score,hit});}
+   ranked.push({d:x.d,score,words:sets.flatMap(set=>[...set.keys()])});}
   ranked.sort((a,b)=>b.score-a.score);
   const shown=ranked.slice(0,40);
   status.textContent=shown.length+" result(s) for “"+q+"”.";
-  for(const item of shown){const li=document.createElement("li");li.className="search-result";const h=document.createElement("h2"),a=document.createElement("a");a.href=item.d.url;a.textContent=item.d.title;h.append(a);const w=document.createElement("p");w.className="where";w.textContent=(item.d.headings||[]).join(" ");const p=document.createElement("p");const pos=Math.max(0,norm(item.d.text).indexOf(item.hit));p.textContent=item.d.text.slice(Math.max(0,pos-100),pos+220).replace(/\s+/g," ")+"…";li.append(h,w,p);results.append(li);}
+  for(const item of shown){const li=document.createElement("li");li.className="search-result";const h=document.createElement("h2"),a=document.createElement("a");a.href=item.d.url;a.textContent=item.d.title;h.append(a);const w=document.createElement("p");w.className="where";w.textContent=(item.d.headings||[]).join(" ");const p=document.createElement("p");mark(p,item.d.text,item.words);li.append(h,w,p);results.append(li);}
   if(!shown.length)status.textContent+=" Try broader terms.";
  }
+ /* Results update while typing. */
+ let timer=null;
+ input.addEventListener("input",()=>{if(timer)clearTimeout(timer);timer=setTimeout(()=>{if(docs.length&&input.value.trim().length>1)run(input.value.trim());},250);});
  form.addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();history.replaceState(null,"",q?"?q="+encodeURIComponent(q):location.pathname);run(q);});
 })();

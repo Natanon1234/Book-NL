@@ -86,7 +86,7 @@ def root_prefix(page_name: str) -> str:
 
 def head_script(prefix: str = "") -> str:
     return (
-        "<script>try{var t=localStorage.getItem('booknl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
+        "<script>try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('booknl-theme')==='dark'?'dark':'light';if(localStorage.getItem('booknl-toc')==='hidden')d.dataset.toc='hidden'}catch(e){}</script>"
         f'<script src="{prefix}site.js" defer></script>'
     )
 

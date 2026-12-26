@@ -37,6 +37,13 @@ def short_title_of(source: Path) -> str | None:
     return " ".join(found.group(1).replace("\\&", "&").replace("--", "–").split()) if found else None
 
 
+def match_key(title: str) -> str:
+    """Compare titles without numbers, LaTeX commands, case or punctuation."""
+    title = re.sub(r"^\s*(?:[A-E]?\d+(?:\.\d+)*|[A-E])\s+", "", title)
+    title = re.sub(r"\\[a-zA-Z]+\*?(?:\{[^{}]*\})?", " ", title)
+    return re.sub(r"[^a-z0-9\u0e00-\u0e7f]+", "", title.casefold().replace("&", "and"))
+
+
 def main() -> None:
     dist = Path(sys.argv[1])
     package, site = package_dir(dist), dist / "html"
@@ -55,25 +62,30 @@ def main() -> None:
         (site / "downloads").mkdir(exist_ok=True)
         shutil.copy(pdf, site / "downloads" / name)
         title = title_of(source)
-        links[title.casefold()] = f"downloads/{name}"
+        links[match_key(title)] = f"downloads/{name}"
         short = short_title_of(source)
         if short:
-            links.setdefault(short.casefold(), f"downloads/{name}")
+            links.setdefault(match_key(short), f"downloads/{name}")
         rows.append(f'<li><a href="downloads/{name}" download>{html.escape(title)}</a></li>')
     (site / "downloads.html").write_text(
         simple_page("Chapter PDFs", f'<ul class="downloads">{"".join(rows)}</ul>'), encoding="utf-8")
     linked = 0
+    unmatched = []
     for page in site.glob("*.html"):
         text = page.read_text(encoding="utf-8", errors="replace")
         title = re.search(r"<title>(.*?) — Book NL</title>", text, re.S)
         if not title:
             continue
-        key = re.sub(r"^\S*\d\S*\s+|^[A-E]\s+", "", html.unescape(title.group(1))).casefold()
+        key = match_key(html.unescape(title.group(1)))
         if key in links and 'class="chapter-pdf"' not in text:
             anchor = f' <a class="chapter-pdf" href="{links[key]}" download>Download PDF</a></h1>'
             text, n = re.subn(r"</h1>", anchor, text, count=1)
             linked += n
             page.write_text(text, encoding="utf-8")
+        elif key not in links:
+            unmatched.append(page.name)
+    if unmatched:
+        print("Pages without their own chapter PDF: " + ", ".join(sorted(unmatched)))
     print(f"Published {len(rows)} chapter PDFs; linked {linked} chapter pages.")
 
 
