@@ -10,12 +10,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from build_search import EXCLUDED_PAGES
+
 CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
 CSS_IMPORT = re.compile(
     r"@import\s+(?:url\()?\s*(['\"])(.*?)\1\s*\)?",
     re.IGNORECASE,
 )
-EXCLUDED_SEARCH_PAGES = {"404.html", "search.html", "downloads.html", "index.html", "main.html", "main_html.html"}
 
 
 class PageParser(HTMLParser):
@@ -269,12 +270,17 @@ def main() -> int:
 
     indexed_urls: list[str] = []
     for document in search_docs:
-        if not isinstance(document, dict) or not all(
-            isinstance(document.get(field), str) and document[field].strip()
-            for field in ("url", "title", "text")
+        # A heading followed directly by a subheading has no text of its own.
+        if (
+            not isinstance(document, dict)
+            or not isinstance(document.get("text"), str)
+            or not all(
+                isinstance(document.get(field), str) and document[field].strip()
+                for field in ("url", "title")
+            )
         ):
             raise RuntimeError(
-                "Search index contains an entry missing a non-empty url, title, or text field."
+                "Search index contains an entry missing a url, title, or text field."
             )
         headings = document.get("headings")
         terms = document.get("terms")
@@ -312,7 +318,7 @@ def main() -> int:
     expected_index = {
         page.relative_to(site).as_posix()
         for page in content_pages
-        if page.relative_to(site).as_posix() not in EXCLUDED_SEARCH_PAGES
+        if page.relative_to(site).as_posix() not in EXCLUDED_PAGES
     }
     missing_index = sorted(expected_index - {url.partition("#")[0] for url in indexed_urls})
     if missing_index:
