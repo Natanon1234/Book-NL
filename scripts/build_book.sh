@@ -61,7 +61,9 @@ compile_tex() {
   source_dir="$(dirname "$source")"
   filename="$(basename "$source")"
   stem="${filename%.tex}"
+  # One output directory per source, so parallel builds never share files.
   output_dir="$BUILD_DIR/tex/$source_dir"
+  [[ "$source" == "main.tex" ]] || output_dir="$output_dir/$stem"
   pdf_path="$output_dir/$stem.pdf"
   log_path="$output_dir/$stem.log"
 
@@ -79,7 +81,7 @@ compile_tex() {
       -interaction=nonstopmode \
       -halt-on-error \
       -file-line-error \
-      "$source"
+      "$source" </dev/null
   )
   echo "::endgroup::"
 
@@ -95,6 +97,35 @@ compile_tex() {
   # Remove auxiliary files from the isolated output directory while keeping
   # the compiled PDF and saved diagnostic log.
   latexmk -c -outdir="$output_dir" "$source" >/dev/null
+}
+
+# Compile source/destination pairs, JOBS at a time. A failure prints that
+# file's log and fails the build after the running jobs finish.
+JOBS="${JOBS:-$(nproc)}"
+compile_all() {
+  local source destination console failed="$BUILD_DIR/failed.txt"
+  : > "$failed"
+  while (( $# )); do
+    source="$1" destination="$2"
+    shift 2
+    console="$LOG_DIR/$(echo "$source" | tr '/ ' '__').console"
+    mkdir -p "$LOG_DIR"
+    {
+      if ! (set -e; compile_tex "$source" "$destination") > "$console" 2>&1; then
+        echo "$source" >> "$failed"
+        tail -n 60 "$console"
+      else
+        echo "Compiled $source"
+      fi
+    } &
+    while (( $(jobs -rp | wc -l) >= JOBS )); do wait -n || true; done
+  done
+  wait
+  if [[ -s "$failed" ]]; then
+    echo "These files failed to compile:" >&2
+    cat "$failed" >&2
+    exit 1
+  fi
 }
 
 validate_main_log() {
@@ -134,9 +165,10 @@ if [[ "${#MAIN_CHAPTERS[@]}" -eq 0 ]]; then
   exit 1
 fi
 
+PAIRS=()
 for source in "${MAIN_CHAPTERS[@]}"; do
   chapter_name="$(basename "${source%.tex}")"
-  compile_tex "$source" "$PACKAGE_DIR/chapters/$chapter_name.pdf"
+  PAIRS+=("$source" "$PACKAGE_DIR/chapters/$chapter_name.pdf")
 done
 
 echo "Building each standalone appendix chapter/topic..."
@@ -154,7 +186,7 @@ for source in "${APPENDIX_SOURCES[@]}"; do
 
   relative_path="${source#appendices/}"
   relative_stem="${relative_path%.tex}"
-  compile_tex "$source" "$PACKAGE_DIR/appendices/chapters/$relative_stem.pdf"
+  PAIRS+=("$source" "$PACKAGE_DIR/appendices/chapters/$relative_stem.pdf")
   APPENDIX_COUNT=$((APPENDIX_COUNT + 1))
 done
 
@@ -163,7 +195,8 @@ if [[ "$APPENDIX_COUNT" -eq 0 ]]; then
   exit 1
 fi
 
-echo "Building the combined appendix collection and each appendix volume..."
+# The volumes retypeset every appendix a second and third time, so CI builds
+# them only for releases (BUILD_VOLUMES=0 skips them).
 APPENDIX_VOLUMES=(
   "appendices/appendix-volume.tex"
   "appendices/appendix 1-Physiology/physiology-volume.tex"
@@ -172,10 +205,13 @@ APPENDIX_VOLUMES=(
   "appendices/appendix 4-Review Notes/review-notes-volume.tex"
   "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"
 )
+[[ "${BUILD_VOLUMES:-1}" == "1" ]] || APPENDIX_VOLUMES=()
 for source in "${APPENDIX_VOLUMES[@]}"; do
   volume_name="$(basename "${source%.tex}")"
-  compile_tex "$source" "$PACKAGE_DIR/appendices/volumes/$volume_name.pdf"
+  PAIRS+=("$source" "$PACKAGE_DIR/appendices/volumes/$volume_name.pdf")
 done
+echo "Compiling $(( ${#PAIRS[@]} / 2 )) standalone PDFs, $JOBS at a time..."
+compile_all "${PAIRS[@]}"
 
 cat > "$PACKAGE_DIR/README.txt" <<'PACKAGE_README'
 Book NL — standalone PDF package
@@ -217,10 +253,12 @@ if [[ "${#PACKAGE_PDFS[@]}" -eq 0 ]]; then
   echo "No standalone PDFs were produced for render validation." >&2
   exit 1
 fi
-python3 scripts/render_pdf_review.py \
+if [[ "${RENDER_REVIEW:-1}" == "1" ]]; then
+  python3 scripts/render_pdf_review.py \
   --output "$BUILD_DIR/render-review" \
   "$DIST_DIR/Book-NL.pdf" \
   "${PACKAGE_PDFS[@]}"
+fi
 
 echo
 echo "Build package created successfully:"

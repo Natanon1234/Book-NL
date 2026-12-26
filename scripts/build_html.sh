@@ -14,6 +14,9 @@ kpsewhich lwarp.sty >/dev/null || { echo "The TeX Live Lwarp package is not inst
 rm -rf "$WORK_DIR" "$SITE_DIR" "$DIST_DIR/Book-NL-html.zip"
 mkdir -p "$WORK_DIR" "$SITE_DIR"
 
+# No step may wait for keyboard input or loop for ever.
+run() { timeout --foreground "${STEP_TIMEOUT:-1500}" "$@" </dev/null; }
+
 # Work in a disposable copy: LaTeX and Lwarp create auxiliary files that
 # should never dirty the checked-out source tree.
 python3 - "$ROOT_DIR" "$WORK_DIR" <<'PY'
@@ -27,18 +30,18 @@ PY
 
 cd "$WORK_DIR"
 echo "Initial no-PDF XeLaTeX pass (creates the Lwarp project configuration)..."
-xelatex -no-pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+run xelatex -no-pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 echo "Building chapter-level HTML and resolving references/bibliography..."
-lwarpmk html
+run lwarpmk html
 if [[ -s main_html.idx ]]; then
   echo "Building the HTML subject index..."
-  lwarpmk htmlindex
-  lwarpmk html
+  run lwarpmk htmlindex
+  run lwarpmk html
 fi
 
 echo "Converting TikZ and other LaTeX-generated figures to SVG..."
-lwarpmk limages
+run lwarpmk limages
 
 # Lwarp starts its per-image PDF crop/SVG conversions in the background and
 # returns before the final batch necessarily completes. Wait for every image
@@ -106,7 +109,7 @@ else:
     )
 PY
 
-lwarpmk html
+run lwarpmk html
 
 while IFS= read -r -d '' page; do
   relative="${page#"$WORK_DIR"/}"

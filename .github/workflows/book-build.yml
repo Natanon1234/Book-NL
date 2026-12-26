@@ -118,21 +118,28 @@ jobs:
           pdfcrop --version
 
       - name: Run a minimal Lwarp feature smoke test
+        timeout-minutes: 10
         run: bash scripts/test_lwarp_html.sh
 
       - name: Convert the complete book to HTML
+        timeout-minutes: 45
         run: bash scripts/build_html.sh
 
       - name: Preflight the complete HTML site before PDF compilation
         run: PREFLIGHT_ONLY=1 bash scripts/finalize_html.sh
 
       - name: Compile the complete book PDF
+        timeout-minutes: 30
         run: bash scripts/build_book.sh main
 
       - name: Finalize and validate the HTML site
         run: bash scripts/finalize_html.sh
 
       - name: Compile standalone chapters and package the PDF collection
+        timeout-minutes: 30
+        env:
+          BUILD_VOLUMES: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
+          RENDER_REVIEW: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
         run: bash scripts/build_book.sh package
 
       - name: Add chapter downloads to the website
@@ -142,6 +149,7 @@ jobs:
           (cd dist && rm -f Book-NL-html.zip && zip -q -r -0 Book-NL-html.zip html)
 
       - name: Add render results to the workflow summary
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload PDF, HTML site, and chapter packages
@@ -154,6 +162,7 @@ jobs:
           retention-days: 30
 
       - name: Upload compact render-review contact sheets
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: book-nl-render-review
