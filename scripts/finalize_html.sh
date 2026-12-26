@@ -22,6 +22,7 @@ else
   exit 1
 fi
 
+python3 "$ROOT_DIR/scripts/repair_split_tags.py" "$SITE_DIR"
 cp "$SITE_DIR/main.html" "$SITE_DIR/index.html"
 
 python3 "$ROOT_DIR/scripts/inject_site_nav.py" "$SITE_DIR"

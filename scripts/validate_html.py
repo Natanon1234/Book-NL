@@ -111,6 +111,8 @@ def main() -> int:
 
     for page in pages:
         raw = page.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"</\s", raw):
+            raise RuntimeError(f"Broken closing tag in {page.relative_to(site)}.")
         audit = PageParser()
         audit.feed(raw)
         page_data[page.resolve()] = (raw, audit)

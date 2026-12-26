@@ -32,7 +32,8 @@ cat > "$SITE_DIR/chapter1.html" <<'HTML'
 HTML
 cat > "$SITE_DIR/chapter2.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="booknl.css"></head>
-<body><main class="bodycontainer"><h3 id="chapter2"><span class="sectionnumber">D2&#x2003;</span>Heart</h3><p>Cardiac output.</p></main></body></html>
+<body><main class="bodycontainer"><h3 id="chapter2"><span class="sectionnumber">D2&#x2003;</span>Heart</h3><p><b>Cardiac</
+b> output.</p></main></body></html>
 HTML
 cat > "$SITE_DIR/appendices/review/review.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>Nested review</title><link rel="stylesheet" href="../../booknl.css"></head>
@@ -60,6 +61,7 @@ grep -q 'class="site-header"' "$SITE_DIR/search.html"
 grep -q 'href="index.html"' "$SITE_DIR/search.html"
 grep -q 'src="site.js" defer' "$SITE_DIR/search.html"
 grep -q 'D1.1' "$SITE_DIR/chapter1.html"
+grep -q '<b>Cardiac</b> output' "$SITE_DIR/chapter2.html"
 grep -q '<title>D1 General Principles of Medicine' "$SITE_DIR/chapter1.html"
 grep -q 'rel="next" href="chapter2.html"' "$SITE_DIR/chapter1.html"
 grep -q 'Organelle → cell' "$SITE_DIR/chapter1.html"

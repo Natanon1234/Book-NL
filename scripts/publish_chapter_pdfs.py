@@ -30,6 +30,13 @@ def title_of(source: Path) -> str:
     return " ".join(title.replace("\\&", "&").replace("--", "–").split())
 
 
+def short_title_of(source: Path) -> str | None:
+    """The web page is named after the contents title: \\chapter[short]{long}."""
+    text = re.sub(r"(?m)(?<!\\)%.*$", "", source.read_text(encoding="utf-8", errors="replace"))
+    found = re.search(r"\\chapter\[([^\]]+)\]", text)
+    return " ".join(found.group(1).replace("\\&", "&").replace("--", "–").split()) if found else None
+
+
 def main() -> None:
     dist = Path(sys.argv[1])
     package, site = package_dir(dist), dist / "html"
@@ -49,6 +56,9 @@ def main() -> None:
         shutil.copy(pdf, site / "downloads" / name)
         title = title_of(source)
         links[title.casefold()] = f"downloads/{name}"
+        short = short_title_of(source)
+        if short:
+            links.setdefault(short.casefold(), f"downloads/{name}")
         rows.append(f'<li><a href="downloads/{name}" download>{html.escape(title)}</a></li>')
     (site / "downloads.html").write_text(
         simple_page("Chapter PDFs", f'<ul class="downloads">{"".join(rows)}</ul>'), encoding="utf-8")
