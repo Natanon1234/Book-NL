@@ -332,3 +332,7 @@ latexmk -xelatex -outdir=build "appendices/appendix 2-Pharmacology/chapter-templ
 ```
 
 The generated files go under `build/`; do not add template source files to the volume `\subfile` lists unless they are first copied and given real chapter content.
+
+## Editing the website
+
+See [docs/editing-the-website.md](docs/editing-the-website.md).
