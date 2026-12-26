@@ -42,3 +42,9 @@ Unambiguous misspellings only.
 - Ludanosine -> Laudanosine
 - ludanosine -> laudanosine
 - Cleft lip/palette -> Cleft lip/palate
+
+## Copy edit, second pass
+- Whole book (mechanical, `scripts/copyedit.py`): e.g./i.e., X-linked, Gram-positive/negative, chemical subscripts, organism italics.
+- Whole book: 116 truncated short captions replaced with complete titles; 107 headings set in title case.
+- Read line by line: cardiovascular-respiratory review, immunology, parasitology, physiology chapters; mycology (prose; long table rows only in part).
+- Not yet read line by line: all other chapters.

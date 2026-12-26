@@ -209,9 +209,9 @@ Chief Editor
 \begingroup
 \selectlanguage{english}
 
-% The printed contents lists parts and chapters only. The depth is restored
-% afterwards, or the lists of figures and tables would come out empty.
-\setcounter{tocdepth}{0}
+% The printed contents lists chapters and their sections. The depth is restored
+% afterwards so that the margin contents keep their deeper levels.
+\setcounter{tocdepth}{1}
 \tableofcontents % Output the table of contents
 \setcounter{tocdepth}{2}
 
