@@ -107,9 +107,6 @@
 
 
 \begin{document}
-% Keep the printed contents compact: list parts and chapters only. The HTML
-% edition retains its deeper, expandable section navigation (warpHTMLonly).
-\warpprintonly{\setcounter{tocdepth}{0}}
 \raggedbottom%
 \renewcaptionname{english}{\contentsname}{Table of Contents}
 
@@ -212,7 +209,11 @@ Chief Editor
 \begingroup
 \selectlanguage{english}
 
+% The printed contents lists parts and chapters only. The depth is restored
+% afterwards, or the lists of figures and tables would come out empty.
+\setcounter{tocdepth}{0}
 \tableofcontents % Output the table of contents
+\setcounter{tocdepth}{2}
 
 \listoffigures % Output the list of figures
 
