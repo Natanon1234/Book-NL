@@ -5,9 +5,9 @@ The site is generated; edit these sources, never the output in `dist/`.
 | To change | Edit |
 | --- | --- |
 | Colours, fonts, spacing, dark mode, callout boxes | `booknl.css` (colour variables are in `:root`) |
-| Menu, breadcrumb, theme switch, keyboard shortcuts | `scripts/site.js` |
+| Menu, location trail, theme switch, contents column, keyboard shortcuts | `scripts/site.js` |
 | Home page, title block, header links, previous/next | `scripts/inject_site_nav.py` |
-| Search ranking and typo tolerance | `scripts/search.js` |
+| Search ranking, typo tolerance, spelling variants, abbreviations | `scripts/search.js` (`fold`, `SAME`) |
 | Which terms search treats as key terms | `\index{...}` in the `.tex` files |
 | How a LaTeX command or box appears on the web | `booknl-lwarp.sty` |
 
