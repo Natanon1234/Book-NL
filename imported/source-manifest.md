@@ -232,6 +232,22 @@ The six deleted thumbnail JPEGs were unreferenced and are not counted among sour
   - Blank: 22.
 - Nine of the author's drawings are kept as figures (`d11-figure-*` and `d12-figure-*`), cropped from the scan at 400 dpi. Neighbouring handwriting that is transcribed in the text was painted out of the crops.
 
+## CMM234 (chapters D14 and D15) — 26 December 2026
+
+- CMM234 (neuroscience and behaviour) came as three handwritten scans: `CMM234.pdf` (110 pages), a black-and-white copy of part of it (78 pages), and `CMM234_216_2` (114 pages). The first and third overlap in subject but not in pages. The written-up review summary is chapter D14 and the notes taken in each lecture are chapter D15. Where both cover a topic, both versions are kept.
+- Two sheets that were cut off in the first scan were read from the black-and-white copy.
+- Not included, not study notes: `CMM234_216_2` pages 1--10 (timetables with staff details). A name and student number written on two sheets were left out.
+- Diagrams that were lists of labels are typed out in square brackets as text. No drawing was kept as a picture.
+- Several sheets hold only the answers to practice questions. The questions were not supplied.
+
+## MD215/CMM235 lecture scan (chapter D16) — 26 December 2026
+
+- `215-SCAN.pdf` (184 pages) holds the handwritten notes taken in the MD215/CMM235 genitourinary lectures and the course laboratory sheets. They are chapter D16. The typed summary of the same course is chapter D6. Where both cover a topic, both versions are kept.
+- `MD215 Summary-2 (2).docx` is an earlier, shorter version of the document already used for D6 and adds nothing.
+- Not included, not study notes: pages 1--7 (timetable with staff names) and page 119 (personal reminders).
+- The dissection plates (pages 107--117) are given as lists of labels. The cadaver photographs are not published. The photographs and micrographs in the pathology laboratory slides (pages 125--184) come from textbooks and image libraries and are also left out; their text, cases and answers are typed in full.
+- All 24 timetabled lectures are represented. The first 15 minutes of the last lecture (menstrual disorders) were not written down; the sheet says to see the video.
+
 ## CMM111 (chapter D13) — 24 December 2026
 
 - CMM111 is two typed summaries of the cell biology laboratory course: midterm (53 pages) and final (14 pages). Both are in chapter D13. The introduction and test-taking advice are almost the same in both files and are given once.
