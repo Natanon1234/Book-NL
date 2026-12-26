@@ -34,8 +34,13 @@ SYMBOLS = {
     "rightarrow": "→", "to": "→", "leftarrow": "←", "leftrightarrow": "↔",
     "Rightarrow": "⇒", "uparrow": "↑", "downarrow": "↓", "times": "×",
     "geq": "≥", "leq": "≤", "ge": "≥", "le": "≤", "pm": "±", "approx": "≈",
+    "star": "⋆", "rightleftharpoons": "⇌",
     "gg": "≫", "ll": "≪", "neq": "≠",
 }
+# Editor's notes are bold in print; on the web they get their own quieter style.
+EDITOR_NOTE = re.compile(
+    r"<b>\s*(\[(?:Accuracy|Author|Editorial|Verify|Source) "
+    r"(?:(?!</?p\b|</b>).)*\])\s*</b>", re.S)
 SIMPLE_MATH = re.compile(r"\\\(\s*\\(" + "|".join(SYMBOLS) + r")\s*\\\)")
 
 
@@ -86,7 +91,10 @@ def root_prefix(page_name: str) -> str:
 
 def head_script(prefix: str = "") -> str:
     return (
-        "<script>try{var t=localStorage.getItem('booknl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
+        # Runs before the page is drawn, so the reader's choices never flash.
+        "<script>(function(r){r.classList.add('has-script');try{var t=localStorage.getItem('booknl-theme');"
+        "if(t)r.dataset.theme=t;var c=localStorage.getItem('booknl-toc');if(c)r.dataset.toc=c}catch(e){}})"
+        "(document.documentElement)</script>"
         f'<script src="{prefix}site.js" defer></script>'
     )
 
@@ -105,15 +113,48 @@ def rebase_existing_page_links(text: str, prefix: str) -> str:
     return text
 
 
-def header(prefix: str = "") -> str:
+def breadcrumb(trail: list[tuple[str, str | None]], prefix: str = "") -> str:
+    """Book NL » appendix » chapter. site.js adds the section being read."""
+    items = [f'<a class="site-brand" href="{prefix}index.html">Book NL</a>']
+    for label, target in trail:
+        items.append('<span class="sep" aria-hidden="true">»</span>')
+        text = html.escape(label)
+        short = ' class="short"' if (label, target) != trail[-1] else ""
+        items.append(f'<a{short} href="{prefix}{html.escape(target)}">{text}</a>' if target else f"<span>{text}</span>")
+    return f'<nav class="crumbs" aria-label="You are here">{"".join(items)}</nav>'
+
+
+def header(prefix: str = "", trail: list[tuple[str, str | None]] | None = None) -> str:
     return (
-        f'<header class="site-header"><a class="site-brand" href="{prefix}index.html">Book NL</a>'
+        f'<header class="site-header">{breadcrumb(trail or [], prefix)}'
         '<nav class="book-site-nav" aria-label="Book NL site navigation">'
         f'<a href="{prefix}index.html">Contents</a><a href="{prefix}search.html">Search</a>'
         f'<a href="{prefix}Book-NL.pdf">PDF</a></nav>'
         f'<form class="site-search" action="{prefix}search.html" role="search">'
         '<input name="q" type="search" placeholder="Search" aria-label="Search the book"></form></header>'
     )
+
+
+def page_trail(entries: list[dict], page: str) -> list[tuple[str, str | None]]:
+    """The part (or appendix) and chapter that a page belongs to."""
+    part = None
+    for e in entries:
+        if e["page"] == "main.html":
+            continue
+        label = (e["number"] + " " + e["title"]).strip()
+        if e["level"] == "part":
+            # "Appendix D: Integrated Topic Reviews" is short enough as "Appendix D".
+            part = (label.split(":")[0], e["page"] + e["anchor"])
+            if e["page"] != page:
+                continue
+        elif e["level"] != "chapter":
+            continue
+        if e["page"] == page:
+            if e["level"] == "part" and any(x["page"] == page and x["level"] == "chapter" for x in entries):
+                continue
+            own = (label, e["page"] + e["anchor"])
+            return [part, own] if part and part[1] != own[1] else [own]
+    return []
 
 
 def page_contents(entries: list[dict], page: str) -> str:
@@ -206,6 +247,7 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
     text = re.sub(r'<div class="sidetoccontainer">.*?</nav>\s*</div>', "", text, count=1, flags=re.S)
     text = number_headings(text)
     text = describe_images(text)
+    text = EDITOR_NOTE.sub(r'<span class="editor-note">\1</span>', text)
     if '<nav class="toc"' in text and entries:
         # Same numbers in the detailed contents as on the pages themselves.
         chapter = ""
@@ -225,7 +267,8 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
         text = text[:start] + TOC_LINK.sub(toc, text[start:end]) + text[end:]
     body = re.search(r"<body[^>]*>", text, re.I)
     if body:
-        text = text[:body.end()] + header(prefix) + text[body.end():]
+        trail = page_trail(entries, name) or ([("Front Matter and Contents", None)] if name == "main.html" else [])
+        text = text[:body.end()] + header(prefix, trail) + text[body.end():]
     text = text.replace("</head>", head_script(prefix) + "</head>", 1)
     if prefix:
         text = text.replace('href="booknl.css"', f'href="{prefix}booknl.css"')
@@ -328,7 +371,7 @@ def home_page(root: Path, entries: list[dict]) -> str:
 def simple_page(title: str, body: str) -> str:
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — {BOOK}</title>'
-            f'<link rel="stylesheet" href="booknl.css">{HEAD_SCRIPT}</head><body>{header()}'
+            f'<link rel="stylesheet" href="booknl.css">{HEAD_SCRIPT}</head><body>{header(trail=[(title, None)])}'
             f'<main class="search-panel"><h1>{title}</h1>{body}</main></body></html>\n')
 
 

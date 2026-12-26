@@ -14,6 +14,7 @@ class FakeElement {
     this.href = "";
     this.className = "";
     this.listeners = {};
+    this.type = "";
   }
   addEventListener(type, callback) {
     this.listeners[type] = callback;
@@ -68,6 +69,8 @@ async function main() {
       return Promise.resolve({ ok: true, json: () => Promise.resolve(documents) });
     },
     URLSearchParams,
+    setTimeout,
+    clearTimeout,
     location: { search: "", pathname: "/search.html" },
     history: {
       replaceState(_state, _title, url) {
@@ -94,11 +97,12 @@ async function main() {
   assert.equal(historyCalls.at(-1), "?q=renal");
   assert.equal(results.children.length, 1, "only the matching page should be shown");
   assert.equal(results.children[0].children[0].children[0].href, "chapter1.html");
-  assert.match(status.textContent, /1 result\(s\) for/);
+  assert.match(status.textContent, /1 result for/);
 
   input.value = "kidney circulation";
   form.listeners.submit({ preventDefault() {} });
-  assert.equal(results.children.length, 0, "every search term must match");
+  assert.equal(results.children.length, 2, "without a full match, sections with some of the words are offered");
+  assert.match(status.textContent, /match some of them/);
 
   input.value = "kidney";
   form.listeners.submit({ preventDefault() {} });
@@ -116,7 +120,23 @@ async function main() {
   input.value = "no-such-topic";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 0);
-  assert.match(status.textContent, /Try broader terms\./);
+  assert.match(status.textContent, /Nothing found/);
+
+  const engine = vm.runInNewContext(fs.readFileSync(searchPath, "utf8") + ";BookSearch", {});
+  const index = engine.build([
+    { url: "a#1", title: "Haemoglobin", headings: ["Blood"], text: "Oxygen binds haemoglobin in tumours.", terms: [] },
+    { url: "a#2", title: "Edema", headings: ["Blood"], text: "Fluid leaves the vessel. ADH retains H2O.", terms: [] },
+    { url: "a#3", title: "Diabetes", headings: ["Endocrine"], text: "Insulin lowers glucose. Diabets is a typing slip.", terms: [] },
+    { url: "a#4", title: "Glomerular filtration", headings: ["Renal"], text: "Filtration of plasma.", terms: [] },
+  ]);
+  const first = (query) => engine.search(index, query).hits[0]?.d.title;
+  for (const [query, title] of [
+    ["hemoglobin", "Haemoglobin"], ["tumor", "Haemoglobin"], ["oedema", "Edema"], ["vasopressin", "Edema"],
+    ["diabetis", "Diabetes"], ["diabtes", "Diabetes"], ["the role of insulin", "Diabetes"], ["h2o", "Edema"],
+    ["GFR", "Glomerular filtration"], ["glomerular filtraton", "Glomerular filtration"], ["insul", "Diabetes"],
+  ]) assert.equal(first(query), title, `search for "${query}"`);
+  const found = engine.search(index, "insulin");
+  assert.ok(engine.snippet("Insulin lowers glucose.", found.marks).some(([t, on]) => on && t === "Insulin"));
 
   console.log("Offline search browser-behavior tests passed.");
 }
