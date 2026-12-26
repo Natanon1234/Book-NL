@@ -335,3 +335,4 @@ TSWLatexianTemp*
 # Generated local and CI build outputs
 /build/
 /dist/
+__pycache__/

@@ -54,6 +54,17 @@
 % their captions, labels, graphics, or table contents.
 \RenewDocumentEnvironment{marginfigure}{o}{\begin{figure}}{\end{figure}}
 \RenewDocumentEnvironment{margintable}{o}{\begin{table}}{\end{table}}
+% These two kaobook environments are layout/float wrappers around normal
+% listing and figure content. Preserve their content, captions and anchors in HTML.
+% The Lwarp adapter name contains @, so define and register it while @ is a letter.
+\makeatletter
+\newenvironment*{LWR@HTML@marginlisting}[1][]{%
+  \LWR@htmltagc{aside class=\textquotedbl booknl-marginnote booknl-marginlisting\textquotedbl}%
+  \captionsetup{type=lstlisting}%
+}{\LWR@htmltagc{/aside}}
+\LWR@formattedenv{marginlisting}
+\makeatother
+\RenewDocumentEnvironment{kaofloating}{}{\begin{figure}}{\end{figure}}
 \RenewDocumentEnvironment{widepar}{}{}{}
 \RenewDocumentEnvironment{fullwidthpar}{}{}{}
 % Lwarp equations read ahead to their own \end{equation}, so collect the body.
@@ -66,6 +77,73 @@
 \RenewDocumentCommand{\margintestcorrelation}{O{} +m}{%
   \begin{testcorrelation}#2\end{testcorrelation}%
 }
+
+% Render kaobook callouts as semantic HTML instead of exposing mdframed's
+% TikZ-based print div structure. The title option is preserved. Colors and
+% spacing remain controlled by the accessible HTML palette in booknl.css.
+\makeatletter
+\pgfkeys{
+  /booknl/html-callout/.is family,
+  /booknl/html-callout/frametitle/.store in=\BookNL@HTML@callouttitle,
+  /booknl/html-callout/backgroundcolor/.code={},
+  /booknl/html-callout/frametitlebackgroundcolor/.code={},
+  /booknl/html-callout/nobreak/.code={},
+  /booknl/html-callout/skipabove/.code={},
+  /booknl/html-callout/skipbelow/.code={},
+  /booknl/html-callout/.unknown/.code={},
+}
+\newcommand{\BookNL@HTML@calloutstart}[3]{%
+  \begingroup
+  \def\BookNL@HTML@callouttitle{#2}%
+  \pgfkeys{/booknl/html-callout/.cd,#3}%
+  % Match mdframed's kaoboxstyle: advance the chapter counter before labels.
+  \refstepcounter{kaoboxcounter}%
+  \def\BookNL@HTML@calloutheading{Box~\thekaoboxcounter}%
+  \ifdefempty{\BookNL@HTML@callouttitle}{}{%
+    \appto\BookNL@HTML@calloutheading{: \BookNL@HTML@callouttitle}%
+  }%
+  \LWR@htmltagc{aside class=\textquotedbl booknl-callout booknl-callout-#1\textquotedbl role=\textquotedbl note\textquotedbl}\LWR@htmltagc{div class=\textquotedbl booknl-callout-title\textquotedbl}%
+  \BookNL@HTML@calloutheading
+  \LWR@htmltagc{/div}\LWR@htmltagc{div class=\textquotedbl booknl-callout-body\textquotedbl}%
+}
+\newcommand{\BookNL@HTML@calloutend}{%
+  \LWR@htmltagc{/div}\LWR@htmltagc{/aside}%
+  \endgroup
+}
+\newenvironment*{LWR@HTML@clinicalcorrelation}[1][]{%
+  \BookNL@HTML@calloutstart{clinical}{Clinical correlation}{#1}%
+}{\BookNL@HTML@calloutend}
+\LWR@formattedenv{clinicalcorrelation}
+\newenvironment*{LWR@HTML@testcorrelation}[1][]{%
+  \BookNL@HTML@calloutstart{exam}{Test correlation}{#1}%
+}{\BookNL@HTML@calloutend}
+\LWR@formattedenv{testcorrelation}
+\newenvironment*{LWR@HTML@kaobox}[1][]{%
+  \BookNL@HTML@calloutstart{note}{}{#1}%
+}{\BookNL@HTML@calloutend}
+\LWR@formattedenv{kaobox}
+\makeatother
+
+% Margin notes and sidenotes become accessible reading-flow notes on the web.
+% Print offsets are layout metadata and do not carry meaning online.
+\makeatletter
+\RenewDocumentCommand{\marginnote}{O{} +m}{%
+  \LWR@htmltagc{aside class=\textquotedbl booknl-marginnote\textquotedbl role=\textquotedbl note\textquotedbl}#2\LWR@htmltagc{/aside}%
+}
+\makeatother
+\RenewDocumentCommand{\sidenote}{O{} O{} +m}{%
+  \IfNoValueOrEmptyTF{#1}{\footnote{#3}}{\footnote[#1]{#3}}%
+}
+\RenewDocumentCommand{\sidenotetext}{o o +m}{%
+  \IfNoValueOrEmptyTF{#1}{\footnotetext{#3}}{\footnotetext[#1]{#3}}%
+}
+\RenewDocumentCommand{\sidenotemark}{o}{%
+  \IfNoValueOrEmptyTF{#1}{\footnotemark}{\footnotemark[#1]}%
+}
+
+% These print helpers only control inline spacing/overlap; use normal text on web.
+\RenewDocumentCommand{\hangp}{m}{(#1)}
+\RenewDocumentCommand{\hangstar}{}{\textsuperscript{*}}
 
 % Preserve all custom side-citation variants as inline biblatex citations.
 \RenewDocumentCommand{\sidecite}{o o o m}{%

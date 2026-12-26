@@ -179,20 +179,53 @@ def main() -> int:
             f"{len(broken_anchors)} broken local HTML fragment links:\n{sample}"
         )
 
-    root_pages = sorted(site.glob("*.html"))
+    root_special_pages = {"404.html", "search.html", "downloads.html", "index.html"}
     content_pages = [
-        page for page in root_pages if page.name not in {"404.html", "search.html"}
+        page for page in pages
+        if page.relative_to(site).as_posix() not in root_special_pages
     ]
-    for page in content_pages:
+    for page in pages:
         raw, _ = page_data[page.resolve()]
-        if 'class="book-site-nav"' not in raw:
+        rel = page.relative_to(site)
+        prefix = "../" * len(rel.parent.parts)
+        if 'class="site-header"' not in raw or 'class="book-site-nav"' not in raw:
             raise RuntimeError(
-                f"Consistent site navigation is missing from {page.name}."
+                f"Consistent site header/navigation is missing from {rel.as_posix()}."
             )
-        if 'href="search.html"' not in raw or 'href="Book-NL.pdf"' not in raw:
+        expected_links = (
+            f'href="{prefix}index.html"',
+            f'href="{prefix}search.html"',
+            f'href="{prefix}Book-NL.pdf"',
+            f'src="{prefix}site.js" defer',
+        )
+        if any(item not in raw for item in expected_links):
             raise RuntimeError(
-                f"Search or PDF navigation is missing from {page.name}."
+                f"Home, search, PDF, or shared menu script is missing/correctly rooted on {rel.as_posix()}."
             )
+
+    not_found_raw, _ = page_data[(site / "404.html").resolve()]
+    if (
+        'class="site-header"' not in not_found_raw
+        or 'href="index.html"' not in not_found_raw
+        or 'src="site.js" defer' not in not_found_raw
+    ):
+        raise RuntimeError("The 404 page must provide home navigation and the menu script.")
+
+    search_raw, _ = page_data[(site / "search.html").resolve()]
+    if (
+        'class="site-header"' not in search_raw
+        or 'href="index.html"' not in search_raw
+        or 'src="site.js" defer' not in search_raw
+    ):
+        raise RuntimeError("The search page must provide home navigation and the menu script.")
+
+    main_html_path = site / "main.html"
+    if main_html_path.is_file():
+        main_html_raw = main_html_path.read_text(encoding="utf-8", errors="replace")
+        if 'class="title-block"' not in main_html_raw:
+            raise RuntimeError("The HTML front matter is missing its typographic title block.")
+    if any("book-cover-minimal-blue-medical-design.png" in raw for raw in html_sources):
+        raise RuntimeError("The print cover image must not be included in the HTML edition.")
 
     required_files = (
         "index.html",
@@ -241,6 +274,24 @@ def main() -> int:
             raise RuntimeError(
                 "Search index contains an entry missing a non-empty url, title, or text field."
             )
+        headings = document.get("headings")
+        terms = document.get("terms")
+        if not isinstance(headings, list) or any(
+            not isinstance(value, str) or not value.strip() for value in headings
+        ):
+            raise RuntimeError(
+                f"Search index has invalid headings for {document['url']}."
+            )
+        if not isinstance(terms, list) or any(
+            not isinstance(value, str) or not value.strip() for value in terms
+        ):
+            raise RuntimeError(
+                f"Search index has invalid curated key terms for {document['url']}."
+            )
+        if len({term.casefold() for term in terms}) != len(terms):
+            raise RuntimeError(
+                f"Search index repeats a key term for {document['url']}."
+            )
         indexed_urls.append(document["url"])
         target = (site / unquote(document["url"].partition("#")[0])).resolve()
         if not target.is_file() or target.suffix.casefold() not in {".html", ".htm"}:
@@ -257,9 +308,9 @@ def main() -> int:
         )
 
     expected_index = {
-        page.name
+        page.relative_to(site).as_posix()
         for page in content_pages
-        if page.name not in EXCLUDED_SEARCH_PAGES
+        if page.relative_to(site).as_posix() not in EXCLUDED_SEARCH_PAGES
     }
     missing_index = sorted(expected_index - {url.partition("#")[0] for url in indexed_urls})
     if missing_index:
@@ -274,6 +325,12 @@ def main() -> int:
 
     text = " ".join(combined_text)
     lowered = text.casefold()
+    if re.search(r"(?<![A-Za-z\\])oindent(?![A-Za-z])", text, re.IGNORECASE):
+        raise RuntimeError(
+            "Stray 'oindent' text found in generated HTML; check the source for a missing noindent command backslash."
+        )
+    if re.search(r"\[\s*todo\s*\]", text, re.IGNORECASE):
+        raise RuntimeError("Unresolved [todo] placeholder found in generated HTML; replace it with content or an editorial query.")
     required_text = {
         "book title": "comprehensive content guide",
         "preface": "preface",
@@ -291,6 +348,15 @@ def main() -> int:
         )
 
     all_html_lower = "\n".join(html_sources).casefold()
+    for callout in (
+        'class="booknl-callout booknl-callout-clinical"',
+        'class="booknl-callout booknl-callout-exam"',
+        'class="booknl-callout booknl-callout-note"',
+        'class="booknl-marginnote"',
+        'class="booknl-marginnote booknl-marginlisting"',
+    ):
+        if callout not in all_html_lower:
+            raise RuntimeError(f"Missing semantic HTML callout markup: {callout}")
     if image_refs == 0:
         raise RuntimeError("No raster or SVG <img> elements were found in the HTML pages.")
     svg_files = list(site.rglob("*.svg"))

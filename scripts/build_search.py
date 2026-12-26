@@ -5,13 +5,16 @@ from __future__ import annotations
 import json
 import re
 import sys
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
+
+from index_terms import index_terms
 
 EXCLUDED_PAGES = {"downloads.html", "404.html", "search.html", "index.html", "main.html", "main_html.html"}
 
 
-SUPPRESSED = {"script", "style", "header", "aside", "nav"}
+SUPPRESSED = {"script", "style", "header", "nav", "footer"}
 VOID = {"br", "hr", "img", "input", "link", "meta", "source", "wbr", "col"}
 
 
@@ -33,7 +36,13 @@ class Extract(HTMLParser):
                 self.hidden_depth += 1
             return
         # data-nosnippet marks Lwarp's block of MathJax macro definitions.
-        if tag in SUPPRESSED or (tag == "div" and "data-nosnippet" in attributes):
+        classes = set((attributes.get("class") or "").split())
+        # Hide only the page contents aside; callout and margin-note text is content.
+        if (
+            tag in SUPPRESSED
+            or (tag == "aside" and "page-toc" in classes)
+            or (tag == "div" and "data-nosnippet" in attributes)
+        ):
             self.hidden_depth = 1
             return
         if tag == "title":
@@ -68,17 +77,24 @@ class Extract(HTMLParser):
             self.heading.append(value)
 
 
-def index_terms() -> set[str]:
-    """Key terms marked with \\index in the LaTeX sources."""
-    root = Path(__file__).resolve().parent.parent
-    terms: set[str] = set()
-    for path in [*root.glob("chapters/*.tex"), *root.glob("appendices/**/*.tex")]:
-        for raw in re.findall(r"\\index\{((?:[^{}]|\{[^{}]*\})+)\}", path.read_text(encoding="utf-8", errors="replace")):
-            for part in raw.split("|")[0].split("!"):
-                term = re.sub(r"\\[a-zA-Z]+|[{}$]", "", part.split("@")[-1]).strip()
-                if len(term) > 2:
-                    terms.add(term)
-    return terms
+def is_excluded_page(page_url: str) -> bool:
+    """Exclude generated special pages only at the site root."""
+    return page_url in EXCLUDED_PAGES
+
+
+def term_pattern(term: str) -> re.Pattern[str]:
+    """Match curated key terms, including HTML-separated subscript text."""
+    normal = unicodedata.normalize("NFKC", term).casefold()
+    if any("\u0e00" <= char <= "\u0e7f" for char in normal):
+        return re.compile(re.escape(normal))
+    pieces = []
+    for index, char in enumerate(normal):
+        if index and normal[index - 1].isalnum() and char.isalnum():
+            previous = normal[index - 1]
+            if previous.isalpha() != char.isalpha():
+                pieces.append(r"\s*")
+        pieces.append(re.escape(char))
+    return re.compile(r"(?<!\w)" + "".join(pieces) + r"(?!\w)", re.IGNORECASE)
 
 
 def main() -> None:
@@ -89,10 +105,14 @@ def main() -> None:
         raise SystemExit(f"HTML site directory does not exist: {root}")
 
     documents: list[dict[str, object]] = []
-    patterns = [(t, re.compile(r"(?<!\w)" + re.escape(t.lower()) + r"(?!\w)")) for t in sorted(index_terms())]
+    key_terms = sorted(index_terms(), key=str.casefold)
+    patterns: list[tuple[str, re.Pattern[str]]] = []
+    for term in key_terms:
+        patterns.append((term, term_pattern(term)))
     pages = 0
-    for page in sorted(root.glob("*.html")):
-        if page.name in EXCLUDED_PAGES:
+    for page in sorted(root.rglob("*.html")):
+        page_url = page.relative_to(root).as_posix()
+        if is_excluded_page(page_url):
             continue
         parser = Extract()
         parser.feed(page.read_text(encoding="utf-8", errors="replace"))
@@ -105,18 +125,19 @@ def main() -> None:
             if not text.strip():
                 continue
             heading = section["heading"] or title
+            normal_text = unicodedata.normalize("NFKC", text).casefold()
             documents.append(
                 {
-                    "url": page.name + (f"#{section['id']}" if section["id"] else ""),
+                    "url": page_url + (f"#{section['id']}" if section["id"] else ""),
                     "title": heading,
                     "headings": [title],
                     "text": text,
-                    "terms": [t for t, p in patterns if t.lower() in text.lower() and p.search(text.lower())],
+                    "terms": [term for term, pattern in patterns if pattern.search(normal_text)],
                 }
             )
             found = True
         if not found:
-            documents.append({"url": page.name, "title": title, "headings": [title], "text": title})
+            documents.append({"url": page_url, "title": title, "headings": [title], "text": title, "terms": []})
         pages += 1
 
     if pages < 2:
@@ -135,6 +156,7 @@ def main() -> None:
     (root / "search.html").write_text(SEARCH_HTML, encoding="utf-8")
     print(
         f"Built offline search index: {len(documents)} sections on {pages} pages "
+        f"{sum(len(d.get('terms', [])) for d in documents)} key-term matches "
         f"({index_path.stat().st_size:,} bytes)."
     )
 

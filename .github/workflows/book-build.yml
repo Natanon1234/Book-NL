@@ -39,6 +39,20 @@ jobs:
       - name: Run cheap source and site-finalization preflight checks
         run: |
           python3 scripts/check_lwarp_compat.py
+          python3 scripts/test_index_terms.py
+          python3 scripts/test_build_search.py
+          python3 scripts/test_site_nav.py
+          python3 scripts/test_optimise_web_images.py
+          python3 - <<'PY'
+          from pathlib import Path
+          css = Path('booknl.css').read_text(encoding='utf-8')
+          js = Path('scripts/site.js').read_text(encoding='utf-8')
+          assert 'U+0E00-0E7F' in css and '"mkmk" 1' in css and '"mark" 1' in css
+          assert 'classList.add("thai-text")' in js and '\\u0E00-\\u0E7F' in js
+          assert '.site-header { position: sticky;' in css
+          assert '.home .site-header { position: static; }' not in css
+          print('Thai web font and combining-mark safeguards passed.')
+          PY
           python3 - <<'PY'
           import ast
           from pathlib import Path
@@ -48,6 +62,7 @@ jobs:
           PY
           bash -n scripts/build_book.sh scripts/build_html.sh scripts/finalize_html.sh scripts/test_lwarp_html.sh scripts/test_finalize_html.sh
           node --check scripts/search.js
+          node --check scripts/site.js
           node scripts/test_search.js scripts/search.js
           bash scripts/test_finalize_html.sh
 
@@ -73,7 +88,6 @@ jobs:
             ghostscript \
             latexmk \
             poppler-utils \
-            python3-pil \
             python3-pil \
             texlive-bibtex-extra \
             texlive-extra-utils \
@@ -104,21 +118,28 @@ jobs:
           pdfcrop --version
 
       - name: Run a minimal Lwarp feature smoke test
+        timeout-minutes: 10
         run: bash scripts/test_lwarp_html.sh
 
       - name: Convert the complete book to HTML
+        timeout-minutes: 45
         run: bash scripts/build_html.sh
 
       - name: Preflight the complete HTML site before PDF compilation
         run: PREFLIGHT_ONLY=1 bash scripts/finalize_html.sh
 
       - name: Compile the complete book PDF
+        timeout-minutes: 30
         run: bash scripts/build_book.sh main
 
       - name: Finalize and validate the HTML site
         run: bash scripts/finalize_html.sh
 
       - name: Compile standalone chapters and package the PDF collection
+        timeout-minutes: 30
+        env:
+          BUILD_VOLUMES: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
+          RENDER_REVIEW: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
         run: bash scripts/build_book.sh package
 
       - name: Add chapter downloads to the website
@@ -128,6 +149,7 @@ jobs:
           (cd dist && rm -f Book-NL-html.zip && zip -q -r -0 Book-NL-html.zip html)
 
       - name: Add render results to the workflow summary
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload PDF, HTML site, and chapter packages
@@ -140,6 +162,7 @@ jobs:
           retention-days: 30
 
       - name: Upload compact render-review contact sheets
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: book-nl-render-review

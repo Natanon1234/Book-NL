@@ -4,9 +4,16 @@ Book NL is a LaTeX textbook project prepared as a comprehensive study and refere
 
 The book is an educational resource. Its printed notice explains its non-official status, limitations, and responsibility for clinical use.
 
+## Build and editorial status
+
+The source build version is **V0.4b** (recorded in the copyright page generated from `main.tex`). The GitHub Actions workflow is the release gate: it checks source formatting and HTML tooling, builds the HTML edition, compiles the complete book and standalone chapter/appendix PDFs, validates links and search, and rasterises every PDF page for render checks.
+
+Automated compilation and rendering do not establish medical accuracy or source completeness. Uncertain transcribed fragments are marked inline as **Editorial query** items instead of being completed by guesswork. The outstanding source-reconciliation items are tracked in [`imported/source-manifest.md`](imported/source-manifest.md). In particular, the D3 answer list remains unverified, some source-image mappings still need editorial disposition, and the B2, B3, B8, and B11 main-book chapters remain outlines rather than complete teaching chapters. Treat those areas as known editorial gaps, not as validated content.
+
 ## The online edition
 
 - The home page lists one line per chapter; select the section count to expand its sections.
+- The printed table of contents lists parts and chapters only; the online edition retains the detailed, expandable section hierarchy.
 - **Menu** (every page) opens a two-level list of all chapters. **Theme** switches light and dark mode.
 - **Search** is ranked and tolerates typing errors; it covers headings, body text and index terms.
 - **Chapter PDFs** lists a separate download for each chapter. These are added in CI after `build_book.sh package`
@@ -213,6 +220,18 @@ The existing chapter sequence is retained to avoid renumbering established label
 
 Chapter 0 remains in the drafting phase and has intentionally not been revised in this update. It currently presents a planning table based on the historical Part 1A outline in Medical Council Notification 12/2555. Topic rows live in `template/part1a-table-rows.tex` and follow the source numbering hierarchy and order (for example, B1, B1.1, then B1.1.1). The table uses the landscape page width and omits the source PDF page-number column. Its planning columns are competency/topic, weight, items, and author; weights, item counts, and author assignments are editorial fields rather than values stated in the notification. Row colors retain the source learning-priority distinctions. This historical draft table is not the new 2027 examination allocation. Appendix E distinguishes the 2012 Step 1 outline, the 2024 competency revision, and the 2027 Part 1 examination table.
 
+## Website architecture and editing
+
+The web edition is generated from the LaTeX sources; do not hand-edit files under dist/html/. Main authoring points:
+
+- booknl.css controls typography, layout, responsive rules, dark mode, and callout styles.
+- booknl-lwarp.sty is the adapter layer for custom LaTeX environments and commands.
+- scripts/inject_site_nav.py and scripts/site.js generate shared navigation and reader controls.
+- `scripts/index_terms.py` extracts every explicit key term from the main book, chapters, and appendices. `scripts/build_search.py` creates section-level records containing full body text and matched index terms; `scripts/search.js` ranks exact, prefix, substring, and typo-tolerant matches across the complete text, headings, and curated index terms.
+- scripts/validate_html.py and the smoke tests check generated links, anchors, callouts, navigation, search, Thai text, and assets.
+
+Edit the sources and regenerate the website; this keeps output reproducible and future changes reviewable.
+
 ## Clinical-correlation boxes
 
 Use `clinicalcorrelation` for an in-text box. With no options, it uses the default “Clinical correlation” title and green colors. Override the title with `frametitle`, and set the body and title-bar colors with `backgroundcolor` and `frametitlebackgroundcolor`:
@@ -313,3 +332,7 @@ latexmk -xelatex -outdir=build "appendices/appendix 2-Pharmacology/chapter-templ
 ```
 
 The generated files go under `build/`; do not add template source files to the volume `\subfile` lists unless they are first copied and given real chapter content.
+
+## Editing the website
+
+See [docs/editing-the-website.md](docs/editing-the-website.md).

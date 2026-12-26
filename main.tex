@@ -61,7 +61,8 @@
 \setmathfont{latinmodern-math.otf}
 \newfontfamily\thaifont{Noto Sans Thai UI}[Script=Thai, Scale=MatchLowercase]
 \usepackage[BasicLatin,Thai]{ucharclasses}
-\setTransitionsFor{Thai}{\thaifont}{\normalfont}
+% Restore only the family on leaving Thai, so bold and italic text stays so.
+\setTransitionsFor{Thai}{\thaifont}{\fontfamily{\familydefault}\selectfont}
 \XeTeXlinebreaklocale "th" % chktex 1 % chktex 18
 \XeTeXlinebreakskip=0pt plus 1pt
 
@@ -147,7 +148,7 @@
     \medskip
 
     \textbf{Build Version} \\
-    V0.4a --- \@date%
+    V0.4b --- \@date%
 
     \medskip
     
@@ -208,7 +209,11 @@ Chief Editor
 \begingroup
 \selectlanguage{english}
 
+% The printed contents lists chapters and their sections. The depth is restored
+% afterwards so that the margin contents keep their deeper levels.
+\setcounter{tocdepth}{1}
 \tableofcontents % Output the table of contents
+\setcounter{tocdepth}{2}
 
 \listoffigures % Output the list of figures
 

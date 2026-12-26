@@ -22,6 +22,23 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \long\def\lowertitleback#1{\gdef\@lowertitleback{#1}}
 \makeatother
 \end{warpHTML}
+\newcounter{booknlbox}
+\renewcommand*{\thebooknlbox}{\arabic{booknlbox}}
+\newenvironment{booknlcallout}{}{}
+\begin{warpHTML}
+\makeatletter
+\newenvironment*{LWR@HTML@booknlcallout}{%
+  \refstepcounter{booknlbox}%
+  \LWR@htmltagc{aside class=\textquotedbl booknl-callout booknl-callout-clinical\textquotedbl role=\textquotedbl note\textquotedbl}%
+  \LWR@htmltagc{div class=\textquotedbl booknl-callout-title\textquotedbl}Box~\thebooknlbox%
+  \LWR@htmltagc{/div}%
+  \LWR@htmltagc{div class=\textquotedbl booknl-callout-body\textquotedbl}%
+}{%
+  \LWR@htmltagc{/div}\LWR@htmltagc{/aside}%
+}
+\LWR@formattedenv{booknlcallout}
+\makeatother
+\end{warpHTML}
 \NewDocumentEnvironment{wideequation}{}{\begin{equation}}{\end{equation}}
 \begin{warpHTML}
 \RenewDocumentEnvironment{wideequation}{+b}{\begin{equation}#1\end{equation}}{}
@@ -30,6 +47,12 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \lowertitleback{SMOKE-COPYRIGHT-FIRST.\par SMOKE-COPYRIGHT-SECOND.}
 \makeatother
 \begin{document}
+\warpHTMLonly{%
+\begin{booknlcallout}
+Lwarp semantic callout body.
+\end{booknlcallout}%
+\typeout{SMOKEBOOKNLCOUNTER=\thebooknlbox}%
+}
 \warpprintonly{\begin{description}[style=nextline,leftmargin=2.5em]}
 \warpHTMLonly{\begin{description}[leftmargin=2.5em]}
 \item[SMOKE-TERM] A description item must compile in HTML mode.
@@ -79,15 +102,23 @@ TEX
 )
 python3 - "$TEST_DIR/main.html" <<'PY'
 from pathlib import Path
+import html as html_module
+import re
 import sys
 page = Path(sys.argv[1])
 if not page.is_file() or page.stat().st_size == 0:
     raise SystemExit("Lwarp did not generate main.html.")
 html = page.read_text(encoding="utf-8")
-required = ("Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q")
+required = ("booknl-callout booknl-callout-clinical","booknl-callout-title","Lwarp semantic callout body","Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q")
 missing = [item for item in required if item not in html]
 if missing:
     raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))
+visible_text = html_module.unescape(re.sub(r"<[^>]+>", " ", html))
+if not re.search(r"\bBox\s+1\b", visible_text):
+    callouts = re.findall(r"<aside\b.*?</aside>", html, flags=re.DOTALL)
+    print("Lwarp callout HTML fragment:", callouts, file=sys.stderr)
+    print("Lwarp visible text:", visible_text[:1800], file=sys.stderr)
+    raise SystemExit("Lwarp smoke output is missing the visible numbered callout label Box 1.")
 if "Continued on next page" in html:
     raise SystemExit("Print-only longtable footer leaked into HTML.")
 if html.count("Competency / Topic") != 1:

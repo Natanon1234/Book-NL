@@ -1,17 +1,28 @@
 "use strict";
-/* Menu drawer (two levels) and light/dark switch, shared by every page. */
+/* Shared Book NL navigation, theme and page-wayfinding behaviours.
+   Resolve all site links from site.js itself so nested content URLs work. */
 (() => {
+ const script=document.currentScript;
+ const siteBase=new URL("./",script&&script.src?script.src:location.href);
+ const siteHref=href=>new URL(href,siteBase).href;
+ const sitePath=href=>new URL(href,siteBase).pathname;
  const header=document.querySelector(".site-header"); if(!header)return;
+ /* Apply the Thai fallback font and larger line box to real text blocks which
+    contain Thai code points, without requiring authors to add HTML classes. */
+ const thai = /[\u0E00-\u0E7F]/u;
+ for (const node of document.querySelectorAll("p,li,td,th,dd,dt,blockquote,figcaption,caption,h1,h2,h3,h4,h5,h6,span")) {
+  if (thai.test(node.textContent)) node.classList.add("thai-text");
+ }
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
- const link=(text,href)=>{const a=make("a",null,text);a.href=href;return a;};
- const here=location.pathname.split("/").pop()||"index.html";
+ const link=(text,href)=>{const a=make("a",null,text);a.href=siteHref(href);return a;};
+ const here=location.pathname;
  const menu=make("button","menu-button","\u2630 Menu"), drawer=make("nav","drawer");
  menu.type="button";menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-controls","book-drawer");
  drawer.id="book-drawer";drawer.hidden=true;drawer.setAttribute("aria-label","All chapters");
  const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Chapter PDFs","downloads.html"));
  const list=make("ul");
  for(const c of window.BOOK_NAV||[]){
-  const li=make("li"), page=c.u.split("#")[0];
+  const li=make("li"), page=sitePath(c.u);
   if(c.s.length){const d=make("details"), s=make("summary");s.append(link(c.t,c.u));d.open=page===here;
    const inner=make("ul");for(const [t,u] of c.s){const x=make("li");x.append(link(t,u));inner.append(x);}d.append(s,inner);li.append(d);}
   else li.append(link(c.t,c.u));
@@ -22,7 +33,7 @@
  const toggle=open=>{drawer.hidden=!open;menu.setAttribute("aria-expanded",String(open));};
  menu.addEventListener("click",()=>toggle(drawer.hidden));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!drawer.hidden){toggle(false);menu.focus();}});
- drawer.addEventListener("click",e=>{if(e.target.tagName==="A")toggle(false);});
+ drawer.addEventListener("click",e=>{if(e.target.closest("a"))toggle(false);});
  const theme=make("button","theme-button","\u25D0 Theme");theme.type="button";theme.setAttribute("aria-label","Switch between light and dark mode");
  theme.addEventListener("click",()=>{const r=document.documentElement;
   const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
@@ -32,19 +43,23 @@
 
 /* Wayfinding: breadcrumb, menu filter, current section, back to top, arrow keys. */
 (() => {
+ const script=document.currentScript;
+ const siteBase=new URL("./",script&&script.src?script.src:location.href);
+ const siteHref=href=>new URL(href,siteBase).href;
+ const sitePath=href=>new URL(href,siteBase).pathname;
  const header=document.querySelector(".site-header"), drawer=document.getElementById("book-drawer"); if(!header||!drawer)return;
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
- const here=location.pathname.split("/").pop()||"index.html";
+ const here=location.pathname;
  const height=()=>document.documentElement.style.setProperty("--header-h",header.offsetHeight+"px");
  height();addEventListener("resize",height);
 
  /* Breadcrumb: Home > chapter > section being read. */
- const chapter=(window.BOOK_NAV||[]).find(c=>c.u.split("#")[0]===here);
+ const chapter=(window.BOOK_NAV||[]).find(c=>sitePath(c.u)===here);
  let section=null;
  if(chapter){
   const crumbs=make("nav","crumbs");crumbs.setAttribute("aria-label","Breadcrumb");
-  const home=make("a",null,"Home");home.href="index.html";
-  const top=make("a",null,chapter.t);top.href=chapter.u;
+  const home=make("a",null,"Home");home.href=siteHref("index.html");
+  const top=make("a",null,chapter.t);top.href=siteHref(chapter.u);
   section=make("span","crumb-section");
   crumbs.append(home,make("span",null," \u203a "),top,section);header.append(crumbs);height();
  }
@@ -71,7 +86,7 @@
  const update=()=>{waiting=false;up.hidden=scrollY<600;
   let now=null;for(const m of marks){if(m.t.getBoundingClientRect().top<=header.offsetHeight+40)now=m;else break;}
   for(const m of marks){if(m===now)m.a.setAttribute("aria-current","location");else m.a.removeAttribute("aria-current");}
-  if(section)section.textContent=now&&now.a.getAttribute("href")!==chapter.u.slice(here.length)?" \u203a "+now.a.textContent:"";};
+  if(section)section.textContent=now?" \u203a "+now.a.textContent:"";};
  addEventListener("scroll",()=>{if(!waiting){waiting=true;requestAnimationFrame(update);}},{passive:true});update();
 
  /* Keys: m menu, / search, left and right arrows for previous and next chapter. */
@@ -82,6 +97,6 @@
   else if(e.key==="ArrowRight"&&scrollX===0&&!e.target.closest(".table-scroll,pre,mjx-container"))go("next");
   else if(e.key==="m"){header.querySelector(".menu-button").click();if(!drawer.hidden)filter.focus();}
   else if(e.key==="/"){e.preventDefault();const s=document.querySelector("#search-query,.site-search input,.home-search input");
-   if(s&&s.offsetParent)s.focus();else location.href="search.html";}
+   if(s&&s.offsetParent)s.focus();else location.href=siteHref("search.html");}
  });
 })();

@@ -1,0 +1,27 @@
+# Editing the website
+
+The site is generated; edit these sources, never the output in `dist/`.
+
+| To change | Edit |
+| --- | --- |
+| Colours, fonts, spacing, dark mode, callout boxes | `booknl.css` (colour variables are in `:root`) |
+| Menu, breadcrumb, theme switch, keyboard shortcuts | `scripts/site.js` |
+| Home page, title block, header links, previous/next | `scripts/inject_site_nav.py` |
+| Search ranking and typo tolerance | `scripts/search.js` |
+| Which terms search treats as key terms | `\index{...}` in the `.tex` files |
+| How a LaTeX command or box appears on the web | `booknl-lwarp.sty` |
+
+A new custom command or environment needs a web form in `booknl-lwarp.sty`
+(inside `warpHTML`) and an example in `chapters/chapter0.tex`.
+
+## Checks before pushing
+
+```bash
+python3 scripts/check_tex_formatting.py --base origin/main
+python3 scripts/check_lwarp_compat.py
+node scripts/test_search.js
+bash scripts/test_finalize_html.sh
+python3 scripts/normalise_index.py   # report duplicate index keys; --write merges them
+```
+
+The full web build needs `lwarpmk`; GitHub Actions runs it on every pull request.

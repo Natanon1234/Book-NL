@@ -47,18 +47,8 @@
 }
 \makeatother
 
-% HTML uses a semantic, responsive cover instead of the print-only TikZ overlay.
+% The HTML edition uses the typographic title block injected by
+% scripts/inject_site_nav.py. Keep the image-backed cover for print only.
 \begin{warpHTML}
-\renewcommand{\makecoverpage}{%
-    \begin{center}
-        \includegraphics[width=0.78\linewidth]{\booknlpath{assets/book-cover-minimal-blue-medical-design.png}}\par
-        \vspace{1.5em}
-        {\Huge\bfseries Comprehensive Content Guide for the Thai NL1\par}
-        \vspace{0.5em}
-        {\Large Natanon Kittimongkolsuk\par}
-        \vspace{0.5em}
-        {\large Thai National Licence Examination 1\par}
-    \end{center}
-    \clearpage
-}
+\renewcommand{\makecoverpage}{\clearpage}
 \end{warpHTML}

@@ -143,6 +143,52 @@ def check_adapter(root: Path) -> list[str]:
     for command in (r"\RenewDocumentCommand\section", r"\RenewDocumentCommand\subsection"):
         if adapter.find(command, warp_start, warp_end) < 0:
             errors.append(f"booknl-lwarp.sty is missing {command}.")
+
+    required_html_adapters = (
+        r"\LWR@formattedenv{clinicalcorrelation}",
+        r"\LWR@formattedenv{testcorrelation}",
+        r"\LWR@formattedenv{kaobox}",
+        r"\BookNL@HTML@calloutstart",
+        r"\refstepcounter{kaoboxcounter}",
+        r"\LWR@htmltagc",
+        r"\RenewDocumentCommand{\marginnote}",
+        r"\RenewDocumentCommand{\sidenote}",
+        r"\RenewDocumentCommand{\sidenotetext}",
+        r"\RenewDocumentCommand{\marginclinicalcorrelation}",
+        r"\RenewDocumentCommand{\margintestcorrelation}",
+        r"\RenewDocumentEnvironment{marginfigure}",
+        r"\RenewDocumentEnvironment{margintable}",
+        "LWR@HTML@marginlisting",
+        r"\LWR@formattedenv{marginlisting}",
+        r"\RenewDocumentEnvironment{kaofloating}",
+        r"\RenewDocumentEnvironment{widepar}",
+        r"\RenewDocumentEnvironment{fullwidthpar}",
+        r"\RenewDocumentEnvironment{wideequation}",
+        r"\RenewDocumentCommand{\sidecite}",
+        r"\RenewDocumentCommand{\sidesupercite}",
+        r"\RenewDocumentCommand{\sidetextcite}",
+        r"\RenewDocumentCommand{\sideparencite}",
+        r"\RenewDocumentCommand{\hangp}",
+        r"\RenewDocumentCommand{\hangstar}",
+    )
+    for required in required_html_adapters:
+        if adapter.find(required, warp_start, warp_end) < 0:
+            errors.append(f"booknl-lwarp.sty is missing HTML adapter {required}.")
+    margin_start = adapter.find(r"\RenewDocumentCommand{\marginnote}", warp_start, warp_end)
+    margin_make_at = adapter.rfind(r"\makeatletter", warp_start, margin_start)
+    margin_make_other = adapter.find(r"\makeatother", margin_start, warp_end)
+    if not (0 <= margin_make_at < margin_start < margin_make_other):
+        errors.append(r"The \LWR@htmltagc margin-note adapter must be declared inside makeatletter/makeatother.")
+    if r"\HCode" in adapter:
+        errors.append("booknl-lwarp.sty must use Lwarp's \\LWR@htmltagc, not the undefined \\HCode helper.")
+
+    marginlisting_start = adapter.find("LWR@HTML@marginlisting", warp_start, warp_end)
+    if marginlisting_start >= 0:
+        prior_make_at = adapter.rfind(r"\makeatletter", warp_start, marginlisting_start)
+        prior_make_other = adapter.rfind(r"\makeatother", warp_start, marginlisting_start)
+        next_make_other = adapter.find(r"\makeatother", marginlisting_start, warp_end)
+        if not (prior_make_at > prior_make_other and next_make_other > marginlisting_start):
+            errors.append("The @-named marginlisting HTML adapter must be defined inside makeatletter/makeatother.")
     return errors
 
 
