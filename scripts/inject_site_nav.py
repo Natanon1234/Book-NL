@@ -419,7 +419,7 @@ class _KeyTermHTMLParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.page_name = page_name
         self.targets = targets
-        self.stack: list[str] = []
+        self.stack: list[tuple[str, bool]] = []
         self.output: list[str] = []
         self.link_count = 0
         self.pattern, self.pattern_targets = self._compile_pattern(targets)
@@ -467,38 +467,60 @@ class _KeyTermHTMLParser(HTMLParser):
         )
         return relative + anchor
 
+    def _blocked(self) -> bool:
+        return any(blocked for _, blocked in self.stack)
+
+    def _raw_text_context(self) -> bool:
+        return any(tag in {"script", "style"} for tag, _ in self.stack)
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         raw = self.get_starttag_text() or f"<{tag}>"
         self.output.append(raw)
         if tag not in _HTML_VOID_TAGS:
-            self.stack.append(tag)
+            values = dict(attrs)
+            classes = set((values.get("class") or "").casefold().split())
+            math_class = any(
+                name in {"math", "formula", "equation"} or name.startswith("mathjax")
+                for name in classes
+            )
+            self.stack.append((tag, tag in _KEY_TERM_BLOCKED_TAGS or math_class))
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.output.append(self.get_starttag_text() or f"<{tag}/>")
 
     def handle_endtag(self, tag: str) -> None:
         self.output.append(f"</{tag}>")
-        if tag in self.stack:
-            index = len(self.stack) - 1 - self.stack[::-1].index(tag)
-            del self.stack[index:]
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
 
     def handle_data(self, data: str) -> None:
-        if not self.pattern or any(tag in _KEY_TERM_BLOCKED_TAGS for tag in self.stack):
-            self.output.append(data)
+        if self._blocked():
+            self.output.append(data if self._raw_text_context() else html.escape(data, quote=False))
+            return
+        if not self.pattern:
+            self.output.append(html.escape(data, quote=False))
             return
 
-        def make_link(match: re.Match[str]) -> str:
+        rendered: list[str] = []
+        offset = 0
+        for match in self.pattern.finditer(data):
+            rendered.append(html.escape(data[offset:match.start()], quote=False))
             target = self.pattern_targets[match.lastgroup or ""]
             href = self._href(target)
-            if not href:
-                return match.group(0)
-            self.link_count += 1
-            return (
-                f'<a class="key-term-link" href="{html.escape(href, quote=True)}">'
-                f'{html.escape(match.group(0), quote=False)}</a>'
-            )
-
-        self.output.append(self.pattern.sub(make_link, data))
+            matched_text = match.group(0)
+            if href:
+                rendered.append(
+                    f'<a class="key-term-link" href="{html.escape(href, quote=True)}">'
+                    f'{html.escape(matched_text, quote=False)}</a>'
+                )
+                self.link_count += 1
+            else:
+                rendered.append(html.escape(matched_text, quote=False))
+            offset = match.end()
+        rendered.append(html.escape(data[offset:], quote=False))
+        self.output.append("".join(rendered))
 
     def handle_entityref(self, name: str) -> None:
         self.output.append(f"&{name};")
@@ -513,7 +535,7 @@ class _KeyTermHTMLParser(HTMLParser):
         self.output.append(f"<!{decl}>")
 
     def handle_pi(self, data: str) -> None:
-        self.output.append(f"<?{data}>")
+        self.output.append(f"<?{data}?>")
 
     def unknown_decl(self, data: str) -> None:
         self.output.append(f"<![{data}]>")
