@@ -176,11 +176,11 @@ class SiteNavigationTests(unittest.TestCase):
             ("cell", "membrane"): ("cells.html", "#membrane"),
             ("kidney",): ("kidney.html", "#kidney"),
         }
-        source = "<p>The CELL MEMBRANE controls transport; cell membranes are selective. Kidneys filter blood.</p>"
+        source = "<p>Cell membranes are selective; the CELL MEMBRANE controls transport. Kidneys filter blood.</p>"
         result, count = link_key_terms(source, "chapter.html", targets)
-        self.assertEqual(count, 3)
-        self.assertIn('href="cells.html#membrane">CELL MEMBRANE</a>', result)
-        self.assertIn('href="cells.html#membrane">cell membranes</a>', result)
+        self.assertEqual(count, 2)
+        self.assertIn('href="cells.html#membrane">Cell membranes</a>', result)
+        self.assertNotIn('href="cells.html#membrane">CELL MEMBRANE</a>', result)
         self.assertIn('href="kidney.html#kidney">Kidneys</a>', result)
 
     def test_longest_overlapping_term_wins_without_suppressing_later_short_terms(self):
@@ -195,19 +195,21 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('href="cell.html#cell">cell</a>', result)
 
     def test_key_terms_respect_word_boundaries_and_punctuation(self):
-        targets = {("cell", "membrane"): ("cell.html", "#membrane")}
-        source = "<p>Cell-membrane, cell/membrane, cellular membrane, and cell membranes.</p>"
+        targets = {
+            ("cell", "membrane"): ("cell.html", "#membrane"),
+            ("blood", "pressure"): ("blood.html", "#pressure"),
+        }
+        source = "<p>Cell-membrane and blood/pressure, but not cellular membrane.</p>"
         result, count = link_key_terms(source, "chapter.html", targets)
-        self.assertEqual(count, 3)
+        self.assertEqual(count, 2)
         self.assertIn('>Cell-membrane</a>', result)
-        self.assertIn('>cell/membrane</a>', result)
+        self.assertIn('>blood/pressure</a>', result)
         self.assertNotIn('>cellular membrane</a>', result)
-        self.assertIn('>cell membranes</a>', result)
 
     def test_existing_links_code_math_headings_and_navigation_are_not_nested(self):
         targets = {("cell", "membrane"): ("cells.html", "#membrane")}
         source = (
-            '<p>cell membrane in prose</p>'
+            '<p>ordinary prose without a key term</p>'
             '<a href="external.html">cell membrane already linked</a>'
             '<code>cell membrane</code><pre>cell membrane</pre>'
             '<script>const term = "cell membrane";</script>'
@@ -215,18 +217,31 @@ class SiteNavigationTests(unittest.TestCase):
             '<h2>cell membrane heading</h2><nav>cell membrane navigation</nav>'
             '<span class="math">cell membrane formula</span>'
             '<span class="MathJax">cell membrane rendered math</span>'
+            '<span class="inline-formula">cell membrane inline formula</span>'
+            '<span class="equation">cell membrane display equation</span>'
             '<p title="cell membrane attribute">cell membrane visible</p>'
         )
         result, count = link_key_terms(source, "chapter.html", targets)
-        self.assertEqual(count, 2)
-        self.assertEqual(result.count('class="key-term-link"'), 2)
+        self.assertEqual(count, 1)
+        self.assertEqual(result.count('class="key-term-link"'), 1)
         self.assertIn('<a href="external.html">cell membrane already linked</a>', result)
         self.assertIn('<code>cell membrane</code>', result)
         self.assertIn('<pre>cell membrane</pre>', result)
         self.assertIn('<script>const term = "cell membrane";</script>', result)
         self.assertIn('<h2>cell membrane heading</h2>', result)
         self.assertIn('<span class="math">cell membrane formula</span>', result)
+        self.assertIn('<span class="inline-formula">cell membrane inline formula</span>', result)
+        self.assertIn('<span class="equation">cell membrane display equation</span>', result)
         self.assertIn('title="cell membrane attribute"', result)
+
+    def test_each_target_is_linked_only_at_its_first_occurrence(self):
+        targets = {("cell", "membrane"): ("cells.html", "#membrane")}
+        source = "<p>Cell membrane, then cell membranes, then another cell membrane.</p>"
+        result, count = link_key_terms(source, "chapter.html", targets)
+        self.assertEqual(count, 1)
+        self.assertEqual(result.count('class="key-term-link"'), 1)
+        self.assertIn("then cell membranes", result)
+        self.assertIn("then another cell membrane", result)
 
     def test_key_term_linker_escapes_text_without_changing_entity_meaning(self):
         targets = {("cell", "membrane"): ("cells.html", "#membrane")}
