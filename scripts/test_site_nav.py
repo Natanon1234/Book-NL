@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from inject_site_nav import EDITOR_NOTE, breadcrumb, ensure_utf8_charset, footer, head_script, header, page_trail, pager, root_prefix
+from inject_site_nav import EDITOR_NOTE, breadcrumb, ensure_utf8_charset, footer, head_script, header, page_trail, pager, root_prefix, secure_blank_target_links
 
 
 class SiteNavigationTests(unittest.TestCase):
@@ -18,6 +18,18 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertEqual(result.count("charset="), 1)
         already_encoded = '<html><head><meta charset="utf-8"><title>Chapter</title></head></html>'
         self.assertEqual(ensure_utf8_charset(already_encoded), already_encoded)
+
+    def test_blank_target_links_keep_existing_rel_and_protect_the_opener(self):
+        source = (
+            '<a href="https://example.test" target="_blank">External</a>'
+            "<a rel='nofollow' target='_blank' href='https://reference.test'>Reference</a>"
+            '<a href="/same-tab" target="_self">Same tab</a>'
+        )
+        result = secure_blank_target_links(source)
+        self.assertIn('target="_blank" rel="noopener noreferrer"', result)
+        self.assertIn('rel="nofollow noopener noreferrer"', result)
+        self.assertIn('target="_self"', result)
+        self.assertEqual(secure_blank_target_links(result), result)
 
     def test_nested_page_prefix_returns_to_site_root(self):
         self.assertEqual(root_prefix("appendices/review/chapter.html"), "../../")
