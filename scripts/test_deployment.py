@@ -95,12 +95,13 @@ def test_pages(base_url: str) -> None:
         headers: dict[str, str] | None = None,
     ) -> bytes:
         url = urljoin(base, path)
+        acceptable = (200, 206) if headers and "Range" in headers else (200,)
         status, _, final_url, body = fetch(
             url,
             headers=headers,
             attempts=attempts,
             delay=8,
-            acceptable_statuses=(200,),
+            acceptable_statuses=acceptable,
             read_limit=read_limit,
         )
         assert_same_site(base, final_url)
@@ -164,7 +165,7 @@ def test_pages(base_url: str) -> None:
             raise RuntimeError(f"The deployed search index has no URL for {label}.")
         selected[label] = url
         path = urlsplit(url).path
-        if not path:
+        if not path or path.startswith("/") or ".." in path.split("/"):
             raise RuntimeError(f"The deployed search index has an invalid page URL for {label}.")
         get(path)
 
@@ -239,6 +240,7 @@ def test_release(repository: str, tag: str) -> None:
             attempts=3,
             delay=4,
             read_limit=5,
+            acceptable_statuses=(200, 206),
         )
         if not prefix.startswith(signature):
             raise RuntimeError(f"Release asset has an invalid file signature: {name}")
@@ -274,9 +276,12 @@ def main() -> int:
     release = subparsers.add_parser("release")
     release.add_argument("--repository", required=True)
     release.add_argument("--tag", required=True)
+    parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     try:
-        if args.command == "pages":
+        if args.self_test:
+            self_test()
+        elif args.command == "pages":
             test_pages(args.base_url)
         elif args.command == "release":
             test_release(args.repository, args.tag)
