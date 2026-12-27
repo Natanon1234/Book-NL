@@ -2,9 +2,12 @@
 """Regression checks for root-relative navigation generation."""
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from inject_site_nav import EDITOR_NOTE, breadcrumb, ensure_utf8_charset, footer, head_script, header, page_trail, pager, root_prefix, secure_blank_target_links
+from inject_site_nav import (EDITOR_NOTE, breadcrumb, contents_tree, ensure_utf8_charset, footer, head_script, header, home_page, navigation_tree, page_trail, pager, root_prefix, secure_blank_target_links, write_site_js)
 
 
 class SiteNavigationTests(unittest.TestCase):
@@ -30,6 +33,82 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('rel="nofollow noopener noreferrer"', result)
         self.assertIn('target="_self"', result)
         self.assertEqual(secure_blank_target_links(result), result)
+
+    @staticmethod
+    def toc_entries():
+        return [
+            dict(page="appendices.html", anchor="#appendix-d", level="part", number="D", title="Appendix D"),
+            dict(page="d1.html", anchor="#d1", level="chapter", number="D1", title="Cardiovascular"),
+            dict(page="d1.html", anchor="#s1", level="section", number="D1.1", title="Heart"),
+            dict(page="d1.html", anchor="#ss1", level="subsection", number="D1.1.1", title="Mechanism"),
+            dict(page="d1.html", anchor="#sss1", level="subsubsection", number="D1.1.1.1", title="Clinical note"),
+            dict(page="d1.html", anchor="#s2", level="section", number="D1.2", title="Lung"),
+        ]
+
+    def test_contents_tree_preserves_every_latex_heading_level(self):
+        tree = contents_tree(self.toc_entries())
+        part = tree[0]
+        chapter = part["children"][0]
+        section = chapter["children"][0]
+        subsection = section["children"][0]
+        subsubsection = subsection["children"][0]
+        self.assertEqual(part["level"], "part")
+        self.assertEqual(chapter["level"], "chapter")
+        self.assertEqual(section["level"], "section")
+        self.assertEqual(subsection["level"], "subsection")
+        self.assertEqual(subsubsection["level"], "subsubsection")
+
+    def test_navigation_tree_excludes_front_matter_and_bibliography_pages(self):
+        entries = [
+            dict(page="main.html", anchor="#preface", level="chapter", number="", title="Preface"),
+            dict(page="main.html", anchor="#preface-section", level="section", number="1", title="Welcome"),
+            dict(page="Bibliography.html", anchor="#references", level="chapter", number="", title="Bibliography"),
+            *self.toc_entries(),
+        ]
+        tree = navigation_tree(entries)
+        labels = []
+
+        def collect(nodes):
+            for node in nodes:
+                labels.append(node["title"])
+                collect(node["children"])
+
+        collect(tree)
+        self.assertNotIn("Preface", labels)
+        self.assertNotIn("Welcome", labels)
+        self.assertNotIn("Bibliography", labels)
+        self.assertIn("Appendix D", labels)
+
+    def test_home_page_renders_recursive_disclosures_from_the_toc(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "main.html").write_text("<html></html>", encoding="utf-8")
+            result = home_page(root, self.toc_entries())
+        for label in (
+            "Appendix D",
+            "Cardiovascular",
+            "Heart",
+            "Mechanism",
+            "Clinical note",
+            "1 chapter",
+            "2 sections",
+            "1 subsection",
+            "1 subsubsection",
+        ):
+            self.assertIn(label, result)
+        self.assertIn('class="home-nav book-site-nav"', result)
+        self.assertIn('href="main.html"', result)
+
+    def test_generated_menu_data_contains_nested_subchapters(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_site_js(root, self.toc_entries())
+            generated = (root / "site.js").read_text(encoding="utf-8")
+        payload = generated.removeprefix("window.BOOK_NAV=").split(";", 1)[0]
+        tree = json.loads(payload)
+        child = tree[0]["children"][0]["children"][0]["children"][0]["children"][0]
+        self.assertEqual(child["level"], "subsubsection")
+        self.assertEqual(child["t"], "D1.1.1.1 Clinical note")
 
     def test_nested_page_prefix_returns_to_site_root(self):
         self.assertEqual(root_prefix("appendices/review/chapter.html"), "../../")
