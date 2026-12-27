@@ -197,6 +197,8 @@ def test_pages(base_url: str) -> None:
             raise RuntimeError(f"The deployed {label} page does not identify its current breadcrumb.")
         if b"These notes are for exam revision, not clinical guidance." not in chapter_page:
             raise RuntimeError(f"The deployed {label} page is missing the study-notes disclaimer.")
+        if b'href="https://github.com/Natanon1234"' not in chapter_page:
+            raise RuntimeError(f"The deployed {label} page is missing the author link.")
         if b'href="https://creativecommons.org/licenses/by-sa/4.0/"' not in chapter_page:
             raise RuntimeError(f"The deployed {label} page is missing the linked CC BY-SA 4.0 licence.")
         if b'href="https://github.com/Natanon1234/Book-NL/issues/new"' not in chapter_page:
