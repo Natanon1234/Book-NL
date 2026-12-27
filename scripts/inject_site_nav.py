@@ -555,7 +555,8 @@ def link_key_terms(
     parser = _KeyTermHTMLParser(page_name, targets)
     parser.feed(html_text)
     parser.close()
-    return parser.linkify()
+    linked, count = parser.linkify()
+    return (linked if count else html_text), count
 
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
     prefix = root_prefix(name)
