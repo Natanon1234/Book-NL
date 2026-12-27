@@ -121,6 +121,32 @@ def term_pattern(term: str) -> re.Pattern[str]:
     return re.compile(r"(?<!\w)" + "".join(pieces) + r"(?!\w)", re.IGNORECASE)
 
 
+class TermMatcher:
+    """Find the index terms in a text, trying only terms whose longest word occurs in it."""
+
+    WORD = re.compile(r"[^\W\d_]+|\d+")
+
+    def __init__(self, terms: list[str]) -> None:
+        self.by_word: dict[str, list[tuple[int, str, re.Pattern[str]]]] = {}
+        self.always: list[tuple[int, str, re.Pattern[str]]] = []
+        for order, term in enumerate(terms):
+            entry = (order, term, term_pattern(term))
+            normal = unicodedata.normalize("NFKC", term).casefold()
+            words = self.WORD.findall(normal)
+            # Thai is written without spaces, so its terms can start inside a word.
+            if words and not re.search("[\u0e00-\u0e7f]", normal):
+                self.by_word.setdefault(max(words, key=len), []).append(entry)
+            else:
+                self.always.append(entry)
+
+    def find(self, text: str) -> list[str]:
+        candidates = list(self.always)
+        for word in set(self.WORD.findall(text)):
+            candidates += self.by_word.get(word, ())
+        return [term for _, term, pattern in sorted(candidates, key=lambda entry: entry[0])
+                if pattern.search(text)]
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("Usage: build_search.py SITE_DIRECTORY")
@@ -129,10 +155,7 @@ def main() -> None:
         raise SystemExit(f"HTML site directory does not exist: {root}")
 
     documents: list[dict[str, object]] = []
-    key_terms = sorted(index_terms(), key=str.casefold)
-    patterns: list[tuple[str, re.Pattern[str]]] = []
-    for term in key_terms:
-        patterns.append((term, term_pattern(term)))
+    matcher = TermMatcher(sorted(index_terms(), key=str.casefold))
     pages = 0
     for page in sorted(root.rglob("*.html")):
         page_url = page.relative_to(root).as_posix()
@@ -160,7 +183,7 @@ def main() -> None:
                     "title": heading,
                     "headings": [title],
                     "text": text,
-                    "terms": [term for term, pattern in patterns if pattern.search(normal_text)],
+                    "terms": matcher.find(normal_text),
                 }
             )
             found = True
