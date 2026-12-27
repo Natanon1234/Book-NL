@@ -21,7 +21,7 @@ TITLE_BLOCK = (
     '<p>for the Thai National Licence Examination 1</p><p><i>Natanon Kittimongkolsuk</i></p></div>'
 )
 TOC_LINK = re.compile(
-    r'<a href="([^"#]+)(#[^"]*)?" class="toc(part|chapter|section|subsection|subsubsection)"\s*>(.*?)</a>',
+    r'<a href="([^"#]+)(#[^"]*)?" class="toc(part|chapter|section|subsection|subsubsection|paragraph|subparagraph)"\s*>(.*?)</a>',
     re.S,
 )
 HEADING = re.compile(r"<h([2-6])((?:\s[^>]*)?)>(.*?)</h\1>", re.S)
@@ -381,6 +381,8 @@ def contents_tree(entries: list[dict]) -> list[dict]:
         "section": 2,
         "subsection": 3,
         "subsubsection": 4,
+        "paragraph": 5,
+        "subparagraph": 6,
     }
     roots: list[dict] = []
     stack: list[tuple[int, dict]] = []
@@ -428,6 +430,8 @@ def home_page(root: Path, entries: list[dict]) -> str:
         "section": "section",
         "subsection": "subsection",
         "subsubsection": "subsubsection",
+        "paragraph": "paragraph",
+        "subparagraph": "subparagraph",
     }
 
     def render_node(node: dict) -> str:
@@ -527,6 +531,7 @@ def write_site_js(root: Path, entries: list[dict]) -> None:
             "t": (node["number"] + " " + node["title"]).strip(),
             "u": node["page"] + node["anchor"],
             "level": node["level"],
+            "link": node["link"],
             "children": [serialise(child) for child in node["children"]],
         }
 
