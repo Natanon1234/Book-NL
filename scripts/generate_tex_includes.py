@@ -127,7 +127,10 @@ def write_manifest(
     ]
     count = 0
     for source in sources:
-        # \subfile resolves paths relative to the directory of the TeX file\n        # that inputs this manifest. Main-book manifests are input from the\n        # repository root; the volume manifest is input from appendices/.\n        relative = source.relative_to(relative_to or root).as_posix()
+        # \subfile resolves paths relative to the directory of the TeX file
+        # that inputs this manifest. Main-book manifests are input from the
+        # repository root; the volume manifest is input from appendices/.
+        relative = source.relative_to(relative_to or root).as_posix()
         lines.append(r"\subfile{\booknlpath{" + relative + "}}")
         count += 1
     if count == 0:
@@ -154,7 +157,12 @@ def generate(root: Path, output_dir: Path) -> dict[str, int]:
     generated_dir.mkdir(parents=True, exist_ok=True)
 
     main_count = write_manifest(output_dir / "generated-main-chapters.tex", main, root)
-    volume_count = write_manifest(\n        output_dir / "generated-appendix-volumes.tex",\n        volumes,\n        root,\n        relative_to=root / "appendices",\n    )
+    volume_count = write_manifest(
+        output_dir / "generated-appendix-volumes.tex",
+        volumes,
+        root,
+        relative_to=root / "appendices",
+    )
 
     chapter_count = 0
     manifest_names: set[str] = set()
@@ -167,7 +175,9 @@ def generate(root: Path, output_dir: Path) -> dict[str, int]:
             )
         manifest_names.add(manifest_name)
         chapters = appendix_chapters(volume)
-        chapter_count += write_manifest(\n            generated_dir / manifest_name, chapters, root, relative_to=volume.parent\n        )
+        chapter_count += write_manifest(
+            generated_dir / manifest_name, chapters, root, relative_to=volume.parent
+        )
 
     return {
         "main_chapters": main_count,
