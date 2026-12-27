@@ -516,3 +516,4 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - renal-urinary-reproductive-review.tex: Chlamydia “Gram + culture” → not seen on Gram stain; PCR
 - renal-urinary-reproductive-review.tex: testosterone secretion “µmol/dL” → 4–9 mg a day
 - renal-urinary-reproductive-review.tex: thirteen figure captions that did not describe their picture (for example “If corpus luteum becomes inactive” under a basal temperature chart) → captions that describe the picture
+- gastrointestinal-nutrition-review.tex: stylopharyngeus “supply by vagus nerve, glossopharyngeal nerve” → glossopharyngeal nerve only
