@@ -422,6 +422,9 @@ class _KeyTermHTMLParser(HTMLParser):
         self.stack: list[tuple[str, bool]] = []
         self.output: list[str] = []
         self.link_count = 0
+        # Like an encyclopaedia, link the first occurrence of each destination
+        # on a page rather than turning every repeated mention into a link.
+        self.linked_targets: set[tuple[str, str]] = set()
         self.pattern, self.pattern_targets = self._compile_pattern(targets)
 
     @staticmethod
@@ -480,7 +483,7 @@ class _KeyTermHTMLParser(HTMLParser):
             values = dict(attrs)
             classes = set((values.get("class") or "").casefold().split())
             math_class = any(
-                name in {"math", "formula", "equation"} or name.startswith("mathjax")
+                any(token in name for token in ("math", "formula", "equation"))
                 for name in classes
             )
             self.stack.append((tag, tag in _KEY_TERM_BLOCKED_TAGS or math_class))
@@ -510,11 +513,12 @@ class _KeyTermHTMLParser(HTMLParser):
             target = self.pattern_targets[match.lastgroup or ""]
             href = self._href(target)
             matched_text = match.group(0)
-            if href:
+            if href and target not in self.linked_targets:
                 rendered.append(
                     f'<a class="key-term-link" href="{html.escape(href, quote=True)}">'
                     f'{html.escape(matched_text, quote=False)}</a>'
                 )
+                self.linked_targets.add(target)
                 self.link_count += 1
             else:
                 rendered.append(html.escape(matched_text, quote=False))
