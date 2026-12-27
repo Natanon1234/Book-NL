@@ -146,6 +146,7 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('href="../../index.html"', html)
         self.assertIn('href="../../search.html"', html)
         self.assertIn('href="../../Book-NL.pdf"', html)
+        self.assertIn('href="../../downloads.html"', html)
         self.assertIn('action="../../search.html"', html)
 
     def test_trail_shows_appendix_and_chapter(self):
