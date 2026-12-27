@@ -508,7 +508,7 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <h1 class="wordmark">{BOOK}</h1>
 <p class="subtitle">{SUBTITLE}</p>
 <form class="home-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search" aria-label="Search the book"></form>
-<nav class="home-nav book-site-nav" aria-label="Additional book resources">{extra}</nav>
+<div class="home-nav"><nav class="book-site-nav" aria-label="Additional book resources">{extra}</nav></div>
 <h2 class="toc-heading">Table of Contents</h2>
 {"".join(sections)}
 {footer()}
