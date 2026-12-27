@@ -517,3 +517,11 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - renal-urinary-reproductive-review.tex: testosterone secretion “µmol/dL” → 4–9 mg a day
 - renal-urinary-reproductive-review.tex: thirteen figure captions that did not describe their picture (for example “If corpus luteum becomes inactive” under a basal temperature chart) → captions that describe the picture
 - gastrointestinal-nutrition-review.tex: stylopharyngeus “supply by vagus nerve, glossopharyngeal nerve” → glossopharyngeal nerve only
+- respiratory-system-review.tex: laboratory checklist, epiglottis “Anterior/pharyngeal surface” → lingual (anterior) surface
+- respiratory-system-review.tex: “Dorsal: oropharynx” → the dorsal part of the foregut forms the oropharynx and oesophagus
+- respiratory-system-review.tex: arch 2 “lateral wall of pharynx, where air passes” → removed; the second arch does not form the airway
+- respiratory-system-review.tex: canalicular stage “16–23” weeks in one table, “16–26” in the text → 16–26
+- respiratory-system-review.tex: “Hyperpnoea → increased RR ± volume of breath” → deeper breathing (± faster) that matches the metabolic need
+- respiratory-system-review.tex: diphenhydramine “ACh receptor (NMDA receptor blocked)” → muscarinic acetylcholine receptor blocked
+- respiratory-system-review.tex: left atrial enlargement, carinal angle “>90–100°” in one place and “>70°” in another → > 70°, and surely > 90–100°
+- respiratory-system-review.tex: omalizumab “≥12 yrs” in one place and “≥6 yrs” in another → from 6 years
