@@ -143,6 +143,7 @@ validate_main_log() {
   fi
 }
 
+export BOOKNL_INCLUDES_READY=1
 if [[ "$MODE" != "package" ]]; then
   echo "Generating chapter and appendix includes from the current LaTeX sources..."
   python3 scripts/generate_tex_includes.py "$ROOT_DIR" --output-dir "$ROOT_DIR/build"

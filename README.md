@@ -16,10 +16,10 @@ Automated compilation and rendering do not establish medical accuracy or source 
 - The printed table of contents can remain concise; the online edition uses the HTML build's TOC depth and renders every level present in that TOC as nested, expandable navigation.
 - **Menu** (every page) opens the same generated chapter hierarchy. **Theme** switches light and dark mode.
 - Add a main-book chapter as `chapters/chapter<number>.tex` with a real `\chapter{...}` command. The build discovers these files in numeric order; no include list in `main.tex` needs editing. Removing the source removes it from the next PDF/HTML build.
-- Appendix volumes named `*-volume.tex` are discovered automatically. Within a volume folder, top-level chapter files containing `\chapter{...}` are included automatically and ordered by `\standaloneappendixchaptersetup{<letter>}{<number>}` when present, otherwise by filename. If a chapter owns nested subfiles, include them from that parent chapter as usual; the generator detects those references so the child files are not double-included. A new volume should use the same generated-manifest input pattern as the existing A–D volume files.
+- Appendix volumes named `*-volume.tex` are discovered automatically. Within a volume folder, top-level chapter files containing `\chapter{...}` are included automatically and ordered by `\standaloneappendixchaptersetup{<letter>}{<number>}` when present, otherwise by filename. If a chapter owns nested subfiles, include them from that parent chapter as usual; the generator detects those references so the child files are not double-included. Copy an existing A–D volume file to start a new volume.
 - Every build regenerates the TeX include manifests from the current source tree and creates the HTML output directory from scratch. The landing page, recursive chapter menu, breadcrumbs, previous/next links, search index, chapter-PDF links, and internal key-term links are then derived from the generated LaTeX output. Removed sources therefore leave no stale pages or navigation links. Ordinary chapter additions, removals, and renames do not require edits to the HTML adapter or navigation JavaScript.
 - **Search** is ranked and tolerates typing errors; it covers headings, body text and index terms.
-- Key terms mentioned in the prose are automatically linked to the most relevant unique chapter/section heading and its anchor. Ambiguous phrases that occur as headings on multiple pages are deliberately left unlinked rather than sent to an arbitrary destination; existing links, code, formulas, and headings are not rewritten.
+- The first mention of a term on each page links to the section with that heading. Headings that appear on more than one page, and general ones such as “Treatment”, are not linked.
 - **Chapter PDFs** lists a separate download for each chapter. These are added in CI after `build_book.sh package`
   by `python3 scripts/publish_chapter_pdfs.py dist`.
 
@@ -118,7 +118,6 @@ On macOS or Linux, open Terminal:
 
 ```sh
 cd "/path/to/your/project-root"
-python3 scripts/generate_tex_includes.py .
 latexmk -cd -xelatex main.tex
 ```
 
@@ -126,7 +125,6 @@ On Windows, open PowerShell:
 
 ```powershell
 Set-Location "C:\path\to\your\project-root"
-python scripts/generate_tex_includes.py .
 latexmk -cd -xelatex main.tex
 ```
 

@@ -33,11 +33,11 @@ python3 scripts/normalise_index.py   # report duplicate index keys; --write merg
 
 The full web build needs `lwarpmk`; GitHub Actions runs it on every pull request.
 
-The new checks are additive to the original gates:
+What each check covers:
 
 - `validate_html.py` keeps checking page presence, local links, fragments, navigation, and search-index coverage.
 - `validate_html_quality.py` adds UTF-8, document semantics, unique IDs, ARIA targets, accessible controls and links, safe URL schemes, and decoded image/SVG checks.
-- `validate_pdf_artifacts.py` checks PDF metadata, geometry, encryption, font embedding, selectable text and raster output. The PR build also renders every page of every packaged PDF.
+- `validate_pdf_artifacts.py` checks PDF metadata, geometry, encryption, font embedding, selectable text and raster output. Release builds also render every page.
 - `validate_build_artifacts.py` checks ZIP safety, CRCs, exact file lists and byte-for-byte parity between archives and their build directories.
 - `verify_release_assets.py` checks that the uploaded release files match the validated build outputs; the Pages smoke test checks every search-indexed page and fragment.
 

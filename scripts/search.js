@@ -127,10 +127,10 @@ const BookSearch = (() => {
  const PAGE=25;let index=null, timer=0, current=null, shown=0;
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
  fetch("search-index.json").then(r=>{if(!r.ok)throw Error("index unavailable");return r.json();}).then(data=>{
-  index=BookSearch.build(data);status.textContent="Ready to search "+data.length+" sections.";
+  index=BookSearch.build(data);status.textContent="Search "+data.length+" sections by disease, drug, organ or mechanism.";
   const q=new URLSearchParams(location.search).get("q");if(q&&!input.value)input.value=q;
   if(input.value.trim())run();
- }).catch(()=>{status.textContent="The search index could not be loaded. Return to the contents page.";});
+ }).catch(()=>{status.textContent="Search didn’t load. Reload the page, or find your topic from the contents.";});
  function more(){
   const next=current.hits.slice(shown,shown+PAGE);shown+=next.length;
   for(const {d} of next){
@@ -139,17 +139,18 @@ const BookSearch = (() => {
    const [page,hash]=d.url.split("#");a.href=page+(hash&&hl.length?"?hl="+encodeURIComponent(hl.join(" ")):"")+(hash?"#"+hash:"");
    for(const [t,on] of pieces)p.append(make(on?"mark":"span",null,t));
    h.append(a);li.append(h);const where=(d.headings||[]).join(" \u00BB ");if(where&&where!==d.title)li.append(make("p","where",where));li.append(p);results.append(li);}
-  if(shown<current.hits.length){const li=make("li"), b=make("button","tool","Show more results");b.type="button";b.addEventListener("click",()=>{li.remove();more();});li.append(b);results.append(li);}
+  if(shown<current.hits.length){const li=make("li"), b=make("button","tool","Show more");b.type="button";b.addEventListener("click",()=>{li.remove();more();});li.append(b);results.append(li);}
  }
  function run(){
   const q=input.value.trim();history.replaceState(null,"",q?"?q="+encodeURIComponent(q):location.pathname);results.replaceChildren();
   if(!index)return;
   current=BookSearch.search(index,q);shown=0;
-  if(!current.terms.length){status.textContent="Type a topic, term or phrase.";return;}
-  let text=current.hits.length+(current.hits.length===1?" result":" results")+" for \u201C"+q+"\u201D";
-  if(!current.hits.length)text="No close match for \u201C"+q+"\u201D. Try a different spelling, a shorter phrase, or a broader topic.";
-  else if(current.corrections.length)text="No exact match for \u201C"+q+"\u201D; showing results with the closest wording: "+current.corrections.map(c=>"\u201C"+c[1]+"\u201D").join(", ")+".";
-  if(current.partial)text+=". No single section contains all those words, so these results match only part of your search.";
+  if(!current.terms.length){status.textContent="Type a disease, drug, organ or mechanism.";return;}
+  const n=current.hits.length;
+  let text=n+(n===1?" section matches":" sections match")+" \u201C"+q+"\u201D";
+  if(!current.hits.length)text="Nothing on \u201C"+q+"\u201D yet. Check the spelling or try a shorter term.";
+  else if(current.corrections.length)text+=". Close spellings are included: "+current.corrections.map(c=>"\u201C"+c[1]+"\u201D").join(", ");
+  if(current.partial)text+=". None has every word, so these have some of them";
   status.textContent=text.replace(/([^.])$/,"$1.");
   more();
  }

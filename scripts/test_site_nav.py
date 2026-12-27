@@ -7,7 +7,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from inject_site_nav import (EDITOR_NOTE, breadcrumb, build_key_term_targets, contents_tree, ensure_utf8_charset, footer, head_script, header, home_page, link_key_terms, navigation_tree, page_contents, page_trail, pager, root_prefix, secure_blank_target_links, write_site_js)
+from inject_site_nav import (
+    EDITOR_NOTE, breadcrumb, build_key_term_targets, contents_tree, ensure_utf8_charset, footer, head_script, header,
+    home_page, link_key_terms, navigation_tree, page_contents, page_trail, pager, root_prefix,
+    secure_blank_target_links, write_site_js,
+)
 
 
 class SiteNavigationTests(unittest.TestCase):
@@ -137,14 +141,28 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertTrue(subparagraph["link"])
         self.assertEqual(subparagraph["t"], "D1.1.1.1.1.1 Clinical subdetail")
 
-    def test_key_terms_are_derived_from_heading_ngrams(self):
+    def test_key_terms_are_whole_headings_not_fragments(self):
         entries = [
-            dict(page="cells.html", anchor="#transport", level="chapter", number="1", title="Cell membrane transport"),
+            dict(page="cells.html", anchor="#transport", level="chapter", number="1", title="The Cell Membrane Transport"),
+            dict(page="cells.html", anchor="#box", level="section", number="2", title="Box 2.1"),
         ]
-        targets = build_key_term_targets(entries)
-        self.assertEqual(targets[("cell", "membrane")], ("cells.html", "#transport"))
-        self.assertEqual(targets[("membrane", "transport")], ("cells.html", "#transport"))
-        self.assertEqual(targets[("cell", "membrane", "transport")], ("cells.html", "#transport"))
+        self.assertEqual(build_key_term_targets(entries),
+                         {("cell", "membrane", "transport"): ("cells.html", "#transport")})
+
+    def test_author_guides_are_listed_last_and_never_linked(self):
+        entries = [
+            dict(page="example.html", anchor="", level="part", number="", title="Example Code"),
+            dict(page="example.html", anchor="#t", level="section", number="1", title="Typography Helpers"),
+            dict(page="one.html", anchor="", level="chapter", number="1", title="General Principles"),
+        ]
+        tree = navigation_tree(entries)
+        self.assertEqual([node["title"] for node in tree], ["Basic Medical Sciences", "For Authors"])
+        self.assertEqual(tree[0]["children"][0]["title"], "General Principles")
+        self.assertEqual(build_key_term_targets(entries), {})
+
+    def test_terms_do_not_span_punctuation_between_sentences(self):
+        targets = {("cell", "membrane"): ("cells.html", "#membrane")}
+        self.assertEqual(link_key_terms("<p>a cell. Membrane</p>", "a.html", targets)[1], 0)
 
     def test_generic_and_front_matter_titles_do_not_become_key_terms(self):
         entries = [
@@ -326,9 +344,8 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('href="https://github.com/Natanon1234"', html)
         self.assertIn('href="https://creativecommons.org/licenses/by-sa/4.0/"', html)
         self.assertIn('href="https://github.com/Natanon1234/Book-NL/issues/new"', html)
-        self.assertIn("Made by", html)
-        self.assertIn("for exam revision, not clinical guidance", html)
-        self.assertIn("attribution under the same terms", html)
+        self.assertIn("wrote these notes while revising for the NL1", html)
+        self.assertIn("Check doses and management against current guidelines", html)
 
     def test_footer_links_rebase_on_nested_pages(self):
         html = footer("../../")
@@ -337,10 +354,10 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('href="../../Book-NL.pdf"', html)
 
     def test_breadcrumbs_use_accessible_ordered_list_and_current_page(self):
-        html = breadcrumb([("Appendix D", "appendices.html#d"), ("D14 Neuroscience", "d14.html")], "../../")
+        html = breadcrumb([("Appendix D", "appendices.html#d"), ("D12 Neuroscience", "d14.html")], "../../")
         self.assertIn('<nav class="crumbs" aria-label="Breadcrumb"><ol>', html)
         self.assertIn('href="../../appendices.html#d"', html)
-        self.assertIn('<span aria-current="page">D14 Neuroscience</span>', html)
+        self.assertIn('<span aria-current="page">D12 Neuroscience</span>', html)
         self.assertTrue(html.endswith("</ol></nav>"))
 
     def test_saved_theme_and_layout_are_applied_before_drawing(self):

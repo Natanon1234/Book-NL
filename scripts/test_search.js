@@ -88,7 +88,7 @@ async function main() {
     { filename: "search.js" }
   );
   await new Promise((resolve) => setImmediate(resolve));
-  assert.match(status.textContent, /Ready to search 2 sections\./);
+  assert.match(status.textContent, /Search 2 sections by/);
 
   input.value = "renal";
   let prevented = false;
@@ -97,13 +97,12 @@ async function main() {
   assert.equal(historyCalls.at(-1), "?q=renal");
   assert.equal(results.children.length, 1, "only the matching page should be shown");
   assert.equal(results.children[0].children[0].children[0].href, "chapter1.html");
-  assert.match(status.textContent, /1 result for/);
+  assert.match(status.textContent, /1 section matches/);
 
   input.value = "kidney circulation";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 2, "without a full match, sections with some of the words are offered");
-  assert.match(status.textContent, /No single section contains all those words/);
-  assert.match(status.textContent, /match only part of your search/);
+  assert.match(status.textContent, /have some of them/);
 
   input.value = "kidney";
   form.listeners.submit({ preventDefault() {} });
@@ -117,14 +116,12 @@ async function main() {
   input.value = "renl";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 1, "a one-letter typo should still match");
-  assert.match(status.textContent, /No exact match for/);
-  assert.match(status.textContent, /closest wording/);
+  assert.match(status.textContent, /Close spellings are included: “renal”/);
 
   input.value = "no-such-topic";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 0);
-  assert.match(status.textContent, /No close match/);
-  assert.match(status.textContent, /different spelling, a shorter phrase, or a broader topic/);
+  assert.match(status.textContent, /Nothing on/);
 
   const engine = vm.runInNewContext(fs.readFileSync(searchPath, "utf8") + ";BookSearch", {});
   const index = engine.build([

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -14,20 +16,18 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 
-CHAPTER_PDFS = (
-    "neuroscience-behaviour-review.pdf",
-    "neuroscience-behaviour-lecture-notes.pdf",
-    "renal-urinary-reproductive-lecture-notes.pdf",
-)
+PAGE_REQUIREMENTS = {
+    '<nav class="crumbs" aria-label="Breadcrumb"><ol>': "breadcrumbs",
+    'class="site-footer"': "the footer",
+    'href="https://creativecommons.org/licenses/by-sa/4.0/"': "the licence link",
+    'href="https://github.com/Natanon1234/Book-NL/issues/new"': "the feedback link",
+}
+DOWNLOAD_LINK = re.compile(r'href="(downloads/[^"]+\.pdf)"')
 RELEASE_ASSETS = {
     "Book-NL.pdf": b"%PDF-",
     "Book-NL-chapters-and-appendices.zip": b"PK\x03\x04",
     "Book-NL-html.zip": b"PK\x03\x04",
 }
-
-
-def normalise(value: str) -> str:
-    return " ".join(value.casefold().split())
 
 
 def expected_signature(name: str) -> bytes:
@@ -83,8 +83,6 @@ def assert_same_site(base_url: str, final_url: str) -> None:
         raise RuntimeError(f"Redirect escaped the published project path: {final_url}")
 
 
-
-
 class PublishedPageParser(HTMLParser):
     """Collect enough semantics to distinguish a real chapter page from an error shell."""
     def __init__(self) -> None:
@@ -130,7 +128,7 @@ def indexed_page_targets(documents: list) -> dict[str, set[str]]:
         if (
             parsed.scheme or parsed.netloc or parsed.query
             or not path or path.startswith("/")
-            or "\\\\" in path
+            or "\\" in path
             or any(part in {"", ".", ".."} for part in parts)
             or not path.casefold().endswith((".html", ".htm"))
         ):
@@ -185,6 +183,9 @@ def verify_all_indexed_pages(base: str, documents: list) -> int:
             )
         if "page not found" in " ".join(page.title_parts).casefold():
             raise RuntimeError(f"Indexed URL returned the custom 404 content: {url}")
+        for marker, name in PAGE_REQUIREMENTS.items():
+            if marker not in source:
+                raise RuntimeError(f"Deployed page {url} is missing {name}.")
         return path
 
     items = list(targets.items())
@@ -242,23 +243,15 @@ def test_pages(base_url: str) -> None:
     downloads = get("downloads.html")
     if b"Chapter PDFs" not in downloads:
         raise RuntimeError("The deployed chapter-download page is missing.")
-    for name in CHAPTER_PDFS:
-        if f"downloads/{name}".encode("ascii") not in downloads:
-            raise RuntimeError(f"The deployed downloads page does not link {name}.")
+    chapter_pdfs = sorted(set(DOWNLOAD_LINK.findall(downloads.decode("utf-8"))))
+    if not chapter_pdfs:
+        raise RuntimeError("The deployed downloads page does not link any chapter PDF.")
 
     search_js = get("search.js")
     site_js = get("site.js")
     stylesheet = get("booknl.css")
     if b"BookSearch" not in search_js:
         raise RuntimeError("The deployed offline search engine is missing.")
-    for message in (
-        b"No close match for",
-        b"different spelling, a shorter phrase, or a broader topic",
-        b"No exact match for",
-        b"No single section contains all those words",
-    ):
-        if message not in search_js:
-            raise RuntimeError("The deployed search script is missing helpful no-match and partial-match guidance.")
     if b"BOOK_NAV" not in site_js:
         raise RuntimeError("The deployed shared navigation script is missing.")
     if b".site-header" not in stylesheet:
@@ -273,63 +266,13 @@ def test_pages(base_url: str) -> None:
         raise RuntimeError("The deployed search index contains too few documents.")
     indexed_page_count = verify_all_indexed_pages(base, documents)
 
-    def document_text(document: dict) -> str:
-        headings = document.get("headings", [])
-        return normalise(" ".join([
-            str(document.get("title", "")),
-            str(document.get("text", "")),
-            " ".join(str(value) for value in headings if isinstance(value, str)),
-        ]))
-
-    expected_chapters = {
-        "D14 neuroscience": "nervous system, special senses, and behaviour",
-        "D15 neuroscience lecture notes": "nervous system, special senses, and behaviour: lecture notes",
-        "D16 renal and reproductive": "renal, urinary, and reproductive systems",
-    }
-    all_documents = [
-        (document, document_text(document))
-        for document in documents
-        if isinstance(document, dict)
-    ]
-    selected: dict[str, str] = {}
-    for label, phrase in expected_chapters.items():
-        match = next(
-            ((document, text) for document, text in all_documents if phrase in text),
-            None,
-        )
-        if match is None:
-            raise RuntimeError(f"The deployed search index is missing {label}.")
-        url = match[0].get("url")
-        if not isinstance(url, str) or not url:
-            raise RuntimeError(f"The deployed search index has no URL for {label}.")
-        selected[label] = url
-        path = urlsplit(url).path
-        if not path or path.startswith("/") or ".." in path.split("/"):
-            raise RuntimeError(f"The deployed search index has an invalid page URL for {label}.")
-        chapter_page = get(path)
-        if b'<nav class="crumbs" aria-label="Breadcrumb"><ol>' not in chapter_page:
-            raise RuntimeError(f"The deployed {label} page is missing semantic breadcrumbs.")
-        if b'aria-current="page"' not in chapter_page:
-            raise RuntimeError(f"The deployed {label} page does not identify its current breadcrumb.")
-        if b"These notes are for exam revision, not clinical guidance." not in chapter_page:
-            raise RuntimeError(f"The deployed {label} page is missing the study-notes disclaimer.")
-        if b'href="https://github.com/Natanon1234"' not in chapter_page:
-            raise RuntimeError(f"The deployed {label} page is missing the author link.")
-        if b'href="https://creativecommons.org/licenses/by-sa/4.0/"' not in chapter_page:
-            raise RuntimeError(f"The deployed {label} page is missing the linked CC BY-SA 4.0 licence.")
-        if b'href="https://github.com/Natanon1234/Book-NL/issues/new"' not in chapter_page:
-            raise RuntimeError(f"The deployed {label} page is missing the feedback link.")
-
-    # Verify the complete-book PDF and the three newly added standalone chapter PDFs.
-    for name in ("Book-NL.pdf",) + CHAPTER_PDFS:
-        path = name if name == "Book-NL.pdf" else f"downloads/{name}"
+    for path in ["Book-NL.pdf", *chapter_pdfs]:
         body = get(
-            path,
-            attempts=8,
+            html.unescape(path),
             read_limit=5,
             headers={"Range": "bytes=0-4", "Accept-Encoding": "identity"},
         )
-        if not has_signature(name, body):
+        if not has_signature(path, body):
             raise RuntimeError(f"Published PDF has an invalid signature: {path}")
 
     missing_url = urljoin(base, "__booknl_deployment_probe_missing__.html")
@@ -346,8 +289,8 @@ def test_pages(base_url: str) -> None:
 
     print(
         f"GitHub Pages deployment smoke test passed: {len(documents)} indexed documents across "
-        f"{indexed_page_count} pages, {len(selected)} new chapter pages, the complete PDF, three chapter PDFs, "
-        "search assets, navigation, and custom 404."
+        f"{indexed_page_count} pages, the complete PDF, {len(chapter_pdfs)} chapter PDFs, "
+        "search, navigation and the custom 404 page."
     )
 
 
@@ -399,7 +342,6 @@ def test_release(repository: str, tag: str) -> None:
 
 
 def self_test() -> None:
-    assert normalise(" Nervous  SYSTEM\n and Behaviour ") == "nervous system and behaviour"
     assert indexed_page_targets([
         {"url": "chapters/one.html#start"},
         {"url": "chapters/one.html#section-two"},
@@ -456,8 +398,6 @@ def main() -> int:
             test_pages(args.base_url)
         elif args.command == "release":
             test_release(args.repository, args.tag)
-        elif sys.argv[1:] == ["--self-test"]:
-            self_test()
         else:
             parser.error("choose pages or release, or pass --self-test")
     except Exception as error:

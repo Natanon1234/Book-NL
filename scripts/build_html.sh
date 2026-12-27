@@ -32,6 +32,7 @@ PY
 # workspace. New/deleted chapters therefore flow into HTML without editing the
 # web adapter or maintaining a second chapter list.
 python3 "$WORK_DIR/scripts/generate_tex_includes.py" "$WORK_DIR" --output-dir "$WORK_DIR/build"
+export BOOKNL_INCLUDES_READY=1
 
 cd "$WORK_DIR"
 echo "Initial no-PDF XeLaTeX pass (creates the Lwarp project configuration)..."

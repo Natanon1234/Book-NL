@@ -78,6 +78,20 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertLess(chapters.index("01-foundations.tex"), chapters.index("02-membrane.tex"))
         self.assertNotIn("chapter-template.tex", chapters)
 
+    def test_nested_paths_are_relative_to_the_file_being_read(self) -> None:
+        self.add_main_source()
+        self.write("appendices/appendix 1-A/alpha-volume.tex", r"\begin{document}")
+        self.write("appendices/appendix 1-A/one.tex", r"\chapter{One}")
+        generate(self.root, self.root / "build")
+        self.assertIn(
+            r"\ifcsname booknlmainbook\endcsname\subfile{appendix 1-A/alpha-volume.tex}"
+            r"\else\subfile{\booknlpath{appendices/appendix 1-A/alpha-volume.tex}}\fi",
+            self.read("generated-appendix-volumes.tex"))
+        self.assertIn(
+            r"\ifcsname appendixcollectionparent\endcsname\subfile{one.tex}"
+            r"\else\subfile{\booknlpath{appendices/appendix 1-A/one.tex}}\fi",
+            self.read("generated-appendix-chapters/alpha-volume.tex"))
+
     def test_nested_subfiles_are_not_duplicated_as_volume_chapters(self) -> None:
         self.add_main_source()
         self.write("appendices/appendix 2-Pharmacology/pharmacology-volume.tex", r"\begin{document}")
@@ -143,7 +157,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
     def test_deleted_appendix_volume_manifest_is_removed(self) -> None:
         self.add_main_source()
         volume_a = self.write("appendices/appendix 1-A/alpha-volume.tex", r"\begin{document}")
-        volume_b = self.write("appendices/appendix 2-B/beta-volume.tex", r"\begin{document}")
+        self.write("appendices/appendix 2-B/beta-volume.tex", r"\begin{document}")
         generate(self.root, self.root / "build")
         stale = self.root / "build" / "generated-appendix-chapters" / "alpha-volume.tex"
         self.assertTrue(stale.is_file())

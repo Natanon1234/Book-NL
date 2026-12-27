@@ -39,8 +39,8 @@ from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from inject_site_nav import simple_page
 Path(sys.argv[2]).write_text(simple_page("Page not found",
-    "<p>This page may have moved in a newer edition of the book.</p>"
-    '<p><a href="index.html">Return to the Book NL contents</a></p>'), encoding="utf-8")
+    "<p>This chapter or section has probably moved in a newer edition.</p>"
+    '<p><a href="index.html">Find it in the contents</a> or <a href="search.html">search for the topic</a>.</p>'), encoding="utf-8")
 PY
 
 python3 "$ROOT_DIR/scripts/validate_html.py" "$SITE_DIR"

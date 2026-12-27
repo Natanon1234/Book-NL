@@ -26,9 +26,9 @@
  const menu=button("menu-button","\u2630","Menu of all chapters"), drawer=make("nav","drawer");
  menu.title="Menu (m)";menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-controls","book-drawer");
  drawer.id="book-drawer";drawer.hidden=true;drawer.setAttribute("aria-label","All chapters");
- const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Complete PDF","Book-NL.pdf"),link("Chapter PDFs","downloads.html"));
- const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Filter chapters and headings";filter.setAttribute("aria-label",filter.placeholder);
- const list=make("ul"), empty=make("p","drawer-empty","Nothing matches.");empty.hidden=true;
+ const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Whole book (PDF)","Book-NL.pdf"),link("Chapter PDFs","downloads.html"));
+ const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Find a chapter or section";filter.setAttribute("aria-label",filter.placeholder);
+ const list=make("ul"), empty=make("p","drawer-empty","No chapter or section has that name.");empty.hidden=true;
 
  function makeMenuItem(node){
   const children=(node.children||[]).map(makeMenuItem);
@@ -46,7 +46,7 @@
    const summary=make("summary"), inner=make("ul");
    summary.append(a);
    for(const child of children)inner.append(child.element);
-   details.open=hasCurrent;
+   details.open=hasCurrent||node.level==="part";
    details.append(summary,inner);
    li.append(details);
   }else li.append(a);
@@ -69,7 +69,7 @@
   }
   const visible=!q||forceShow||own||childMatch;
   item.element.hidden=!visible;
-  if(item.details)item.details.open=q?(!own&&childMatch):item.hasCurrent;
+  if(item.details)item.details.open=q?(!own&&childMatch):item.hasCurrent||item.node.level==="part";
   return visible;
  }
  filter.addEventListener("input",()=>{
