@@ -1,0 +1,197 @@
+# Factual corrections
+
+Each line replaces a flagged, unambiguous error; its accuracy note was then removed.
+
+- cell-biology-laboratory-review.tex: “= aperture angle” → “= half of the aperture angle”
+- cell-biology-laboratory-review.tex: “to 20 divisions of the eyepiece” → “to 40 divisions of the eyepiece”
+- cell-biology-laboratory-review.tex: “reagent in moles” → “reagent in moles per litre (M)”
+- cell-biology-laboratory-review.tex: “Control/confounding variables --- Variables which are kept constant in order to keep the results of the experiment consistent.” → “Control variables --- Variables which are kept constant in order to keep the results of the experiment consistent.
+\item Confounding variables --- Variables related to both the independent and the dependent variable, which can distort the result.”
+- cell-biology-laboratory-review.tex: “to find correlations, often in social science, of a set of populations.” → “to compare means, often in social science.”
+- cell-biology-laboratory-review.tex: “if we want to determine if a cream increases the risk of skin cancer versus the general population.” → “if we want to determine whether the mean blood pressure of a group differs from a known population value.”
+- cell-biology-laboratory-review.tex: “an inevitable part of such treatments” → “a common part of such treatments”
+- cell-biology-laboratory-review.tex: “Wavelength peak of hydrogen peroxide which is being broken down.” → “Wavelength used to follow the breakdown of hydrogen peroxide.”
+- cell-biology-laboratory-review.tex: “6CO\textsubscript{2} + 6H\textsubscript{2}O \(\rightarrow\) 6HCO\textsubscript{3} + 6H\textsuperscript{+}.” → “CO\textsubscript{2} + H\textsubscript{2}O \(\rightleftharpoons\) H\textsubscript{2}CO\textsubscript{3} \(\rightleftharpoons\) HCO\textsubscript{3}\textsuperscript{--} + H\textsuperscript{+}.”
+- cell-biology-laboratory-review.tex: “at specific locations of the bacteria” → “at specific recognition sites on the plasmid DNA”
+- cell-biology-laboratory-review.tex: “based on the size of DNA (the tighter the coils, the less the damage).” → “based on the shape of the DNA: compact supercoiled DNA runs furthest and relaxed (nicked) circular DNA slowest, so more supercoiled DNA means less damage.”
+- cell-biology-laboratory-review.tex: “half from the maternal chromosome and another half from the paternal chromosome” → “on average half from the maternal chromosomes and half from the paternal chromosomes”
+- integumentary-musculoskeletal-review.tex: “staphylococcus groups A, B, C, G, streptococcus” → “staphylococci, streptococcus groups A, B, C, G”
+- integumentary-musculoskeletal-review.tex: “\(\uparrow\) insulin secretion” → “with \(\uparrow\) insulin secretion by the pancreas in response”
+- integumentary-musculoskeletal-review.tex: “\(\downarrow\) lipolysis” → “\(\uparrow\) lipolysis”
+- integumentary-musculoskeletal-review.tex: “not suitable for the elderly and children” → “to be used with caution in the elderly and children”
+- renal-urinary-reproductive-review.tex: “X-linked recessive mutation” → “X-linked dominant mutation”
+- renal-urinary-reproductive-review.tex: “Delirium, DTRs” → “Delirium, \(\downarrow\) DTRs”
+- renal-urinary-reproductive-review.tex: “genetic (autosomal recessive)” → “genetic”
+- renal-urinary-reproductive-review.tex: “genetic (autosomal recessive)” → “genetic”
+- gastrointestinal-nutrition-review.tex: “close oropharyngeal isthmus, separate naso/oropharynx” → “close oropharyngeal isthmus; elevate = separate naso/oropharynx”
+- gastrointestinal-nutrition-review.tex: “oesophagus, stomach, small, large intestines, anus” → “oesophagus, stomach, duodenum (to the ligament of Treitz)”
+- gastrointestinal-nutrition-review.tex: “Definition of upper GI” → “Definition of upper GI”
+- gastrointestinal-nutrition-review.tex: “Secretes alkaline mucus (but pH < epithelial mucus)” → “Secretes thin, acidic mucus”
+- gastrointestinal-nutrition-review.tex: “no goblet cell” → “many goblet cells”
+- gastrointestinal-nutrition-review.tex: “meet 90\% (95?) of population requirements” → “meet 97--98\% of population requirements”
+- gastrointestinal-nutrition-review.tex: “active transport of ion, then cotransport of ion, e.g.~Na-glucose cotransport” → “active transport of ion, then cotransport of ion, e.g.~Na-glucose cotransport (fructose: facilitated diffusion via GLUT5)”
+- gastrointestinal-nutrition-review.tex: “\(\downarrow\) gastrin” → “\(\uparrow\) gastrin”
+- gastrointestinal-nutrition-review.tex: “Hepatic stellate cell “Kupffer cell”” → “Hepatic stellate (Ito) cell (distinct from the Kupffer cell)”
+- gastrointestinal-nutrition-review.tex: “albumin, PTT” → “albumin, PT/INR”
+- endocrinology-principles-review.tex: “Receptor type:” → “Signalling type:”
+- endocrinology-principles-review.tex: “SM relax (opposite α\textsubscript{1})” → “SM relax (indirect; direct vascular α\textsubscript{2} stimulation contracts)”
+- endocrinology-principles-review.tex: “Growth hormone/prolactin/IGF2/insulin” → “IGF2/insulin (growth hormone and prolactin signal through JAK-STAT)”
+- endocrinology-principles-review.tex: “oral GH therapy” → “subcutaneous recombinant GH therapy”
+- endocrinology-principles-review.tex: “Glyconeogenesis” → “Glycogenesis”
+- endocrinology-principles-review.tex: “NH\textsubscript{2}” → “NH\textsubscript{3}”
+- endocrinology-principles-review.tex: “\(\uparrow\) APP” → “\(\uparrow\) ATP”
+- endocrinology-principles-review.tex: “<3.4 mmol/L, <72 mg/dL” → “<3.9 mmol/L, <70 mg/dL”
+- endocrinology-principles-review.tex: “Ca\textsuperscript{2+}, PO\textsubscript{4}\textsuperscript{\(-\)}” → “Ca\textsuperscript{2+}, \(\downarrow\) PO\textsubscript{4}\textsuperscript{\(-\)}”
+- endocrinology-principles-review.tex: “conductivity changes, acidosis, polyuria” → “conductivity changes, polyuria”
+- endocrinology-principles-review.tex: “metabolic acidosis” → “metabolic alkalosis”
+- endocrinology-principles-review.tex: “Hyperparathyroidism (Graves' disease)” → “Hyperthyroidism (Graves' disease)”
+- endocrinology-principles-review.tex: “3β-17 hydroxysteroid” → “3β-hydroxysteroid”
+- endocrinology-principles-review.tex: “mineralocorticoid competitive antagonist” → “blocks steroid synthesis (including mineralocorticoid)”
+- endocrinology-principles-review.tex: “Only \(\downarrow\) HDL-C” → “Only \(\downarrow\) LDL-C”
+- endocrinology-principles-review.tex: “storage glycogen” → “storage glycogen”
+- metabolism-molecular-biology-genetics-review.tex: “weight loss or metabolic acidosis” → “weight loss or ketosis”
+- metabolism-molecular-biology-genetics-review.tex: “stored in glycogen/starch/sucrose” → “stored as glycogen (starch or sucrose in plants)”
+- metabolism-molecular-biology-genetics-review.tex: “(the breakdown of proteins)” → “(from lactate, glycerol and glucogenic amino acids)”
+- metabolism-molecular-biology-genetics-review.tex: “and their alpha 1,6 glycosidic linkages through hydrolysis using phosphorylase” → “through phosphorolysis of alpha 1,4 linkages using phosphorylase (the alpha 1,6 branch points need the debranching enzyme)”
+- metabolism-molecular-biology-genetics-review.tex: “lactate or triacylglycerols” → “lactate or the glycerol part of triacylglycerols”
+- metabolism-molecular-biology-genetics-review.tex: “into acetate” → “into oxaloacetate”
+- metabolism-molecular-biology-genetics-review.tex: “by PEP carboxylase” → “by PEP carboxykinase”
+- metabolism-molecular-biology-genetics-review.tex: “2 GDP as the phosphoryl group donor” → “2 GTP as the phosphoryl group donor”
+- metabolism-molecular-biology-genetics-review.tex: “(both are specific to the luminal side of the ER” → “(glucose-6-phosphatase is on the luminal side of the ER and fructose 1,6-bisphosphatase is cytosolic; both are found”
+- metabolism-molecular-biology-genetics-review.tex: “(as opposed to NADP\textsuperscript{+} in many other processes)” → “(as opposed to NAD\textsuperscript{+} in many other processes)”
+- metabolism-molecular-biology-genetics-review.tex: “while producing significant amounts of additional NADPH” → “which allows the oxidative phase to produce additional NADPH”
+- metabolism-molecular-biology-genetics-review.tex: “UDP glucose phosphorylase” → “UDP-glucose pyrophosphorylase”
+- metabolism-molecular-biology-genetics-review.tex: “increase in glucagon production” → “increase in glycogen production”
+- metabolism-molecular-biology-genetics-review.tex: “Levels in excess (<120” → “Levels in excess (>120”
+- metabolism-molecular-biology-genetics-review.tex: “lower than 50 (hyperglycaemia” → “lower than 50 (hypoglycaemia”
+- metabolism-molecular-biology-genetics-review.tex: “breakdown of glucagon” → “breakdown of glycogen”
+- metabolism-molecular-biology-genetics-review.tex: “IDL, LDL and ADL” → “IDL, LDL and HDL”
+- metabolism-molecular-biology-genetics-review.tex: “and B48 in the VLDL” → “and B100 in VLDL”
+- metabolism-molecular-biology-genetics-review.tex: “The majority of amino acids are both ketogenic and glucogenic.” → “The majority of amino acids are glucogenic only.”
+- metabolism-molecular-biology-genetics-review.tex: “into aspartate, which is used by the cycle to form citrulline” → “into aspartate, which joins citrulline to form argininosuccinate”
+- metabolism-molecular-biology-genetics-review.tex: “X-linked autosomal recessive” → “X-linked”
+- metabolism-molecular-biology-genetics-review.tex: “X-linked dominant inheritance” → “X-linked recessive inheritance”
+- metabolism-molecular-biology-genetics-review.tex: “export that RNA into the nucleus” → “export that RNA from the nucleus”
+- metabolism-molecular-biology-genetics-review.tex: “for prokaryotes” → “for eukaryotes”
+- metabolism-molecular-biology-genetics-review.tex: “enzymes move from the 5’ to the 3’ end of DNA” → “enzymes move from the 3’ to the 5’ end of the DNA template”
+- metabolism-molecular-biology-genetics-review.tex: “where there is a change in the phenotype of the person” → “which may or may not change the phenotype of the person”
+- respiratory-system-review.tex: “CNS, thoracic cavity” → “neuromuscular junction, thoracic cavity”
+- respiratory-system-review.tex: “(intrapulmonary pressure)” → “(intrapleural pressure)”
+- respiratory-system-review.tex: “P\textsubscript{ip} decreases = impair” → “P\textsubscript{ip} increases = impair”
+- respiratory-system-review.tex: “inhaling difficulty (by collapsed alveoli)” → “exhaling difficulty”
+- respiratory-system-review.tex: “= 2/1” → “= approaching 1/1”
+- respiratory-system-review.tex: “= acute respiratory distress syndrome” → “= neonatal respiratory distress syndrome”
+- respiratory-system-review.tex: “have \(\uparrow\) surface tension” → “have \(\uparrow\) collapsing pressure”
+- respiratory-system-review.tex: “CO\textsubscript{2} causes bronchoconstriction” → “low CO\textsubscript{2} causes bronchoconstriction”
+- respiratory-system-review.tex: “highest ventilation” → “highest V/Q ratio”
+- respiratory-system-review.tex: “P\textsubscript{RA}” → “P\textsubscript{LA}”
+- respiratory-system-review.tex: “\(\uparrow\) O\textsubscript{2}/H\textsuperscript{+}” → “\(\uparrow\) CO\textsubscript{2}/H\textsuperscript{+}”
+- respiratory-system-review.tex: “(vasodilate)” → “(pulmonary vasoconstriction raises pressure)”
+- respiratory-system-review.tex: “reassurance, paper-bag breathing” → “reassurance (paper-bag breathing is no longer advised)”
+- respiratory-system-review.tex: “contraction heard most clearly” → “contraction felt most clearly”
+- respiratory-system-review.tex: “(3--7 days) \(\rightarrow\) fungal/bacterial” → “(<4 weeks) \(\rightarrow\) usually viral; fungal/bacterial”
+- respiratory-system-review.tex: “weeks \(\rightarrow\) \emph{Haemophilus influenzae} type B” → “>12 weeks \(\rightarrow\) polymicrobial, incl. nontypeable \emph{Haemophilus influenzae}”
+- respiratory-system-review.tex: “\(\downarrow\) HR (parasym activate)” → “\(\uparrow\) HR (sympathetic)”
+- respiratory-system-review.tex: “block glucocorticoid receptor” → “activate glucocorticoid receptor”
+- respiratory-system-review.tex: “(L4--6 of cervical vertebrae)” → “(C3--C6 vertebral level)”
+- respiratory-system-review.tex: “sebaceous glands” → “seromucous glands”
+- respiratory-system-review.tex: “Start at 35 wks fetus” → “Start at 24--28 wks fetus; adequate by 34--35 wks”
+- respiratory-system-review.tex: “lung has fluid” → “pleural cavity has blood”
+- respiratory-system-review.tex: “Langerhans cell” → “Langhans giant cell”
+- respiratory-system-review.tex: “(maxillary sinus)” → “(ethmoidal sinuses)”
+- respiratory-system-review.tex: “ + some part of inf. concha” → “”
+- respiratory-system-review.tex: “Horizontal plate of palatine bone” → “Perpendicular plate of palatine bone”
+- respiratory-system-review.tex: “(component of hard cartilage?)” → “(component of hard palate)”
+- respiratory-system-lecture-notes.tex: “CN VII” → “CN V2”
+- respiratory-system-lecture-notes.tex: ““5--16 wk”” → ““16--26 wk””
+- respiratory-system-lecture-notes.tex: “L6, L5” → “C6, C5”
+- respiratory-system-lecture-notes.tex: “simple squamous epithelium” → “simple cuboidal epithelium”
+- respiratory-system-lecture-notes.tex: “inspiratory reserve volume” → “expiratory reserve volume”
+- respiratory-system-lecture-notes.tex: “ARDS, acute respiratory distress syndrome” → “NRDS, neonatal respiratory distress syndrome”
+- respiratory-system-lecture-notes.tex: “70 sq mm?” → “70 sq m”
+- respiratory-system-lecture-notes.tex: “O\textsubscript{2} from tissue” → “O\textsubscript{2} to tissue”
+- respiratory-system-lecture-notes.tex: “(dihydrogen phosphate)” → “(monohydrogen phosphate)”
+- respiratory-system-lecture-notes.tex: “>100 mmHg” → “>80 mmHg”
+- respiratory-system-lecture-notes.tex: “33.7--40 mmHg” → “35--45 mmHg”
+- respiratory-system-lecture-notes.tex: “(only metabolic)” → “(metabolic/metabolic or respiratory/metabolic)”
+- respiratory-system-lecture-notes.tex: “bag rebreathing + calm down” → “calm down (bag rebreathing is no longer advised)”
+- respiratory-system-lecture-notes.tex: “internal jugular vein” → “external jugular vein”
+- respiratory-system-lecture-notes.tex: “pre atrial contraction” → “atrial contraction (late diastole)”
+- respiratory-system-lecture-notes.tex: “cocci in chains” → “diplococci (pairs/short chains)”
+- respiratory-system-lecture-notes.tex: “some cartilage” → “no cartilage”
+- respiratory-system-lecture-notes.tex: “croup?” → “croup (mainly parainfluenza virus)?”
+- respiratory-system-lecture-notes.tex: “gram \(-\)ve” → “mostly Gram \(-\)ve (MRSA is Gram \(+\)ve)”
+- respiratory-system-lecture-notes.tex: “protease inhibit?” → “nirmatrelvir: protease inhibitor; remdesivir/molnupiravir: inhibit RNA synthesis”
+- respiratory-system-lecture-notes.tex: “\(\downarrow\) mucus secretion” → “\(\uparrow\)/thin airway secretions”
+- respiratory-system-lecture-notes.tex: “>3 wks” → “>8 wks”
+- respiratory-system-lecture-notes.tex: “only drug used in Tx cough” → “used in Tx of cough (still carries a risk of dependence)”
+- respiratory-system-lecture-notes.tex: “(codeine derived)” → “(levorphanol relative)”
+- respiratory-system-lecture-notes.tex: “= non-sedating” → “= non-sedating (terfenadine and astemizole withdrawn: QT prolongation)”
+- respiratory-system-lecture-notes.tex: “lysosomal antibiotic” → “lysozyme (antibacterial enzyme)”
+- respiratory-system-lecture-notes.tex: “IM (muscle)” → “IV”
+- respiratory-system-lecture-notes.tex: “block L-cysteine amino acid required for protein synthesis” → “L-cysteine derivative that changes the type of mucus glycoprotein made”
+- respiratory-system-lecture-notes.tex: “nasal spray/inhale/pill” → “oral”
+- respiratory-system-lecture-notes.tex: “mast cell cytokine; eosinophil, neutrophil stimulate” → “mast cell cytokine; mainly stimulates eosinophils”
+- respiratory-system-lecture-notes.tex: “mast cell histamine releasing” → “inhibit mast cell histamine release”
+- respiratory-system-lecture-notes.tex: “Can + w/ inhaled steroid” → “Must + w/ inhaled steroid”
+- respiratory-system-lecture-notes.tex: “bind glucocorticoid receptor in nucleus” → “bind cytoplasmic glucocorticoid receptor, which moves into the nucleus”
+- respiratory-system-lecture-notes.tex: “\(\geq\)12 yrs” → “\(\geq\)6 yrs”
+- respiratory-system-lecture-notes.tex: “by injection/IV” → “by subcutaneous injection”
+- respiratory-system-lecture-notes.tex: “Block IgE release from plasma cells” → “Binds free IgE in blood”
+- respiratory-system-lecture-notes.tex: “Langerhans giant cell” → “Langhans giant cell”
+- respiratory-system-lecture-notes.tex: “benign/malignant (common)” → “malignant (common)”
+- life-cycle-genetics-ageing-review.tex: “only 1 X chromosome is inactive” → “only 1 X chromosome stays active”
+- life-cycle-genetics-ageing-review.tex: “thalassaemia, severe” → “haemophilia, severe”
+- life-cycle-genetics-ageing-review.tex: “autosomal recessive” → “autosomal dominant”
+- life-cycle-genetics-ageing-review.tex: “found in \(<\)1\% of the population” → “found in \(\geq\)1\% of the population”
+- life-cycle-genetics-ageing-review.tex: “60-60\%” → “60--70\%”
+- life-cycle-genetics-ageing-review.tex: “for daily people” → “for healthy people”
+- life-cycle-genetics-ageing-review.tex: “for the fetus” → “for the infant”
+- life-cycle-genetics-ageing-review.tex: “Foramen ovale reverses by” → “Foramen ovale closes as left atrial pressure exceeds right, by”
+- life-cycle-genetics-ageing-review.tex: “HPA decline” → “HPG decline”
+- life-cycle-genetics-ageing-review.tex: “intracellular communication” → “intercellular communication”
+- life-cycle-genetics-ageing-review.tex: “decreased bone density and mineralisation” → “decreased bone density (mineralisation normal)”
+- life-cycle-genetics-ageing-review.tex: “at 15-21 weeks” → “at 10--13 weeks”
+- life-cycle-genetics-ageing-review.tex: “(incidental = initially sought, secondary = unexpected and not sought)” → “(secondary = deliberately sought, incidental = unexpected and not sought)”
+- gastrointestinal-nutrition-lecture-notes.tex: “tongue to palate” → “tongue to floor of mouth”
+- gastrointestinal-nutrition-lecture-notes.tex: “palatoglossal (also has vagus innervation)” → “except palatoglossus (vagus)”
+- gastrointestinal-nutrition-lecture-notes.tex: “Internal have T [temperature] < body T.” → “Scrotum has T [temperature] < body T.”
+- gastrointestinal-nutrition-lecture-notes.tex: “hepatogastric ligament end” → “hepatoduodenal ligament”
+- gastrointestinal-nutrition-lecture-notes.tex: “(lesser curve stomach)” → “(greater curve stomach)”
+- gastrointestinal-nutrition-lecture-notes.tex: “ant[erior], posterior, caudate, quadrate” → “right, left, caudate, quadrate”
+- gastrointestinal-nutrition-lecture-notes.tex: “hyperkalaemia” → “hypercalcaemia”
+- gastrointestinal-nutrition-lecture-notes.tex: “90\% of people” → “97--98\% of people”
+- gastrointestinal-nutrition-lecture-notes.tex: “18--22 Asian; 22--30 overweight; 30 = obesity” → “Asia-Pacific: 18.5--22.9 normal; 23--24.9 overweight; \(\geq\)25 = obesity”
+- gastrointestinal-nutrition-lecture-notes.tex: “\(\rightarrow\) lower GI bleed” → “\(\rightarrow\) upper GI bleed”
+- gastrointestinal-nutrition-lecture-notes.tex: “20 cm long” → “25 cm long”
+- gastrointestinal-nutrition-lecture-notes.tex: “(dysplasia)” → “(metaplasia)”
+- gastrointestinal-nutrition-lecture-notes.tex: “Basal rate low at night, “highest at evening”” → “Basal rate highest in late evening/night, lowest in early morning”
+- gastrointestinal-nutrition-lecture-notes.tex: “Ductal bicarb CCK? --- acinus by ???” → “Ductal bicarb by secretin --- acinus by CCK”
+- gastrointestinal-nutrition-lecture-notes.tex: “97\% urobilin in faeces” → “97\% stercobilin in faeces”
+- gastrointestinal-nutrition-lecture-notes.tex: “Urine urobilinogen normal” → “Urine urobilinogen increased”
+- gastrointestinal-nutrition-lecture-notes.tex: “anaemia (megaloblastic) + neural tube defect” → “anaemia (megaloblastic); folate: neural tube defect”
+- gastrointestinal-nutrition-lecture-notes.tex: “(\(\downarrow\) intrinsic factor secrete)” → “(\(\downarrow\) pancreatic protease secretion)”
+- gastrointestinal-nutrition-lecture-notes.tex: “M >20, F >18 kg” → “M \(\geq\)28, F \(\geq\)18 kg”
+- gastrointestinal-nutrition-lecture-notes.tex: “cells, hypokalaemia” → “cells, hypophosphataemia, hypokalaemia, hypomagnesaemia”
+- gastrointestinal-nutrition-lecture-notes.tex: “from dorsal mesogastrium” → “from ventral mesogastrium”
+- gastrointestinal-nutrition-lecture-notes.tex: “internal rectal artery” → “inferior rectal artery”
+- gastrointestinal-nutrition-lecture-notes.tex: “\(\uparrow\) bile acid” → “\(\downarrow\) bile acid”
+- gastrointestinal-nutrition-lecture-notes.tex: “change blood pressure” → “change in posture”
+- gastrointestinal-nutrition-lecture-notes.tex: “90--100” → “70--99”
+- gastrointestinal-nutrition-lecture-notes.tex: “GLUT2 antiporter [transporter]” → “GLUT2 uniporter [transporter]”
+- gastrointestinal-nutrition-lecture-notes.tex: “bacteria change to alanine” → “enterocytes change to alanine”
+- gastrointestinal-nutrition-lecture-notes.tex: “Benign” → “Malignant”
+- gastrointestinal-nutrition-lecture-notes.tex: “2--8 [?] day incubate” → “12--48 hr incubate (rotavirus 1--3 days)”
+- gastrointestinal-nutrition-lecture-notes.tex: “curable 100\%” → “curable \(\geq\)95\%”
+- gastrointestinal-nutrition-lecture-notes.tex: “yellow pigment stone” → “brown pigment stone”
+- gastrointestinal-nutrition-lecture-notes.tex: “ases from endothelium” → “ases (NO) from endothelium”
+- gastrointestinal-nutrition-lecture-notes.tex: “Permanent paralysis” → “Prolonged paralysis (recovers over weeks to months)”
+- gastrointestinal-nutrition-lecture-notes.tex: “KUB = prone, + urethra; GI = supine” → “KUB = supine”
+- gastrointestinal-nutrition-lecture-notes.tex: “by commonly herniation” → “commonly by adhesions (then herniation)”
+- gastrointestinal-nutrition-lecture-notes.tex: “short chain fatty acid breakdown” → “produce short chain fatty acids by breaking down fibre”
+- gastrointestinal-nutrition-lecture-notes.tex: “Na [Mg] hydroxide” → “Mg hydroxide”
+- gastrointestinal-nutrition-lecture-notes.tex: “milk of magnesia” → “mixed with milk of magnesia”
+- gastrointestinal-nutrition-lecture-notes.tex: “(neomycin A, B, C)” → “(neomycin B)”
+- gastrointestinal-nutrition-lecture-notes.tex: “>150 g” → “>200 g”
+- gastrointestinal-nutrition-lecture-notes.tex: “<25 mOs/kg” → “<50 mOsm/kg”
+- gastrointestinal-nutrition-lecture-notes.tex: “mixed opioid --- μ, κ, δ (delta)” → “mixed opioid --- μ, κ agonist, δ (delta) antagonist”
