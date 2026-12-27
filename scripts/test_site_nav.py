@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from inject_site_nav import EDITOR_NOTE, head_script, header, page_trail, pager, root_prefix
+from inject_site_nav import EDITOR_NOTE, breadcrumb, footer, head_script, header, page_trail, pager, root_prefix
 
 
 class SiteNavigationTests(unittest.TestCase):
@@ -34,6 +34,28 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertEqual([x[0] for x in page_trail(entries, "d1.html")], ["D Topic Reviews", "D1 Heart"])
         self.assertEqual([x[0] for x in page_trail(entries, "d2.html")], ["D Topic Reviews", "D2 Kidney"])
         self.assertIn('href="../d2.html#d2">D2 Kidney', header("../", page_trail(entries, "d2.html")))
+
+    def test_footer_has_human_disclaimer_and_useful_links(self):
+        html = footer()
+        self.assertIn('href="https://github.com/Natanon1234"', html)
+        self.assertIn('href="https://creativecommons.org/licenses/by-sa/4.0/"', html)
+        self.assertIn('href="https://github.com/Natanon1234/Book-NL/issues/new"', html)
+        self.assertIn("Made by", html)
+        self.assertIn("for exam revision, not clinical guidance", html)
+        self.assertIn("attribution under the same terms", html)
+
+    def test_footer_links_rebase_on_nested_pages(self):
+        html = footer("../../")
+        self.assertIn('href="../../index.html"', html)
+        self.assertIn('href="../../downloads.html"', html)
+        self.assertIn('href="../../Book-NL.pdf"', html)
+
+    def test_breadcrumbs_use_accessible_ordered_list_and_current_page(self):
+        html = breadcrumb([("Appendix D", "appendices.html#d"), ("D14 Neuroscience", "d14.html")], "../../")
+        self.assertIn('<nav class="crumbs" aria-label="Breadcrumb"><ol>', html)
+        self.assertIn('href="../../appendices.html#d"', html)
+        self.assertIn('<span aria-current="page">D14 Neuroscience</span>', html)
+        self.assertTrue(html.endswith("</ol></nav>"))
 
     def test_saved_theme_and_layout_are_applied_before_drawing(self):
         self.assertIn("booknl-theme", head_script())
