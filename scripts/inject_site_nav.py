@@ -115,28 +115,40 @@ def rebase_existing_page_links(text: str, prefix: str) -> str:
 
 def footer(prefix: str = "") -> str:
     repo = "https://github.com/Natanon1234/Book-NL"
-    links = [("Home", f"{prefix}index.html"), ("Search", f"{prefix}search.html"),
-             ("Chapter PDFs", f"{prefix}downloads.html"), ("Whole book (PDF)", f"{prefix}Book-NL.pdf"),
-             ("Spotted a mistake?", f"{repo}/issues/new"), ("Source on GitHub", repo)]
+    author = "https://github.com/Natanon1234"
+    licence = "https://creativecommons.org/licenses/by-sa/4.0/"
+    links = [
+        ("Contents", f"{prefix}index.html"),
+        ("Search", f"{prefix}search.html"),
+        ("Chapter PDFs", f"{prefix}downloads.html"),
+        ("Complete book PDF", f"{prefix}Book-NL.pdf"),
+        ("Source code", repo),
+        ("Report a mistake", f"{repo}/issues/new"),
+    ]
     return (
-        '<footer class="site-footer"><nav aria-label="Footer">'
+        '<footer class="site-footer"><nav aria-label="Footer links">'
         + "".join(f'<a href="{href}">{text}</a>' for text, href in links)
-        + "</nav><p>Written by Natanon Kittimongkolsuk for anyone revising for the NL1. "
-        'You are welcome to share and adapt it under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence.</p>'
-        "<p>These are one student’s study notes, not clinical advice, so please check anything that matters "
-        "against current guidelines before relying on it.</p></footer>"
+        + "</nav>"
+        + '<p>Made by <a href="' + author + '">Natanon Kittimongkolsuk</a> for students preparing for the NL1 exam. '
+        + 'Shared under the <a href="' + licence + '">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) licence</a>, '
+        + "so you can share and adapt these notes with attribution under the same terms.</p>"
+        + "<p>These notes are for exam revision, not clinical guidance.</p></footer>"
     )
 
 
 def breadcrumb(trail: list[tuple[str, str | None]], prefix: str = "") -> str:
-    """Book NL » appendix » chapter. site.js adds the section being read."""
-    items = [f'<a class="site-brand" href="{prefix}index.html">Book NL</a>']
-    for label, target in trail:
-        items.append('<span class="sep" aria-hidden="true">»</span>')
+    """Accessible Book NL > part/appendix > chapter trail; site.js adds the current section."""
+    items = [f'<li><a class="site-brand" href="{prefix}index.html">Book NL</a></li>']
+    for index, (label, target) in enumerate(trail):
         text = html.escape(label)
-        short = ' class="short"' if (label, target) != trail[-1] else ""
-        items.append(f'<a{short} href="{prefix}{html.escape(target)}">{text}</a>' if target else f"<span>{text}</span>")
-    return f'<nav class="crumbs" aria-label="You are here">{"".join(items)}</nav>'
+        last = index == len(trail) - 1
+        if target and not last:
+            item = f'<li class="short"><a href="{prefix}{html.escape(target, quote=True)}">{text}</a></li>'
+        else:
+            current = ' aria-current="page"' if last else ""
+            item = f'<li><span{current}>{text}</span></li>'
+        items.append(item)
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>'
 
 
 def header(prefix: str = "", trail: list[tuple[str, str | None]] | None = None) -> str:
