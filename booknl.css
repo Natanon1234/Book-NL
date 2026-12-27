@@ -56,10 +56,11 @@ nav, nav p, nav a { font-family: var(--serif); }
   margin: 0; padding: .45rem 1.5rem; background: var(--paper); border-bottom: 1px solid var(--rule);
   font-size: 1.05rem; line-height: 1.35;
 }
-.crumbs { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; display: flex; white-space: nowrap; overflow: hidden; }
-.crumbs > * { flex: 0 1 auto; min-width: 2.2rem; overflow: hidden; text-overflow: ellipsis; }
-.crumbs > .site-brand, .crumbs > .short { flex-shrink: 0; min-width: 0; }
-.crumbs > .sep { flex: none; min-width: 0; margin: 0 .5rem; color: var(--muted); }
+.crumbs { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; overflow: hidden; }
+.crumbs ol { display: flex; align-items: center; gap: 0; min-width: 0; margin: 0; padding: 0; list-style: none; white-space: nowrap; overflow: hidden; }
+.crumbs li { display: flex; align-items: center; flex: 0 1 auto; min-width: 2.2rem; overflow: hidden; text-overflow: ellipsis; }
+.crumbs li + li::before { content: "›"; flex: none; margin: 0 .5rem; color: var(--muted); }
+.crumbs li:first-child, .crumbs li.short { flex-shrink: 0; min-width: 0; }
 .crumbs a, .crumbs a:visited { color: var(--ink); }
 .crumbs [aria-current] { font-weight: 700; }
 .book-site-nav { display: flex; gap: 1.1rem; margin: 0; font-style: italic; }
@@ -305,5 +306,6 @@ body:has(#search-form) .site-search { display: none; }
 
 .site-footer { max-width: 46rem; margin: 3rem auto 1.5rem; padding: 1.2rem 1rem 0; border-top: 1px solid var(--hair); text-align: center; font-size: .92rem; color: var(--muted); }
 .site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; }
+.site-footer a, .site-footer a:visited { color: var(--link, var(--ink)); text-underline-offset: .16em; }
 .site-footer p { margin: .7rem 0 0; }
 @media print { .site-footer { display: none; } }
