@@ -74,7 +74,9 @@ def main_chapters(root: Path) -> list[Path]:
 def appendix_volumes(root: Path) -> list[Path]:
     sources = [
         path for path in (root / "appendices").rglob("*-volume.tex")
-        if path.is_file() and "archive" not in path.parts
+        if path.is_file()
+        and path.relative_to(root).as_posix() != "appendices/appendix-volume.tex"
+        and "archive" not in path.parts
     ]
 
     def volume_key(path: Path) -> tuple[int, tuple[tuple[int, object], ...]]:
