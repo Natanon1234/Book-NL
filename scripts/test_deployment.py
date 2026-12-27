@@ -136,6 +136,14 @@ def test_pages(base_url: str) -> None:
     stylesheet = get("booknl.css")
     if b"BookSearch" not in search_js:
         raise RuntimeError("The deployed offline search engine is missing.")
+    for message in (
+        b"No close match for",
+        b"different spelling, a shorter phrase, or a broader topic",
+        b"No exact match for",
+        b"No single section contains all those words",
+    ):
+        if message not in search_js:
+            raise RuntimeError("The deployed search script is missing helpful no-match and partial-match guidance.")
     if b"BOOK_NAV" not in site_js:
         raise RuntimeError("The deployed shared navigation script is missing.")
     if b".site-header" not in stylesheet:
