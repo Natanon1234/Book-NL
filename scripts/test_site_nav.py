@@ -9,7 +9,7 @@ from pathlib import Path
 
 from inject_site_nav import (
     EDITOR_NOTE, breadcrumb, build_key_term_targets, contents_tree, ensure_utf8_charset, footer, head_script, header,
-    home_page, link_key_terms, navigation_tree, page_contents, page_trail, pager, root_prefix,
+    home_page, label_locators, link_key_terms, navigation_tree, page_contents, page_trail, pager, root_prefix,
     secure_blank_target_links, write_site_js,
 )
 
@@ -338,6 +338,31 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertEqual([x[0] for x in page_trail(entries, "d1.html")], ["D Topic Reviews", "D1 Heart"])
         self.assertEqual([x[0] for x in page_trail(entries, "d2.html")], ["D Topic Reviews", "D2 Kidney"])
         self.assertIn('<span aria-current="page">D2 Kidney</span>', header("../", page_trail(entries, "d2.html")))
+
+    def test_index_and_citations_name_the_section(self):
+        pages = {
+            "A.html": '<h2 id="s1"><span class="sectionnumber">D8.1</span>One</h2><a id="LWRindex-1"></a>'
+                      '<a id="LWRindex-2"></a><h2 id="s2"><span class="sectionnumber">D8.2</span>Two</h2>'
+                      '<a id="cite"></a><div class="booknl-callout-title">Box C3.1: What?</div>'
+                      '<a id="box:smear"></a> See <a href="A.html#box:smear">Box</a>.',
+            "B.html": '<p>\n<span class="indexitem"><!----></span>insulin, Table <a href="A.html#LWRindex-1">23</a>, '
+                      'Item <a\nhref="A.html#LWRindex-2">31</a>\n</p>'
+                      '<p>\n<span class="indexitem"><!----></span>smear, ?? C3.1\n</p>'
+                      '(cited on pages <a href="A.html#cite">8</a>, <a href="A.html#LWRindex-1">2</a>)',
+        }
+        result = label_locators(pages)
+        self.assertIn('insulin, <a href="A.html#LWRindex-1">D8.1</a>\n</p>', result["B.html"])
+        self.assertIn('smear, <a href="A.html#box:smear">D8.2</a>', result["B.html"])
+        self.assertIn('(cited in <a href="A.html#cite">D8.2</a>, <a href="A.html#LWRindex-1">D8.1</a>)', result["B.html"])
+        self.assertIn('>Box C3.1</a>', result["A.html"])
+        self.assertEqual(label_locators(result), result)
+
+    def test_bibliography_is_not_part_of_the_last_appendix(self):
+        entries = [
+            {"level": "part", "number": "", "title": "Appendix E: Outline", "page": "E.html", "anchor": ""},
+            {"level": "chapter", "number": "", "title": "Bibliography", "page": "Bib.html", "anchor": ""},
+        ]
+        self.assertEqual(page_trail(entries, "Bib.html"), [("Bibliography", "Bib.html")])
 
     def test_footer_has_human_disclaimer_and_useful_links(self):
         html = footer()
