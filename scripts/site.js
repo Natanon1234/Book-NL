@@ -32,14 +32,14 @@
 
  function makeMenuItem(node){
   const children=(node.children||[]).map(makeMenuItem);
-  const target=new URL(node.u,base);
-  const samePage=target.pathname===location.pathname;
+  const target=node.link===false?null:new URL(node.u,base);
+  const samePage=!!target&&target.pathname===location.pathname;
   const current=samePage&&(
    target.hash===location.hash||
    (!location.hash&&(node.level==="part"||node.level==="chapter"))
   );
   const hasCurrent=current||children.some(child=>child.hasCurrent);
-  const li=make("li"), a=link(node.t,node.u);
+  const li=make("li"), a=node.link===false?make("span",null,node.t):link(node.t,node.u);
   let details=null;
   if(children.length){
    details=make("details");
@@ -116,6 +116,8 @@
   while(chain.length)chain.pop().remove();
   if(!now||!crumbs)return;
   const trail=[now], parentClass={
+   "lvl-subparagraph":"lvl-paragraph",
+   "lvl-paragraph":"lvl-subsubsection",
    "lvl-subsubsection":"lvl-subsection",
    "lvl-subsection":"lvl-section",
    "lvl-section":"lvl-chapter"
