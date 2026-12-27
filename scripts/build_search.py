@@ -9,6 +9,7 @@ import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 
+import book_info
 from index_terms import index_terms
 from inject_site_nav import SYMBOLS, guide_pages, read_contents, simple_page
 
@@ -167,7 +168,7 @@ def main() -> None:
         parser.feed(page.read_text(encoding="utf-8", errors="replace"))
         parser.close()
         title = " ".join(parser.title_parts).strip() or page.stem
-        title = title.removesuffix(" — Book NL")
+        title = title.removesuffix(f" — {book_info.load()['shortname']}")
         found = False
         for section in parser.sections:
             text = " ".join(readable_math("".join(section["parts"])).split())

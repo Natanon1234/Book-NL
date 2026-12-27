@@ -463,4 +463,7 @@ TikZ is loaded by the project template. Define nodes with shape, fill, and line 
 \labfig{tikz-process-example}
 \end{figure}
 See \reffig{tikz-process-example} for the process diagram. Available colors include names from \texttt{xcolor} with the \texttt{dvipsnames} option; mix a color with white, such as \texttt{RoyalBlue!15!White}, for a pale fill. Reusable TikZ styles can be declared locally in picture options or globally in the preamble.
+% The main chapters start a part of their own, so that the contents and the web
+% breadcrumb do not file them under "Example Code".
+\ifSubfilesClassLoaded{}{\addpart{\bookcoreheading}}
 \end{document}
