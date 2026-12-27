@@ -94,7 +94,9 @@ def test_pages(base_url: str) -> None:
         read_limit: int | None = None,
         headers: dict[str, str] | None = None,
     ) -> bytes:
-        url = urljoin(base, path)
+        # Search-index URLs can contain raw spaces from appendix directory names.
+        encoded_path = quote(path, safe="/%:@&=+$,;~-._!()*'")
+        url = urljoin(base, encoded_path)
         acceptable = (200, 206) if headers and "Range" in headers else (200,)
         status, _, final_url, body = fetch(
             url,
