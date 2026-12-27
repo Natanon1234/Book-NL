@@ -278,6 +278,42 @@ def ensure_utf8_charset(text: str) -> str:
         flags=re.I,
     )
 
+
+def secure_blank_target_links(text: str) -> str:
+    """Add opener protections to links that open a new browsing context."""
+    anchor_tag = re.compile(r"<a\\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I | re.S)
+    blank_target = re.compile(
+        r"\\s+target\\s*=\\s*(?:\"_blank\"|'_blank'|_blank)(?=\\s|/?>)",
+        re.I,
+    )
+    rel_attribute = re.compile(
+        r"\\s+rel\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+        re.I,
+    )
+
+    def secure_anchor(match: re.Match) -> str:
+        tag = match.group(0)
+        if not blank_target.search(tag):
+            return tag
+
+        rel = rel_attribute.search(tag)
+        tokens = next((value for value in rel.groups() if value is not None), "").split() if rel else []
+        additions = [
+            value for value in ("noopener", "noreferrer")
+            if value not in {token.casefold() for token in tokens}
+        ]
+        if not additions:
+            return tag
+
+        value = " ".join(tokens + additions)
+        if rel:
+            return tag[:rel.start()] + f' rel="{value}"' + tag[rel.end():]
+        closing = re.search(r"/\\s*>$", tag)
+        insertion = closing.start() if closing else len(tag) - 1
+        return tag[:insertion] + f' rel="{value}"' + tag[insertion:]
+
+    return anchor_tag.sub(secure_anchor, text)
+
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
     prefix = root_prefix(name)
     text = text.replace("\\\n(", "\n\\(").replace("\\\n)", "\n\\)")
@@ -459,6 +495,13 @@ def main() -> None:
             page.write_text(ensure_utf8_charset(text), encoding="utf-8")
     if entries:
         (root / "index.html").write_text(home_page(root, entries), encoding="utf-8")
+
+    # Lwarp citation links can open new tabs without protecting the opener.
+    for page in sorted(root.rglob("*.html")):
+        text = page.read_text(encoding="utf-8", errors="replace")
+        secured = secure_blank_target_links(text)
+        if secured != text:
+            page.write_text(secured, encoding="utf-8")
 
 
 if __name__ == "__main__":
