@@ -8,7 +8,7 @@ The book is an educational resource. Its printed notice explains its non-officia
 
 The source build version is **V0.4b** (recorded in the copyright page generated from `main.tex`). The GitHub Actions workflow is the release gate: it checks source formatting and HTML tooling, builds the HTML edition, compiles the complete book and standalone chapter/appendix PDFs, validates links and search, and rasterises every PDF page for render checks.
 
-Automated compilation and rendering do not establish medical accuracy or source completeness. Uncertain transcribed fragments are marked inline as **Editorial query** items instead of being completed by guesswork. The outstanding source-reconciliation items are tracked in [`imported/source-manifest.md`](imported/source-manifest.md). In particular, the D3 answer list remains unverified, some source-image mappings still need editorial disposition, and the B2, B3, B8, and B11 main-book chapters remain outlines rather than complete teaching chapters. Treat those areas as known editorial gaps, not as validated content.
+Automated compilation and rendering do not establish medical accuracy or source completeness. Factual corrections made during editing are listed in [`imported/corrections-log.md`](imported/corrections-log.md). The outstanding source-reconciliation items are tracked in [`imported/source-manifest.md`](imported/source-manifest.md). In particular, the D3 answer list remains unverified, some source-image mappings still need editorial disposition, and the B2, B3, B8, and B11 main-book chapters remain outlines rather than complete teaching chapters. Treat those areas as known editorial gaps, not as validated content.
 
 ## The online edition
 
@@ -54,7 +54,7 @@ The HTML conversion step creates `dist/html/main.html`; after the PDF build, the
 - `appendices/appendix 1-Physiology/physiology-volume.tex` — standalone physiology volume with chapters A1 and A2.
 - `appendices/appendix 2-Pharmacology/pharmacology-volume.tex` — standalone pharmacology volume with chapters B1 and B2.
 - `appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex` — standalone volume with chapters C1–C5 on bacteriology, virology, medical mycology, medical parasitology, and immune responses to bacterial infection.
-- `appendices/appendix 4-Review Notes/review-notes-volume.tex` — standalone integrated review volume, Appendix D, containing chapters D1–D16.
+- `appendices/appendix 4-Review Notes/review-notes-volume.tex` — standalone integrated review volume, Appendix D, containing chapters D1–D12.
 - `appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex` — Step 1 Basic Medical Sciences outline (B1--B11), the 300-question legacy distribution, the 2024 criteria update, and a crosswalk to the 2027 Part 1 table (Appendix E).
 - `chapters/` — independently compilable main-book chapters, including the active planning and LaTeX-cookbook chapter `chapter0.tex`.
 - `appendices/` — independently compilable appendix chapters and pharmacology topic files, plus standalone appendix volumes.
@@ -153,7 +153,7 @@ Run these commands from the project root to compile the combined appendix collec
 - `latexmk -xelatex -outdir=build/review-notes "appendices/appendix 4-Review Notes/review-notes-volume.tex"`
 - `latexmk -xelatex -outdir=build/step1-basic-medical-sciences "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"`
 
-The review-notes volume is Appendix D and contains chapters D1–D16. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
+The review-notes volume is Appendix D and contains chapters D1–D12. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
 
 #### Preview individual chapters
 
@@ -174,7 +174,7 @@ For rapid previews, compile an individual chapter from the project root:
 
 The cookbook chapter uses self-contained TikZ examples, so it can be compiled to the build folder like other standalone chapters.
 
-Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D16, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
+Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D12, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
 
 ## Automated compilation and rendered-page validation
 

@@ -102,44 +102,44 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - respiratory-system-review.tex: “ + some part of inf. concha” → “”
 - respiratory-system-review.tex: “Horizontal plate of palatine bone” → “Perpendicular plate of palatine bone”
 - respiratory-system-review.tex: “(component of hard cartilage?)” → “(component of hard palate)”
-- respiratory-system-lecture-notes.tex: “CN VII” → “CN V2”
-- respiratory-system-lecture-notes.tex: ““5--16 wk”” → ““16--26 wk””
-- respiratory-system-lecture-notes.tex: “L6, L5” → “C6, C5”
-- respiratory-system-lecture-notes.tex: “simple squamous epithelium” → “simple cuboidal epithelium”
-- respiratory-system-lecture-notes.tex: “inspiratory reserve volume” → “expiratory reserve volume”
-- respiratory-system-lecture-notes.tex: “ARDS, acute respiratory distress syndrome” → “NRDS, neonatal respiratory distress syndrome”
-- respiratory-system-lecture-notes.tex: “70 sq mm?” → “70 sq m”
-- respiratory-system-lecture-notes.tex: “O\textsubscript{2} from tissue” → “O\textsubscript{2} to tissue”
-- respiratory-system-lecture-notes.tex: “(dihydrogen phosphate)” → “(monohydrogen phosphate)”
-- respiratory-system-lecture-notes.tex: “>100 mmHg” → “>80 mmHg”
-- respiratory-system-lecture-notes.tex: “33.7--40 mmHg” → “35--45 mmHg”
-- respiratory-system-lecture-notes.tex: “(only metabolic)” → “(metabolic/metabolic or respiratory/metabolic)”
-- respiratory-system-lecture-notes.tex: “bag rebreathing + calm down” → “calm down (bag rebreathing is no longer advised)”
-- respiratory-system-lecture-notes.tex: “internal jugular vein” → “external jugular vein”
-- respiratory-system-lecture-notes.tex: “pre atrial contraction” → “atrial contraction (late diastole)”
-- respiratory-system-lecture-notes.tex: “cocci in chains” → “diplococci (pairs/short chains)”
-- respiratory-system-lecture-notes.tex: “some cartilage” → “no cartilage”
-- respiratory-system-lecture-notes.tex: “croup?” → “croup (mainly parainfluenza virus)?”
-- respiratory-system-lecture-notes.tex: “gram \(-\)ve” → “mostly Gram \(-\)ve (MRSA is Gram \(+\)ve)”
-- respiratory-system-lecture-notes.tex: “protease inhibit?” → “nirmatrelvir: protease inhibitor; remdesivir/molnupiravir: inhibit RNA synthesis”
-- respiratory-system-lecture-notes.tex: “\(\downarrow\) mucus secretion” → “\(\uparrow\)/thin airway secretions”
-- respiratory-system-lecture-notes.tex: “>3 wks” → “>8 wks”
-- respiratory-system-lecture-notes.tex: “only drug used in Tx cough” → “used in Tx of cough (still carries a risk of dependence)”
-- respiratory-system-lecture-notes.tex: “(codeine derived)” → “(levorphanol relative)”
-- respiratory-system-lecture-notes.tex: “= non-sedating” → “= non-sedating (terfenadine and astemizole withdrawn: QT prolongation)”
-- respiratory-system-lecture-notes.tex: “lysosomal antibiotic” → “lysozyme (antibacterial enzyme)”
-- respiratory-system-lecture-notes.tex: “IM (muscle)” → “IV”
-- respiratory-system-lecture-notes.tex: “block L-cysteine amino acid required for protein synthesis” → “L-cysteine derivative that changes the type of mucus glycoprotein made”
-- respiratory-system-lecture-notes.tex: “nasal spray/inhale/pill” → “oral”
-- respiratory-system-lecture-notes.tex: “mast cell cytokine; eosinophil, neutrophil stimulate” → “mast cell cytokine; mainly stimulates eosinophils”
-- respiratory-system-lecture-notes.tex: “mast cell histamine releasing” → “inhibit mast cell histamine release”
-- respiratory-system-lecture-notes.tex: “Can + w/ inhaled steroid” → “Must + w/ inhaled steroid”
-- respiratory-system-lecture-notes.tex: “bind glucocorticoid receptor in nucleus” → “bind cytoplasmic glucocorticoid receptor, which moves into the nucleus”
-- respiratory-system-lecture-notes.tex: “\(\geq\)12 yrs” → “\(\geq\)6 yrs”
-- respiratory-system-lecture-notes.tex: “by injection/IV” → “by subcutaneous injection”
-- respiratory-system-lecture-notes.tex: “Block IgE release from plasma cells” → “Binds free IgE in blood”
-- respiratory-system-lecture-notes.tex: “Langerhans giant cell” → “Langhans giant cell”
-- respiratory-system-lecture-notes.tex: “benign/malignant (common)” → “malignant (common)”
+- respiratory-system-review.tex: “CN VII” → “CN V2”
+- respiratory-system-review.tex: ““5--16 wk”” → ““16--26 wk””
+- respiratory-system-review.tex: “L6, L5” → “C6, C5”
+- respiratory-system-review.tex: “simple squamous epithelium” → “simple cuboidal epithelium”
+- respiratory-system-review.tex: “inspiratory reserve volume” → “expiratory reserve volume”
+- respiratory-system-review.tex: “ARDS, acute respiratory distress syndrome” → “NRDS, neonatal respiratory distress syndrome”
+- respiratory-system-review.tex: “70 sq mm?” → “70 sq m”
+- respiratory-system-review.tex: “O\textsubscript{2} from tissue” → “O\textsubscript{2} to tissue”
+- respiratory-system-review.tex: “(dihydrogen phosphate)” → “(monohydrogen phosphate)”
+- respiratory-system-review.tex: “>100 mmHg” → “>80 mmHg”
+- respiratory-system-review.tex: “33.7--40 mmHg” → “35--45 mmHg”
+- respiratory-system-review.tex: “(only metabolic)” → “(metabolic/metabolic or respiratory/metabolic)”
+- respiratory-system-review.tex: “bag rebreathing + calm down” → “calm down (bag rebreathing is no longer advised)”
+- respiratory-system-review.tex: “internal jugular vein” → “external jugular vein”
+- respiratory-system-review.tex: “pre atrial contraction” → “atrial contraction (late diastole)”
+- respiratory-system-review.tex: “cocci in chains” → “diplococci (pairs/short chains)”
+- respiratory-system-review.tex: “some cartilage” → “no cartilage”
+- respiratory-system-review.tex: “croup?” → “croup (mainly parainfluenza virus)?”
+- respiratory-system-review.tex: “gram \(-\)ve” → “mostly Gram \(-\)ve (MRSA is Gram \(+\)ve)”
+- respiratory-system-review.tex: “protease inhibit?” → “nirmatrelvir: protease inhibitor; remdesivir/molnupiravir: inhibit RNA synthesis”
+- respiratory-system-review.tex: “\(\downarrow\) mucus secretion” → “\(\uparrow\)/thin airway secretions”
+- respiratory-system-review.tex: “>3 wks” → “>8 wks”
+- respiratory-system-review.tex: “only drug used in Tx cough” → “used in Tx of cough (still carries a risk of dependence)”
+- respiratory-system-review.tex: “(codeine derived)” → “(levorphanol relative)”
+- respiratory-system-review.tex: “= non-sedating” → “= non-sedating (terfenadine and astemizole withdrawn: QT prolongation)”
+- respiratory-system-review.tex: “lysosomal antibiotic” → “lysozyme (antibacterial enzyme)”
+- respiratory-system-review.tex: “IM (muscle)” → “IV”
+- respiratory-system-review.tex: “block L-cysteine amino acid required for protein synthesis” → “L-cysteine derivative that changes the type of mucus glycoprotein made”
+- respiratory-system-review.tex: “nasal spray/inhale/pill” → “oral”
+- respiratory-system-review.tex: “mast cell cytokine; eosinophil, neutrophil stimulate” → “mast cell cytokine; mainly stimulates eosinophils”
+- respiratory-system-review.tex: “mast cell histamine releasing” → “inhibit mast cell histamine release”
+- respiratory-system-review.tex: “Can + w/ inhaled steroid” → “Must + w/ inhaled steroid”
+- respiratory-system-review.tex: “bind glucocorticoid receptor in nucleus” → “bind cytoplasmic glucocorticoid receptor, which moves into the nucleus”
+- respiratory-system-review.tex: “\(\geq\)12 yrs” → “\(\geq\)6 yrs”
+- respiratory-system-review.tex: “by injection/IV” → “by subcutaneous injection”
+- respiratory-system-review.tex: “Block IgE release from plasma cells” → “Binds free IgE in blood”
+- respiratory-system-review.tex: “Langerhans giant cell” → “Langhans giant cell”
+- respiratory-system-review.tex: “benign/malignant (common)” → “malignant (common)”
 - life-cycle-genetics-ageing-review.tex: “only 1 X chromosome is inactive” → “only 1 X chromosome stays active”
 - life-cycle-genetics-ageing-review.tex: “thalassaemia, severe” → “haemophilia, severe”
 - life-cycle-genetics-ageing-review.tex: “autosomal recessive” → “autosomal dominant”
@@ -153,45 +153,345 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - life-cycle-genetics-ageing-review.tex: “decreased bone density and mineralisation” → “decreased bone density (mineralisation normal)”
 - life-cycle-genetics-ageing-review.tex: “at 15-21 weeks” → “at 10--13 weeks”
 - life-cycle-genetics-ageing-review.tex: “(incidental = initially sought, secondary = unexpected and not sought)” → “(secondary = deliberately sought, incidental = unexpected and not sought)”
-- gastrointestinal-nutrition-lecture-notes.tex: “tongue to palate” → “tongue to floor of mouth”
-- gastrointestinal-nutrition-lecture-notes.tex: “palatoglossal (also has vagus innervation)” → “except palatoglossus (vagus)”
-- gastrointestinal-nutrition-lecture-notes.tex: “Internal have T [temperature] < body T.” → “Scrotum has T [temperature] < body T.”
-- gastrointestinal-nutrition-lecture-notes.tex: “hepatogastric ligament end” → “hepatoduodenal ligament”
-- gastrointestinal-nutrition-lecture-notes.tex: “(lesser curve stomach)” → “(greater curve stomach)”
-- gastrointestinal-nutrition-lecture-notes.tex: “ant[erior], posterior, caudate, quadrate” → “right, left, caudate, quadrate”
-- gastrointestinal-nutrition-lecture-notes.tex: “hyperkalaemia” → “hypercalcaemia”
-- gastrointestinal-nutrition-lecture-notes.tex: “90\% of people” → “97--98\% of people”
-- gastrointestinal-nutrition-lecture-notes.tex: “18--22 Asian; 22--30 overweight; 30 = obesity” → “Asia-Pacific: 18.5--22.9 normal; 23--24.9 overweight; \(\geq\)25 = obesity”
-- gastrointestinal-nutrition-lecture-notes.tex: “\(\rightarrow\) lower GI bleed” → “\(\rightarrow\) upper GI bleed”
-- gastrointestinal-nutrition-lecture-notes.tex: “20 cm long” → “25 cm long”
-- gastrointestinal-nutrition-lecture-notes.tex: “(dysplasia)” → “(metaplasia)”
-- gastrointestinal-nutrition-lecture-notes.tex: “Basal rate low at night, “highest at evening”” → “Basal rate highest in late evening/night, lowest in early morning”
-- gastrointestinal-nutrition-lecture-notes.tex: “Ductal bicarb CCK? --- acinus by ???” → “Ductal bicarb by secretin --- acinus by CCK”
-- gastrointestinal-nutrition-lecture-notes.tex: “97\% urobilin in faeces” → “97\% stercobilin in faeces”
-- gastrointestinal-nutrition-lecture-notes.tex: “Urine urobilinogen normal” → “Urine urobilinogen increased”
-- gastrointestinal-nutrition-lecture-notes.tex: “anaemia (megaloblastic) + neural tube defect” → “anaemia (megaloblastic); folate: neural tube defect”
-- gastrointestinal-nutrition-lecture-notes.tex: “(\(\downarrow\) intrinsic factor secrete)” → “(\(\downarrow\) pancreatic protease secretion)”
-- gastrointestinal-nutrition-lecture-notes.tex: “M >20, F >18 kg” → “M \(\geq\)28, F \(\geq\)18 kg”
-- gastrointestinal-nutrition-lecture-notes.tex: “cells, hypokalaemia” → “cells, hypophosphataemia, hypokalaemia, hypomagnesaemia”
-- gastrointestinal-nutrition-lecture-notes.tex: “from dorsal mesogastrium” → “from ventral mesogastrium”
-- gastrointestinal-nutrition-lecture-notes.tex: “internal rectal artery” → “inferior rectal artery”
-- gastrointestinal-nutrition-lecture-notes.tex: “\(\uparrow\) bile acid” → “\(\downarrow\) bile acid”
-- gastrointestinal-nutrition-lecture-notes.tex: “change blood pressure” → “change in posture”
-- gastrointestinal-nutrition-lecture-notes.tex: “90--100” → “70--99”
-- gastrointestinal-nutrition-lecture-notes.tex: “GLUT2 antiporter [transporter]” → “GLUT2 uniporter [transporter]”
-- gastrointestinal-nutrition-lecture-notes.tex: “bacteria change to alanine” → “enterocytes change to alanine”
-- gastrointestinal-nutrition-lecture-notes.tex: “Benign” → “Malignant”
-- gastrointestinal-nutrition-lecture-notes.tex: “2--8 [?] day incubate” → “12--48 hr incubate (rotavirus 1--3 days)”
-- gastrointestinal-nutrition-lecture-notes.tex: “curable 100\%” → “curable \(\geq\)95\%”
-- gastrointestinal-nutrition-lecture-notes.tex: “yellow pigment stone” → “brown pigment stone”
-- gastrointestinal-nutrition-lecture-notes.tex: “ases from endothelium” → “ases (NO) from endothelium”
-- gastrointestinal-nutrition-lecture-notes.tex: “Permanent paralysis” → “Prolonged paralysis (recovers over weeks to months)”
-- gastrointestinal-nutrition-lecture-notes.tex: “KUB = prone, + urethra; GI = supine” → “KUB = supine”
-- gastrointestinal-nutrition-lecture-notes.tex: “by commonly herniation” → “commonly by adhesions (then herniation)”
-- gastrointestinal-nutrition-lecture-notes.tex: “short chain fatty acid breakdown” → “produce short chain fatty acids by breaking down fibre”
-- gastrointestinal-nutrition-lecture-notes.tex: “Na [Mg] hydroxide” → “Mg hydroxide”
-- gastrointestinal-nutrition-lecture-notes.tex: “milk of magnesia” → “mixed with milk of magnesia”
-- gastrointestinal-nutrition-lecture-notes.tex: “(neomycin A, B, C)” → “(neomycin B)”
-- gastrointestinal-nutrition-lecture-notes.tex: “>150 g” → “>200 g”
-- gastrointestinal-nutrition-lecture-notes.tex: “<25 mOs/kg” → “<50 mOsm/kg”
-- gastrointestinal-nutrition-lecture-notes.tex: “mixed opioid --- μ, κ, δ (delta)” → “mixed opioid --- μ, κ agonist, δ (delta) antagonist”
+- gastrointestinal-nutrition-review.tex: “tongue to palate” → “tongue to floor of mouth”
+- gastrointestinal-nutrition-review.tex: “palatoglossal (also has vagus innervation)” → “except palatoglossus (vagus)”
+- gastrointestinal-nutrition-review.tex: “Internal have T [temperature] < body T.” → “Scrotum has T [temperature] < body T.”
+- gastrointestinal-nutrition-review.tex: “hepatogastric ligament end” → “hepatoduodenal ligament”
+- gastrointestinal-nutrition-review.tex: “(lesser curve stomach)” → “(greater curve stomach)”
+- gastrointestinal-nutrition-review.tex: “ant[erior], posterior, caudate, quadrate” → “right, left, caudate, quadrate”
+- gastrointestinal-nutrition-review.tex: “hyperkalaemia” → “hypercalcaemia”
+- gastrointestinal-nutrition-review.tex: “90\% of people” → “97--98\% of people”
+- gastrointestinal-nutrition-review.tex: “18--22 Asian; 22--30 overweight; 30 = obesity” → “Asia-Pacific: 18.5--22.9 normal; 23--24.9 overweight; \(\geq\)25 = obesity”
+- gastrointestinal-nutrition-review.tex: “\(\rightarrow\) lower GI bleed” → “\(\rightarrow\) upper GI bleed”
+- gastrointestinal-nutrition-review.tex: “20 cm long” → “25 cm long”
+- gastrointestinal-nutrition-review.tex: “(dysplasia)” → “(metaplasia)”
+- gastrointestinal-nutrition-review.tex: “Basal rate low at night, “highest at evening”” → “Basal rate highest in late evening/night, lowest in early morning”
+- gastrointestinal-nutrition-review.tex: “Ductal bicarb CCK? --- acinus by ???” → “Ductal bicarb by secretin --- acinus by CCK”
+- gastrointestinal-nutrition-review.tex: “97\% urobilin in faeces” → “97\% stercobilin in faeces”
+- gastrointestinal-nutrition-review.tex: “Urine urobilinogen normal” → “Urine urobilinogen increased”
+- gastrointestinal-nutrition-review.tex: “anaemia (megaloblastic) + neural tube defect” → “anaemia (megaloblastic); folate: neural tube defect”
+- gastrointestinal-nutrition-review.tex: “(\(\downarrow\) intrinsic factor secrete)” → “(\(\downarrow\) pancreatic protease secretion)”
+- gastrointestinal-nutrition-review.tex: “M >20, F >18 kg” → “M \(\geq\)28, F \(\geq\)18 kg”
+- gastrointestinal-nutrition-review.tex: “cells, hypokalaemia” → “cells, hypophosphataemia, hypokalaemia, hypomagnesaemia”
+- gastrointestinal-nutrition-review.tex: “from dorsal mesogastrium” → “from ventral mesogastrium”
+- gastrointestinal-nutrition-review.tex: “internal rectal artery” → “inferior rectal artery”
+- gastrointestinal-nutrition-review.tex: “\(\uparrow\) bile acid” → “\(\downarrow\) bile acid”
+- gastrointestinal-nutrition-review.tex: “change blood pressure” → “change in posture”
+- gastrointestinal-nutrition-review.tex: “90--100” → “70--99”
+- gastrointestinal-nutrition-review.tex: “GLUT2 antiporter [transporter]” → “GLUT2 uniporter [transporter]”
+- gastrointestinal-nutrition-review.tex: “bacteria change to alanine” → “enterocytes change to alanine”
+- gastrointestinal-nutrition-review.tex: “Benign” → “Malignant”
+- gastrointestinal-nutrition-review.tex: “2--8 [?] day incubate” → “12--48 hr incubate (rotavirus 1--3 days)”
+- gastrointestinal-nutrition-review.tex: “curable 100\%” → “curable \(\geq\)95\%”
+- gastrointestinal-nutrition-review.tex: “yellow pigment stone” → “brown pigment stone”
+- gastrointestinal-nutrition-review.tex: “ases from endothelium” → “ases (NO) from endothelium”
+- gastrointestinal-nutrition-review.tex: “Permanent paralysis” → “Prolonged paralysis (recovers over weeks to months)”
+- gastrointestinal-nutrition-review.tex: “KUB = prone, + urethra; GI = supine” → “KUB = supine”
+- gastrointestinal-nutrition-review.tex: “by commonly herniation” → “commonly by adhesions (then herniation)”
+- gastrointestinal-nutrition-review.tex: “short chain fatty acid breakdown” → “produce short chain fatty acids by breaking down fibre”
+- gastrointestinal-nutrition-review.tex: “Na [Mg] hydroxide” → “Mg hydroxide”
+- gastrointestinal-nutrition-review.tex: “milk of magnesia” → “mixed with milk of magnesia”
+- gastrointestinal-nutrition-review.tex: “(neomycin A, B, C)” → “(neomycin B)”
+- gastrointestinal-nutrition-review.tex: “>150 g” → “>200 g”
+- gastrointestinal-nutrition-review.tex: “<25 mOs/kg” → “<50 mOsm/kg”
+- gastrointestinal-nutrition-review.tex: “mixed opioid --- μ, κ, δ (delta)” → “mixed opioid --- μ, κ agonist, δ (delta) antagonist”
+- 02-virology.tex: “relatively common (1 in 10) when compared” → “relatively common (about 3 in 10 for variola major) when compared”
+- 02-virology.tex: “transmission, though uraemia is often” → “transmission, though viruria is often”
+- 02-virology.tex: “(defined as < 6 months),” → “(defined as > 6 months),”
+- 02-virology.tex: “a clear endogenous oncovirus as” → “a clear exogenous oncovirus as”
+- 05-immunology-bacterial-infection.tex: “which is intended for patients without a history of prior” → “which is given regardless of prior”
+- cell-biology-laboratory-review.tex: “(μm/div) \(\times\) magnification factor =” → “(μm/div) \(\times\) calibration factor =”
+- cell-biology-laboratory-review.tex: “absorbed light. This is illustrated in the diagram below.\par” → “absorbed light. The diagram below shows the related spectrofluorometer, which has separate excitation and emission monochromators and reads emitted light at an angle to the beam.\par”
+- cell-biology-laboratory-review.tex: “of organellar structure without chromatin condensation, and an uncontrolled release of products of cell death into the extracellular space.\par” → “of organellar structure, and an uncontrolled release of products of cell death into the extracellular space. The nucleus may shrink and condense (pyknosis), break up (karyorrhexis) or fade (karyolysis).\par”
+- cell-biology-laboratory-review.tex: “is absent.” → “is absent. Some activity may remain, because yeast has a second catalase, catalase A, encoded by CTA1.”
+- cell-biology-laboratory-review.tex: “is the cell division of sex cells in sexual reproduction. The DNA” → “is the division of germ-line cells that produces the sex cells (gametes). The DNA”
+- endocrinology-principles-review.tex: “of diencephalon (10th wk) ? \(\rightarrow\) vesicular” → “of diencephalon (7th wk) \(\rightarrow\) vesicular”
+- endocrinology-principles-review.tex: “17-hydroxy\-progesterone \(\rightarrow\) testosterone” → “17-hydroxy\-progesterone \(\rightarrow\) androstenedione \(\rightarrow\) testosterone”
+- endocrinology-principles-review.tex: “parental height (avg \(\pm\) 13) ? \(\rightarrow\) familial” → “parental height ((father + mother \(\pm\) 13 cm)/2) \(\rightarrow\) familial”
+- endocrinology-principles-review.tex: “(K\textsubscript{ATP}) \(\rightarrow\) Na\textsuperscript{+} entry = depolarisation (voltage-dependent Ca\textsuperscript{2+}) \(\rightarrow\) vesicle” → “(K\textsubscript{ATP}) \(\rightarrow\) depolarisation \(\rightarrow\) Ca\textsuperscript{2+} entry (voltage-dependent channel) \(\rightarrow\) vesicle”
+- endocrinology-principles-review.tex: “insulin from “readily releasable pool” \(\rightarrow\)” → “insulin from “reserve pool” \(\rightarrow\)”
+- endocrinology-principles-review.tex: “\(\downarrow\) Light \(\rightarrow\) thyroglobulin binding hormone levels? \(\downarrow\) =” → “Serum thyroglobulin: \(\downarrow\) =”
+- endocrinology-principles-review.tex: “\(\leftarrow\) Amiodarone, methadone/heroin/oestrogen/steroids” → “\(\leftarrow\) Thyroid-stimulating immunoglobulin”
+- endocrinology-principles-review.tex: “Usually age >35 w/ persistent” → “Usually age <35 w/ persistent”
+- endocrinology-principles-review.tex: “25\% of familial pheochromocytoma/paraganglioma = mutation \emph{RET},” → “25\% of phaeochromocytoma/paraganglioma = germline mutation \emph{RET},”
+- endocrinology-principles-review.tex: “Ergo (D\textsubscript{2}) \(\rightarrow\) chole (D\textsubscript{3}) \(\rightarrow\) calcitriol (used)” → “Ergo (D\textsubscript{2}) or chole (D\textsubscript{3}) \(\rightarrow\) calcitriol (used), via 25-hydroxylation (liver) and 1α-hydroxylation (kidney)”
+- endocrinology-principles-review.tex: “KI in 5--10\% water \(\rightarrow\) \(\downarrow\)” → “5\% iodine + 10\% KI in water (Lugol’s) \(\rightarrow\) \(\downarrow\)”
+- endocrinology-principles-review.tex: “PTU minimum (1/3 trimester) \(\rightarrow\) subtotal thyroidectomy (2/3 trimester)” → “PTU minimum (1st trimester; methimazole after) \(\rightarrow\) subtotal thyroidectomy (2nd trimester)”
+- endocrinology-principles-review.tex: “\(\rightarrow\) propranolol, PTU; severe \(\rightarrow\)” → “\(\rightarrow\) propranolol, methimazole (PTU risks liver injury); severe \(\rightarrow\)”
+- endocrinology-principles-review.tex: “an unconscious hypokalaemic/hypoglycaemic patient lacking” → “an unconscious hypoglycaemic patient lacking”
+- gastrointestinal-nutrition-review.tex: “liver, stomach, duodenum (+? recheck), jejunum, caecum,” → “liver, stomach, 1st part of duodenum, jejunum, caecum,”
+- gastrointestinal-nutrition-review.tex: “Enamel \(\rightarrow\) made of enamelin (mostly) \(\leftarrow\) ameloblast produces \} no repair after teeth eruption ({\thaifont ฟันขึ้น})” → “Enamel \(\rightarrow\) mostly hydroxyapatite (96\%), enamelin is a minor matrix protein \(\leftarrow\) ameloblast produces \} no repair after tooth erupts”
+- gastrointestinal-nutrition-review.tex: “\(\rightarrow\) {\thaifont อาจออกสอบ}?” → “\(\rightarrow\) Stomach”
+- gastrointestinal-nutrition-review.tex: “total 20: 12 non-essential (can synthesise), 8 essential (need to be uptake)” → “total 20: 11 non-essential (can synthesise), 9 essential (need to be taken in)”
+- gastrointestinal-nutrition-review.tex: “\(\star\) {\thaifont จำแค่ว่า} active form {\thaifont คือ} \(\star\) \(\rightarrow\) retinoic acid \(\rightarrow\) transcription factor for the vision” → “\(\star\) Just remember that the active form is \(\star\) \(\rightarrow\) retinoic acid \(\rightarrow\) acts on gene transcription (vision uses 11-\emph{cis}-retinal)”
+- gastrointestinal-nutrition-review.tex: “upper anal {\thaifont เป็น} stratified squamous” → “upper anal canal is columnar, below the line = stratified squamous”
+- gastrointestinal-nutrition-review.tex: “to become VLDL (chylomicrons)” → “to become chylomicrons”
+- gastrointestinal-nutrition-review.tex: “liver \(\rightarrow\) uptake, convert to glucose” → “liver \(\rightarrow\) glycerol converted to glucose; fatty acid oxidised”
+- gastrointestinal-nutrition-review.tex: “\(\rightarrow\) detect inflame visceral peritoneum: place hand firmly, fast withdraw hand; {\thaifont ถ้าเจ็บ} = rebound” → “\(\rightarrow\) detect inflamed parietal peritoneum: place hand firmly, fast withdraw hand; if it hurts = rebound”
+- gastrointestinal-nutrition-review.tex: “coli} \(\rightarrow\) toxin, inflame, invade; epithelium injury” → “coli} \(\rightarrow\) attaches, Shiga toxin, inflame, no invasion; epithelium injury”
+- gastrointestinal-nutrition-review.tex: “Secretory (toxin) + inflammatory diarrhoea (epithelium invade) \(\rightarrow\) frequent,” → “Secretory + inflammatory diarrhoea (toxins damage epithelium, not invasive) \(\rightarrow\) frequent,”
+- gastrointestinal-nutrition-review.tex: “line for all severity” → “line for mild--moderate; IV fluid first in severe dehydration, shock, persistent vomiting”
+- gastrointestinal-nutrition-review.tex: “pain \(\leftarrow\) colonoscopy” → “pain \(\leftarrow\) CT (colonoscopy avoided in acute phase: perforation risk)”
+- gastrointestinal-nutrition-review.tex: “routes: A, B = faeco-oral; D, C, E parenteral \(\rightarrow\)” → “routes: A, E = faeco-oral; B, C, D parenteral \(\rightarrow\)”
+- gastrointestinal-nutrition-review.tex: “<5\% liver cancer” → “Synthesis liver”
+- gastrointestinal-nutrition-review.tex: “{}Ranitidine ? rapid absorb” → “Ranitidine (withdrawn in many countries: NDMA contamination): rapid absorb”
+- gastrointestinal-nutrition-review.tex: “\(\rightarrow\) confluent; see crypt ({\thaifont อ่าน} ?) abscess in endoscopy” → “\(\rightarrow\) confluent; crypt abscess on biopsy”
+- gastrointestinal-nutrition-review.tex: “factor --- {\thaifont ราคาแพงมาก}; low ADR; \(\star\) \textbf{infliximab} \(\star\), ---mab” → “factor --- very expensive; ADR: reactivation of tuberculosis, hepatitis B; \(\star\) \textbf{infliximab} \(\star\), -mab”
+- gastrointestinal-nutrition-review.tex: “to drug); only drug approved to” → “to drug); adalimumab also approved”
+- gastrointestinal-nutrition-review.tex: “\(\uparrow\) SA/VR of charcoal = can absorb substances and remove toxins; can absorb gas/drug OD” → “\(\uparrow\) SA/V ratio of charcoal = can adsorb substances and remove toxins; gas/drug OD”
+- gastrointestinal-nutrition-review.tex: “Acetaminophen, ibuprofen, amlexanox \} topical NSAIDs, uses tx recurrent” → “Acetaminophen; ibuprofen, amlexanox \} topical NSAIDs, tx recurrent”
+- gastrointestinal-nutrition-review.tex: “9 L ingest (food, drink) \(\rightarrow\) most absorb \(\rightarrow\) colon mainly (constipate, diarrhoea)” → “9 L (2 L food, drink + 7 L secretions) \(\rightarrow\) mostly absorbed in small intestine \(\rightarrow\) colon (constipate, diarrhoea)”
+- gastrointestinal-nutrition-review.tex: “\(\rightarrow\) \(\pm\) antibiotics mandatory???; \textbf{no loperamide}” → “\(\rightarrow\) \(\pm\) antibiotics; \textbf{no loperamide} in dysentery with fever”
+- gastrointestinal-nutrition-review.tex: “diff}: antibiotic (?? vancomycin), cephalosporin ? \(\leftarrow\) \(\star\) {\thaifont ไม่ต้องจำ รู้แค่} \emph{C. diff}” → “diff}: antibiotic (oral vancomycin, fidaxomicin); cephalosporins are a risk factor \(\leftarrow\) \(\star\) no need to memorise, just know \emph{C. diff}”
+- gastrointestinal-nutrition-review.tex: “Low = <10, med 10--15, high >15” → “Low \(\leq\)10, med 11--19, high \(\geq\)20”
+- gastrointestinal-nutrition-review.tex: “<50 ng/mL deficient; 50--70 optimal; 70--100 treat cancer, heart disease; >100 excess” → “<20 ng/mL deficient; 50--70 optimal; >100 excess”
+- gastrointestinal-nutrition-review.tex: “RMP > \(-\)30 mV \(\rightarrow\)” → “RMP > \(-\)40 mV \(\rightarrow\)”
+- gastrointestinal-nutrition-review.tex: “stage: UES + LES closes, peristalsis performed” → “stage: UES closes, LES relaxes, peristalsis performed”
+- gastrointestinal-nutrition-review.tex: “= 1--5 mEq/L, lowest in early morning; maximal = 6--40 mEq/L” → “= 1--5 mEq/h, lowest in early morning; maximal = 6--40 mEq/h”
+- gastrointestinal-nutrition-review.tex: “Stimulated by somatostatin, prostaglandins, ACh, gastrin, histamine” → “Stimulated by ACh, gastrin, histamine; inhibited by somatostatin, prostaglandins”
+- gastrointestinal-nutrition-review.tex: “obesity \(\rightarrow\) >120\%ile for weight/height” → “obesity \(\rightarrow\) >120\% of median weight for height”
+- gastrointestinal-nutrition-review.tex: “\(\rightarrow\) Rickets/osteoporosis” → “\(\rightarrow\) Stomach”
+- gastrointestinal-nutrition-review.tex: “Rebound tenderness? --- quick withdraw pain = deep inflamed visceral peritoneum” → “Rebound tenderness --- quick withdraw pain = deep inflamed parietal peritoneum”
+- gastrointestinal-nutrition-review.tex: “Serotonin receptor antagonist” → “Dopamine receptor antagonist”
+- gastrointestinal-nutrition-review.tex: “metronidazole for 10 ? days” → “metronidazole for 14 days (bismuth quadruple therapy where clarithromycin resistance is common)”
+- gastrointestinal-nutrition-review.tex: “Proximal liver tubule, pancreas,” → “Proximal renal tubule, pancreas,”
+- integumentary-musculoskeletal-review.tex: “w/ excessive melanocyte proliferation in S. basale and S. spinosum. Accuracy check: Psoriasis is a proliferation of keratinocytes, not melanocytes. Inflammatory cells,” → “w/ excessive keratinocyte proliferation in S. basale and S. spinosum. Inflammatory cells,”
+- integumentary-musculoskeletal-review.tex: “= diversity between individuals in an environment” → “= diversity within a single environment”
+- integumentary-musculoskeletal-review.tex: “mucosa) \(\rightarrow\) subdermal bullae. Eosinophils” → “mucosa) \(\rightarrow\) subepidermal bullae. Eosinophils”
+- integumentary-musculoskeletal-review.tex: “endomysium \(\rightarrow\) epimysium \(\rightarrow\) perimysium” → “endomysium \(\rightarrow\) perimysium \(\rightarrow\) epimysium”
+- integumentary-musculoskeletal-review.tex: “by both peripheral and sympathetic” → “by both parasympathetic and sympathetic”
+- integumentary-musculoskeletal-review.tex: “system and varicose veins)” → “system and varicosities)”
+- integumentary-musculoskeletal-review.tex: “in South African plants, used” → “in South American plants, used”
+- integumentary-musculoskeletal-review.tex: “muscle spasms leading to trauma,” → “muscle spasms due to trauma,”
+- integumentary-musculoskeletal-review.tex: “ADRs: reduced sedation, increased seizure” → “ADRs: sedation, antimuscarinic actions”
+- integumentary-musculoskeletal-review.tex: “(probenecid, aspirin) often result in decreased excretion of uric acid, penicillin, cephalosporins,” → “(probenecid, aspirin) increase the excretion of uric acid but decrease that of penicillin, cephalosporins,”
+- integumentary-musculoskeletal-review.tex: “Calcitonin causes bone resorption” → “Calcitonin inhibits bone resorption”
+- integumentary-musculoskeletal-review.tex: “turnover and increase blood calcium” → “turnover and lower blood calcium”
+- integumentary-musculoskeletal-review.tex: “Incidence 1 in 5 million per” → “Incidence 2--5 per million per”
+- life-cycle-genetics-ageing-review.tex: “hairy ears, retinitis pigmentosa -- night blindness to complete blindness, gonadal dysgenesis” → “hairy ears, gonadal dysgenesis”
+- life-cycle-genetics-ageing-review.tex: “dominant pattern (e.g.~X-linked recessive which shows in males)” → “dominant pattern (e.g.~affected homozygous parent + carrier parent)”
+- life-cycle-genetics-ageing-review.tex: “distribution of alleles and phenotypes in a population (homozygous dominant/recessive and heterozygous) where p and q represent dominant and” → “distribution of genotypes in a population (homozygous dominant/recessive and heterozygous) where p and q represent the frequencies of the dominant and”
+- life-cycle-genetics-ageing-review.tex: “medical conditions (AIDS, hepatitis, TB, communicable diseases)” → “medical conditions (HIV/AIDS, active TB, some communicable diseases)”
+- life-cycle-genetics-ageing-review.tex: “blood glucose \(>\) 35” → “blood glucose (newborn) \(>\) 35”
+- life-cycle-genetics-ageing-review.tex: “injury \(\rightarrow\) arteriosclerosis, turbulent flow” → “injury \(\rightarrow\) atherosclerosis, turbulent flow”
+- life-cycle-genetics-ageing-review.tex: “\(\rightarrow\) presbyopia (decreased retinal function), cataracts (urochrome” → “\(\rightarrow\) presbyopia (loss of lens elasticity), cataracts (urochrome”
+- life-cycle-genetics-ageing-review.tex: “\(\rightarrow\) decreased TSH, T3 at very old” → “\(\rightarrow\) decreased T3 at very old; TSH stable or slightly raised”
+- life-cycle-genetics-ageing-review.tex: “briefly \(\rightarrow\) replant/store in milk” → “briefly \(\rightarrow\) replant (permanent teeth only)/store in milk”
+- life-cycle-genetics-ageing-review.tex: “of function, *10/11 decreased function” → “of function, *10 decreased function, *11 no function”
+- life-cycle-genetics-ageing-review.tex: “In cis = of alleles on the same allele” → “In trans = of alleles on opposite allele”
+- life-cycle-genetics-ageing-review.tex: “structural variations: transversion/translocation/deletion/duplication/aneuploidies” → “structural variations: inversion/translocation/deletion/duplication/aneuploidies”
+- life-cycle-genetics-ageing-review.tex: “fat, lipids, vascular function, \textbf{bone metabolism}” → “fat, lipids, \textbf{bone resorption}; decreased vascular function”
+- metabolism-molecular-biology-genetics-review.tex: “These disaccharides may either” → “These disaccharides are first broken down to monosaccharides, which may either”
+- metabolism-molecular-biology-genetics-review.tex: “blood sugar.” → “blood sugar. Muscle contraction also moves GLUT4 to the membrane, without insulin.”
+- metabolism-molecular-biology-genetics-review.tex: “lower pH, and could cramp up with intense” → “lower pH, which is one of several causes of fatigue with intense”
+- metabolism-molecular-biology-genetics-review.tex: “to low oxygen. This lends” → “to low oxygen, although many tumours make lactate even when oxygen is adequate (aerobic glycolysis, the Warburg effect). This lends”
+- metabolism-molecular-biology-genetics-review.tex: “Some chemotherapeutic drugs inhibit” → “Some experimental anticancer drugs inhibit”
+- metabolism-molecular-biology-genetics-review.tex: “dehydrogenase is not produced in cells, leading to absent or diminished production of NADPH. This results” → “dehydrogenase is absent or has low activity, leading to absent or diminished production of NADPH. Red cells are affected most, and infections, some drugs or fava beans can trigger haemolysis. This results”
+- metabolism-molecular-biology-genetics-review.tex: “common in plant oils and nature in general.” → “common in animal fats and tropical oils, while most plant oils are rich in unsaturated fats.”
+- metabolism-molecular-biology-genetics-review.tex: “fatty acids, monoacylglycerol or diacylglycerol) enters into enterocytes by various means depending on the molecule, as the breakdown of fat by lipase is often incomplete. Short- and medium-chain fatty acids passively diffuse through the enterocyte cell membrane and into the hepatic portal vein (short chain = 4-8 carbon, >16 = long chain). Once diffused” → “fatty acids, 2-monoacylglycerol) enters into enterocytes by various means depending on the molecule, as the breakdown of fat by lipase is often incomplete. Short- and medium-chain fatty acids passively diffuse through the enterocyte cell membrane and into the hepatic portal vein (short chain = 4--5 carbon, medium = 6--12, long $\geq$13). Once diffused”
+- metabolism-molecular-biology-genetics-review.tex: “they need helpers called chylomicrons. Long-chain fatty” → “they need helpers: bile-salt micelles carry them to the enterocyte, and chylomicrons carry them out of it into the lymph. Long-chain fatty”
+- metabolism-molecular-biology-genetics-review.tex: “are low-density lipoproteins, which are produced in hepatocytes. They contain” → “are low-density lipoproteins. VLDL is produced in hepatocytes, and IDL and LDL are formed from it in the circulation. They contain”
+- metabolism-molecular-biology-genetics-review.tex: “triglyceride lipase). The main” → “triglyceride lipase). ApoC-II on the particle activates lipoprotein lipase, which is anchored to the capillary wall. The main”
+- metabolism-molecular-biology-genetics-review.tex: “following hormonal stimulation from glucagon. Glucagon or other hormones (including caffeine) also activate lipase.” → “following hormonal stimulation, mainly from adrenaline and noradrenaline in humans. Glucagon and caffeine also activate lipase to a lesser extent.”
+- metabolism-molecular-biology-genetics-review.tex: “into fatty acids, which are” → “into fatty acids and glycerol (adipose triglyceride lipase, hormone-sensitive lipase and monoacylglycerol lipase act in turn), which are”
+- metabolism-molecular-biology-genetics-review.tex: “normal ALT” → “normal ALT (troponin I or T is now used instead)”
+- metabolism-molecular-biology-genetics-review.tex: “carbamoyl phosphate synthetase.” → “carbamoyl phosphate synthetase I (activated by N-acetylglutamate). Each urea costs three ATP (four high-energy bonds).”
+- metabolism-molecular-biology-genetics-review.tex: “don’t have genetic material. Viruses with” → “don’t have DNA. Viruses with”
+- metabolism-molecular-biology-genetics-review.tex: “Genes are a trait (e.g. hair colour), while alleles are variations of that trait. Each organism has two alleles of a trait (either different” → “Genes are stretches of DNA that contribute to a trait (e.g. hair colour), while alleles are variants of a gene. Each organism has two alleles of a gene, except X-linked genes in males (either different”
+- metabolism-molecular-biology-genetics-review.tex: “Genetic material originates equally from both parents, and this” → “Nuclear genetic material originates equally from both parents (mitochondrial DNA comes from the mother), and this”
+- metabolism-molecular-biology-genetics-review.tex: “Rosalind Franklin was the first to X-ray image DNA and prove its existence. The concept” → “Rosalind Franklin produced the X-ray diffraction images of DNA that gave key evidence for its structure. The concept”
+- metabolism-molecular-biology-genetics-review.tex: “One example of the impact of epigenetic modification is the increase in cancer incidence” → “One example is the association between epigenetic modification and cancer incidence”
+- metabolism-molecular-biology-genetics-review.tex: “introns, which consist of 90\% of the DNA. However, the” → “introns, which make up about a quarter of the DNA (exons are only 1--2\%, and much of the rest lies between genes). However, the”
+- metabolism-molecular-biology-genetics-review.tex: “together and suppresses expression” → “together and usually suppresses expression”
+- neuroscience-behaviour-review.tex: “Calvaria --- 8 bones w/ fibrous suture” → “Skull: neurocranium --- 8 bones w/ fibrous suture; calvaria --- frontal, parietal, occipital”
+- neuroscience-behaviour-review.tex: “Lateral ? --- lot of bones” → “Medial --- lots of bones”
+- neuroscience-behaviour-review.tex: “18, 19: vision, hearing + optic” → “18, 19: vision + optic”
+- neuroscience-behaviour-review.tex: “calcarine fissure (lingual, calcarine gyrus) separations” → “calcarine fissure (lingual gyrus, cuneus) separations”
+- neuroscience-behaviour-review.tex: “3, 4, 5 ? ventricle ---” → “3rd, 4th ventricle ---”
+- neuroscience-behaviour-review.tex: “artery, bone; @ vertebral lumbar level ?” → “artery, bone; through transverse foramina C6--C1”
+- neuroscience-behaviour-review.tex: “A. \(\rightarrow\) supply pons (pontine A.) + ant. cerebral ? A.” → “A. \(\rightarrow\) supplies pons (pontine A.) + post. cerebral A.”
+- neuroscience-behaviour-review.tex: “serous fluid; {\thaifont มี} site nerve block inject” → “serous fluid; nerve block injection goes in the epidural or subarachnoid space”
+- neuroscience-behaviour-review.tex: “e.g.~quadriceps tendon reception \(\rightarrow\) Golgi tendon stretch \(\rightarrow\)” → “e.g.\textasciitilde{}quadriceps tendon tap \(\rightarrow\) muscle spindle stretch \(\rightarrow\)”
+- neuroscience-behaviour-review.tex: “CN 9 fibres; taste from tongue + palate” → “CN 9 motor fibres (pharynx, larynx, palate); taste from tongue + palate \(\rightarrow\) solitary nucleus”
+- neuroscience-behaviour-review.tex: “3 division CN 5: 1 --- maxillary, 2 --- mandibular, 3 --- occipital ?” → “3 divisions of CN 5: 1 --- ophthalmic, 2 --- maxillary, 3 --- mandibular”
+- neuroscience-behaviour-review.tex: “\(\downarrow\) BP, etc., tympanic nerve; HR \(\uparrow\) ?” → “\(\downarrow\) BP, \(\downarrow\) HR; tympanic nerve”
+- neuroscience-behaviour-review.tex: “\(\rightarrow\) AP to CNS” → “\(\rightarrow\) AP from CNS”
+- neuroscience-behaviour-review.tex: “sensation \(\rightarrow\) synapse @ post. root ganglion (1st-order neuron) \(\rightarrow\) lat. of post. root in Lissauer tract” → “sensation \(\rightarrow\) cell body @ post. root ganglion \(\rightarrow\) lat. of post. root in Lissauer tract \(\rightarrow\) synapse in posterior horn”
+- neuroscience-behaviour-review.tex: “muscle fibres; \(\rightarrow\) intrafusal” → “muscle fibres; gamma motor neuron \(\rightarrow\) intrafusal”
+- neuroscience-behaviour-review.tex: “Sympathetic somatic? --- posture,” → “Somatic --- posture,”
+- neuroscience-behaviour-review.tex: “Somatic and autonomic NS serve” → “The sympathetic and parasympathetic NS serve”
+- neuroscience-behaviour-review.tex: “tendon reflex: Golgi tendon \(\rightarrow\) muscle spindle \(\rightarrow\) signal to 1A sensory afferent \(\rightarrow\) spinal cord --- bi(2) neuron reflex (hamstring” → “tendon reflex: tendon tap \(\rightarrow\) muscle spindle \(\rightarrow\) signal to 1A sensory afferent \(\rightarrow\) spinal cord --- monosynaptic (2-neuron) reflex (hamstring”
+- neuroscience-behaviour-review.tex: “@ adrenal cortex” → “@ adrenal medulla”
+- neuroscience-behaviour-review.tex: “terminal \(\rightarrow\) Na\textsuperscript{+} ? entry \(\rightarrow\) hyperpolarised ? N type; it is block by CCB \(\rightarrow\) mobilise the synaptic vesicle \(\rightarrow\) release neurotransmitter \(\rightarrow\) terminate of action” → “terminal \(\rightarrow\) depolarised \(\rightarrow\) N-type Ca\textsuperscript{2+} channel opens; it is blocked by CCB \(\rightarrow\) mobilise the synaptic vesicle \(\rightarrow\) release neurotransmitter \(\rightarrow\) termination of action”
+- neuroscience-behaviour-review.tex: “hemifacial spasm, migraine prophylaxis (not FDA approve)” → “hemifacial spasm, prophylaxis of chronic migraine”
+- neuroscience-behaviour-review.tex: “Cocaine \(\rightarrow\) drug on autoreceptor (inhibit dopamine receptor D2) \(\rightarrow\) dopamine” → “Cocaine \(\rightarrow\) blocks dopamine transporter \(\rightarrow\) dopamine”
+- neuroscience-behaviour-review.tex: “GABA\textsubscript{A} receptor: inhibit in brain by \(\downarrow\) Ca\textsuperscript{2+} ? influx; anticonvulse, anti-anxiety, stim drowsy” → “GABA\textsubscript{A} receptor: inhibits in brain by \(\uparrow\) Cl\textsuperscript{\(-\)} influx; anticonvulsant, anti-anxiety, drowsiness”
+- neuroscience-behaviour-review.tex: “hypnotics --- antagonist ? BZD, barbiturates” → “hypnotics --- BZD, barbiturates (positive allosteric modulators)”
+- neuroscience-behaviour-review.tex: “GPCR --- no drug” → “GPCR --- baclofen (agonist)”
+- neuroscience-behaviour-review.tex: “\(\star\) Anticholinergic ? \(\rightarrow\) prolactin” → “\(\star\) Dopamine antagonist \(\rightarrow\) prolactin”
+- neuroscience-behaviour-review.tex: “= autoreceptor; H\textsubscript{3} = immune” → “= autoreceptor; H\textsubscript{4} = immune”
+- neuroscience-behaviour-review.tex: “cerebral hemisphere); mostly primary” → “cerebral hemisphere); child mostly primary, adult mostly metastases”
+- neuroscience-behaviour-review.tex: “Direct pathway \(\rightarrow\) D\textsubscript{2} dopamine promotes” → “Main pathway \(\rightarrow\) dopamine pathway”
+- neuroscience-behaviour-review.tex: “Posterior to occipital lobe” → “Limbic lobe”
+- neuroscience-behaviour-review.tex: “\(\rightarrow\) fastigial nucleus, interposed nucleus” → “\(\rightarrow\) fastigial nucleus; paravermis \(\rightarrow\) interposed nucleus”
+- neuroscience-behaviour-review.tex: “tract \(\rightarrow\) SCP ?” → “tract \(\rightarrow\) ICP”
+- neuroscience-behaviour-review.tex: “\(\rightarrow\) meninges protrude out, cover by skin” → “\(\rightarrow\) meninges + brain tissue protrude out, covered by skin”
+- neuroscience-behaviour-review.tex: “(frontal: Broca; parietal: Wernicke’s)” → “(frontal: Broca; superior temporal: Wernicke’s)”
+- neuroscience-behaviour-review.tex: “Therapeutic window 2--4 hours \(\rightarrow\) degrade thrombosis” → “Therapeutic window 4.5 hours \(\rightarrow\) thrombolysis”
+- neuroscience-behaviour-review.tex: “--- sensation; near Broca’s area --- hearing ?; Wernicke’s area --- understand ?” → “--- sensation; Broca’s area --- speech; Wernicke’s area --- understanding”
+- neuroscience-behaviour-review.tex: “Delta \(\rightarrow\) K complex \(\rightarrow\) dream” → “K complex (N2) \(\rightarrow\) delta (N3) \(\rightarrow\) dream (REM)”
+- neuroscience-behaviour-review.tex: “serotonin transporter express \(\downarrow\); SSRI \(\rightarrow\)” → “serotonin transporter expression \(\uparrow\) in winter \(\rightarrow\) \(\downarrow\) serotonin; SSRI \(\rightarrow\)”
+- neuroscience-behaviour-review.tex: “Relax UB \(\rightarrow\) tx urinary retention by stim detrusor contraction” → “Contract detrusor (bethanechol) \(\rightarrow\) tx urinary retention”
+- neuroscience-behaviour-review.tex: “tyrosine to preganglion neuron \(\rightarrow\)” → “tyrosine to postganglionic neuron \(\rightarrow\)”
+- neuroscience-behaviour-review.tex: “lipolysis, bladder urinate” → “lipolysis, bladder relaxes (urine stored)”
+- neuroscience-behaviour-review.tex: “(epi, norE, dopamine, dobutamine)” → “(epi, norE, dopamine); dobutamine (synthetic)”
+- neuroscience-behaviour-review.tex: “norE \(\downarrow\) breakdown)” → “norE \(\downarrow\) reuptake)”
+- neuroscience-behaviour-review.tex: “used daily; \(\pm\) 24 hrs action, slow onset” → “used daily; 12 hrs action (formoterol: fast onset)”
+- neuroscience-behaviour-review.tex: “dose orthostatic hypertension (headache, fatigue), retrograde ejaculate” → “dose orthostatic hypotension (headache, fatigue), retrograde ejaculation”
+- neuroscience-behaviour-review.tex: “\(\uparrow\) GABA Ca\textsuperscript{2+} channel opening frequency” → “\(\uparrow\) GABA channel opening duration”
+- neuroscience-behaviour-review.tex: “size \(\leftarrow\) SNS innervate” → “size \(\leftarrow\) parasympathetic”
+- neuroscience-behaviour-review.tex: “80\% drain out by trabecular meshwork, 20\% diffuse to eye iris \} maintain 23 mmHg intraocular” → “80\% drains out by trabecular meshwork, 20\% diffuses to iris \} maintains 10--21 mmHg intraocular”
+- neuroscience-behaviour-review.tex: “(dopamine precursor); pure dopamine = unstable; surgical =” → “(dopamine precursor); dopamine itself does not cross the BBB; surgical =”
+- neuroscience-behaviour-review.tex: “artery \(\rightarrow\) outer retina layer; choroid artery (post. ciliary a.) \(\rightarrow\) inner retina layers ??” → “artery \(\rightarrow\) inner retina layers; choroid artery (post. ciliary a.) \(\rightarrow\) outer retina layer”
+- neuroscience-behaviour-review.tex: “both visual field \(\rightarrow\) L optic tract; R of both v. field \(\rightarrow\) R optic tract” → “both visual fields \(\rightarrow\) R optic tract; R of both v. fields \(\rightarrow\) L optic tract”
+- neuroscience-behaviour-review.tex: ““R hemifield to R brain, L hemifield to L” → ““R hemiretina to R brain, L hemiretina to L”
+- neuroscience-behaviour-review.tex: “pain \(\leftarrow\) neuron/tissue damage + abnormal pain pathway: \(\uparrow\) pain” → “pain \(\leftarrow\) abnormal pain pathway without clear tissue/nerve damage: \(\uparrow\) pain”
+- neuroscience-behaviour-review.tex: “= GI (can \(\uparrow\) dur. of act.?) + glucuronide (liver) \(\rightarrow\) inactive metabolites; don’t use liver/kidney dysfunction” → “= GI + glucuronide (liver) \(\rightarrow\) metabolites (M6G active); don’t use in liver/kidney dysfunction”
+- neuroscience-behaviour-review.tex: “Full to κ \(\rightarrow\) dysphoria; block δ receptor” → “κ antagonist \(\rightarrow\) less dysphoria; δ antagonist”
+- neuroscience-behaviour-review.tex: “Cataract \(\rightarrow\) corneal” → “Cataract \(\rightarrow\) lens”
+- neuroscience-behaviour-review.tex: “potassium driven, hyperpolarised \(\rightarrow\) activate” → “potassium driven, depolarised \(\rightarrow\) activate”
+- neuroscience-behaviour-review.tex: “same \} slow phase of” → “same \} fast phase of”
+- neuroscience-behaviour-review.tex: “binding = diff uses; α1 = anxiolysis, amnesia, muscle relaxation” → “binding = diff. uses; α1 = sedation, amnesia; α2, α3 = anxiolysis, muscle relaxation”
+- neuroscience-behaviour-review.tex: “eszopiclone --- aldehyde oxidase \(\rightarrow\) sleep” → “eszopiclone --- CYP3A4 \(\rightarrow\) sleep”
+- neuroscience-behaviour-review.tex: “amine, \(\uparrow\) cholinergic; neuropathy, pain” → “amine, \(\uparrow\) anticholinergic; neuropathy, pain”
+- neuroscience-behaviour-review.tex: “formation of memory (short--long term), declarative, non-declarative; also prefrontal” → “formation of declarative memory (short--long term); non-declarative \(\rightarrow\) basal ganglia, cerebellum, amygdala; also prefrontal”
+- neuroscience-behaviour-review.tex: “evening; \(\uparrow\) drain of aqueous through trabec. meshwork” → “evening; \(\uparrow\) uveoscleral outflow of aqueous”
+- neuroscience-behaviour-review.tex: “pupil constriction; relax muscle around drain site” → “pupil constriction; contracts ciliary muscle \(\rightarrow\) opens trabecular meshwork”
+- neuroscience-behaviour-review.tex: “transporter inhibition, \(\uparrow\) reuptake” → “transporter inhibition, \(\downarrow\) reuptake”
+- neuroscience-behaviour-review.tex: “tx = naltrexone + long-acting opioid (e.g.~methadone/buprenorphine)” → “tx = long-acting opioid (e.g.\textasciitilde{}methadone/buprenorphine); naltrexone prevents relapse after detoxification”
+- neuroscience-behaviour-review.tex: “hypothalamus \(\rightarrow\) post. pituitary, prolactin” → “hypothalamus \(\rightarrow\) ant. pituitary, prolactin”
+- neuroscience-behaviour-review.tex: “Regulation mechanisms (50--150/160 mmHg; 160 in HT patient) \(\rightarrow\) constant flow @ all BP in 1--2” → “Regulation mechanisms (MAP 50--150/160 mmHg; curve shifts higher in HT patients) \(\rightarrow\) constant flow within this range in 1--2”
+- neuroscience-behaviour-review.tex: “High amino acid, low K\textsuperscript{+}, high protein” → “Low amino acid, low K\textsuperscript{+}, low protein (compared with plasma)”
+- neuroscience-behaviour-review.tex: “Leukocytosis \(\rightarrow\) viral infection” → “Subarachnoid cistern \(\rightarrow\) viral/bacterial infection”
+- neuroscience-behaviour-review.tex: “Glycine: inhibit NMDA receptor” → “Sensory receptor”
+- neuroscience-behaviour-review.tex: “Facial (CN V2) &” → “Facial (CN VII, via CN V2) &”
+- neuroscience-behaviour-review.tex: “Brainstem stroke/coronary ? dissect/apical lung” → “Brainstem stroke/carotid dissect/apical lung”
+- neuroscience-behaviour-review.tex: “vasopressin, gonadotropin-releasing hormone, follicle-stimulating hormone” → “vasopressin, gonadotropin-releasing hormone”
+- neuroscience-behaviour-review.tex: “knob \(\rightarrow\) depression” → “knob \(\rightarrow\) \(\uparrow\) depression”
+- neuroscience-behaviour-review.tex: “mACh receptor/nACh antagonist” → “mACh receptor/nACh agonist”
+- neuroscience-behaviour-review.tex: “Drug for autoreceptor: cocaine \(\rightarrow\) \(\downarrow\) dopamine D\textsubscript{2} autoreceptor \(\rightarrow\) \(\uparrow\)” → “Cocaine \(\rightarrow\) blocks dopamine transporter \(\rightarrow\) \(\uparrow\)”
+- neuroscience-behaviour-review.tex: “ethmoid, lacrimal, nasal, sphenoid; inf.” → “ethmoid, lacrimal, maxilla, sphenoid; inf.”
+- neuroscience-behaviour-review.tex: “III, VI, VII ?, V1, ophthalmic A.;” → “III, VI, nasociliary n. (V1), ophthalmic A.;”
+- neuroscience-behaviour-review.tex: “Preganglionic sym. to ciliary body synapse \(\rightarrow\)” → “Preganglionic parasym. to ciliary ganglion synapse \(\rightarrow\)”
+- neuroscience-behaviour-review.tex: “sleep”) \(\rightarrow\) alpha wave” → “sleep”) \(\rightarrow\) low-voltage beta-like, “sawtooth” waves”
+- neuroscience-behaviour-review.tex: “Short night/long day \(\rightarrow\)” → “Long night/short day \(\rightarrow\)”
+- neuroscience-behaviour-review.tex: “fuse \(\rightarrow\) become “neural crest”; skin of back; notochord (CNS progenitor) w/ surrounding neural crest cells” → “fuse \(\rightarrow\) neural tube (CNS progenitor) w/ surrounding neural crest cells; skin of back; notochord”
+- neuroscience-behaviour-review.tex: “Pontine flexure (medulla--pons separate): prosencephalon ? \(\rightarrow\) metencephalon,” → “Pontine flexure: divides rhombencephalon \(\rightarrow\) metencephalon,”
+- neuroscience-behaviour-review.tex: “\(\rightarrow\) pons, medulla” → “\(\rightarrow\) pons, cerebellum”
+- neuroscience-behaviour-review.tex: “Angiofibroma, renal angiofibrolipoma ?, cortical tuber” → “Angiofibroma, renal angiomyolipoma, cortical tuber”
+- neuroscience-behaviour-review.tex: “Adrenal cortex ? (chromaffin) (aorticorenal/SCG)” → “Adrenal medulla (chromaffin) (aorticorenal/SCG)”
+- neuroscience-behaviour-review.tex: “process (in vertebrae)” → “process (in invertebrates)”
+- neuroscience-behaviour-review.tex: “A. \(\leftarrow\) “fibroid” degeneration \\” → “A. \(\leftarrow\) fibrinoid degeneration (lipohyalinosis) \\”
+- neuroscience-behaviour-review.tex: “ipsilateral face weakness)” → “ipsilateral face loss of pain and temperature)”
+- neuroscience-behaviour-review.tex: “reflex (CN IX)” → “reflex (CN V)”
+- neuroscience-behaviour-review.tex: “B & Postganglionic autonomic \\” → “B & Preganglionic autonomic \\”
+- neuroscience-behaviour-review.tex: “order \(\rightarrow\) DRG synapse” → “order \(\rightarrow\) cell body in DRG”
+- neuroscience-behaviour-review.tex: “by post. median ? sulcus” → “by post. intermediate sulcus”
+- neuroscience-behaviour-review.tex: “sensation \(\rightarrow\) synapse at posterior root ganglion \(\rightarrow\) ipsilateral enter to spinal cord (@ lat. division of post. root) \(\rightarrow\) ascend, descend branches = Lissauer tract” → “sensation \(\rightarrow\) cell body at posterior root ganglion \(\rightarrow\) ipsilateral enter to spinal cord (@ lat. division of post. root) \(\rightarrow\) ascend, descend branches = Lissauer tract \(\rightarrow\) synapse in posterior horn”
+- neuroscience-behaviour-review.tex: “\(\rightarrow\) Descend post. limb internal capsule \(\rightarrow\) (corona radiata) \(\rightarrow\) descend to genu, post. limb int. capsule \(\rightarrow\) brainstem” → “\(\rightarrow\) Corona radiata \(\rightarrow\) descend post. limb int. capsule (corticobulbar = genu) \(\rightarrow\) brainstem”
+- neuroscience-behaviour-review.tex: “Basilar artery \(\rightarrow\) PCA, post. communicating A.” → “Basilar artery: PCA, post. communicating”
+- neuroscience-behaviour-review.tex: “humour; maintain 23 mmHg” → “humour; maintain 10--21 mmHg”
+- neuroscience-behaviour-review.tex: “Lingual gyrus (under calcarine sulcus)” → “Occipital pole (both banks of calcarine sulcus)”
+- neuroscience-behaviour-review.tex: “Absent: doll’s eyes” → “Dry eyes”
+- neuroscience-behaviour-review.tex: “12 taste bud: ant. tongue --- facial nerve (by chorda tympani); palate --- vagus nerve (greater” → “12 taste buds: ant. tongue --- facial nerve (by chorda tympani); palate --- facial nerve (greater”
+- neuroscience-behaviour-review.tex: “= ant. choroidal ? a.” → “= ant. cerebral a. (pericallosal a.)”
+- neuroscience-behaviour-review.tex: “temporal lobe, below parahippocampal gyrus” → “temporal lobe, above parahippocampal gyrus”
+- neuroscience-behaviour-review.tex: “Or declarative (fact)/skill \(\rightarrow\) striatum,” → “Implicit (skill) \(\rightarrow\) striatum,”
+- neuroscience-behaviour-review.tex: “\textbf{AIDS required} for infection” → “\textbf{AIDS = main risk factor} for infection”
+- neuroscience-behaviour-review.tex: “Full κ agonist \(\rightarrow\) dysphoria (\(\downarrow\) addict); δ antagonist” → “κ antagonist \(\rightarrow\) less dysphoria; δ antagonist”
+- neuroscience-behaviour-review.tex: “DM: mask hyperglycaemia” → “DM: masks hypoglycaemia”
+- neuroscience-behaviour-review.tex: “prolong duration, \(\uparrow\) systemic abs.” → “prolong duration, \(\downarrow\) systemic abs.”
+- neuroscience-behaviour-review.tex: “\(\rightarrow\) lidocaine (often + 2\% epinephrine)” → “\(\rightarrow\) lidocaine 1--2\% (often + epinephrine 1:100 000--1:200 000)”
+- neuroscience-behaviour-review.tex: “channel \(\rightarrow\) prolonged QT \(\rightarrow\) seizure/arrhythmia” → “channel \(\rightarrow\) widened QRS \(\rightarrow\) seizure/arrhythmia”
+- neuroscience-behaviour-review.tex: “Carbidopa: peripheral inhibit of + central? dopamine breakdown; L-dopa pass BBB” → “Carbidopa: peripheral inhibition of dopamine breakdown (does not cross BBB); L-dopa passes BBB”
+- neuroscience-behaviour-review.tex: “blocker, cholinergic (antagonist?), α-2 agonists,” → “blocker, cholinergic agonist, α-2 agonists,”
+- renal-urinary-reproductive-review.tex: “thoracic splanchnic; pelvic splanchnic” → “thoracic splanchnic; parasym = pelvic splanchnic (S2--S4)”
+- renal-urinary-reproductive-review.tex: “gross \(\rightarrow\) L lower than R \} retroperitoneal; suprarenal/adrenal gland bilaterals” → “gross \(\rightarrow\) R lower than L \} retroperitoneal; suprarenal/adrenal gland bilateral”
+- renal-urinary-reproductive-review.tex: “Cortical nephron (95\% nephron) = outer” → “Cortical nephron (85\% of nephrons) = outer”
+- renal-urinary-reproductive-review.tex: “H\textsubscript{2}O (light); resorption Na, K” → “H\textsubscript{2}O (light); K secretion”
+- renal-urinary-reproductive-review.tex: “not pass glomerulus; protein/glucose” → “not pass glomerulus: protein; glucose is filtered then reabsorbed”
+- renal-urinary-reproductive-review.tex: “urea, uric acid, creatinine reabs.” → “urea, uric acid reabs.; creatinine not reabs.”
+- renal-urinary-reproductive-review.tex: “GFR: blood go to the muscle instead; low blood to kidney --- Na\textsuperscript{+} abs. \(\downarrow\)” → “GFR: blood goes to the muscle instead; low blood to kidney --- Na\textsuperscript{+} reabs. \(\uparrow\), excretion \(\downarrow\)”
+- renal-urinary-reproductive-review.tex: “mmHg, pH < 7.35” → “mmHg, pH > 7.45”
+- renal-urinary-reproductive-review.tex: “chemoreceptor \(\rightarrow\) {\thaifont หายใจเร็ว} \(\rightarrow\) RR \(\uparrow\) \(\rightarrow\) PaCO\textsubscript{2} \(\uparrow\)” → “chemoreceptor \(\rightarrow\) breathe fast \(\rightarrow\) RR \(\uparrow\) \(\rightarrow\) PaCO\textsubscript{2} \(\downarrow\)”
+- renal-urinary-reproductive-review.tex: “Sym nerve ---” → “Parasym nerve ---”
+- renal-urinary-reproductive-review.tex: “Tyr./leu. = needle; cholesterol =” → “Tyrosine = needle; leucine = yellow sphere w/ concentric rings; cholesterol =”
+- renal-urinary-reproductive-review.tex: “phase --- Golgi migrate to around middle piece; body (principal piece) expand” → “phase --- mitochondria migrate to around middle piece; body (principal piece) expands”
+- renal-urinary-reproductive-review.tex: “SM cell: non pregnant --- size \(\simeq\) 5 cm but > in pregnancy” → “SM cell: non-pregnant --- length \(\simeq\) 50 μm but up to 500 μm in pregnancy”
+- renal-urinary-reproductive-review.tex: “type \(\rightarrow\) {\thaifont ขึ้นอยู่กับช่วงเวลา}; type 4 = low, typ. protective” → “type \(\rightarrow\) depends on the period; type 4 = low lactobacilli, least protective”
+- renal-urinary-reproductive-review.tex: “\(\uparrow\), pH \(\uparrow\) \(\star\) \(\rightarrow\) postmenopause \(\downarrow\) oestrogen \(\rightarrow\) glycogen \(\downarrow\) \(\rightarrow\) \(\uparrow\) diversity microbiota” → “\(\uparrow\), pH \(\downarrow\) \(\star\) \(\rightarrow\) postmenopause \(\downarrow\) oestrogen \(\rightarrow\) glycogen \(\downarrow\) \(\rightarrow\) \(\uparrow\) diversity of microbiota”
+- renal-urinary-reproductive-review.tex: “asc. limb: Na--K--Cl ATPase channel reabs. electrolyte” → “asc. limb: Na--K--2Cl cotransporter reabs. electrolyte”
+- renal-urinary-reproductive-review.tex: “K, metabolic acidosis, ?? (hepato?) toxicity \(\rightarrow\) furosemide” → “K, metabolic alkalosis, ototoxicity \(\rightarrow\) furosemide”
+- renal-urinary-reproductive-review.tex: “glomerulosclerosis \(\rightarrow\) {\thaifont เริ่มเจอในหลายโรค}: primary = HIV; secondary = IgA, others” → “glomerulosclerosis \(\rightarrow\) found in many diseases: primary = idiopathic; secondary = HIV, IgA, others”
+- renal-urinary-reproductive-review.tex: “Theca cell --- inhibin, inhibit FSH “select” → “Granulosa cell --- inhibin, inhibits FSH “select”
+- renal-urinary-reproductive-review.tex: “Dopamine (inhibit prolactin): \(\downarrow\) dopamine = \(\downarrow\) prolactin?” → “Dopamine (inhibits prolactin): \(\downarrow\) dopamine = \(\uparrow\) prolactin”
+- renal-urinary-reproductive-review.tex: “Emerg.” → “Openings”
+- renal-urinary-reproductive-review.tex: “topical; conj. oestrogen --- \(\star\)” → “topical; conj. oestrogen; synthetic --- \(\star\)”
+- renal-urinary-reproductive-review.tex: “COC \(\rightarrow\) 8 + 7 (8 active, 7” → “COC \(\rightarrow\) 21 + 7 (21 active, 7”
+- renal-urinary-reproductive-review.tex: “acetate --- progestin, LH release \(\downarrow\)” → “acetate --- selective progesterone receptor modulator, LH release \(\downarrow\), delays ovulation”
+- renal-urinary-reproductive-review.tex: “of systemic (HT, tachy, costovertebral” → “of systemic (hypotension, tachy, costovertebral”
+- renal-urinary-reproductive-review.tex: “Pain on lymphadenopathy” → “\textbf{Effect on skin}”
+- renal-urinary-reproductive-review.tex: “in utero, nephritic syndrome at” → “in utero, nephrotic syndrome at”
+- renal-urinary-reproductive-review.tex: “factors \(\rightarrow\) reduced excretion of” → “factors \(\rightarrow\) increased excretion of”
+- renal-urinary-reproductive-review.tex: “GFR < 30” → “GFR < 15”
+- renal-urinary-reproductive-review.tex: “+ Oxytocin or Methylergonovine is used for induction of labour, augmentation of labour, and prophylaxis/treatment of PPH T1/2 = 5 min. \textbf{Accuracy check: The text groups methylergonovine with labour-induction agents; verify this carefully against current prescribing information and separate intrapartum from postpartum use. }” → “+ Oxytocin is used for induction of labour, augmentation of labour, and prophylaxis/treatment of PPH; T1/2 = 5 min. Methylergonovine is for PPH only, never before delivery.”
+- renal-urinary-reproductive-review.tex: “6 months). \textbf{Accuracy check: Verify the recommendation’s duration and source; breastfeeding guidance may differ across organisations and has changed over time. }” → “6 months).”
+- respiratory-system-review.tex: “\(\rightarrow\) pCO\textsubscript{2} 115, pO\textsubscript{2} 40” → “\(\rightarrow\) pCO\textsubscript{2} 80, pO\textsubscript{2} 40”
+- respiratory-system-review.tex: “potency); no analgesic/addict; used in” → “potency); no analgesia, no opioid-type dependence at normal doses (misused at high doses); used in”
+- respiratory-system-review.tex: “(SABA) --- first line rescue drug for acute attack; inhale/oral/IV/subcutaneous” → “(SABA) --- rescue drug for acute attack; inhale/oral/IV/subcutaneous; low-dose inhaled steroid + formoterol is now the preferred reliever”
+- respiratory-system-review.tex: “\(\rightarrow\) localised suppurative of lung (lot of WBC) --- commonly from aspirate --- right upper lobe; white mass + air--fluid level = pus filled in cavity” → “\(\rightarrow\) localised suppuration of lung (lots of WBC) --- commonly from aspiration --- right lower lobe when upright, posterior right upper lobe when lying down; white mass + air--fluid level = pus-filled cavity”
+- respiratory-system-review.tex: “--- angle divide the bronchi; >70° = compression (e.g.~RA/LA enlarge)” → “--- angle divides the bronchi; wide (>90--100°) = compression (e.g.\textasciitilde{}LA enlargement)”
+- respiratory-system-review.tex: “(4 \(\rightarrow\) 5)” → “(4 \(\rightarrow\) 6)”
+- respiratory-system-review.tex: “molecule structure (dipeptide bonds) --- adjacent connect by” → “molecule structure (peptide bonds) --- adjacent chains connect by”
+- respiratory-system-review.tex: “(capsule/liquid) \(\rightarrow\) blocks thiol derivative of L-cysteine (required for protein/mucoprotein synthesis) \(\rightarrow\) \(\downarrow\)” → “(capsule/liquid) \(\rightarrow\) thiol-blocked derivative of L-cysteine; changes the balance of mucoproteins produced \(\rightarrow\) \(\downarrow\)”
+- respiratory-system-review.tex: “α2 receptor --- vasodilation” → “α1 receptor --- vasoconstriction”
+- respiratory-system-review.tex: “Not used in acute asthma, used in nocturnal relief” → “Not used alone in acute asthma, used in nocturnal relief (formoterol has a rapid onset and is combined with an inhaled corticosteroid as a reliever)”
+- respiratory-system-review.tex: “test for plant (perennial) aeroallergen and symptom” → “test for perennial aeroallergen (house dust mite, animal dander, cockroach) and symptom”
+- respiratory-system-review.tex: “Post. to nasal cavity, inf. to sphenoid bone” → “Nasopharynx \(\rightarrow\) post. to nasal cavity, inf. to sphenoid bone and sup. to soft palate”
+- gastrointestinal-nutrition-review.tex: “responsible for descent; become scrotum? after full term \(\rightarrow\) degenerate most part, except tunica vaginalis, epididymis” → “responsible for descent into scrotum; after full term \(\rightarrow\) mostly degenerates. Tunica vaginalis = remnant of processus vaginalis”
+- gastrointestinal-nutrition-review.tex: “Mechanical action: {\thaifont อาหารที่ผ่าน} pyloric sphincter = <2 mm\textsuperscript{3}?? {\thaifont ถ้าใหญ่กว่า จะกลับไปย่อยใหม่}” → “Mechanical action: food that passes the pyloric sphincter = <2 mm; if larger, it goes back to be digested again”
+- gastrointestinal-nutrition-review.tex: “{\thaifont เกิดมาตัวเหลือง} = {\thaifont ต้องเพื่อ} UV light {\thaifont ให้} UDP glucuronyl transferase function {\thaifont แทน} (uncon. \(\rightarrow\) conjugate)” → “UDP glucuronyl transferase not full function in liver”
+- gastrointestinal-nutrition-review.tex: “\(\leftarrow\) \textbf{Atropine}, pralidoxime ?: anti parasym” → “\(\leftarrow\) \textbf{Atropine} (antimuscarinic), pralidoxime (reactivates acetylcholinesterase)”
+- gastrointestinal-nutrition-review.tex: “2nd line; {\thaifont ถ้าเลือกได้} = olsalazine {\thaifont ลด} ADR” → “2nd line; avoids sulfapyridine ADR but often causes secretory diarrhoea”
+- gastrointestinal-nutrition-review.tex: “Omega-9 (oleic acid)” → “Omega-9 (oleic acid): can be made in the body”
+- gastrointestinal-nutrition-review.tex: “Infection: AIDS/cholangiopathy --- lack bloodflow = bile duct dmg.” → “Infection: AIDS cholangiopathy --- opportunistic infection (\emph{Cryptosporidium}, CMV) \(\rightarrow\) bile duct stricture”
+- integumentary-musculoskeletal-review.tex: “from precursors (steroids (cholecalciferol) + UV light) \(\rightarrow\) used for calcium absorption from intestinal mucosa. \textbf{Accuracy check: The text appears to misidentify the precursor and sequence; UVB light converts 7-dehydrocholesterol in the skin to cholecalciferol (vitamin D3). }” → “from precursors (7-dehydrocholesterol + UVB light → cholecalciferol) \(\rightarrow\) used for calcium absorption from intestinal mucosa.”
+- integumentary-musculoskeletal-review.tex: “glands, hair. \textbf{Accuracy check: Confirm the “>5 mm” threshold; thick skin is usually defined by epidermal thickness, while total skin thickness varies by site. }” → “glands, hair.”
+- neuroscience-behaviour-review.tex: “Afferent neuron (multipolar) conduct to?” → “Afferent neuron (pseudounipolar) conducts to CNS”
+- neuroscience-behaviour-review.tex: “--- Na--K\textsuperscript{+} \(\rightarrow\) pump and release to EC; primary active transport (Na--Cl cotransporter); passive K\textsuperscript{+}” → “--- Na--K\textsuperscript{+} pump moves K\textsuperscript{+} into the cell (primary active); Na--K--2Cl cotransporter (secondary active); passive K\textsuperscript{+}”
+- neuroscience-behaviour-review.tex: “Ligand-gated channel: stop Na\textsuperscript{+} out, e.g.~{\thaifont ยาชา}/local anaesthetic; growth hormone” → “Ligand-gated channel; voltage-gated channel: local anaesthetic stops Na\textsuperscript{+} entry”
+- neuroscience-behaviour-review.tex: “Botulinum toxin + black widow --- ACh inhibit at NMJ” → “ACh at NMJ \(\rightarrow\) blocked by toxin”
+- neuroscience-behaviour-review.tex: “pathway \(\rightarrow\) inhibit to subthalamic nucleus; abnormal case for activates” → “pathway \(\rightarrow\) cortex excites subthalamic nucleus (glutamate) \(\rightarrow\) movement suppressed”
+- neuroscience-behaviour-review.tex: “2 types: external to striate ? (climbing); inf. olivary \(\rightarrow\) mossy fibres; + 3” → “2 types of input: climbing fibres from inf. olivary nucleus; mossy fibres from all other sources; + 3”
+- neuroscience-behaviour-review.tex: “nerve \(\rightarrow\) rotate of eye ???; palsy \(\rightarrow\) pt. turn head to reduce distance diplopia (side of turn = side of palsy)” → “nerve \(\rightarrow\) rotates the eye; palsy \(\rightarrow\) pt. tilts head away from the side of palsy to reduce diplopia”
+- neuroscience-behaviour-review.tex: “ADR {\thaifont ก็น้อย} ? {\thaifont แต่} tremor, tachycardia, palpitate; high dose = hyper K, nervous, headache” → “Few ADRs, but tremor, tachycardia, palpitations; high dose = hypokalaemia, nervousness, headache”
+- neuroscience-behaviour-review.tex: “Block/stim presynaptic: \(\uparrow\) release NT; apomorphine, clonidine ?” → “Presynaptic autoreceptors: block \(\rightarrow\) \(\uparrow\) release NT; stimulate \(\rightarrow\) \(\downarrow\) release (low-dose apomorphine, clonidine)”
+- neuroscience-behaviour-review.tex: “Mesolimbic: emotion/reward; mesocortical: = schizophrenia (if \(\uparrow\))” → “Mesolimbic: emotion/reward (\(\uparrow\) = +ve symptoms of schizophrenia); mesocortical: \(\downarrow\) = \(-\)ve symptoms”
+- neuroscience-behaviour-review.tex: “Encephalocele = open sac contain only meninges \} but otherwise normal” → “Meningocele = sac contains only meninges, otherwise normal; encephalocele also contains brain”
+- neuroscience-behaviour-review.tex: “12), genioglossus: dmg = no protrude tongue to lesion side; UMN lesion” → “12), genioglossus: UMN lesion \(\rightarrow\) tongue protrudes away from the side of the lesion”
+- neuroscience-behaviour-review.tex: “Codeine/oxycodone \(\rightarrow\) CYP450 2D6 convert to morphine; inhibit alter effective; rapid metaboliser” → “Codeine \(\rightarrow\) CYP450 2D6 \(\rightarrow\) morphine (oxycodone \(\rightarrow\) oxymorphone); inhibiting it alters effect; rapid metaboliser”
+- neuroscience-behaviour-review.tex: “= nicotine replacement w/ α4β2 agonist (varenicline, bupropion)” → “= nicotine replacement; varenicline (partial α4β2 agonist); bupropion (\(\downarrow\) DA/NE reuptake, blocks nicotinic receptor)”
+- renal-urinary-reproductive-review.tex: “{\thaifont สังคัง} = \emph{Candida albicans} \(\rightarrow\) human; white material “{\thaifont ตกขาว}, {\thaifont กลิ่นแรง}”” → “Vulvovaginal candidiasis = \emph{Candida albicans} \(\rightarrow\) white discharge; tinea cruris ({\thaifont สังคัง}) = dermatophytes”
+- renal-urinary-reproductive-review.tex: “4--5 mo.: placenta replace function” → “8--10 wk: placenta takes over function”
+- renal-urinary-reproductive-review.tex: “{\thaifont หลายโรค} \(\rightarrow\) primary (e.g.~HIV/heroin); secondary; renal adaptive response/hereditary --- {\thaifont ไม่ต้องจำ} causes” → “Primary (idiopathic); secondary (many diseases, e.g.\textasciitilde{}HIV/heroin); renal adaptive response/hereditary --- no need to memorise the causes”
+- renal-urinary-reproductive-review.tex: “inhibition, e.g. liquorice, carbenoxolone” → “inhibition, e.g. spironolactone, eplerenone (liquorice and carbenoxolone have the opposite effect: Na+ retention)”
+- renal-urinary-reproductive-review.tex: “36 µg/dL peak before ovulation. \textbf{Accuracy check: Verify the unit; the text may have confused pg/mL with µg/dL. }” → “36 µg/day in the early follicular phase, 380 µg/day just before ovulation.”
+- renal-urinary-reproductive-review.tex: “250 µg/dL during midluteal phase. \textbf{Accuracy check: Verify the unit; the text may have confused pg/mL with µg/dL. }” → “250 µg/day during midluteal phase.”
+- renal-urinary-reproductive-review.tex: “about 50 µg/dL (184 nmol/dL). \textbf{Accuracy check: Verify both concentration units; the values appear inconsistent with one another and may reflect a unit error. }” → “about 50 µg/day (184 nmol/day).”
+- renal-urinary-reproductive-review.tex: “Always 14 days before end of cycle (fixed time). \textbf{Accuracy check: Avoid presenting luteal-phase timing as invariant; cycle length varies. }” → “About 14 days before end of cycle (luteal phase is nearly constant).”
+- renal-urinary-reproductive-review.tex: “sufficiently mature. \textbf{Accuracy check: Verify this as a general prerequisite for induction; the indication and gestational age determine the clinical decision. }” → “sufficiently mature.”
+- renal-urinary-reproductive-review.tex: “Pregnancy category of drugs. \textbf{Accuracy check: The image appears to use the former A/B/C/D/X letter-category system; verify against current pregnancy-labelling standards before using these categories clinically. }” → “Pregnancy categories of drugs (the former A/B/C/D/X letter-category system):”
+- respiratory-system-review.tex: “criteria \(\rightarrow\) nursing home/healthcare facility/hospitalised --- case {\thaifont ที่ยกตัวอย่างไม่ชัดเจน อาจเป็นมากกว่า} (HAP)” → “criteria \(\rightarrow\) starts \(\geq\)48 h after hospital admission”
+- gastrointestinal-nutrition-review.tex: hepatitis B serology table, chronic infection: “HBsAg +ve, Anti-HBc −ve, Anti-HBs +ve” → “HBsAg +ve, Anti-HBc +ve, Anti-HBs −ve”
+- renal-urinary-reproductive-review.tex: “Hb 90--110 g/dL” → “Hb 90--110 g/L”
+- renal-urinary-reproductive-review.tex: “Type I diabetes (insipidus)” → “Type I diabetes; diabetes insipidus”

@@ -212,45 +212,45 @@ The D1 thoracic/heart/mediastinum notes, cardiovascular histology notes, electri
 The six deleted thumbnail JPEGs were unreferenced and are not counted among source DOCX media. The current D1 chapter still has **5 figure environments and 1 labelled table**. Latest post-cleanup build is pending; do not treat run #150 as validation of the later D1 wording and repository cleanup.
 
 
-## CMM232 (chapters D9 and D10) — 24 December 2026
+## CMM232 (chapter D9) — 24 December 2026
 
-- CMM232 is a 142-page handwritten scan. It holds two sets of notes on the same course: a written-up review summary and the notes taken in each lecture. The summary is chapter D9 and the lecture notes are chapter D10. Where both cover a topic, both versions are kept.
+- CMM232 is a 142-page handwritten scan. It holds two sets of notes on the same course: a written-up review summary and the notes taken in each lecture. The two sets are merged by topic in chapter D9.
 - Page log:
   - Transcribed into D9: 1, 3--37, 41--44.
-  - Transcribed into D10: 47--85, 87--141.
+  - Lecture notes in D9: 47--85, 87--141.
   - Blank: 2, 38, 40, 46, 142.
   - Not included, not study notes: 39, 45, 86.
 - 21 of the author's drawings are kept as figures (`d9-figure-*` and `d10-figure-*`). They are cropped from the scan at 400 dpi, and neighbouring handwriting that is transcribed in the text was painted out of the crops.
 
-## CMM233 (chapters D11 and D12) — 24 December 2026
+## CMM233 (chapter D10) — 24 December 2026
 
-- CMM233 is a 60-page handwritten scan of the respiratory half of the cardiovascular and respiratory course. It holds a written-up review summary (chapter D11) and the notes taken in each lecture (chapter D12). Where both cover a topic, both versions are kept.
-- Chapter D1 holds the cardiovascular notes and the laboratory checklists and had no respiratory notes. It is unchanged.
+- CMM233 is a 60-page handwritten scan of the respiratory half of the cardiovascular and respiratory course. It holds a written-up review summary and the notes taken in each lecture. The two sets are merged by topic in chapter D10.
+- The respiratory histology checklist that was in chapter D1 is now with the other respiratory histology in chapter D10.
 - Page log:
-  - Transcribed into D11: 1--21. Page 20 comes before page 19, following the author's own page numbers.
-  - Transcribed into D12: 23--60.
+  - Review summary in D10: 1--21. Page 20 comes before page 19, following the author's own page numbers.
+  - Lecture notes in D10: 23--60.
   - Blank: 22.
 - Nine of the author's drawings are kept as figures (`d11-figure-*` and `d12-figure-*`), cropped from the scan at 400 dpi. Neighbouring handwriting that is transcribed in the text was painted out of the crops.
 
-## CMM234 (chapters D14 and D15) — 26 December 2026
+## CMM234 (chapter D12) — 26 December 2026
 
-- CMM234 (neuroscience and behaviour) came as three handwritten scans: `CMM234.pdf` (110 pages), a black-and-white copy of part of it (78 pages), and `CMM234_216_2` (114 pages). The first and third overlap in subject but not in pages. The written-up review summary is chapter D14 and the notes taken in each lecture are chapter D15. Where both cover a topic, both versions are kept.
+- CMM234 (neuroscience and behaviour) came as three handwritten scans: `CMM234.pdf` (110 pages), a black-and-white copy of part of it (78 pages), and `CMM234_216_2` (114 pages). The first and third overlap in subject but not in pages. The written-up review summary and the notes taken in each lecture are merged by topic in chapter D12.
 - Two sheets that were cut off in the first scan were read from the black-and-white copy.
 - Not included, not study notes: `CMM234_216_2` pages 1--10 (timetables with staff details). A name and student number written on two sheets were left out.
 - Diagrams that were lists of labels are typed out in square brackets as text. No drawing was kept as a picture.
 - Several sheets hold only the answers to practice questions. The questions were not supplied.
 
-## MD215/CMM235 lecture scan (chapter D16) — 26 December 2026
+## MD215/CMM235 lecture scan (chapter D6) — 26 December 2026
 
-- `215-SCAN.pdf` (184 pages) holds the handwritten notes taken in the MD215/CMM235 genitourinary lectures and the course laboratory sheets. They are chapter D16. The typed summary of the same course is chapter D6. Where both cover a topic, both versions are kept.
+- `215-SCAN.pdf` (184 pages) holds the handwritten notes taken in the MD215/CMM235 genitourinary lectures and the course laboratory sheets. They are merged by topic with the typed summary of the same course in chapter D6.
 - `MD215 Summary-2 (2).docx` is an earlier, shorter version of the document already used for D6 and adds nothing.
 - Not included, not study notes: pages 1--7 (timetable with staff names) and page 119 (personal reminders).
 - The dissection plates (pages 107--117) are given as lists of labels. The cadaver photographs are not published. The photographs and micrographs in the pathology laboratory slides (pages 125--184) come from textbooks and image libraries and are also left out; their text, cases and answers are typed in full.
 - All 24 timetabled lectures are represented. The first 15 minutes of the last lecture (menstrual disorders) were not written down; the sheet says to see the video.
 
-## CMM111 (chapter D13) — 24 December 2026
+## CMM111 (chapter D11) — 24 December 2026
 
-- CMM111 is two typed summaries of the cell biology laboratory course: midterm (53 pages) and final (14 pages). Both are in chapter D13. The introduction and test-taking advice are almost the same in both files and are given once.
+- CMM111 is two typed summaries of the cell biology laboratory course: midterm (53 pages) and final (14 pages). Both are in chapter D11. The introduction and test-taking advice are almost the same in both files and are given once.
 - Not reproduced: a mitosis diagram and set of micrographs from a published textbook (midterm page 35), a microscope photograph with a company copyright notice (midterm page 17, its labels are listed instead), and a link to a shared working document (final page 5). Each has an editorial note in the text.
 - Pictures typed out as text, tables or equations (midterm pages): 8, 10, 11, 12, 13, 15, 19, 22, 28, 46, 47. Final: page 10.
 - 23 source pictures are kept as 21 figures (`d13-figure-*`). Their origin is not recorded in the source, so image rights still need checking.
