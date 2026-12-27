@@ -43,6 +43,7 @@ Path(sys.argv[2]).write_text(simple_page("Page not found",
 PY
 
 python3 "$ROOT_DIR/scripts/validate_html.py" "$SITE_DIR"
+python3 "$ROOT_DIR/scripts/validate_html_quality.py" "$SITE_DIR"
 
 if [[ "$PREFLIGHT_ONLY" == "1" ]]; then
   rm -f "$SITE_DIR/Book-NL.pdf"

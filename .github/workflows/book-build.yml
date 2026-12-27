@@ -42,6 +42,9 @@ jobs:
           python3 scripts/test_index_terms.py
           python3 scripts/test_build_search.py
           python3 scripts/test_validate_html.py
+          python3 scripts/test_html_quality.py
+          python3 scripts/test_pdf_artifacts.py
+          python3 scripts/test_build_artifacts.py
           python3 scripts/test_deployment.py --self-test
           python3 scripts/test_site_nav.py
           python3 scripts/test_optimise_web_images.py
@@ -142,6 +145,9 @@ jobs:
         timeout-minutes: 30
         run: bash scripts/build_book.sh main
 
+      - name: Deep-validate the complete book PDF
+        run: python3 scripts/validate_pdf_artifacts.py dist/Book-NL.pdf
+
       - name: Finalize and validate the HTML site
         run: bash scripts/finalize_html.sh
 
@@ -152,11 +158,18 @@ jobs:
           RENDER_REVIEW: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
         run: bash scripts/build_book.sh package
 
+      - name: Deep-validate all standalone and complete-book PDFs
+        run: |
+          mapfile -t STANDALONE_PDFS < <(find dist/package -type f -name '*.pdf' -print | sort)
+          python3 scripts/validate_pdf_artifacts.py dist/Book-NL.pdf "${STANDALONE_PDFS[@]}"
+
       - name: Add chapter downloads to the website
         run: |
           python3 scripts/publish_chapter_pdfs.py dist
           python3 scripts/validate_html.py dist/html
+          python3 scripts/validate_html_quality.py dist/html
           (cd dist && rm -f Book-NL-html.zip && zip -q -r -0 Book-NL-html.zip html)
+          python3 scripts/validate_build_artifacts.py dist
 
       - name: Add render results to the workflow summary
         if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
@@ -189,11 +202,17 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Check out validation scripts
+        uses: actions/checkout@v4
+
       - name: Download validated build outputs
         uses: actions/download-artifact@v4
         with:
           name: book-nl-build-package
           path: dist/
+
+      - name: Re-validate downloaded publication artifacts
+        run: python3 scripts/validate_build_artifacts.py dist
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
@@ -223,11 +242,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check out validation scripts
+        uses: actions/checkout@v4
+
       - name: Download validated HTML site
         uses: actions/download-artifact@v4
         with:
           name: book-nl-build-package
           path: dist/
+
+      - name: Re-validate downloaded publication artifacts
+        run: python3 scripts/validate_build_artifacts.py dist
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -15,7 +15,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from validate_html import local_target
 
 
 LOCAL_REFERENCE_ATTRIBUTES = (
@@ -24,12 +23,6 @@ LOCAL_REFERENCE_ATTRIBUTES = (
 )
 ARIA_IDREF_ATTRIBUTES = ("aria-labelledby", "aria-describedby")
 SAFE_SCHEMES = {"", "http", "https", "mailto", "tel"}
-VOID_ELEMENTS = {
-    "area", "base", "br", "col", "embed", "hr", "img", "input",
-    "link", "meta", "param", "source", "track", "wbr",
-}
-
-
 class SemanticParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -44,6 +37,7 @@ class SemanticParser(HTMLParser):
         self.in_title = False
         self.charset_ok = False
         self.links: list[dict[str, str]] = []
+        self.active_links: list[dict[str, str]] = []
         self.issues: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -91,14 +85,16 @@ class SemanticParser(HTMLParser):
         if tag == "input":
             self.inputs.append(values)
         if tag == "a" and values.get("href") is not None:
-            self.links.append({
+            link = {
                 "href": values.get("href") or "",
                 "label": values.get("aria-label") or values.get("title") or "",
                 "target": values.get("target") or "",
                 "rel": values.get("rel") or "",
-            })
-        if tag == "img" and self.links and values.get("alt"):
-            self.links[-1]["label"] += " " + values["alt"]
+            }
+            self.links.append(link)
+            self.active_links.append(link)
+        if tag == "img" and self.active_links and values.get("alt"):
+            self.active_links[-1]["label"] += " " + values["alt"]
         for attribute in values:
             if re.fullmatch(r"on[a-z]+", attribute, re.I):
                 self.issues.append(f"inline event handler {attribute!r} is not allowed")
@@ -106,16 +102,16 @@ class SemanticParser(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self.in_title:
             self.title_parts.append(data)
-        if self.links:
-            self.links[-1]["label"] += " " + data
+        if self.active_links:
+            self.active_links[-1]["label"] += " " + data
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.in_title = False
-        if tag == "a" and self.links:
-            # Links cannot be nested in valid HTML; pop the most recently opened.
-            self.links[-1]["label"] = " ".join(self.links[-1]["label"].split())
-            self.links[-1]["closed"] = "yes"
+        if tag == "a" and self.active_links:
+            # Links cannot be nested in valid HTML; finish the most recent link.
+            self.active_links[-1]["label"] = " ".join(self.active_links[-1]["label"].split())
+            self.active_links.pop()
 
 
 def audit_page(path: Path, root: Path) -> list[str]:

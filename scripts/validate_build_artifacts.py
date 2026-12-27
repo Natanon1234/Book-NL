@@ -38,7 +38,7 @@ def validate_pdf_file(path: Path) -> None:
             raise RuntimeError(f"invalid PDF signature: {path}")
 
 
-def archive_files(path: Path, required_prefix: str) -> dict[str, bytes]:
+def archive_files(path: Path, required_prefix: str) -> dict[str, str]:
     if not path.is_file() or path.stat().st_size < 22:
         raise RuntimeError(f"missing or implausibly small ZIP archive: {path}")
     try:
@@ -50,15 +50,16 @@ def archive_files(path: Path, required_prefix: str) -> dict[str, bytes]:
             duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
             if duplicates:
                 raise RuntimeError(f"ZIP contains duplicate member names: {', '.join(duplicates[:10])}")
-            result: dict[str, bytes] = {}
+            result: dict[str, str] = {}
             for info in archive.infolist():
                 name = info.filename
                 member = PurePosixPath(name)
+                raw_parts = name.rstrip("/").split("/")
                 if (
                     not name
                     or name.startswith("/")
                     or "\\" in name
-                    or any(part in {"", ".", ".."} for part in member.parts if part != "")
+                    or any(part in {"", ".", ".."} for part in raw_parts)
                 ):
                     raise RuntimeError(f"unsafe ZIP member path: {name!r}")
                 if member.parts[0] != required_prefix:
@@ -74,7 +75,11 @@ def archive_files(path: Path, required_prefix: str) -> dict[str, bytes]:
                     continue
                 if info.file_size == 0:
                     raise RuntimeError(f"ZIP contains an empty file: {name!r}")
-                result[name] = archive.read(info)
+                digest = hashlib.sha256()
+                with archive.open(info) as stream:
+                    for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                result[name] = digest.hexdigest()
             return result
     except zipfile.BadZipFile as error:
         raise RuntimeError(f"invalid ZIP archive {path}: {error}") from error
@@ -105,9 +110,12 @@ def compare_archive_to_tree(archive: Path, root: Path, prefix: str) -> int:
         raise RuntimeError(f"{archive.name} does not exactly match {root}: {'; '.join(details)}")
     for relative, source in files.items():
         member = f"{prefix}/{relative}"
-        if sha256_bytes(entries[member]) != sha256_file(source):
+        if entries[member] != sha256_file(source):
             raise RuntimeError(f"{archive.name} contains different bytes for {member}")
-        if source.suffix.casefold() in AUXILIARY_SUFFIXES:
+        if (
+            source.suffix.casefold() in AUXILIARY_SUFFIXES
+            or source.name.casefold().endswith((".run.xml", ".synctex.gz"))
+        ):
             raise RuntimeError(f"build-only auxiliary file leaked into published output: {relative}")
     return len(files)
 
