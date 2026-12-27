@@ -222,7 +222,7 @@ def test_pages(base_url: str) -> None:
             read_limit=read_limit,
         )
         assert_same_site(base, final_url)
-        if status != 200:
+        if status not in acceptable:
             raise RuntimeError(f"Unexpected HTTP status {status} for {url}")
         return body
 

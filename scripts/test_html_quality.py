@@ -24,6 +24,8 @@ class HtmlQualityTests(unittest.TestCase):
         self.page = self.root / "index.html"
         self.page.write_text(VALID, encoding="utf-8")
         (self.root / "chapter.html").write_text(VALID.replace("Example page", "Chapter"), encoding="utf-8")
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8"/></svg>'
+        (self.root / "diagram.svg").write_text(svg, encoding="utf-8")
 
     def tearDown(self) -> None:
         self.temp.cleanup()
@@ -33,6 +35,18 @@ class HtmlQualityTests(unittest.TestCase):
 
     def test_valid_semantic_page_passes(self) -> None:
         self.assertEqual(audit_page(self.page, self.root), [])
+
+    def test_malformed_svg_fails_even_when_path_exists(self) -> None:
+        (self.root / "diagram.svg").write_text("<svg><g></svg>", encoding="utf-8")
+        self.assertTrue(any("SVG is not well-formed XML" in item for item in audit_page(self.page, self.root)))
+
+    def test_svg_with_wrong_root_fails(self) -> None:
+        (self.root / "diagram.svg").write_text("<html></html>", encoding="utf-8")
+        self.assertTrue(any("does not have an <svg> root" in item for item in audit_page(self.page, self.root)))
+
+    def test_missing_image_file_fails(self) -> None:
+        (self.root / "diagram.svg").unlink()
+        self.assertTrue(any("image is invalid" in item for item in audit_page(self.page, self.root)))
 
     def test_duplicate_ids_fail(self) -> None:
         self.replace('<h1>Example</h1>', '<h1 id="top">Example</h1>')

@@ -30,6 +30,7 @@ python3 "$ROOT_DIR/scripts/optimise_web_images.py" "$SITE_DIR"
 python3 "$ROOT_DIR/scripts/build_search.py" "$SITE_DIR"
 cp "$ROOT_DIR/scripts/search.js" "$SITE_DIR/search.js"
 node --check "$SITE_DIR/search.js"
+node --check "$SITE_DIR/site.js"
 node "$ROOT_DIR/scripts/test_search.js" "$SITE_DIR/search.js"
 
 python3 - "$ROOT_DIR/scripts" "$SITE_DIR/404.html" <<'PY'

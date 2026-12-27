@@ -14,6 +14,9 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+
+from validate_html import local_target
 
 
 
@@ -114,6 +117,44 @@ class SemanticParser(HTMLParser):
             self.active_links.pop()
 
 
+
+def validate_image_file(path: Path) -> None:
+    """Decode a local published image instead of trusting its extension or existence."""
+    if not path.is_file() or path.stat().st_size == 0:
+        raise RuntimeError("image is missing or empty")
+    suffix = path.suffix.casefold()
+    if suffix == ".svg":
+        try:
+            root = ET.parse(path).getroot()
+        except (ET.ParseError, OSError) as error:
+            raise RuntimeError(f"SVG is not well-formed XML: {error}") from error
+        if root.tag.split("}")[-1].casefold() != "svg":
+            raise RuntimeError("SVG file does not have an <svg> root element")
+        has_size = bool(root.get("viewBox")) or bool(root.get("width") and root.get("height"))
+        if not has_size:
+            raise RuntimeError("SVG has no viewBox or explicit width and height")
+        if len(root) == 0:
+            raise RuntimeError("SVG contains no drawable or definition elements")
+        return
+    if suffix not in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".ico"}:
+        raise RuntimeError(f"unsupported raster image extension {suffix!r}")
+    try:
+        from PIL import Image
+    except ImportError as error:
+        raise RuntimeError("Pillow is required to decode published raster images") from error
+    try:
+        with Image.open(path) as image:
+            image.verify()
+        with Image.open(path) as image:
+            image.load()
+            if image.width < 1 or image.height < 1:
+                raise RuntimeError("image has invalid dimensions")
+            if image.format not in {"PNG", "JPEG", "GIF", "WEBP", "BMP", "TIFF", "ICO"}:
+                raise RuntimeError(f"unexpected raster format {image.format!r}")
+    except Exception as error:
+        raise RuntimeError(f"raster image cannot be decoded: {error}") from error
+
+
 def audit_page(path: Path, root: Path) -> list[str]:
     relative = path.relative_to(root).as_posix()
     failures: list[str] = []
@@ -143,6 +184,18 @@ def audit_page(path: Path, root: Path) -> list[str]:
         failures.append(f"{relative}: <title> must contain readable text")
     if parser.tags["h1"] < 1:
         failures.append(f"{relative}: page must contain a visible top-level <h1>")
+
+    for attr, value, tag in parser.references:
+        if tag not in {"img", "source"} or attr not in {"src", "data-src", "srcset"}:
+            continue
+        try:
+            target, _ = local_target(root, path, value)
+            if target is not None:
+                validate_image_file(target)
+        except Exception as error:
+            failures.append(
+                f"{relative}: image reference {value!r} is invalid: {error}"
+            )
 
     duplicate_ids = sorted(value for value, count in Counter(parser.ids).items() if count > 1)
     if duplicate_ids:

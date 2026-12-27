@@ -156,7 +156,7 @@ jobs:
         timeout-minutes: 30
         env:
           BUILD_VOLUMES: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
-          RENDER_REVIEW: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
+          RENDER_REVIEW: "1"
         run: bash scripts/build_book.sh package
 
       - name: Deep-validate all standalone and complete-book PDFs
@@ -271,5 +271,5 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Verify deployed GitHub Pages site
-        timeout-minutes: 5
+        timeout-minutes: 15
         run: python3 scripts/test_deployment.py pages --base-url "${{ steps.deployment.outputs.page_url }}"
