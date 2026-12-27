@@ -240,7 +240,7 @@ a.tocsubsection { display: block; margin-left: 3.2rem; font-weight: 400; font-si
   h2 { font-size: 1.55rem; } h3 { font-size: 1.4rem; } h4 { font-size: 1.25rem; }
   .site-header { flex-wrap: wrap; gap: .35rem .6rem; padding: .4rem 1rem; }
   .crumbs { order: 5; flex-basis: 100%; font-size: 1rem; }
-  .crumbs > .short, .crumbs > .short + .sep { display: none; }
+  .crumbs li.short, .crumbs li.short + li::before { display: none; }
   .site-search { flex: 1 1 6rem; width: auto; }
   div.pagegrid, div.homepagegrid, .home main { padding-left: 1rem; padding-right: 1rem; }
   ul, ol { padding-left: 1.1rem; } ul.itemize { padding-left: .7rem; }
