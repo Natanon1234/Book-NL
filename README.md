@@ -12,9 +12,10 @@ Automated compilation and rendering do not establish medical accuracy or source 
 
 ## The online edition
 
-- The home page lists one line per chapter; select the section count to expand its sections.
-- The printed table of contents lists parts and chapters only; the online edition retains the detailed, expandable section hierarchy.
-- **Menu** (every page) opens a two-level list of all chapters. **Theme** switches light and dark mode.
+- The home page, chapter menu, and on-page contents are generated from the current LaTeX table of contents. Expand a chapter or section to reveal its child headings; the hierarchy follows the LaTeX part/chapter/section/subsection levels automatically.
+- The printed table of contents can remain concise; the online edition uses the HTML build's TOC depth and renders every level present in that TOC as nested, expandable navigation.
+- **Menu** (every page) opens the same generated chapter hierarchy. **Theme** switches light and dark mode.
+- Add or remove chapters in the LaTeX master file or the relevant appendix volume's subfile list. The build derives the home page, menu, breadcrumbs, previous/next links, search index, and chapter download links from the resulting sources. It starts the HTML output directory clean on every build, so removed chapters do not leave stale pages or navigation links. Website scripts should only need changes for a site-wide behaviour or design change, not for ordinary chapter additions, removals, or renames.
 - **Search** is ranked and tolerates typing errors; it covers headings, body text and index terms.
 - **Chapter PDFs** lists a separate download for each chapter. These are added in CI after `build_book.sh package`
   by `python3 scripts/publish_chapter_pdfs.py dist`.
@@ -46,7 +47,7 @@ bash scripts/finalize_html.sh
 bash scripts/build_book.sh package
 ```
 
-The HTML conversion step creates `dist/html/main.html`; after the PDF build, the finalization step creates `dist/html/index.html` and `dist/Book-NL-html.zip`, and fails on broken local links, missing figures, absent TikZ SVGs, missing MathJax markup, or missing representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages. GitHub Pages must be configured under **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow deploys the validated HTML directory after a successful push to `main` or a published GitHub Release; pull-request runs only build and validate the deliverables.
+The HTML conversion step creates `dist/html/main.html` from the LaTeX master document. Finalization reads the generated TOC, builds the landing page and recursive navigation, and writes `dist/html/index.html` and `dist/Book-NL-html.zip`. The build starts with a clean HTML output directory, then validates local links, page fragments, figures, TikZ SVGs, MathJax markup, document semantics, and representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages. GitHub Pages must be configured under **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow deploys the validated HTML directory after a successful push to `main` or a published GitHub Release; pull-request runs only build and validate the deliverables.
 
 
 - `main.tex` — full book entry point; includes the planning and LaTeX-cookbook chapter and the combined appendix collection.
