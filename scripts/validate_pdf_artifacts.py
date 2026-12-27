@@ -59,10 +59,11 @@ def unembedded_fonts(output: str) -> list[str]:
     if header_index is None:
         raise RuntimeError("pdffonts output is missing its font table header")
     header = lines[header_index]
+    type_start = header.casefold().index("type")
     emb_start = header.casefold().index("emb")
     sub_start = header.casefold().find("sub", emb_start + 3)
-    if sub_start < 0:
-        raise RuntimeError("pdffonts output is missing the embedded-font column")
+    if sub_start < 0 or not (type_start < emb_start < sub_start):
+        raise RuntimeError("pdffonts output is missing its font or embedded-font columns")
     found: list[str] = []
     not_embedded: list[str] = []
     for line in lines[header_index + 1:]:
@@ -71,7 +72,7 @@ def unembedded_fonts(output: str) -> list[str]:
         status = line[emb_start:sub_start].strip().casefold()
         if status not in {"yes", "no"}:
             continue
-        name = line[:emb_start].strip() or "(unnamed font)"
+        name = line[:type_start].strip() or "(unnamed font)"
         found.append(name)
         if status != "yes":
             not_embedded.append(name)
