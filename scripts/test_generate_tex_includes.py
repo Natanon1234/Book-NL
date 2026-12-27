@@ -43,6 +43,8 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.write("chapters/chapter2.tex", r"\chapter{Two}")
         self.write("chapters/chapter0.tex", r"\chapter{Planning}")
         self.write("chapters/notes.tex", r"\section{Not a chapter}")
+        self.write("chapters/chapter2-draft.tex", r"\chapter{Draft naming}")
+        self.write("chapters/chapter3notes.tex", r"\chapter{Invalid naming}")
         counts = generate(self.root, self.root / "build")
         manifest = self.read("generated-main-chapters.tex")
         self.assertEqual(counts["main_chapters"], 3)
@@ -50,6 +52,8 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertLess(manifest.index("chapter2.tex"), manifest.index("chapter10.tex"))
         self.assertNotIn("chapter-template.tex", manifest)
         self.assertNotIn("notes.tex", manifest)
+        self.assertNotIn("chapter2-draft.tex", manifest)
+        self.assertNotIn("chapter3notes.tex", manifest)
 
     def test_discovers_volumes_and_top_level_chapters_in_appendix_order(self) -> None:
         self.add_main_source()
@@ -77,9 +81,11 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertNotIn("appendix-volume.tex", volumes)
         self.assertIn(r"appendix 1-Physiology/physiology-volume.tex", volumes)
         self.assertNotIn(r"appendices/appendix 1-Physiology", volumes)
+        self.assertNotIn(r"\\booknlpath", volumes)
         self.assertLess(chapters.index("01-foundations.tex"), chapters.index("02-membrane.tex"))
         self.assertIn(r"\subfile{\booknlpath{01-foundations.tex}}", chapters)
         self.assertNotIn("appendices/appendix 1-Physiology", chapters)
+        self.assertNotIn(r"\\booknlpath", chapters)
         self.assertNotIn("chapter-template.tex", chapters)
 
     def test_nested_subfiles_are_not_duplicated_as_volume_chapters(self) -> None:
