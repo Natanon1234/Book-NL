@@ -47,6 +47,7 @@ jobs:
           python3 scripts/test_build_artifacts.py
           python3 scripts/test_release_assets.py
           python3 scripts/test_deployment.py --self-test
+          python3 scripts/test_generate_tex_includes.py
           python3 scripts/test_site_nav.py
           python3 scripts/test_optimise_web_images.py
           python3 - <<'PY'
