@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate_tex_includes import generate
+from generate_tex_includes import generate, list_sources
 
 
 class GenerateTexIncludesTests(unittest.TestCase):
@@ -43,6 +43,8 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.write("chapters/chapter2.tex", r"\chapter{Two}")
         self.write("chapters/chapter0.tex", r"\chapter{Planning}")
         self.write("chapters/notes.tex", r"\section{Not a chapter}")
+        self.write("chapters/chapter2-draft.tex", r"\chapter{Draft naming}")
+        self.write("chapters/chapter3notes.tex", r"\chapter{Invalid naming}")
         counts = generate(self.root, self.root / "build")
         manifest = self.read("generated-main-chapters.tex")
         self.assertEqual(counts["main_chapters"], 3)
@@ -50,6 +52,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertLess(manifest.index("chapter2.tex"), manifest.index("chapter10.tex"))
         self.assertNotIn("chapter-template.tex", manifest)
         self.assertNotIn("notes.tex", manifest)
+        self.assertNotIn("chapter2-draft.tex", manifest)
 
     def test_discovers_volumes_and_top_level_chapters_in_appendix_order(self) -> None:
         self.add_main_source()
@@ -91,6 +94,14 @@ class GenerateTexIncludesTests(unittest.TestCase):
             r"\ifcsname appendixcollectionparent\endcsname\subfile{one.tex}"
             r"\else\subfile{\booknlpath{appendices/appendix 1-A/one.tex}}\fi",
             self.read("generated-appendix-chapters/alpha-volume.tex"))
+
+    def test_lists_the_same_sources_for_standalone_builds(self) -> None:
+        self.add_main_source()
+        volume = self.write("appendices/appendix 1-A/alpha-volume.tex", r"\begin{document}")
+        chapter = self.write("appendices/appendix 1-A/one.tex", r"\chapter{One}\subfile{topic.tex}")
+        topic = self.write("appendices/appendix 1-A/topic.tex", r"\chapter{Topic}")
+        self.assertEqual(list_sources(self.root, "volumes"), [volume])
+        self.assertEqual(list_sources(self.root, "appendices"), [chapter, topic])
 
     def test_nested_subfiles_are_not_duplicated_as_volume_chapters(self) -> None:
         self.add_main_source()
