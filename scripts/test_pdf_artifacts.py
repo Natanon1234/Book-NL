@@ -58,6 +58,13 @@ class PdfArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "contain extractable text"):
             text_metrics(text, 5)
 
+    def test_chapter_with_only_a_heading_is_accepted(self) -> None:
+        self.assertEqual(text_metrics("Bacteriology: Bacteria and Bacterial Diseases C1\f", 1)["pages"], 1)
+
+    def test_page_without_real_text_is_rejected(self) -> None:
+        with self.assertRaises(RuntimeError):
+            text_metrics("C1  1 of 1\f", 1)
+
     def test_replacement_characters_are_rejected(self) -> None:
         with self.assertRaisesRegex(RuntimeError, "replacement"):
             text_metrics("Damaged � text" + " content " * 20, 1)
