@@ -7,8 +7,10 @@ import json
 import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 
@@ -79,6 +81,119 @@ def assert_same_site(base_url: str, final_url: str) -> None:
     base_path = base.path if base.path.endswith("/") else base.path + "/"
     if not final.path.startswith(base_path):
         raise RuntimeError(f"Redirect escaped the published project path: {final_url}")
+
+
+
+
+class PublishedPageParser(HTMLParser):
+    """Collect enough semantics to distinguish a real chapter page from an error shell."""
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.tags: set[str] = set()
+        self.anchors: set[str] = set()
+        self.title_parts: list[str] = []
+        self.in_title = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.tags.add(tag)
+        values = dict(attrs)
+        for key in ("id", "name"):
+            if values.get(key):
+                self.anchors.add(values[key])
+        if tag == "title":
+            self.in_title = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title_parts.append(data)
+
+
+def indexed_page_targets(documents: list) -> dict[str, set[str]]:
+    """Return every distinct HTML page and every search-index fragment on it."""
+    targets: dict[str, set[str]] = {}
+    for index, document in enumerate(documents):
+        if not isinstance(document, dict):
+            raise RuntimeError(f"Search index entry {index} is not an object.")
+        url = document.get("url")
+        if not isinstance(url, str) or not url:
+            raise RuntimeError(f"Search index entry {index} has no URL.")
+        try:
+            parsed = urlsplit(url)
+        except ValueError as error:
+            raise RuntimeError(f"Invalid search-index URL {url!r}: {error}") from error
+        path = unquote(parsed.path)
+        parts = path.split("/")
+        if (
+            parsed.scheme or parsed.netloc or parsed.query
+            or not path or path.startswith("/")
+            or "\\\\" in path
+            or any(part in {"", ".", ".."} for part in parts)
+            or not path.casefold().endswith((".html", ".htm"))
+        ):
+            raise RuntimeError(f"Search index contains an unsafe or non-HTML page URL: {url!r}")
+        targets.setdefault(path, set())
+        if parsed.fragment:
+            targets[path].add(unquote(parsed.fragment))
+    return targets
+
+
+def verify_all_indexed_pages(base: str, documents: list) -> int:
+    """Fetch every indexed page and verify its HTML shell and every indexed fragment."""
+    targets = indexed_page_targets(documents)
+
+    def verify(item: tuple[str, set[str]]) -> str:
+        path, fragments = item
+        encoded_path = quote(path, safe="/:@&=+$,;~-._!()*'")
+        url = urljoin(base, encoded_path)
+        status, headers, final_url, body = fetch(
+            url,
+            attempts=3,
+            delay=4,
+            read_limit=None,
+        )
+        if status != 200:
+            raise RuntimeError(f"Indexed page returned HTTP {status}: {url}")
+        assert_same_site(base, final_url)
+        content_type = next(
+            (value for key, value in headers.items() if key.casefold() == "content-type"),
+            "",
+        ).casefold()
+        if "text/html" not in content_type:
+            raise RuntimeError(f"Indexed page has a non-HTML Content-Type ({content_type!r}): {url}")
+        try:
+            source = body.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise RuntimeError(f"Indexed page is not valid UTF-8: {url}: {error}") from error
+        page = PublishedPageParser()
+        page.feed(source)
+        page.close()
+        missing_tags = {"html", "head", "body", "title", "h1"} - page.tags
+        if missing_tags or not " ".join(page.title_parts).strip():
+            raise RuntimeError(
+                f"Indexed URL is not a complete rendered HTML page: {url} "
+                f"(missing {', '.join(sorted(missing_tags)) or 'title text'})"
+            )
+        absent_fragments = sorted(fragments - page.anchors)
+        if absent_fragments:
+            raise RuntimeError(
+                f"Deployed page {url} is missing indexed anchor(s): "
+                + ", ".join(absent_fragments[:20])
+            )
+        if "page not found" in " ".join(page.title_parts).casefold():
+            raise RuntimeError(f"Indexed URL returned the custom 404 content: {url}")
+        return path
+
+    items = list(targets.items())
+    if not items:
+        raise RuntimeError("Search index does not point to any HTML pages.")
+    with ThreadPoolExecutor(max_workers=min(8, len(items))) as executor:
+        list(executor.map(verify, items))
+    print(f"Verified all {len(items)} deployed search-indexed HTML pages and their fragments.")
+    return len(items)
 
 
 def test_pages(base_url: str) -> None:
@@ -156,6 +271,7 @@ def test_pages(base_url: str) -> None:
         raise RuntimeError(f"The deployed search index is invalid JSON: {error}") from error
     if not isinstance(documents, list) or len(documents) < 2:
         raise RuntimeError("The deployed search index contains too few documents.")
+    indexed_page_count = verify_all_indexed_pages(base, documents)
 
     def document_text(document: dict) -> str:
         headings = document.get("headings", [])
@@ -229,8 +345,8 @@ def test_pages(base_url: str) -> None:
         raise RuntimeError("The live site does not return the custom 404 page for missing URLs.")
 
     print(
-        f"GitHub Pages deployment smoke test passed: {len(documents)} indexed documents, "
-        f"{len(selected)} new chapter pages, the complete PDF, three chapter PDFs, "
+        f"GitHub Pages deployment smoke test passed: {len(documents)} indexed documents across "
+        f"{indexed_page_count} pages, {len(selected)} new chapter pages, the complete PDF, three chapter PDFs, "
         "search assets, navigation, and custom 404."
     )
 
@@ -284,6 +400,26 @@ def test_release(repository: str, tag: str) -> None:
 
 def self_test() -> None:
     assert normalise(" Nervous  SYSTEM\n and Behaviour ") == "nervous system and behaviour"
+    assert indexed_page_targets([
+        {"url": "chapters/one.html#start"},
+        {"url": "chapters/one.html#section-two"},
+        {"url": "appendices/topic.html#review"},
+    ]) == {
+        "chapters/one.html": {"start", "section-two"},
+        "appendices/topic.html": {"review"},
+    }
+    for unsafe in (
+        "../outside.html",
+        "/root/page.html",
+        "https://example.org/page.html",
+        "chapter.pdf",
+    ):
+        try:
+            indexed_page_targets([{"url": unsafe}])
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError(f"unsafe indexed page URL should fail: {unsafe}")
     assert has_signature("Book-NL.pdf", b"%PDF-1.7")
     assert has_signature("Book-NL-html.zip", b"PK\x03\x04rest")
     assert not has_signature("Book-NL.pdf", b"PK\x03\x04")

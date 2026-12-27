@@ -106,9 +106,7 @@ def text_metrics(text: str, page_count: int) -> dict[str, int]:
 
 
 def render_samples(pdf: Path, page_count: int) -> int:
-    from PIL import Image
-
-    samples = sorted({1, max(1, (page_count + 1) // 2), page_count})
+        samples = sorted({1, max(1, (page_count + 1) // 2), page_count})
     with tempfile.TemporaryDirectory(prefix="booknl-pdf-samples-") as temporary:
         folder = Path(temporary)
         for number in samples:
