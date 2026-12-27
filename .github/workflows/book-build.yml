@@ -117,6 +117,12 @@ jobs:
           kpsewhich ifptex.sty
           pdfcrop --version
 
+      - name: Increase XeLaTeX memory for the complete book
+        run: |
+          config_dir="$(kpsewhich -var-value=TEXMFSYSCONFIG)/web2c"
+          sudo mkdir -p "$config_dir"
+          printf '\nmain_memory.xelatex = 7500000\n' | sudo tee -a "$config_dir/texmf.cnf" >/dev/null
+          sudo fmtutil-sys --byfmt xelatex
       - name: Run a minimal Lwarp feature smoke test
         timeout-minutes: 10
         run: bash scripts/test_lwarp_html.sh

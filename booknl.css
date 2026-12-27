@@ -302,3 +302,8 @@ a.tocsubsection { display: block; margin-left: 3.2rem; font-weight: 400; font-si
 
 /* The search page has its own, larger search box. */
 body:has(#search-form) .site-search { display: none; }
+
+.site-footer { max-width: 46rem; margin: 3rem auto 1.5rem; padding: 1.2rem 1rem 0; border-top: 1px solid var(--hair); text-align: center; font-size: .92rem; color: var(--muted); }
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; }
+.site-footer p { margin: .7rem 0 0; }
+@media print { .site-footer { display: none; } }

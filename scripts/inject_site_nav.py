@@ -113,6 +113,21 @@ def rebase_existing_page_links(text: str, prefix: str) -> str:
     return text
 
 
+def footer(prefix: str = "") -> str:
+    repo = "https://github.com/Natanon1234/Book-NL"
+    links = [("Home", f"{prefix}index.html"), ("Search", f"{prefix}search.html"),
+             ("Chapter PDFs", f"{prefix}downloads.html"), ("Whole book (PDF)", f"{prefix}Book-NL.pdf"),
+             ("Spotted a mistake?", f"{repo}/issues/new"), ("Source on GitHub", repo)]
+    return (
+        '<footer class="site-footer"><nav aria-label="Footer">'
+        + "".join(f'<a href="{href}">{text}</a>' for text, href in links)
+        + "</nav><p>Written by Natanon Kittimongkolsuk for anyone revising for the NL1. "
+        'You are welcome to share and adapt it under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence.</p>'
+        "<p>These are one student’s study notes, not clinical advice, so please check anything that matters "
+        "against current guidelines before relying on it.</p></footer>"
+    )
+
+
 def breadcrumb(trail: list[tuple[str, str | None]], prefix: str = "") -> str:
     """Book NL » appendix » chapter. site.js adds the section being read."""
     items = [f'<a class="site-brand" href="{prefix}index.html">Book NL</a>']
@@ -277,6 +292,7 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
     local = page_contents(entries, name)
     if local and '<main class="bodycontainer">' in text:
         text = text.replace('<main class="bodycontainer">', local + '<main class="bodycontainer">', 1)
+    text = text.replace("</body>", footer(prefix) + "</body>", 1)
     nav = pager(order, name, prefix)
     if nav:
         text = text.replace("</main>", nav + "</main>", 1)
@@ -361,7 +377,7 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <div class="home-nav"><nav class="book-site-nav" aria-label="Book NL site navigation">{extra}</nav></div>
 <h2 class="toc-heading">Table <i>of</i> Contents</h2>
 {"".join(out)}
-<footer>By Natanon Kittimongkolsuk. Released under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence. Study notes for exam revision, not clinical guidance.</footer>
+{footer()}
 </main>
 </body>
 </html>
@@ -372,7 +388,7 @@ def simple_page(title: str, body: str) -> str:
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — {BOOK}</title>'
             f'<link rel="stylesheet" href="booknl.css">{HEAD_SCRIPT}</head><body>{header(trail=[(title, None)])}'
-            f'<main class="search-panel"><h1>{title}</h1>{body}</main></body></html>\n')
+            f'<main class="search-panel"><h1>{title}</h1>{body}</main>{footer()}</body></html>\n')
 
 
 def write_site_js(root: Path, entries: list[dict]) -> None:
