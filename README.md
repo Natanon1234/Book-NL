@@ -26,6 +26,15 @@ The contents, chapter numbers, menu, page links, search, index and chapter downl
 
 Main chapters are numbered in order without gaps, whatever number is in the file name.
 
+## Changing the website
+
+Work in LaTeX only; no script needs editing.
+
+- **Titles and wording** (book name, title, author, footer, licence and
+  home-page group names) are in `book-info.tex`.
+- **Contents and dropdowns** follow your `\addpart`, `\chapter` and `\section`
+  commands. A new `chapters/chapterN.tex` appears on its own.
+
 ## Folders
 
 | Path | Contents |

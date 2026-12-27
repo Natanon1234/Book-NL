@@ -86,6 +86,7 @@
 \usepackage{pdflscape}
 
 % HTML-only adaptations for the book's custom kaobook layout and helpers.
+\input{\booknlpath{book-info.tex}}% titles and website wording
 \usepackage{booknl-lwarp}
 
 % Image folders and chapter numbers, written by scripts/generate_tex_includes.py.
@@ -120,8 +121,8 @@
 %----------------------------------------------------------------------------------------
 
 %\titlehead{New NL1 Comprehensive Reference}
-\title[NL1 Guide]{Comprehensive Content Guide for the Thai NL1}
-\author[JBG]{Natanon Kittimongkolsuk}
+\title[NL1 Guide]{\booktitle}
+\author[JBG]{\bookauthor}
 \date{\today}
 \publishers{None}
 
