@@ -147,9 +147,9 @@ const BookSearch = (() => {
   current=BookSearch.search(index,q);shown=0;
   if(!current.terms.length){status.textContent="Type a topic, term or phrase.";return;}
   let text=current.hits.length+(current.hits.length===1?" result":" results")+" for \u201C"+q+"\u201D";
-  if(!current.hits.length)text="Nothing found for \u201C"+q+"\u201D. Try fewer or broader words.";
-  else if(current.corrections.length)text+=", including "+current.corrections.map(c=>"\u201C"+c[1]+"\u201D").join(", ");
-  if(current.partial)text+=". No section has every word, so these match some of them";
+  if(!current.hits.length)text="No close match for \u201C"+q+"\u201D. Try a different spelling, a shorter phrase, or a broader topic.";
+  else if(current.corrections.length)text="No exact match for \u201C"+q+"\u201D; showing results with the closest wording: "+current.corrections.map(c=>"\u201C"+c[1]+"\u201D").join(", ")+".";
+  if(current.partial)text+=". No single section contains all those words, so these results match only part of your search.";
   status.textContent=text.replace(/([^.])$/,"$1.");
   more();
  }
