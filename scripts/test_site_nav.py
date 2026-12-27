@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from inject_site_nav import (EDITOR_NOTE, breadcrumb, contents_tree, ensure_utf8_charset, footer, head_script, header, home_page, navigation_tree, page_trail, pager, root_prefix, secure_blank_target_links, write_site_js)
+from inject_site_nav import (EDITOR_NOTE, breadcrumb, contents_tree, ensure_utf8_charset, footer, head_script, header, home_page, navigation_tree, page_contents, page_trail, pager, root_prefix, secure_blank_target_links, write_site_js)
 
 
 class SiteNavigationTests(unittest.TestCase):
@@ -42,6 +42,8 @@ class SiteNavigationTests(unittest.TestCase):
             dict(page="d1.html", anchor="#s1", level="section", number="D1.1", title="Heart"),
             dict(page="d1.html", anchor="#ss1", level="subsection", number="D1.1.1", title="Mechanism"),
             dict(page="d1.html", anchor="#sss1", level="subsubsection", number="D1.1.1.1", title="Clinical note"),
+            dict(page="d1.html", anchor="#p1", level="paragraph", number="D1.1.1.1.1", title="Clinical detail"),
+            dict(page="d1.html", anchor="#sp1", level="subparagraph", number="D1.1.1.1.1.1", title="Clinical subdetail"),
             dict(page="d1.html", anchor="#s2", level="section", number="D1.2", title="Lung"),
         ]
 
@@ -52,11 +54,30 @@ class SiteNavigationTests(unittest.TestCase):
         section = chapter["children"][0]
         subsection = section["children"][0]
         subsubsection = subsection["children"][0]
+        paragraph = subsubsection["children"][0]
+        subparagraph = paragraph["children"][0]
         self.assertEqual(part["level"], "part")
         self.assertEqual(chapter["level"], "chapter")
         self.assertEqual(section["level"], "section")
         self.assertEqual(subsection["level"], "subsection")
         self.assertEqual(subsubsection["level"], "subsubsection")
+        self.assertEqual(paragraph["level"], "paragraph")
+        self.assertEqual(subparagraph["level"], "subparagraph")
+
+    def test_main_page_part_is_a_non_linked_group_with_published_children(self):
+        entries = [
+            dict(page="main.html", anchor="#appendices", level="part", number="", title="Appendices"),
+            dict(page="appendix-a.html", anchor="#a1", level="chapter", number="A1", title="Physiology"),
+        ]
+        tree = navigation_tree(entries)
+        self.assertEqual(tree[0]["title"], "Appendices")
+        self.assertFalse(tree[0]["link"])
+        self.assertTrue(tree[0]["children"][0]["link"])
+
+    def test_page_contents_includes_all_heading_levels(self):
+        result = page_contents(self.toc_entries(), "d1.html")
+        for level in ("subsection", "subsubsection", "paragraph", "subparagraph"):
+            self.assertIn(f'class="lvl-{level}"', result)
 
     def test_navigation_tree_excludes_front_matter_and_bibliography_pages(self):
         entries = [
@@ -94,9 +115,11 @@ class SiteNavigationTests(unittest.TestCase):
             "2 sections",
             "1 subsection",
             "1 subsubsection",
+            "1 paragraph",
+            "1 subparagraph",
         ):
             self.assertIn(label, result)
-        self.assertIn('class="home-nav book-site-nav"', result)
+        self.assertIn('<div class="home-nav"><nav class="book-site-nav"', result)
         self.assertIn('href="main.html"', result)
 
     def test_generated_menu_data_contains_nested_subchapters(self):
@@ -108,7 +131,12 @@ class SiteNavigationTests(unittest.TestCase):
         tree = json.loads(payload)
         child = tree[0]["children"][0]["children"][0]["children"][0]["children"][0]
         self.assertEqual(child["level"], "subsubsection")
-        self.assertEqual(child["t"], "D1.1.1.1 Clinical note")
+        paragraph = child["children"][0]
+        subparagraph = paragraph["children"][0]
+        self.assertEqual(paragraph["level"], "paragraph")
+        self.assertEqual(subparagraph["level"], "subparagraph")
+        self.assertTrue(subparagraph["link"])
+        self.assertEqual(subparagraph["t"], "D1.1.1.1.1.1 Clinical subdetail")
 
     def test_nested_page_prefix_returns_to_site_root(self):
         self.assertEqual(root_prefix("appendices/review/chapter.html"), "../../")
