@@ -36,6 +36,11 @@ jobs:
           git fetch --no-tags --depth=1 origin "$BASE_REF"
           python3 scripts/check_tex_formatting.py --base "origin/$BASE_REF"
 
+      - name: Check the whole book source (files, references, syntax)
+        run: |
+          python3 scripts/preflight.py
+          python3 scripts/test_preflight.py
+
       - name: Run cheap source and site-finalization preflight checks
         run: |
           python3 scripts/check_lwarp_compat.py
@@ -60,7 +65,7 @@ jobs:
               ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
           print("Python syntax preflight passed.")
           PY
-          bash -n scripts/build_book.sh scripts/build_html.sh scripts/finalize_html.sh scripts/test_lwarp_html.sh scripts/test_finalize_html.sh
+          bash -n scripts/preflight_latex.sh scripts/build_book.sh scripts/build_html.sh scripts/finalize_html.sh scripts/test_lwarp_html.sh scripts/test_finalize_html.sh
           node --check scripts/search.js
           node --check scripts/site.js
           node scripts/test_search.js scripts/search.js
@@ -76,6 +81,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           lfs: true
+          fetch-depth: 0
 
       - name: Install TeX Live, fonts, rendering, and packaging tools
         run: |
@@ -123,6 +129,12 @@ jobs:
           sudo mkdir -p "$config_dir"
           printf '\nmain_memory.xelatex = 7500000\n' | sudo tee -a "$config_dir/texmf.cnf" >/dev/null
           sudo fmtutil-sys --byfmt xelatex
+      - name: Fail fast with one LaTeX pass over the book and changed chapters
+        timeout-minutes: 30
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: bash scripts/preflight_latex.sh
+
       - name: Run a minimal Lwarp feature smoke test
         timeout-minutes: 10
         run: bash scripts/test_lwarp_html.sh
