@@ -281,13 +281,13 @@ def ensure_utf8_charset(text: str) -> str:
 
 def secure_blank_target_links(text: str) -> str:
     """Add opener protections to links that open a new browsing context."""
-    anchor_tag = re.compile(r"<a\\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I | re.S)
+    anchor_tag = re.compile(r"<a\b(?:[^>"']|\"[^\"]*\"|'[^']*')*>", re.I | re.S)
     blank_target = re.compile(
-        r"\\s+target\\s*=\\s*(?:\"_blank\"|'_blank'|_blank)(?=\\s|/?>)",
+        r"\s+target\s*=\s*(?:\"_blank\"|'_blank'|_blank)(?=\s|/?>)",
         re.I,
     )
     rel_attribute = re.compile(
-        r"\\s+rel\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+        r"\s+rel\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))",
         re.I,
     )
 
@@ -308,12 +308,11 @@ def secure_blank_target_links(text: str) -> str:
         value = " ".join(tokens + additions)
         if rel:
             return tag[:rel.start()] + f' rel="{value}"' + tag[rel.end():]
-        closing = re.search(r"/\\s*>$", tag)
+        closing = re.search(r"/\s*>$", tag)
         insertion = closing.start() if closing else len(tag) - 1
         return tag[:insertion] + f' rel="{value}"' + tag[insertion:]
 
     return anchor_tag.sub(secure_anchor, text)
-
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
     prefix = root_prefix(name)
     text = text.replace("\\\n(", "\n\\(").replace("\\\n)", "\n\\)")
