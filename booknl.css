@@ -63,7 +63,7 @@ nav, nav p, nav a { font-family: var(--serif); }
 .crumbs li:first-child, .crumbs li.short { flex-shrink: 0; min-width: 0; }
 .crumbs a, .crumbs a:visited { color: var(--ink); }
 .crumbs [aria-current] { font-weight: 700; }
-.book-site-nav { display: flex; gap: 1.1rem; margin: 0; font-style: italic; }
+.book-site-nav { display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0; font-style: italic; }
 .book-site-nav a, .book-site-nav a:visited { color: var(--ink); }
 .has-script .site-header .book-site-nav { display: none; } /* the same links are in the menu */
 .site-search { flex: none; width: 12rem; margin: 0; }
