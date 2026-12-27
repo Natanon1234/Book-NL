@@ -15,7 +15,9 @@ Automated compilation and rendering do not establish medical accuracy or source 
 - The home page, chapter menu, and on-page contents are generated from the current LaTeX table of contents. Expand a chapter or section to reveal its child headings; the hierarchy follows the LaTeX part/chapter/section/subsection levels automatically.
 - The printed table of contents can remain concise; the online edition uses the HTML build's TOC depth and renders every level present in that TOC as nested, expandable navigation.
 - **Menu** (every page) opens the same generated chapter hierarchy. **Theme** switches light and dark mode.
-- Add or remove chapters in the LaTeX master file or the relevant appendix volume's subfile list. The build derives the home page, menu, breadcrumbs, previous/next links, search index, and chapter download links from the resulting sources. It starts the HTML output directory clean on every build, so removed chapters do not leave stale pages or navigation links. Website scripts should only need changes for a site-wide behaviour or design change, not for ordinary chapter additions, removals, or renames.
+- Add a main-book chapter as `chapters/chapter<number>.tex` with a real `\\chapter{...}` command. The build discovers these files in numeric order; no include list in `main.tex` needs editing. Removing the source removes it from the next PDF/HTML build.
+- Appendix volumes named `*-volume.tex` are discovered automatically. Within a volume folder, top-level chapter files containing `\\chapter{...}` are included automatically and ordered by `\\standaloneappendixchaptersetup{<letter>}{<number>}` when present, otherwise by filename. If a chapter owns nested subfiles, include them from that parent chapter as usual; the generator detects those references so the child files are not double-included. A new volume should use the same generated-manifest input pattern as the existing A–D volume files.
+- Every build regenerates the TeX include manifests from the current source tree and creates the HTML output directory from scratch. The landing page, recursive chapter menu, breadcrumbs, previous/next links, search index, chapter-PDF links, and internal key-term links are then derived from the generated LaTeX output. Removed sources therefore leave no stale pages or navigation links. Ordinary chapter additions, removals, and renames do not require edits to the HTML adapter or navigation JavaScript.
 - **Search** is ranked and tolerates typing errors; it covers headings, body text and index terms.
 - **Chapter PDFs** lists a separate download for each chapter. These are added in CI after `build_book.sh package`
   by `python3 scripts/publish_chapter_pdfs.py dist`.
@@ -115,6 +117,7 @@ On macOS or Linux, open Terminal:
 
 ```sh
 cd "/path/to/your/project-root"
+python3 scripts/generate_tex_includes.py .
 latexmk -cd -xelatex main.tex
 ```
 
@@ -132,6 +135,7 @@ latexmk -cd -xelatex main.tex
 Use this only when you cannot use `latexmk`. Run these commands in order from the project root:
 
 ```sh
+python3 scripts/generate_tex_includes.py .
 xelatex main.tex
 biber main
 makeindex main.idx
