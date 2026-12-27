@@ -18,10 +18,6 @@ AUXILIARY_SUFFIXES = {
 }
 
 
-def sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -88,11 +84,13 @@ def archive_files(path: Path, required_prefix: str) -> dict[str, str]:
 def expected_files(root: Path) -> dict[str, Path]:
     if not root.is_dir():
         raise RuntimeError(f"expected build directory is missing: {root}")
-    return {
-        path.relative_to(root).as_posix(): path
-        for path in sorted(root.rglob("*"))
-        if path.is_file()
-    }
+    files: dict[str, Path] = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise RuntimeError(f"symbolic link is not allowed in publication tree: {path}")
+        if path.is_file():
+            files[path.relative_to(root).as_posix()] = path
+    return files
 
 
 def compare_archive_to_tree(archive: Path, root: Path, prefix: str) -> int:

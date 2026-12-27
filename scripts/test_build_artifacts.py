@@ -56,6 +56,23 @@ class BuildArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "unsafe ZIP member path"):
             archive_files(archive, "package")
 
+    def test_dot_segments_are_rejected(self) -> None:
+        archive = self.dist / "dot-segment.zip"
+        with zipfile.ZipFile(archive, "w") as output:
+            output.writestr("package/./hidden.txt", "no")
+        with self.assertRaisesRegex(RuntimeError, "unsafe ZIP member path"):
+            archive_files(archive, "package")
+
+    def test_symbolic_links_are_rejected(self) -> None:
+        archive = self.dist / "symlink.zip"
+        info = zipfile.ZipInfo("package/link")
+        info.create_system = 3
+        info.external_attr = (0o120777 << 16)
+        with zipfile.ZipFile(archive, "w") as output:
+            output.writestr(info, "target")
+        with self.assertRaisesRegex(RuntimeError, "symbolic link"):
+            archive_files(archive, "package")
+
     def test_unexpected_top_level_directory_is_rejected(self) -> None:
         archive = self.dist / "wrong-root.zip"
         with zipfile.ZipFile(archive, "w") as output:
