@@ -65,8 +65,10 @@ def natural_sort_key(value: str) -> tuple[tuple[int, object], ...]:
 def main_chapters(root: Path) -> list[Path]:
     directory = root / "chapters"
     sources = [
-        path for path in directory.glob("chapter[0-9]*.tex")
-        if path.is_file() and has_chapter(path.read_text(encoding="utf-8", errors="replace"))
+        path for path in directory.iterdir()
+        if path.is_file()
+        and re.fullmatch(r"chapter\d+\.tex", path.name)
+        and has_chapter(path.read_text(encoding="utf-8", errors="replace"))
     ]
     return sorted(sources, key=lambda path: natural_sort_key(path.name))
 
