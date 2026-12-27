@@ -197,13 +197,8 @@ fi
 
 # The volumes retypeset every appendix a second and third time, so CI builds
 # them only for releases (BUILD_VOLUMES=0 skips them).
-APPENDIX_VOLUMES=(
-  "appendices/appendix-volume.tex"
-  "appendices/appendix 1-Physiology/physiology-volume.tex"
-  "appendices/appendix 2-Pharmacology/pharmacology-volume.tex"
-  "appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex"
-  "appendices/appendix 4-Review Notes/review-notes-volume.tex"
-  "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"
+mapfile -d '' APPENDIX_VOLUMES < <(
+  find appendices -type f -name '*-volume.tex' -print0 | sort -z
 )
 [[ "${BUILD_VOLUMES:-1}" == "1" ]] || APPENDIX_VOLUMES=()
 for source in "${APPENDIX_VOLUMES[@]}"; do
