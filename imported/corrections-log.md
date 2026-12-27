@@ -532,3 +532,24 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - endocrinology-principles-review.tex: metabolic syndrome, “hyperinsulinaemia” as a criterion → the five measured criteria
 - endocrinology-principles-review.tex: hypoglycaemia response table, values converted from mmol/L with false precision (79.28, 68.47 …) → rounded, with mmol/L
 - endocrinology-principles-review.tex: hyperpigmentation in secondary adrenal insufficiency → absent; seen in primary insufficiency (high ACTH)
+- integumentary-musculoskeletal-review.tex: skin-infection photographs carried each other’s captions (impetigo as necrotising fasciitis, erysipelas as impetigo, cellulitis as *Erysipelothrix*, folliculitis as cellulitis, gas gangrene as folliculitis) → captions match the pictures
+- integumentary-musculoskeletal-review.tex: somite diagram captioned “Spina bifida” → “Somites and the sclerotome”; muscle comparison chart captioned as smooth-muscle ATPase → comparison of the three muscle types
+- integumentary-musculoskeletal-review.tex: erysipelas and erysipeloid mixed → erysipelas (*S. pyogenes*, face), erysipeloid (*Erysipelothrix*, hands)
+- integumentary-musculoskeletal-review.tex: anatomical snuffbox tenderness under Colles fracture → scaphoid fracture
+- integumentary-musculoskeletal-review.tex: tennis elbow “lateral epicondyle may be fractured” → extensor tendinopathy at the lateral epicondyle
+- integumentary-musculoskeletal-review.tex: atlanto-occipital joint “hinge” → ellipsoidal
+- integumentary-musculoskeletal-review.tex: “genu/coxa varus … femur angle decrease” → varum = bow legs, valgum = knock knees
+- integumentary-musculoskeletal-review.tex: sugammadex as a cholinesterase inhibitor → encapsulates steroid blockers
+- integumentary-musculoskeletal-review.tex: succinylcholine “continuous IV” → single dose; atropine in practice question 11 prevents succinylcholine bradycardia
+- integumentary-musculoskeletal-review.tex: “cyclobenzodiazepines” → cyclobenzaprine and similar drugs
+- integumentary-musculoskeletal-review.tex: “white bone marrow” → yellow bone marrow
+- integumentary-musculoskeletal-review.tex: total bone remodelling “every 3–4 months” → one remodelling cycle
+- integumentary-musculoskeletal-review.tex: fracture remodelling “weeks” → months
+- integumentary-musculoskeletal-review.tex: gout “adaptive immune response” → innate (macrophages, IL-1, neutrophils)
+- integumentary-musculoskeletal-review.tex: aspirin recommended for gout → avoid; low dose retains uric acid
+- integumentary-musculoskeletal-review.tex: colchicine “for those unable to tolerate xanthine oxidase inhibitors” → for those who cannot take an NSAID
+- integumentary-musculoskeletal-review.tex: allopurinol “cannot be given safely to renally impaired patients” → lower starting dose
+- integumentary-musculoskeletal-review.tex: compartment syndrome “raise limb above heart” → keep at heart level
+- integumentary-musculoskeletal-review.tex: spondylodiscitis “primary site at pedicle (winking owl)” → vertebral end plate; the winking owl sign belongs to metastasis
+- integumentary-musculoskeletal-review.tex: calcium in pregnancy “1,500 mg” → 1,000–1,300 mg, as in the table
+- integumentary-musculoskeletal-review.tex: chondrosarcoma age “>60” in one place, “after 40” in another → over 40
