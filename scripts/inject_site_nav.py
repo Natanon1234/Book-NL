@@ -164,6 +164,9 @@ def header(prefix: str = "", trail: list[tuple[str, str | None]] | None = None) 
     )
 
 
+BACK_MATTER = {"Bibliography", "Index"}
+
+
 def page_trail(entries: list[dict], page: str) -> list[tuple[str, str | None]]:
     """The part (or appendix) and chapter that a page belongs to."""
     part = None
@@ -182,7 +185,8 @@ def page_trail(entries: list[dict], page: str) -> list[tuple[str, str | None]]:
             if e["level"] == "part" and any(x["page"] == page and x["level"] == "chapter" for x in entries):
                 continue
             own = (label, e["page"] + e["anchor"])
-            return [part, own] if part and part[1] != own[1] else [own]
+            in_part = part and part[1] != own[1] and e["title"] not in BACK_MATTER
+            return [part, own] if in_part else [own]
     return []
 
 
@@ -720,6 +724,71 @@ def write_site_js(root: Path, entries: list[dict]) -> None:
     )
 
 
+SECTION_MARK = re.compile(
+    r'<h[1-6][^>]*><span class="sectionnumber">\s*([^<\s]+)'  # a numbered heading
+    r'|booknl-callout-title">Box\s+([A-Z]?[\d.]+\d)'            # a numbered box
+    r'|\bid="([^"]+)"')
+INDEX_LOCATOR = re.compile(
+    r'(?:\b[A-Z][a-z]+|\?\?)\s*<a\s+href="([^"#]*)#([^"]+)">[^<]*</a>|\?\?\s*([A-Z]?[\d.]+\d)')
+CITED_ON = re.compile(r'\(cited on pages?\s(.*?)\)', re.S)
+CITED_LINK = re.compile(r'<a\s+href="([^"#]*)#([^"]+)">[^<]*</a>')
+BOX_LINK = re.compile(r'(<a\s+href="([^"#]*)#(box:[^"]+)">Box)(</a>)')
+
+
+def locate_anchors(pages: dict[str, str]) -> tuple[dict, dict, dict]:
+    """The section that holds each anchor, where each box is, and each box's number."""
+    sections: dict[tuple[str, str], str] = {}
+    boxes: dict[str, tuple[str, str]] = {}
+    box_numbers: dict[tuple[str, str], str] = {}
+    for page, text in pages.items():
+        section = box = ""
+        for heading, box_number, anchor in SECTION_MARK.findall(text):
+            if heading:
+                section = heading
+            elif box_number:
+                box = box_number
+            else:
+                sections[page, anchor] = section
+                if box and anchor.startswith("box:"):
+                    boxes[box], box_numbers[page, anchor], box = (page, anchor), box, ""
+    return sections, boxes, box_numbers
+
+
+def section_links(targets: list[tuple[str, str]], sections: dict) -> str:
+    """Links labelled with section numbers, one for each section."""
+    links: dict[str, str] = {}
+    for page, anchor in targets:
+        label = sections.get((page, anchor))
+        if label:
+            links.setdefault(label, f'<a href="{page}#{anchor}">{label}</a>')
+    return ", ".join(links.values())
+
+
+def label_locators(pages: dict[str, str]) -> dict[str, str]:
+    """Name the section in the index and bibliography, where Lwarp prints "Table 23"."""
+    sections, boxes, box_numbers = locate_anchors(pages)
+
+    def index_entry(match: re.Match) -> str:
+        found = [(m[1], m[2]) if m[2] else boxes.get(m[3], ("", "")) for m in INDEX_LOCATOR.finditer(match[0])]
+        links = section_links(found, sections)
+        first = INDEX_LOCATOR.search(match[0])
+        return match[0][:first.start()] + links + "\n</p>" if links else match[0]
+
+    def citation(match: re.Match) -> str:
+        links = section_links(CITED_LINK.findall(match[1]), sections)
+        return f"(cited in {links})" if links else match[0]
+
+    result = {}
+    for page, text in pages.items():
+        text = BOX_LINK.sub(
+            lambda m: f"{m[1]} {box_numbers[m[2], m[3]]}{m[4]}" if (m[2], m[3]) in box_numbers else m[0], text)
+        text = CITED_ON.sub(citation, text)
+        result[page] = re.sub(
+            r'<span class="index(?:sub)*item">(?:(?!</p>).)*?</p>',
+            lambda m: index_entry(m) if INDEX_LOCATOR.search(m[0]) else m[0], text, flags=re.S)
+    return result
+
+
 def main() -> None:
     root = Path(sys.argv[1])
     source = root / "main.html"
@@ -751,6 +820,11 @@ def main() -> None:
         secured = secure_blank_target_links(text)
         if secured != text:
             page.write_text(secured, encoding="utf-8")
+
+    pages = {page: (root / page).read_text(encoding="utf-8", errors="replace") for page in order if (root / page).is_file()}
+    for page, text in label_locators(pages).items():
+        if text != pages[page]:
+            (root / page).write_text(text, encoding="utf-8")
 
     # Link terminology to the page/anchor that introduced it in the LaTeX TOC.
     # Ambiguous phrases are omitted by the resolver rather than pointing to the
