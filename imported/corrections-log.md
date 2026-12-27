@@ -499,3 +499,5 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - gastrointestinal-nutrition-review.tex: bile composition “10 : ? : ?” → “10 : 1 : 3” (bile salt : cholesterol : lecithin, as given later in the chapter)
 - neuroscience-behaviour-review.tex: “IDH mutant + or \(-\)? (better prognosis)” → “IDH mutant (better prognosis)”
 - renal-urinary-reproductive-review.tex: “Pseudohypoaldosteronism? --- inhibit by something” → “Pseudohypoaldosteronism --- kidney resistant to aldosterone”
+- neuroscience-behaviour-review.tex: putamen and globus pallidus “sep. by striae medullare” → “sep. by lateral medullary lamina”
+- renal-urinary-reproductive-review.tex: “hCG doubling 3--4 months” → “hCG doubles every 2--3 days in early pregnancy”
