@@ -495,3 +495,7 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - gastrointestinal-nutrition-review.tex: hepatitis B serology table, chronic infection: “HBsAg +ve, Anti-HBc −ve, Anti-HBs +ve” → “HBsAg +ve, Anti-HBc +ve, Anti-HBs −ve”
 - renal-urinary-reproductive-review.tex: “Hb 90--110 g/dL” → “Hb 90--110 g/L”
 - renal-urinary-reproductive-review.tex: “Type I diabetes (insipidus)” → “Type I diabetes; diabetes insipidus”
+- respiratory-system-review.tex: “PaCO\textsubscript{2}: x < = alkalosis; x < 40 > acidosis” → “<35 = alkalosis; >45 = acidosis”
+- gastrointestinal-nutrition-review.tex: bile composition “10 : ? : ?” → “10 : 1 : 3” (bile salt : cholesterol : lecithin, as given later in the chapter)
+- neuroscience-behaviour-review.tex: “IDH mutant + or \(-\)? (better prognosis)” → “IDH mutant (better prognosis)”
+- renal-urinary-reproductive-review.tex: “Pseudohypoaldosteronism? --- inhibit by something” → “Pseudohypoaldosteronism --- kidney resistant to aldosterone”
