@@ -21,33 +21,63 @@
  const thai=/[\u0E00-\u0E7F]/u;
  for(const e of $$("p,li,td,th,dd,dt,blockquote,figcaption,caption,h1,h2,h3,h4,h5,h6,span"))if(thai.test(e.textContent))e.classList.add("thai-text");
 
- /* Menu of all chapters. */
+ /* The menu is built recursively from the current LaTeX table of contents.
+    New chapters and heading levels therefore need no hand-maintained JS list. */
  const menu=button("menu-button","\u2630","Menu of all chapters"), drawer=make("nav","drawer");
  menu.title="Menu (m)";menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-controls","book-drawer");
  drawer.id="book-drawer";drawer.hidden=true;drawer.setAttribute("aria-label","All chapters");
  const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Whole book (PDF)","Book-NL.pdf"),link("Chapter PDFs","downloads.html"));
  const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Find a chapter or section";filter.setAttribute("aria-label",filter.placeholder);
  const list=make("ul"), empty=make("p","drawer-empty","No chapter or section has that name.");empty.hidden=true;
- for(const c of window.BOOK_NAV||[]){
-  const li=make("li"), current=path(c.u)===location.pathname;
-  if(c.s.length){const d=make("details"), s=make("summary"), inner=make("ul");s.append(link(c.t,c.u));d.open=current;
-   for(const [t,u] of c.s){const x=make("li");x.append(link(t,u));inner.append(x);}d.append(s,inner);li.append(d);}
-  else li.append(link(c.t,c.u));
-  if(current)li.className="current";
-  list.append(li);
+
+ function makeMenuItem(node){
+  const children=(node.children||[]).map(makeMenuItem);
+  const target=node.link===false?null:new URL(node.u,base);
+  const samePage=!!target&&target.pathname===location.pathname;
+  const current=samePage&&(
+   target.hash===location.hash||
+   (!location.hash&&(node.level==="part"||node.level==="chapter"))
+  );
+  const hasCurrent=current||children.some(child=>child.hasCurrent);
+  const li=make("li"), a=node.link===false?make("span",null,node.t):link(node.t,node.u);
+  let details=null;
+  if(children.length){
+   details=make("details");
+   const summary=make("summary"), inner=make("ul");
+   summary.append(a);
+   for(const child of children)inner.append(child.element);
+   details.open=hasCurrent||node.level==="part";
+   details.append(summary,inner);
+   li.append(details);
+  }else li.append(a);
+  if(hasCurrent)li.className="current";
+  return {element:li,node,children,details,current,hasCurrent};
  }
- drawer.append(top,filter,list,empty);
+ const menuItems=(window.BOOK_NAV||[]).map(makeMenuItem);
+ for(const item of menuItems)list.append(item.element);
  const toggle=open=>{drawer.hidden=!open;menu.setAttribute("aria-expanded",String(open));if(open){const c=$(".current",drawer);if(c)c.scrollIntoView({block:"center"});}};
  menu.addEventListener("click",()=>toggle(drawer.hidden));
  drawer.addEventListener("click",e=>{if(e.target.closest("a"))toggle(false);});
  document.addEventListener("click",e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menu.contains(e.target))toggle(false);});
- filter.addEventListener("input",()=>{const q=filter.value.trim().toLowerCase();let any=false;
-  for(const li of list.children){const d=$("details",li), own=(d?$("summary",d):li).textContent.toLowerCase().includes(q);let inside=false;
-   for(const x of $$("li",li)){const m=!q||own||x.textContent.toLowerCase().includes(q);x.hidden=!m;if(m&&q&&!own)inside=true;}
-   li.hidden=!!q&&!own&&!inside;if(!li.hidden)any=true;
-   if(d)d.open=q?inside:li.classList.contains("current");}
-  empty.hidden=any;});
 
+ function filterMenuItem(item,q,forceShow=false){
+  const own=item.node.t.toLowerCase().includes(q);
+  const showChildren=forceShow||!q||own;
+  let childMatch=false;
+  for(const child of item.children){
+   if(filterMenuItem(child,q,showChildren))childMatch=true;
+  }
+  const visible=!q||forceShow||own||childMatch;
+  item.element.hidden=!visible;
+  if(item.details)item.details.open=q?(!own&&childMatch):item.hasCurrent||item.node.level==="part";
+  return visible;
+ }
+ filter.addEventListener("input",()=>{
+  const q=filter.value.trim().toLowerCase();
+  const any=menuItems.map(item=>filterMenuItem(item,q)).some(Boolean);
+  empty.hidden=any;
+ });
+ drawer.append(top,filter,list,empty);
  /* Light and dark mode: follows the device until the reader chooses, then the
     choice is kept for every page and every open tab. */
  const system=matchMedia("(prefers-color-scheme: dark)"), theme=button("theme-button");
@@ -74,7 +104,7 @@
 
  /* Location trail: Book NL > appendix > chapter come with the page; the section
     and subsection being read are added here and follow the scrolling. */
- const crumbs=$(".crumbs"), chain=[];
+ const crumbs=$(".crumbs ol"), chain=[];
  const marks=$$(".page-toc a[href^='#']").map(a=>({a,t:byId(a.getAttribute("href")),li:a.closest("li")})).filter(m=>m.t);
  const up=button("to-top","\u2191 Top","Back to the top");up.hidden=true;up.addEventListener("click",()=>scrollTo({top:0}));document.body.append(up);
  let last=null, waiting=false;
@@ -85,12 +115,26 @@
   for(const m of marks)if(m===now)m.a.setAttribute("aria-current","location");else m.a.removeAttribute("aria-current");
   while(chain.length)chain.pop().remove();
   if(!now||!crumbs)return;
-  const trail=[now];
-  if(now.li.className==="lvl-subsection"){let i=marks.indexOf(now);while(i>=0&&marks[i].li.className!=="lvl-section")i--;if(i>=0)trail.unshift(marks[i]);}
+  const trail=[now], parentClass={
+   "lvl-subparagraph":"lvl-paragraph",
+   "lvl-paragraph":"lvl-subsubsection",
+   "lvl-subsubsection":"lvl-subsection",
+   "lvl-subsection":"lvl-section",
+   "lvl-section":"lvl-chapter"
+  };
+  let parent=parentClass[now.li.className], before=marks.indexOf(now)-1;
+  while(parent){
+   while(before>=0&&marks[before].li.className!==parent)before--;
+   if(before<0)break;
+   const ancestor=marks[before];trail.unshift(ancestor);
+   parent=parentClass[ancestor.li.className];before--;
+  }
   for(const m of trail){if(m.li.className==="lvl-chapter")continue;
-   const sep=make("span","sep","\u00BB"), a=make("a",m===now?null:"short",m===now?m.a.textContent:(m.a.querySelector(".sectionnumber")||m.a).textContent.trim());sep.setAttribute("aria-hidden","true");a.href=m.a.getAttribute("href");
+   const item=make("li",m===now?null:"short");
+   const a=make("a",null,m===now?m.a.textContent:(m.a.querySelector(".sectionnumber")||m.a).textContent.trim());
+   a.href=m.a.getAttribute("href");
    if(m===now)a.setAttribute("aria-current","location");
-   crumbs.append(sep,a);chain.push(sep,a);}
+   item.append(a);crumbs.append(item);chain.push(item);}
   /* Keep the marked line in view inside a long contents column. */
   const box=now.a.closest("details");
   if(box&&box.scrollHeight>box.clientHeight){const r=now.a.getBoundingClientRect(), b=box.getBoundingClientRect();

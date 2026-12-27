@@ -21,11 +21,5 @@
 \pagelayout{margin}
 
 \def\appendixchapterparent{true}
-\ifcsname appendixcollectionparent\endcsname
-  \subfile{01-physiology-foundations.tex}
-  \subfile{02-membrane-transport-and-excitability.tex}
-\else
-  \subfile{\booknlroot appendices/appendix 1-Physiology/01-physiology-foundations.tex}
-  \subfile{\booknlroot appendices/appendix 1-Physiology/02-membrane-transport-and-excitability.tex}
-\fi
+\input{\booknlpath{build/generated-appendix-chapters/physiology-volume.tex}}
 \end{document}

@@ -30,6 +30,7 @@ python3 "$ROOT_DIR/scripts/optimise_web_images.py" "$SITE_DIR"
 python3 "$ROOT_DIR/scripts/build_search.py" "$SITE_DIR"
 cp "$ROOT_DIR/scripts/search.js" "$SITE_DIR/search.js"
 node --check "$SITE_DIR/search.js"
+node --check "$SITE_DIR/site.js"
 node "$ROOT_DIR/scripts/test_search.js" "$SITE_DIR/search.js"
 
 python3 - "$ROOT_DIR/scripts" "$SITE_DIR/404.html" <<'PY'
@@ -43,6 +44,7 @@ Path(sys.argv[2]).write_text(simple_page("Page not found",
 PY
 
 python3 "$ROOT_DIR/scripts/validate_html.py" "$SITE_DIR"
+python3 "$ROOT_DIR/scripts/validate_html_quality.py" "$SITE_DIR"
 
 if [[ "$PREFLIGHT_ONLY" == "1" ]]; then
   rm -f "$SITE_DIR/Book-NL.pdf"

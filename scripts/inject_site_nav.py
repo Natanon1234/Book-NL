@@ -8,13 +8,21 @@ from __future__ import annotations
 
 import html
 import json
+import posixpath
 import re
 import sys
+import unicodedata
+from html.parser import HTMLParser
 from pathlib import Path
+from typing import Iterator
 
 SKIP = {"404.html", "search.html"}
 BOOK = "Book NL"
 CORE_TITLE = "Basic Medical Sciences"
+UNLISTED_PAGES = {"main.html", "Bibliography.html"}  # Linked separately on the home page.
+OUTLINE_WORDS = 250  # A chapter shorter than this is shown as an outline.
+LEVELS = {level: depth for depth, level in enumerate(
+    ("part", "chapter", "section", "subsection", "subsubsection", "paragraph", "subparagraph"))}
 SUBTITLE = "Comprehensive Content Guide for the Thai National Licence Examination 1"
 
 TITLE_BLOCK = (
@@ -22,7 +30,7 @@ TITLE_BLOCK = (
     '<p>for the Thai National Licence Examination 1</p><p><i>Natanon Kittimongkolsuk</i></p></div>'
 )
 TOC_LINK = re.compile(
-    r'<a href="([^"#]+)(#[^"]*)?" class="toc(part|chapter|section|subsection|subsubsection)"\s*>(.*?)</a>',
+    r'<a href="([^"#]+)(#[^"]*)?" class="toc(part|chapter|section|subsection|subsubsection|paragraph|subparagraph)"\s*>(.*?)</a>',
     re.S,
 )
 HEADING = re.compile(r"<h([2-6])((?:\s[^>]*)?)>(.*?)</h\1>", re.S)
@@ -41,6 +49,7 @@ SYMBOLS = {
 EDITOR_NOTE = re.compile(
     r"<b>\s*(\[(?:Accuracy|Author|Editorial|Verify|Source) "
     r"(?:(?!</?p\b|</b>).)*\])\s*</b>", re.S)
+LWARP_COMMENT = re.compile(r"<!--\s*\.{6}.*?\.{6}\s*-->\s*", re.S)
 SIMPLE_MATH = re.compile(r"\\\(\s*\\(" + "|".join(SYMBOLS) + r")\s*\\\)")
 
 
@@ -115,27 +124,33 @@ def rebase_existing_page_links(text: str, prefix: str) -> str:
 
 def footer(prefix: str = "") -> str:
     repo = "https://github.com/Natanon1234/Book-NL"
+    author = "https://github.com/Natanon1234"
+    licence = "https://creativecommons.org/licenses/by-sa/4.0/"
     links = [("Home", f"{prefix}index.html"), ("Search", f"{prefix}search.html"),
              ("Chapter PDFs", f"{prefix}downloads.html"), ("Whole book (PDF)", f"{prefix}Book-NL.pdf"),
              ("Report a mistake", f"{repo}/issues/new"), ("GitHub", repo)]
     return (
-        '<footer class="site-footer"><nav aria-label="Footer">'
+        '<footer class="site-footer"><nav aria-label="Footer links">'
         + "".join(f'<a href="{href}">{text}</a>' for text, href in links)
-        + "</nav><p>Natanon Kittimongkolsuk wrote these notes while revising for the NL1. "
-        'Share and adapt them under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>'
-        "<p>Check doses and management against current guidelines before you rely on them with a patient.</p></footer>"
+        + f'</nav><p><a href="{author}">Natanon Kittimongkolsuk</a> wrote these notes while revising for the NL1. '
+        + f'Share and adapt them under <a href="{licence}">CC BY-SA 4.0</a>.</p>'
+        + "<p>Check doses and management against current guidelines before you rely on them with a patient.</p></footer>"
     )
 
 
 def breadcrumb(trail: list[tuple[str, str | None]], prefix: str = "") -> str:
-    """Book NL » appendix » chapter. site.js adds the section being read."""
-    items = [f'<a class="site-brand" href="{prefix}index.html">Book NL</a>']
-    for label, target in trail:
-        items.append('<span class="sep" aria-hidden="true">»</span>')
+    """Accessible Book NL > part/appendix > chapter trail; site.js adds the current section."""
+    items = [f'<li><a class="site-brand" href="{prefix}index.html">Book NL</a></li>']
+    for index, (label, target) in enumerate(trail):
         text = html.escape(label)
-        short = ' class="short"' if (label, target) != trail[-1] else ""
-        items.append(f'<a{short} href="{prefix}{html.escape(target)}">{text}</a>' if target else f"<span>{text}</span>")
-    return f'<nav class="crumbs" aria-label="You are here">{"".join(items)}</nav>'
+        last = index == len(trail) - 1
+        if target and not last:
+            item = f'<li class="short"><a href="{prefix}{html.escape(target, quote=True)}">{text}</a></li>'
+        else:
+            current = ' aria-current="page"' if last else ""
+            item = f'<li><span{current}>{text}</span></li>'
+        items.append(item)
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>'
 
 
 def header(prefix: str = "", trail: list[tuple[str, str | None]] | None = None) -> str:
@@ -143,7 +158,7 @@ def header(prefix: str = "", trail: list[tuple[str, str | None]] | None = None) 
         f'<header class="site-header">{breadcrumb(trail or [], prefix)}'
         '<nav class="book-site-nav" aria-label="Book NL site navigation">'
         f'<a href="{prefix}index.html">Contents</a><a href="{prefix}search.html">Search</a>'
-        f'<a href="{prefix}Book-NL.pdf">PDF</a></nav>'
+        f'<a href="{prefix}Book-NL.pdf">PDF</a><a href="{prefix}downloads.html">Chapter PDFs</a></nav>'
         f'<form class="site-search" action="{prefix}search.html" role="search">'
         '<input name="q" type="search" placeholder="Search" aria-label="Search the book"></form></header>'
     )
@@ -172,7 +187,7 @@ def page_trail(entries: list[dict], page: str) -> list[tuple[str, str | None]]:
 
 
 def page_contents(entries: list[dict], page: str) -> str:
-    local = [e for e in entries if e["page"] == page and e["level"] not in {"part", "subsubsection"}]
+    local = [e for e in entries if e["page"] == page and e["level"] != "part"]
     if len(local) < 3:
         return ""
     items = "".join(
@@ -246,9 +261,273 @@ def describe_images(text: str) -> str:
     return re.sub(r"<img\b(?![^>]*loading=)", '<img loading="lazy" decoding="async"', text)
 
 
+def ensure_utf8_charset(text: str) -> str:
+    """Make the generated document's UTF-8 byte encoding explicit."""
+    has_charset = re.search(r"<meta\b[^>]*\bcharset\s*=", text, re.I)
+    has_http_equiv = re.search(
+        r"<meta\b(?=[^>]*http-equiv\s*=\s*['\"]?content-type)"
+        r"(?=[^>]*content\s*=\s*['\"][^'\"]*charset\s*=\s*utf-8)",
+        text,
+        re.I,
+    )
+    if has_charset or has_http_equiv:
+        return text
+    return re.sub(
+        r"(<head\b[^>]*>)",
+        r'\1<meta charset="utf-8">',
+        text,
+        count=1,
+        flags=re.I,
+    )
+
+
+def secure_blank_target_links(text: str) -> str:
+    """Add opener protections to links that open a new browsing context."""
+    anchor_tag = re.compile(r"<a\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I | re.S)
+    blank_target = re.compile(
+        r"\s+target\s*=\s*(?:\"_blank\"|'_blank'|_blank)(?=\s|/?>)",
+        re.I,
+    )
+    rel_attribute = re.compile(
+        r"\s+rel\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))",
+        re.I,
+    )
+
+    def secure_anchor(match: re.Match) -> str:
+        tag = match.group(0)
+        if not blank_target.search(tag):
+            return tag
+
+        rel = rel_attribute.search(tag)
+        tokens = next((value for value in rel.groups() if value is not None), "").split() if rel else []
+        additions = [
+            value for value in ("noopener", "noreferrer")
+            if value not in {token.casefold() for token in tokens}
+        ]
+        if not additions:
+            return tag
+
+        value = " ".join(tokens + additions)
+        if rel:
+            return tag[:rel.start()] + f' rel="{value}"' + tag[rel.end():]
+        closing = re.search(r"/\s*>$", tag)
+        insertion = closing.start() if closing else len(tag) - 1
+        return tag[:insertion] + f' rel="{value}"' + tag[insertion:]
+
+    return anchor_tag.sub(secure_anchor, text)
+
+
+
+
+# Headings made only of these words name a kind of section, not a topic.
+GENERIC_HEADING_WORDS = set("""
+a adverse an and balance by components for from in into of on or the to with without
+absorption abnormal answers appendices approach aspects assessment background basic bibliography causes
+chapter checklist classification clinical complications conclusion considerations contents definition
+definitions development diagnosis disease diseases disorders distribution drugs effects elimination
+examination features findings function functions general histology indications infection inspection
+interactions introduction investigation investigations laboratory layers lists management mechanism
+mechanisms medicine metabolism miscellaneous monitoring normal notes other outline overview part
+pathology pathophysiology pharmacology physiology presentation principles questions references reflexes research
+review structure summary symptoms system text therapeutics therapy treatment type types
+""".split())
+# Thai vowel and tone marks belong to the word they follow.
+WORD = re.compile(r"(?:[^\W_]|[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e])+")
+WORD_GAP = re.compile(r"\s+|\s?[-/\u2013]\s?")
+
+
+def _key_term(title: str) -> tuple[str, ...]:
+    """The words of a heading worth linking to, or nothing for a generic one."""
+    words = tuple(WORD.findall(unicodedata.normalize("NFKC", title).casefold()))
+    if words[:1] in {("the",), ("a",), ("an",)}:
+        words = words[1:]
+    if set(words) <= GENERIC_HEADING_WORDS or any(re.search(r"^\d+$", word) for word in words):
+        return ()
+    return words if len(words) > 1 or len(words[0]) >= 6 else ()
+
+
+def build_key_term_targets(entries: list[dict]) -> dict[tuple[str, ...], tuple[str, str]]:
+    """Map each distinctive heading to its page and anchor.
+
+    A heading used on more than one page is left out, because either link could
+    be the wrong one. On a single page, the highest-level heading wins.
+    """
+    guides = {
+        node["page"] for top in contents_tree(entries) for node in [top, *top["children"]] if is_guide(node)
+    }
+    found: dict[tuple[str, ...], list[dict]] = {}
+    for entry in entries:
+        if entry["level"] != "part" and entry["page"] not in UNLISTED_PAGES | guides:
+            term = _key_term(entry["title"])
+            if term:
+                found.setdefault(term, []).append(entry)
+    targets = {}
+    for term, places in found.items():
+        if len({place["page"] for place in places}) == 1:
+            best = min(places, key=lambda place: LEVELS[place["level"]])
+            targets[term] = (best["page"], best["anchor"])
+    return targets
+
+
+def _singulars(word: str) -> list[str]:
+    """The word itself, then the forms it may be a plural of."""
+    forms = [word]
+    if word.endswith("ies"):
+        forms.append(word[:-3] + "y")
+    if word.endswith(("xes", "zes", "ches", "shes")):
+        forms.append(word[:-2])
+    if word.endswith("s") and not word.endswith("ss"):
+        forms.append(word[:-1])
+    return forms
+
+
+_KEY_TERM_BLOCKED_TAGS = {
+    "a", "button", "code", "footer", "h1", "h2", "h3", "h4", "h5", "h6",
+    "head", "kbd", "math", "mjx-container", "nav", "noscript", "pre",
+    "samp", "script", "style", "summary", "svg", "template", "textarea",
+    "title",
+}
+_HTML_VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+    "meta", "param", "source", "track", "wbr",
+}
+
+
+class _KeyTermHTMLParser(HTMLParser):
+    """Link visible prose only; never add anchors inside existing markup links/code."""
+
+    def __init__(self, page_name: str, targets: dict[tuple[str, ...], tuple[str, str]]) -> None:
+        super().__init__(convert_charrefs=True)
+        self.page_name = page_name
+        self.targets = targets
+        self.stack: list[tuple[str, bool]] = []
+        self.output: list[str] = []
+        self.link_count = 0
+        # Like an encyclopaedia, link the first occurrence of each destination
+        # on a page rather than turning every repeated mention into a link.
+        self.linked_targets: set[tuple[str, str]] = set()
+        self.longest = max(map(len, targets), default=0)
+
+    def _matches(self, data: str) -> Iterator[tuple[int, int, tuple[str, str]]]:
+        """Yield the start, end and destination of each term, longest match first."""
+        words = list(WORD.finditer(data))
+        first = 0
+        while first < len(words):
+            last = first
+            while last + 1 < min(len(words), first + self.longest) and WORD_GAP.fullmatch(
+                    data, words[last].end(), words[last + 1].start()):
+                last += 1
+            for end in range(last, first - 1, -1):
+                term = tuple(word.group().casefold() for word in words[first:end + 1])
+                target = next((self.targets[term[:-1] + (form,)] for form in _singulars(term[-1])
+                               if term[:-1] + (form,) in self.targets), None)
+                if target:
+                    yield words[first].start(), words[end].end(), target
+                    first = end
+                    break
+            first += 1
+
+    def _href(self, target: tuple[str, str]) -> str:
+        target_page, anchor = target
+        if target_page == self.page_name:
+            return anchor or ""
+        relative = posixpath.relpath(
+            target_page,
+            start=posixpath.dirname(self.page_name) or ".",
+        )
+        return relative + anchor
+
+    def _blocked(self) -> bool:
+        return any(blocked for _, blocked in self.stack)
+
+    def _raw_text_context(self) -> bool:
+        return any(tag in {"script", "style"} for tag, _ in self.stack)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        raw = self.get_starttag_text() or f"<{tag}>"
+        self.output.append(raw)
+        if tag not in _HTML_VOID_TAGS:
+            values = dict(attrs)
+            classes = set((values.get("class") or "").casefold().split())
+            math_class = any(
+                any(token in name for token in ("math", "formula", "equation"))
+                for name in classes
+            )
+            self.stack.append((tag, tag in _KEY_TERM_BLOCKED_TAGS or math_class))
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.output.append(self.get_starttag_text() or f"<{tag}/>")
+
+    def handle_endtag(self, tag: str) -> None:
+        self.output.append(f"</{tag}>")
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data: str) -> None:
+        if self._blocked():
+            self.output.append(data if self._raw_text_context() else html.escape(data, quote=False))
+            return
+        rendered: list[str] = []
+        offset = 0
+        for start, end, target in self._matches(data):
+            href = self._href(target)
+            if not href or target in self.linked_targets:
+                continue
+            rendered.append(html.escape(data[offset:start], quote=False))
+            rendered.append(
+                f'<a class="key-term-link" href="{html.escape(href, quote=True)}">'
+                f'{html.escape(data[start:end], quote=False)}</a>'
+            )
+            self.linked_targets.add(target)
+            self.link_count += 1
+            offset = end
+        rendered.append(html.escape(data[offset:], quote=False))
+        self.output.append("".join(rendered))
+
+    def handle_entityref(self, name: str) -> None:
+        self.output.append(f"&{name};")
+
+    def handle_charref(self, name: str) -> None:
+        self.output.append(f"&#{name};")
+
+    def handle_comment(self, data: str) -> None:
+        self.output.append(f"<!--{data}-->")
+
+    def handle_decl(self, decl: str) -> None:
+        self.output.append(f"<!{decl}>")
+
+    def handle_pi(self, data: str) -> None:
+        self.output.append(f"<?{data}?>")
+
+    def unknown_decl(self, data: str) -> None:
+        self.output.append(f"<![{data}]>")
+
+    def linkify(self) -> tuple[str, int]:
+        return "".join(self.output), self.link_count
+
+
+def link_key_terms(
+    html_text: str,
+    page_name: str,
+    targets: dict[tuple[str, ...], tuple[str, str]],
+) -> tuple[str, int]:
+    """Add internal links for unique LaTeX heading terms in visible page prose."""
+    if not targets:
+        return html_text, 0
+    parser = _KeyTermHTMLParser(page_name, targets)
+    parser.feed(html_text)
+    parser.close()
+    linked, count = parser.linkify()
+    return (linked if count else html_text), count
+
+
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
     prefix = root_prefix(name)
     text = text.replace("\\\n(", "\n\\(").replace("\\\n)", "\n\\)")
+    # Lwarp repeats each heading in a comment, and can split accented letters there.
+    text = LWARP_COMMENT.sub("", text)
     text = SIMPLE_MATH.sub(lambda m: SYMBOLS[m.group(1)], text)
     text = re.sub(r"<h1>\s*main\s*</h1>", "", text, count=1)
     title = order.get(name, {}).get("title")
@@ -295,7 +574,7 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
     nav = pager(order, name, prefix)
     if nav:
         text = text.replace("</main>", nav + "</main>", 1)
-    return text
+    return ensure_utf8_charset(text)
 
 
 def word_count(path: Path) -> int:
@@ -305,53 +584,84 @@ def word_count(path: Path) -> int:
     return len(plain(text).split())
 
 
-def home_page(root: Path, entries: list[dict]) -> str:
-    # A part whose page holds sections of its own (the LaTeX example code) is a
-    # guide for authors, not a heading for the chapters that follow it.
-    groups: list[tuple[str, list[dict]]] = [("", [])]
+def contents_tree(entries: list[dict]) -> list[dict]:
+    """Nest the flat LaTeX table of contents by heading level."""
+    roots: list[dict] = []
+    stack: list[dict] = []
+    for entry in entries:
+        node = {**entry, "children": [], "link": True}
+        while stack and LEVELS[stack[-1]["level"]] >= LEVELS[node["level"]]:
+            stack.pop()
+        (stack[-1]["children"] if stack else roots).append(node)
+        stack.append(node)
+    return roots
+
+
+def is_guide(node: dict) -> bool:
+    """True for the LaTeX help pages, which are for authors rather than readers."""
+    return "LaTeX" in node["title"] or any(
+        child["level"] == "section" and child["page"] == node["page"] for child in node["children"]
+    ) and node["level"] == "part"
+
+
+def group(title: str, children: list[dict]) -> dict:
+    return dict(level="part", number="", title=title, page="", anchor="", link=False, children=children)
+
+
+def navigation_tree(entries: list[dict]) -> list[dict]:
+    """Parts and chapters for the home page and menu, with the author guides last."""
+    tree: list[dict] = []
     guides: list[dict] = []
-    for e, following in zip(entries, entries[1:] + [None]):
-        if e["level"] == "part":
-            if following and following["level"] == "section" and following["page"] == e["page"]:
-                guides.append(e)
-                groups.append((CORE_TITLE, []))
-            else:
-                groups.append((e["title"], []))
-        elif e["level"] == "chapter" and e["page"] not in {"main.html", "Bibliography.html"}:
-            if "LaTeX" in e["title"]:
-                guides.insert(0, e)
-            else:
-                groups[-1][1].append(e)
-    groups.append(("For Authors", guides))
-    chapter = None
-    sections: dict[int, list[dict]] = {}
-    counts: dict[int, int] = {}
-    for e in entries:
-        if e["level"] in {"chapter", "part"}:
-            chapter = id(e)
-            counts[chapter] = 0
-            sections[chapter] = []
-        elif e["level"] == "section" and chapter:
-            counts[chapter] += 1
-            sections[chapter].append(e)
-    out = []
-    for name, chapters in groups:
-        if not chapters:
+    for node in contents_tree(entries):
+        if node["level"] != "part":
+            if node["page"] not in UNLISTED_PAGES:
+                (guides if is_guide(node) else tree).append(node)
             continue
-        rows = []
-        for e in chapters:
-            n = counts.get(id(e), 0)
-            small = (root / e["page"]).is_file() and word_count(root / e["page"]) < 250
-            size = "outline" if small else f"{n} section{'s' if n != 1 else ''}" if n else ""
-            link = f'<a href="{html.escape(e["page"] + e["anchor"])}">{link_label(e)}</a>'
-            subs = "".join(
-                f'<li><a href="{html.escape(x["page"] + x["anchor"])}">{link_label(x)}</a></li>'
-                for x in sections.get(id(e), []))
-            more = (f'<details><summary>{html.escape(size)}<span class="visually-hidden"> in {html.escape(e["title"])}</span></summary>'
-                    f'<ol>{subs}</ol></details>') if subs else f'<span class="n">{html.escape(size)}</span>'
-            rows.append(f'<li>{link}{more}</li>')
-        head = f"<h2>{html.escape(name)}</h2>" if name else ""
-        out.append(f'<section class="home-group">{head}<ul>{"".join(rows)}</ul></section>')
+        chapters = [c for c in node["children"] if c["level"] == "chapter" and c["page"] not in UNLISTED_PAGES]
+        if is_guide(node):
+            guides.append({**node, "children": [c for c in node["children"] if c["level"] != "chapter"]})
+            tree.append(group(CORE_TITLE, chapters))
+        elif node["page"] in UNLISTED_PAGES:
+            tree.append(group(node["title"], chapters))
+        else:
+            tree.append({**node, "children": chapters})
+    tree = [node for node in tree if node["level"] != "part" or node["children"]]
+    return tree + ([group("For Authors", guides)] if guides else [])
+
+
+def home_entry(root: Path, node: dict) -> str:
+    """One contents line; its child headings open underneath."""
+    target = html.escape(node["page"] + node["anchor"], quote=True)
+    children = node["children"]
+    size = ""
+    if children:
+        size = f'{len(children)} {children[0]["level"]}{"" if len(children) == 1 else "s"}'
+    page = root / node["page"]
+    if node["level"] == "chapter" and page.is_file() and word_count(page) < OUTLINE_WORDS:
+        size = "outline"
+    more = f'<span class="n">{size}</span>' if size else ""
+    if children:
+        more = (
+            f'<details><summary>{size}<span class="visually-hidden"> in {html.escape(node["title"])}</span></summary>'
+            f'<ol>{"".join(home_entry(root, child) for child in children)}</ol></details>'
+        )
+    return f'<li class="toc-{node["level"]}"><a href="{target}">{link_label(node)}</a>{more}</li>'
+
+
+def home_page(root: Path, entries: list[dict]) -> str:
+    """Landing page, with the contents taken from the LaTeX table of contents."""
+    sections: list[tuple[str, list[dict]]] = []
+    for node in navigation_tree(entries):
+        if node["level"] == "part":
+            sections.append((f'<h2>{link_label(node)}</h2>', node["children"]))
+        elif sections and not sections[-1][0]:
+            sections[-1][1].append(node)
+        else:
+            sections.append(("", [node]))
+    contents = "".join(
+        f'<section class="home-group">{heading}<ul>{"".join(home_entry(root, node) for node in nodes)}</ul></section>'
+        for heading, nodes in sections
+    )
     extra = "".join(
         f'<a href="{page}">{label}</a>' for page, label in
         [("main.html", "Front Matter and Detailed Contents"), ("Bibliography.html", "Bibliography"),
@@ -370,12 +680,12 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <body class="home">
 {header()}
 <main>
-<h1 class="wordmark">Book NL</h1>
+<h1 class="wordmark">{BOOK}</h1>
 <p class="subtitle">{SUBTITLE}</p>
 <form class="home-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search the book" aria-label="Search the book"></form>
 <div class="home-nav"><nav class="book-site-nav" aria-label="Book NL site navigation">{extra}</nav></div>
 <h2 class="toc-heading">Table <i>of</i> Contents</h2>
-{"".join(out)}
+{contents}
 {footer()}
 </main>
 </body>
@@ -391,16 +701,21 @@ def simple_page(title: str, body: str) -> str:
 
 
 def write_site_js(root: Path, entries: list[dict]) -> None:
-    tree: list[dict] = []
-    for e in entries:
-        if e["level"] == "chapter" and e["page"] != "main.html":
-            tree.append({"t": (e["number"] + " " + e["title"]).strip(), "u": e["page"] + e["anchor"], "s": []})
-        elif e["level"] == "section" and tree and e["page"] != "main.html":
-            tree[-1]["s"].append([(e["number"] + " " + e["title"]).strip(), e["page"] + e["anchor"]])
+    def serialise(node: dict) -> dict:
+        return {
+            "t": (node["number"] + " " + node["title"]).strip(),
+            "u": node["page"] + node["anchor"],
+            "level": node["level"],
+            "link": node["link"],
+            "children": [serialise(child) for child in node["children"]],
+        }
+
+    tree = [serialise(node) for node in navigation_tree(entries)]
     source = (Path(__file__).with_name("site.js")).read_text(encoding="utf-8")
     (root / "site.js").write_text(
         "window.BOOK_NAV=" + json.dumps(tree, ensure_ascii=False, separators=(",", ":")) + ";\n" + source,
-        encoding="utf-8")
+        encoding="utf-8",
+    )
 
 
 def main() -> None:
@@ -424,9 +739,35 @@ def main() -> None:
             if 'src="site.js" defer' not in text:
                 text = text.replace("</head>", head_script(prefix) + "</head>", 1)
             text = rebase_existing_page_links(text, prefix)
-            page.write_text(text, encoding="utf-8")
+            page.write_text(ensure_utf8_charset(text), encoding="utf-8")
     if entries:
         (root / "index.html").write_text(home_page(root, entries), encoding="utf-8")
+
+    # Lwarp citation links can open new tabs without protecting the opener.
+    for page in sorted(root.rglob("*.html")):
+        text = page.read_text(encoding="utf-8", errors="replace")
+        secured = secure_blank_target_links(text)
+        if secured != text:
+            page.write_text(secured, encoding="utf-8")
+
+    # Link terminology to the page/anchor that introduced it in the LaTeX TOC.
+    # Ambiguous phrases are omitted by the resolver rather than pointing to the
+    # wrong chapter. Only the current set of TOC pages is processed.
+    term_targets = build_key_term_targets(entries)
+    linked_total = 0
+    for page_name in sorted({entry["page"] for entry in entries}):
+        page = root / page_name
+        if not page.is_file():
+            continue
+        text = page.read_text(encoding="utf-8", errors="replace")
+        linked, count = link_key_terms(text, page_name, term_targets)
+        if linked != text:
+            page.write_text(linked, encoding="utf-8")
+        linked_total += count
+    print(
+        f"Automatic internal links: {linked_total} link(s) from "
+        f"{len(term_targets)} unambiguous LaTeX heading term(s)."
+    )
 
 
 if __name__ == "__main__":

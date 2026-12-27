@@ -116,6 +116,7 @@ async function main() {
   input.value = "renl";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 1, "a one-letter typo should still match");
+  assert.match(status.textContent, /Close spellings are included: “renal”/);
 
   input.value = "no-such-topic";
   form.listeners.submit({ preventDefault() {} });

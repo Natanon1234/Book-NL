@@ -8,14 +8,18 @@ The book is an educational resource. Its printed notice explains its non-officia
 
 The source build version is **V0.4b** (recorded in the copyright page generated from `main.tex`). The GitHub Actions workflow is the release gate: it checks source formatting and HTML tooling, builds the HTML edition, compiles the complete book and standalone chapter/appendix PDFs, validates links and search, and rasterises every PDF page for render checks.
 
-Automated compilation and rendering do not establish medical accuracy or source completeness. Uncertain transcribed fragments are marked inline as **Editorial query** items instead of being completed by guesswork. The outstanding source-reconciliation items are tracked in [`imported/source-manifest.md`](imported/source-manifest.md). In particular, the D3 answer list remains unverified, some source-image mappings still need editorial disposition, and the B2, B3, B8, and B11 main-book chapters remain outlines rather than complete teaching chapters. Treat those areas as known editorial gaps, not as validated content.
+Automated compilation and rendering do not establish medical accuracy or source completeness. Factual corrections made during editing are listed in [`imported/corrections-log.md`](imported/corrections-log.md). The outstanding source-reconciliation items are tracked in [`imported/source-manifest.md`](imported/source-manifest.md). In particular, the D3 answer list remains unverified, some source-image mappings still need editorial disposition, and the B2, B3, B8, and B11 main-book chapters remain outlines rather than complete teaching chapters. Treat those areas as known editorial gaps, not as validated content.
 
 ## The online edition
 
-- The home page lists one line per chapter; select the section count to expand its sections.
-- The printed table of contents lists parts and chapters only; the online edition retains the detailed, expandable section hierarchy.
-- **Menu** (every page) opens a two-level list of all chapters. **Theme** switches light and dark mode.
+- The home page, chapter menu, and on-page contents are generated from the current LaTeX table of contents. Expand a chapter or section to reveal its child headings; the hierarchy follows the LaTeX part/chapter/section/subsection levels automatically.
+- The printed table of contents can remain concise; the online edition uses the HTML build's TOC depth and renders every level present in that TOC as nested, expandable navigation.
+- **Menu** (every page) opens the same generated chapter hierarchy. **Theme** switches light and dark mode.
+- Add a main-book chapter as `chapters/chapter<number>.tex` with a real `\chapter{...}` command. The build discovers these files in numeric order; no include list in `main.tex` needs editing. Removing the source removes it from the next PDF/HTML build.
+- Appendix volumes named `*-volume.tex` are discovered automatically. Within a volume folder, top-level chapter files containing `\chapter{...}` are included automatically and ordered by `\standaloneappendixchaptersetup{<letter>}{<number>}` when present, otherwise by filename. If a chapter owns nested subfiles, include them from that parent chapter as usual; the generator detects those references so the child files are not double-included. Copy an existing A–D volume file to start a new volume.
+- Every build regenerates the TeX include manifests from the current source tree and creates the HTML output directory from scratch. The landing page, recursive chapter menu, breadcrumbs, previous/next links, search index, chapter-PDF links, and internal key-term links are then derived from the generated LaTeX output. Removed sources therefore leave no stale pages or navigation links. Ordinary chapter additions, removals, and renames do not require edits to the HTML adapter or navigation JavaScript.
 - **Search** is ranked and tolerates typing errors; it covers headings, body text and index terms.
+- The first mention of a term on each page links to the section with that heading. Headings that appear on more than one page, and general ones such as “Treatment”, are not linked.
 - **Chapter PDFs** lists a separate download for each chapter. These are added in CI after `build_book.sh package`
   by `python3 scripts/publish_chapter_pdfs.py dist`.
 
@@ -46,7 +50,7 @@ bash scripts/finalize_html.sh
 bash scripts/build_book.sh package
 ```
 
-The HTML conversion step creates `dist/html/main.html`; after the PDF build, the finalization step creates `dist/html/index.html` and `dist/Book-NL-html.zip`, and fails on broken local links, missing figures, absent TikZ SVGs, missing MathJax markup, or missing representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages. GitHub Pages must be configured under **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow deploys the validated HTML directory after a successful push to `main` or a published GitHub Release; pull-request runs only build and validate the deliverables.
+The HTML conversion step creates `dist/html/main.html` from the LaTeX master document. Finalization reads the generated TOC, builds the landing page and recursive navigation, and writes `dist/html/index.html` and `dist/Book-NL-html.zip`. The build starts with a clean HTML output directory, then validates local links, page fragments, figures, TikZ SVGs, MathJax markup, document semantics, and representative book/custom-command content. GitHub Actions builds and validates both PDF and HTML on pushes and pull requests; publishing a GitHub Release attaches the deliverables and deploys the HTML edition to GitHub Pages. GitHub Pages must be configured under **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow deploys the validated HTML directory after a successful push to `main` or a published GitHub Release; pull-request runs only build and validate the deliverables.
 
 
 - `main.tex` — full book entry point; includes the planning and LaTeX-cookbook chapter and the combined appendix collection.
@@ -54,7 +58,7 @@ The HTML conversion step creates `dist/html/main.html`; after the PDF build, the
 - `appendices/appendix 1-Physiology/physiology-volume.tex` — standalone physiology volume with chapters A1 and A2.
 - `appendices/appendix 2-Pharmacology/pharmacology-volume.tex` — standalone pharmacology volume with chapters B1 and B2.
 - `appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex` — standalone volume with chapters C1–C5 on bacteriology, virology, medical mycology, medical parasitology, and immune responses to bacterial infection.
-- `appendices/appendix 4-Review Notes/review-notes-volume.tex` — standalone integrated review volume, Appendix D, containing chapters D1–D16.
+- `appendices/appendix 4-Review Notes/review-notes-volume.tex` — standalone integrated review volume, Appendix D, containing chapters D1–D12.
 - `appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex` — Step 1 Basic Medical Sciences outline (B1--B11), the 300-question legacy distribution, the 2024 criteria update, and a crosswalk to the 2027 Part 1 table (Appendix E).
 - `chapters/` — independently compilable main-book chapters, including the active planning and LaTeX-cookbook chapter `chapter0.tex`.
 - `appendices/` — independently compilable appendix chapters and pharmacology topic files, plus standalone appendix volumes.
@@ -131,6 +135,7 @@ latexmk -cd -xelatex main.tex
 Use this only when you cannot use `latexmk`. Run these commands in order from the project root:
 
 ```sh
+python3 scripts/generate_tex_includes.py .
 xelatex main.tex
 biber main
 makeindex main.idx
@@ -153,7 +158,7 @@ Run these commands from the project root to compile the combined appendix collec
 - `latexmk -xelatex -outdir=build/review-notes "appendices/appendix 4-Review Notes/review-notes-volume.tex"`
 - `latexmk -xelatex -outdir=build/step1-basic-medical-sciences "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"`
 
-The review-notes volume is Appendix D and contains chapters D1–D16. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
+The review-notes volume is Appendix D and contains chapters D1–D12. The 2027 examination-alignment volume is Appendix E and should be read as a navigation aid, not as a substitute for the official Table of Specification.
 
 #### Preview individual chapters
 
@@ -174,7 +179,7 @@ For rapid previews, compile an individual chapter from the project root:
 
 The cookbook chapter uses self-contained TikZ examples, so it can be compiled to the build folder like other standalone chapters.
 
-Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D16, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
+Appendix chapters use hierarchical labels A1–A2, B1–B2, C1–C5, D1–D12, and E1. Each chapter starts on a new page with its own margin table of contents. Pharmacokinetics and pharmacodynamics are separate topic files assembled into pharmacology chapter B1; each topic file can also be compiled alone with its wrapper chapter. Thai text can be entered directly; the configured Unicode script switching selects the Thai font automatically.
 
 ## Automated compilation and rendered-page validation
 
