@@ -7,6 +7,9 @@ page, and repairs a few conversion artefacts. The book text is never edited.
 from __future__ import annotations
 
 import html
+from html.parser import HTMLParser
+import posixpath
+import unicodedata
 import json
 import re
 import sys
@@ -313,6 +316,224 @@ def secure_blank_target_links(text: str) -> str:
 
     return anchor_tag.sub(secure_anchor, text)
 
+
+
+
+KEY_TERM_LEVELS = {
+    "chapter": 1,
+    "section": 2,
+    "subsection": 3,
+    "subsubsection": 4,
+    "paragraph": 5,
+    "subparagraph": 6,
+}
+KEY_TERM_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "by", "for", "from", "in",
+    "into", "of", "on", "or", "the", "to", "with", "without",
+    "appendix", "appendices", "bibliography", "chapter", "chapters",
+    "conclusion", "conclusions", "contents", "general", "index",
+    "introduction", "overview", "part", "parts", "principle",
+    "principles", "question", "questions", "reference", "references",
+    "review", "reviews", "summary", "summaries", "notes", "note",
+}
+
+
+def _key_term_tokens(value: str) -> tuple[str, ...]:
+    """Normalise an HTML/LaTeX heading into Unicode-aware search tokens."""
+    value = html.unescape(plain(value)).replace(r"\&", "&")
+    value = re.sub(r"\\[A-Za-z]+\*?", " ", value)
+    value = unicodedata.normalize("NFKC", value).casefold()
+    return tuple(re.findall(r"[^\W_]+", value, flags=re.UNICODE))
+
+
+def _key_term_phrases(title: str) -> set[tuple[str, ...]]:
+    """Derive bounded, useful phrases from a heading instead of a manual glossary."""
+    tokens = tuple(
+        token for token in _key_term_tokens(title)
+        if token not in KEY_TERM_STOPWORDS and len(token) > 1
+    )
+    if not tokens:
+        return set()
+    if len(tokens) == 1:
+        return {tokens} if len(tokens[0]) >= 3 else set()
+
+    phrases: set[tuple[str, ...]] = set()
+    # Short contiguous phrases are useful aliases for longer section titles:
+    # "Cell membrane" is derived automatically from "Cell membrane transport".
+    for width in range(2, min(4, len(tokens)) + 1):
+        phrases.update(tokens[start:start + width] for start in range(len(tokens) - width + 1))
+    return phrases
+
+
+def build_key_term_targets(entries: list[dict]) -> dict[tuple[str, ...], tuple[str, str]]:
+    """Map unique key phrases to their best LaTeX TOC page/anchor.
+
+    Duplicate terms on different pages are deliberately omitted rather than
+    linking readers to an arbitrary chapter. Repeated headings on the same page
+    resolve to the highest-level heading, which is the most useful destination.
+    """
+    candidates: dict[tuple[str, ...], list[dict]] = {}
+    for entry in entries:
+        level = entry.get("level")
+        page = entry.get("page", "")
+        if level not in KEY_TERM_LEVELS or not page or page in {"main.html", "Bibliography.html"}:
+            continue
+        if not entry.get("title"):
+            continue
+        for phrase in _key_term_phrases(entry["title"]):
+            candidates.setdefault(phrase, []).append(entry)
+
+    targets: dict[tuple[str, ...], tuple[str, str]] = {}
+    for phrase, occurrences in candidates.items():
+        pages = {entry["page"] for entry in occurrences}
+        if len(pages) != 1:
+            continue
+        chosen = min(
+            occurrences,
+            key=lambda entry: (
+                KEY_TERM_LEVELS[entry["level"]],
+                entry["page"],
+                entry.get("anchor", ""),
+            ),
+        )
+        targets[phrase] = (chosen["page"], chosen.get("anchor", ""))
+    return targets
+
+
+_KEY_TERM_BLOCKED_TAGS = {
+    "a", "button", "code", "footer", "h1", "h2", "h3", "h4", "h5", "h6",
+    "head", "kbd", "math", "mjx-container", "nav", "noscript", "pre",
+    "samp", "script", "style", "summary", "svg", "template", "textarea",
+    "title",
+}
+_HTML_VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+    "meta", "param", "source", "track", "wbr",
+}
+
+
+class _KeyTermHTMLParser(HTMLParser):
+    """Link visible prose only; never add anchors inside existing markup links/code."""
+
+    def __init__(self, page_name: str, targets: dict[tuple[str, ...], tuple[str, str]]) -> None:
+        super().__init__(convert_charrefs=True)
+        self.page_name = page_name
+        self.targets = targets
+        self.stack: list[str] = []
+        self.output: list[str] = []
+        self.link_count = 0
+        self.pattern, self.pattern_targets = self._compile_pattern(targets)
+
+    @staticmethod
+    def _compile_pattern(
+        targets: dict[tuple[str, ...], tuple[str, str]],
+    ) -> tuple[re.Pattern[str] | None, dict[str, tuple[str, str]]]:
+        ordered = sorted(
+            targets,
+            key=lambda phrase: (-sum(map(len, phrase)), -len(phrase), phrase),
+        )
+        alternatives: list[str] = []
+        groups: dict[str, tuple[str, str]] = {}
+        for index, phrase in enumerate(ordered):
+            group = f"TERM{index}"
+            words = [re.escape(token) for token in phrase]
+            last = phrase[-1]
+            # A conservative English plural form improves recall without stemming
+            # arbitrary words (for example, "analysis" or Greek/Latin plurals).
+            plural = None
+            if len(last) > 2 and not last.endswith("s"):
+                if last.endswith("y") and len(last) > 2 and last[-2] not in "aeiou":
+                    plural = re.escape(last[:-1]) + r"(?:y|ies)"
+                elif last.endswith(("x", "z", "ch", "sh")):
+                    plural = re.escape(last) + r"(?:es)?"
+                else:
+                    plural = re.escape(last) + r"s?"
+            if plural:
+                words[-1] = plural
+            phrase_pattern = r"[^\w]+".join(words)
+            alternatives.append(r"(?<!\w)(?P<" + group + r">" + phrase_pattern + r")(?!\w)")
+            groups[group] = targets[phrase]
+        if not alternatives:
+            return None, {}
+        return re.compile("|".join(alternatives), re.IGNORECASE | re.UNICODE), groups
+
+    def _href(self, target: tuple[str, str]) -> str:
+        target_page, anchor = target
+        if target_page == self.page_name:
+            return anchor or ""
+        relative = posixpath.relpath(
+            target_page,
+            start=posixpath.dirname(self.page_name) or ".",
+        )
+        return relative + anchor
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        raw = self.get_starttag_text() or f"<{tag}>"
+        self.output.append(raw)
+        if tag not in _HTML_VOID_TAGS:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.output.append(self.get_starttag_text() or f"<{tag}/>")
+
+    def handle_endtag(self, tag: str) -> None:
+        self.output.append(f"</{tag}>")
+        if tag in self.stack:
+            index = len(self.stack) - 1 - self.stack[::-1].index(tag)
+            del self.stack[index:]
+
+    def handle_data(self, data: str) -> None:
+        if not self.pattern or any(tag in _KEY_TERM_BLOCKED_TAGS for tag in self.stack):
+            self.output.append(data)
+            return
+
+        def make_link(match: re.Match[str]) -> str:
+            target = self.pattern_targets[match.lastgroup or ""]
+            href = self._href(target)
+            if not href:
+                return match.group(0)
+            self.link_count += 1
+            return (
+                f'<a class="key-term-link" href="{html.escape(href, quote=True)}">'
+                f'{html.escape(match.group(0), quote=False)}</a>'
+            )
+
+        self.output.append(self.pattern.sub(make_link, data))
+
+    def handle_entityref(self, name: str) -> None:
+        self.output.append(f"&{name};")
+
+    def handle_charref(self, name: str) -> None:
+        self.output.append(f"&#{name};")
+
+    def handle_comment(self, data: str) -> None:
+        self.output.append(f"<!--{data}-->")
+
+    def handle_decl(self, decl: str) -> None:
+        self.output.append(f"<!{decl}>")
+
+    def handle_pi(self, data: str) -> None:
+        self.output.append(f"<?{data}>")
+
+    def unknown_decl(self, data: str) -> None:
+        self.output.append(f"<![{data}]>")
+
+    def linkify(self) -> tuple[str, int]:
+        return "".join(self.output), self.link_count
+
+
+def link_key_terms(
+    html_text: str,
+    page_name: str,
+    targets: dict[tuple[str, ...], tuple[str, str]],
+) -> tuple[str, int]:
+    """Add internal links for unique LaTeX heading terms in visible page prose."""
+    if not targets:
+        return html_text, 0
+    parser = _KeyTermHTMLParser(page_name, targets)
+    parser.feed(html_text)
+    parser.close()
+    return parser.linkify()
 
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
     prefix = root_prefix(name)
