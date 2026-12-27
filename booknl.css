@@ -209,6 +209,9 @@ a.tocsubsection { display: block; margin-left: 3.2rem; font-weight: 400; font-si
 .home-group .n { white-space: nowrap; }
 .home-group details > ol { grid-column: 1 / -1; columns: 18rem; margin: .5rem 0 .2rem; padding-left: 2.2em; list-style: none; }
 .home-group details > ol li { display: block; border: 0; padding: .15rem 0; font-size: 1.08rem; break-inside: avoid; }
+.home-group details > ol > li > details > ol { columns: 1; margin: .25rem 0 .3rem; padding-left: 1.25em; }
+.home-group details > ol > li > details > ol > li { font-size: .98rem; }
+.home-group .toc-subsection, .home-group .toc-subsubsection { font-size: 1em; }
 .home-group .sectionnumber { margin-right: .45em; color: var(--muted); }
 .home footer { max-width: 40rem; margin: 4rem auto 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1.05rem; }
 .title-block { text-align: center; border-bottom: 2px solid var(--rule); margin-bottom: 2rem; }
