@@ -91,6 +91,9 @@ section.textbody { max-width: 46rem; margin: 0; padding: 1.4rem 0 1rem; border: 
 .page-toc a, .page-toc a:visited { color: var(--ink); }
 .page-toc .lvl-chapter { font-style: italic; }
 .page-toc .lvl-subsection { padding-left: 1.1rem; font-size: .95em; }
+.page-toc .lvl-subsubsection { padding-left: 2.1rem; font-size: .9em; }
+.page-toc .lvl-paragraph { padding-left: 3.1rem; font-size: .88em; }
+.page-toc .lvl-subparagraph { padding-left: 4.1rem; font-size: .85em; }
 .page-toc .sectionnumber { color: var(--muted); }
 .page-toc a[aria-current] { color: var(--link); font-weight: 700; border-left: 3px solid var(--link); margin-left: -.7rem; padding-left: .45rem; }
 
@@ -212,6 +215,7 @@ a.tocsubsection { display: block; margin-left: 3.2rem; font-weight: 400; font-si
 .home-group details > ol > li > details > ol { columns: 1; margin: .25rem 0 .3rem; padding-left: 1.25em; }
 .home-group details > ol > li > details > ol > li { font-size: .98rem; }
 .home-group .toc-subsection, .home-group .toc-subsubsection { font-size: 1em; }
+.home-group .toc-paragraph, .home-group .toc-subparagraph { font-size: .95em; }
 .home-group .sectionnumber { margin-right: .45em; color: var(--muted); }
 .home footer { max-width: 40rem; margin: 4rem auto 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1.05rem; }
 .title-block { text-align: center; border-bottom: 2px solid var(--rule); margin-bottom: 2rem; }
