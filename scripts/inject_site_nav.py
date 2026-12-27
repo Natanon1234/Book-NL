@@ -14,7 +14,6 @@ from pathlib import Path
 
 SKIP = {"404.html", "search.html"}
 BOOK = "Book NL"
-CORE_TITLE = "Basic Medical Sciences"
 SUBTITLE = "Comprehensive Content Guide for the Thai National Licence Examination 1"
 
 TITLE_BLOCK = (
@@ -156,7 +155,7 @@ def header(prefix: str = "", trail: list[tuple[str, str | None]] | None = None) 
         f'<header class="site-header">{breadcrumb(trail or [], prefix)}'
         '<nav class="book-site-nav" aria-label="Book NL site navigation">'
         f'<a href="{prefix}index.html">Contents</a><a href="{prefix}search.html">Search</a>'
-        f'<a href="{prefix}Book-NL.pdf">PDF</a></nav>'
+        f'<a href="{prefix}Book-NL.pdf">PDF</a><a href="{prefix}downloads.html">Chapter PDFs</a></nav>'
         f'<form class="site-search" action="{prefix}search.html" role="search">'
         '<input name="q" type="search" placeholder="Search" aria-label="Search the book"></form></header>'
     )
@@ -374,58 +373,121 @@ def word_count(path: Path) -> int:
     return len(plain(text).split())
 
 
-def home_page(root: Path, entries: list[dict]) -> str:
-    # A part whose page holds sections of its own (the LaTeX example code) is a
-    # guide for authors, not a heading for the chapters that follow it.
-    groups: list[tuple[str, list[dict]]] = [("", [])]
-    guides: list[dict] = []
-    for e, following in zip(entries, entries[1:] + [None]):
-        if e["level"] == "part":
-            if following and following["level"] == "section" and following["page"] == e["page"]:
-                guides.append(e)
-                groups.append((CORE_TITLE, []))
-            else:
-                groups.append((e["title"], []))
-        elif e["level"] == "chapter" and e["page"] not in {"main.html", "Bibliography.html"}:
-            if "LaTeX" in e["title"]:
-                guides.insert(0, e)
-            else:
-                groups[-1][1].append(e)
-    groups.append(("For Authors", guides))
-    chapter = None
-    sections: dict[int, list[dict]] = {}
-    counts: dict[int, int] = {}
-    for e in entries:
-        if e["level"] in {"chapter", "part"}:
-            chapter = id(e)
-            counts[chapter] = 0
-            sections[chapter] = []
-        elif e["level"] == "section" and chapter:
-            counts[chapter] += 1
-            sections[chapter].append(e)
-    out = []
-    for name, chapters in groups:
-        if not chapters:
+def contents_tree(entries: list[dict]) -> list[dict]:
+    """Build a hierarchy from the levels already present in LaTeX's TOC."""
+    depths = {
+        "part": 0,
+        "chapter": 1,
+        "section": 2,
+        "subsection": 3,
+        "subsubsection": 4,
+    }
+    roots: list[dict] = []
+    stack: list[tuple[int, dict]] = []
+
+    for entry in entries:
+        level = entry["level"]
+        if level not in depths:
             continue
-        rows = []
-        for e in chapters:
-            n = counts.get(id(e), 0)
-            small = (root / e["page"]).is_file() and word_count(root / e["page"]) < 250
-            size = "outline" if small else f"{n} section{'s' if n != 1 else ''}" if n else ""
-            link = f'<a href="{html.escape(e["page"] + e["anchor"])}">{link_label(e)}</a>'
-            subs = "".join(
-                f'<li><a href="{html.escape(x["page"] + x["anchor"])}">{link_label(x)}</a></li>'
-                for x in sections.get(id(e), []))
-            more = (f'<details><summary>{html.escape(size)}<span class="visually-hidden"> in {html.escape(e["title"])}</span></summary>'
-                    f'<ol>{subs}</ol></details>') if subs else f'<span class="n">{html.escape(size)}</span>'
-            rows.append(f'<li>{link}{more}</li>')
-        head = f"<h2>{html.escape(name)}</h2>" if name else ""
-        out.append(f'<section class="home-group">{head}<ul>{"".join(rows)}</ul></section>')
-    extra = "".join(
-        f'<a href="{page}">{label}</a>' for page, label in
-        [("main.html", "Front Matter and Detailed Contents"), ("Bibliography.html", "Bibliography"),
-         ("Book-NL.pdf", "Download PDF"), ("downloads.html", "Chapter PDFs"), ("search.html", "Advanced Search")]
-        if page.endswith(".pdf") or page in ("search.html", "downloads.html") or (root / page).is_file())
+        node = {**entry, "children": []}
+        depth = depths[level]
+        while stack and stack[-1][0] >= depth:
+            stack.pop()
+        if stack:
+            stack[-1][1]["children"].append(node)
+        else:
+            roots.append(node)
+        stack.append((depth, node))
+
+    return roots
+
+
+def navigation_tree(entries: list[dict]) -> list[dict]:
+    """Keep published TOC items and promote children past front-matter pages."""
+    def visible(node: dict) -> list[dict]:
+        children = [
+            child
+            for source_child in node["children"]
+            for child in visible(source_child)
+        ]
+        if node["page"] in {"main.html", "Bibliography.html"}:
+            if node["level"] == "part" and children:
+                return [{**node, "children": children, "link": False}]
+            return children
+        return [{**node, "children": children, "link": True}]
+
+    return [child for node in contents_tree(entries) for child in visible(node)]
+
+
+def home_page(root: Path, entries: list[dict]) -> str:
+    """Generate the landing-page contents directly from the current LaTeX TOC."""
+    tree = navigation_tree(entries)
+
+    child_names = {
+        "chapter": "chapter",
+        "section": "section",
+        "subsection": "subsection",
+        "subsubsection": "subsubsection",
+    }
+
+    def render_node(node: dict) -> str:
+        label = link_label(node)
+        if node["link"]:
+            title = (
+                f'<a class="toc-title" href="{html.escape(node["page"] + node["anchor"], quote=True)}">'
+                f'{label}</a>'
+            )
+        else:
+            title = f'<span class="toc-title">{label}</span>'
+
+        children = node["children"]
+        more = ""
+        if children:
+            child_level = children[0]["level"]
+            noun = child_names.get(child_level, "item")
+            count = len(children)
+            plural = "" if count == 1 else "s"
+            more = (
+                f'<details><summary>{count} {noun}{plural}'
+                f'<span class="visually-hidden"> in {html.escape(node["title"])}</span></summary>'
+                f'<ol>{"".join(render_node(child) for child in children)}</ol></details>'
+            )
+        return f'<li class="toc-entry toc-{node["level"]}">{title}{more}</li>'
+
+    sections: list[str] = []
+    pending: list[dict] = []
+
+    def flush_pending() -> None:
+        if pending:
+            sections.append(
+                f'<section class="home-group"><ul>{"".join(render_node(node) for node in pending)}</ul></section>'
+            )
+            pending.clear()
+
+    for node in tree:
+        if node["level"] == "part" and node["children"]:
+            flush_pending()
+            group_title = link_label(node)
+            if node["link"]:
+                group_title = (
+                    f'<a href="{html.escape(node["page"] + node["anchor"], quote=True)}">'
+                    f'{group_title}</a>'
+                )
+            sections.append(
+                f'<section class="home-group"><h2>{group_title}</h2>'
+                f'<ul>{"".join(render_node(child) for child in node["children"])}</ul></section>'
+            )
+        else:
+            pending.append(node)
+    flush_pending()
+
+    resources = []
+    if (root / "main.html").is_file():
+        resources.append(('<a href="main.html">', "Front matter and detailed contents"))
+    if (root / "Bibliography.html").is_file():
+        resources.append(('<a href="Bibliography.html">', "Bibliography"))
+    extra = "".join(f'{opening}{label}</a>' for opening, label in resources)
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -439,12 +501,12 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <body class="home">
 {header()}
 <main>
-<h1 class="wordmark">Book NL</h1>
+<h1 class="wordmark">{BOOK}</h1>
 <p class="subtitle">{SUBTITLE}</p>
 <form class="home-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search" aria-label="Search the book"></form>
-<div class="home-nav"><nav class="book-site-nav" aria-label="Book NL site navigation">{extra}</nav></div>
-<h2 class="toc-heading">Table <i>of</i> Contents</h2>
-{"".join(out)}
+<nav class="home-nav book-site-nav" aria-label="Additional book resources">{extra}</nav>
+<h2 class="toc-heading">Table of Contents</h2>
+{"".join(sections)}
 {footer()}
 </main>
 </body>
@@ -460,17 +522,20 @@ def simple_page(title: str, body: str) -> str:
 
 
 def write_site_js(root: Path, entries: list[dict]) -> None:
-    tree: list[dict] = []
-    for e in entries:
-        if e["level"] == "chapter" and e["page"] != "main.html":
-            tree.append({"t": (e["number"] + " " + e["title"]).strip(), "u": e["page"] + e["anchor"], "s": []})
-        elif e["level"] == "section" and tree and e["page"] != "main.html":
-            tree[-1]["s"].append([(e["number"] + " " + e["title"]).strip(), e["page"] + e["anchor"]])
+    def serialise(node: dict) -> dict:
+        return {
+            "t": (node["number"] + " " + node["title"]).strip(),
+            "u": node["page"] + node["anchor"],
+            "level": node["level"],
+            "children": [serialise(child) for child in node["children"]],
+        }
+
+    tree = [serialise(node) for node in navigation_tree(entries)]
     source = (Path(__file__).with_name("site.js")).read_text(encoding="utf-8")
     (root / "site.js").write_text(
         "window.BOOK_NAV=" + json.dumps(tree, ensure_ascii=False, separators=(",", ":")) + ";\n" + source,
-        encoding="utf-8")
-
+        encoding="utf-8",
+    )
 
 def main() -> None:
     root = Path(sys.argv[1])
