@@ -33,6 +33,8 @@ PY
 # web adapter or maintaining a second chapter list.
 python3 "$WORK_DIR/scripts/generate_tex_includes.py" "$WORK_DIR" --output-dir "$WORK_DIR/build"
 export BOOKNL_INCLUDES_READY=1
+# XeLaTeX is also run directly here, so repeat the memory setting from .latexmkrc.
+export extra_mem_top=2500000 extra_mem_bot=2500000
 
 cd "$WORK_DIR"
 echo "Initial no-PDF XeLaTeX pass (creates the Lwarp project configuration)..."
