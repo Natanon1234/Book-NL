@@ -16,18 +16,24 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterator
 
+import book_info
+
 SKIP = {"404.html", "search.html"}
-BOOK = "Book NL"
-CORE_TITLE = "Basic Medical Sciences"
+# Titles and wording are written in book-info.tex, never here.
+INFO = book_info.load()
+BOOK = INFO["shortname"]
+CORE_TITLE = INFO["coreheading"]
+GUIDE_WORD = INFO["authorguides"]
 UNLISTED_PAGES = {"main.html", "Bibliography.html"}  # Linked separately on the home page.
 OUTLINE_WORDS = 250  # A chapter shorter than this is shown as an outline.
 LEVELS = {level: depth for depth, level in enumerate(
     ("part", "chapter", "section", "subsection", "subsubsection", "paragraph", "subparagraph"))}
-SUBTITLE = "Comprehensive Content Guide for the Thai National Licence Examination 1"
+SUBTITLE = INFO["subtitle"]
 
 TITLE_BLOCK = (
-    '<div class="title-block"><h1>Comprehensive Content Guide</h1>'
-    '<p>for the Thai National Licence Examination 1</p><p><i>Natanon Kittimongkolsuk</i></p></div>'
+    f'<div class="title-block"><h1>{html.escape(INFO["heading"])}</h1>'
+    f'<p>{html.escape(SUBTITLE.removeprefix(INFO["heading"]).strip())}</p>'
+    f'<p><i>{html.escape(INFO["author"])}</i></p></div>'
 )
 TOC_LINK = re.compile(
     r'<a href="([^"#]+)(#[^"]*)?" class="toc(part|chapter|section|subsection|subsubsection|paragraph|subparagraph)"\s*>(.*?)</a>',
@@ -123,24 +129,24 @@ def rebase_existing_page_links(text: str, prefix: str) -> str:
 
 
 def footer(prefix: str = "") -> str:
-    repo = "https://github.com/Natanon1234/Book-NL"
-    author = "https://github.com/Natanon1234"
-    licence = "https://creativecommons.org/licenses/by-sa/4.0/"
+    repo, author, licence = (html.escape(INFO[key]) for key in ("repository", "authorurl", "licenceurl"))
     links = [("Home", f"{prefix}index.html"), ("Search", f"{prefix}search.html"),
              ("Chapter PDFs", f"{prefix}downloads.html"), ("Whole book (PDF)", f"{prefix}Book-NL.pdf"),
              ("Report a mistake", f"{repo}/issues/new"), ("GitHub", repo)]
+    name = html.escape(INFO["author"])
+    # The author's name in the sentence links to their page.
+    note = html.escape(INFO["footer"]).replace(name, f'<a href="{author}">{name}</a>', 1)
     return (
         '<footer class="site-footer"><nav aria-label="Footer links">'
         + "".join(f'<a href="{href}">{text}</a>' for text, href in links)
-        + f'</nav><p><a href="{author}">Natanon Kittimongkolsuk</a> wrote these notes while revising for the NL1. '
-        + f'Share and adapt them under <a href="{licence}">CC BY-SA 4.0</a>.</p>'
-        + "<p>Check doses and management against current guidelines before you rely on them with a patient.</p></footer>"
+        + f'</nav><p>{note} Share and adapt them under <a href="{licence}">{html.escape(INFO["licence"])}</a>.</p>'
+        + f'<p>{html.escape(INFO["footernote"])}</p></footer>'
     )
 
 
 def breadcrumb(trail: list[tuple[str, str | None]], prefix: str = "") -> str:
     """Accessible Book NL > part/appendix > chapter trail; site.js adds the current section."""
-    items = [f'<li><a class="site-brand" href="{prefix}index.html">Book NL</a></li>']
+    items = [f'<li><a class="site-brand" href="{prefix}index.html">{html.escape(BOOK)}</a></li>']
     for index, (label, target) in enumerate(trail):
         text = html.escape(label)
         last = index == len(trail) - 1
@@ -156,7 +162,7 @@ def breadcrumb(trail: list[tuple[str, str | None]], prefix: str = "") -> str:
 def header(prefix: str = "", trail: list[tuple[str, str | None]] | None = None) -> str:
     return (
         f'<header class="site-header">{breadcrumb(trail or [], prefix)}'
-        '<nav class="book-site-nav" aria-label="Book NL site navigation">'
+        '<nav class="book-site-nav" aria-label="Site">'
         f'<a href="{prefix}index.html">Contents</a><a href="{prefix}search.html">Search</a>'
         f'<a href="{prefix}Book-NL.pdf">PDF</a><a href="{prefix}downloads.html">Chapter PDFs</a></nav>'
         f'<form class="site-search" action="{prefix}search.html" role="search">'
@@ -597,7 +603,7 @@ def contents_tree(entries: list[dict]) -> list[dict]:
 
 def is_guide(node: dict) -> bool:
     """True for the LaTeX help pages, which are for authors rather than readers."""
-    return "LaTeX" in node["title"] or any(
+    return GUIDE_WORD in node["title"] or any(
         child["level"] == "section" and child["page"] == node["page"] for child in node["children"]
     ) and node["level"] == "part"
 
@@ -628,7 +634,7 @@ def navigation_tree(entries: list[dict]) -> list[dict]:
         else:
             tree.append({**node, "children": chapters})
     tree = [node for node in tree if node["level"] != "part" or node["children"]]
-    return tree + ([group("For Authors", guides)] if guides else [])
+    return tree + ([group(INFO["authorheading"], guides)] if guides else [])
 
 
 def home_entry(root: Path, node: dict) -> str:
@@ -674,7 +680,7 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{SUBTITLE}.">
+<meta name="description" content="{html.escape(SUBTITLE)}.">
 <title>{BOOK} — {SUBTITLE}</title>
 <link rel="stylesheet" href="booknl.css">
 {HEAD_SCRIPT}
@@ -685,7 +691,7 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <h1 class="wordmark">{BOOK}</h1>
 <p class="subtitle">{SUBTITLE}</p>
 <form class="home-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search the book" aria-label="Search the book"></form>
-<div class="home-nav"><nav class="book-site-nav" aria-label="Book NL site navigation">{extra}</nav></div>
+<div class="home-nav"><nav class="book-site-nav" aria-label="Site">{extra}</nav></div>
 <h2 class="toc-heading">Table <i>of</i> Contents</h2>
 {contents}
 {footer()}

@@ -8,7 +8,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from inject_site_nav import simple_page
+from inject_site_nav import BOOK, simple_page
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -73,7 +73,7 @@ def main() -> None:
     unmatched = []
     for page in site.glob("*.html"):
         text = page.read_text(encoding="utf-8", errors="replace")
-        title = re.search(r"<title>(.*?) — Book NL</title>", text, re.S)
+        title = re.search(rf"<title>(.*?) — {re.escape(BOOK)}</title>", text, re.S)
         if not title:
             continue
         key = match_key(html.unescape(title.group(1)))

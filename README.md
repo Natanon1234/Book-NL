@@ -77,6 +77,15 @@ Main chapters are numbered in order without gaps, starting from `chapter0.tex`, 
 
 [Writing in LaTeX](docs/writing-in-latex.md) explains the commands for boxes, margin notes, links and tables. [`chapters/chapter0.tex`](chapters/chapter0.tex) shows them working.
 
+## Changing the website
+
+Work in LaTeX only; no script needs editing.
+
+- **Titles and wording** (book name, title, author, footer, licence and
+  home-page group names) are in `book-info.tex`.
+- **Contents and dropdowns** follow your `\addpart`, `\chapter` and `\section`
+  commands. A new `chapters/chapterN.tex` appears on its own.
+
 ## Folders
 
 | Path | Contents |
