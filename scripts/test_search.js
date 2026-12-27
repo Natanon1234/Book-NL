@@ -102,7 +102,8 @@ async function main() {
   input.value = "kidney circulation";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 2, "without a full match, sections with some of the words are offered");
-  assert.match(status.textContent, /match some of them/);
+  assert.match(status.textContent, /No single section contains all those words/);
+  assert.match(status.textContent, /match only part of your search/);
 
   input.value = "kidney";
   form.listeners.submit({ preventDefault() {} });
@@ -116,11 +117,14 @@ async function main() {
   input.value = "renl";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 1, "a one-letter typo should still match");
+  assert.match(status.textContent, /No exact match for/);
+  assert.match(status.textContent, /closest wording/);
 
   input.value = "no-such-topic";
   form.listeners.submit({ preventDefault() {} });
   assert.equal(results.children.length, 0);
-  assert.match(status.textContent, /Nothing found/);
+  assert.match(status.textContent, /No close match/);
+  assert.match(status.textContent, /different spelling, a shorter phrase, or a broader topic/);
 
   const engine = vm.runInNewContext(fs.readFileSync(searchPath, "utf8") + ";BookSearch", {});
   const index = engine.build([
