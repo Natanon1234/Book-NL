@@ -553,3 +553,7 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - integumentary-musculoskeletal-review.tex: spondylodiscitis “primary site at pedicle (winking owl)” → vertebral end plate; the winking owl sign belongs to metastasis
 - integumentary-musculoskeletal-review.tex: calcium in pregnancy “1,500 mg” → 1,000–1,300 mg, as in the table
 - integumentary-musculoskeletal-review.tex: chondrosarcoma age “>60” in one place, “after 40” in another → over 40
+- life-cycle-genetics-ageing-review.tex: calcium and vitamin D deficiency in children “Osteomalacia” → “Rickets”
+- life-cycle-genetics-ageing-review.tex: “Wt for age -15” → weight for age < −2 SD = underweight; stunting (height for age) added
+- life-cycle-genetics-ageing-review.tex: “The drawing of shapes (3,3.5,4,6,...)” → circle at 3 years, cross at 3½, square at 4, triangle at 5, diamond at 6
+- cardiovascular-respiratory-system-review.tex: empty “Mediastinum” bullet → divisions and contents
