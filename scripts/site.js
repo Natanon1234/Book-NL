@@ -74,7 +74,7 @@
 
  /* Location trail: Book NL > appendix > chapter come with the page; the section
     and subsection being read are added here and follow the scrolling. */
- const crumbs=$(".crumbs"), chain=[];
+ const crumbs=$(".crumbs ol"), chain=[];
  const marks=$$(".page-toc a[href^='#']").map(a=>({a,t:byId(a.getAttribute("href")),li:a.closest("li")})).filter(m=>m.t);
  const up=button("to-top","\u2191 Top","Back to the top");up.hidden=true;up.addEventListener("click",()=>scrollTo({top:0}));document.body.append(up);
  let last=null, waiting=false;
@@ -88,9 +88,11 @@
   const trail=[now];
   if(now.li.className==="lvl-subsection"){let i=marks.indexOf(now);while(i>=0&&marks[i].li.className!=="lvl-section")i--;if(i>=0)trail.unshift(marks[i]);}
   for(const m of trail){if(m.li.className==="lvl-chapter")continue;
-   const sep=make("span","sep","\u00BB"), a=make("a",m===now?null:"short",m===now?m.a.textContent:(m.a.querySelector(".sectionnumber")||m.a).textContent.trim());sep.setAttribute("aria-hidden","true");a.href=m.a.getAttribute("href");
+   const item=make("li",m===now?null:"short");
+   const a=make("a",null,m===now?m.a.textContent:(m.a.querySelector(".sectionnumber")||m.a).textContent.trim());
+   a.href=m.a.getAttribute("href");
    if(m===now)a.setAttribute("aria-current","location");
-   crumbs.append(sep,a);chain.push(sep,a);}
+   item.append(a);crumbs.append(item);chain.push(item);}
   /* Keep the marked line in view inside a long contents column. */
   const box=now.a.closest("details");
   if(box&&box.scrollHeight>box.clientHeight){const r=now.a.getBoundingClientRect(), b=box.getBoundingClientRect();
