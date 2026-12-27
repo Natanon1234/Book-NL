@@ -117,14 +117,13 @@ def footer(prefix: str = "") -> str:
     repo = "https://github.com/Natanon1234/Book-NL"
     links = [("Home", f"{prefix}index.html"), ("Search", f"{prefix}search.html"),
              ("Chapter PDFs", f"{prefix}downloads.html"), ("Whole book (PDF)", f"{prefix}Book-NL.pdf"),
-             ("Spotted a mistake?", f"{repo}/issues/new"), ("Source on GitHub", repo)]
+             ("Report a mistake", f"{repo}/issues/new"), ("GitHub", repo)]
     return (
         '<footer class="site-footer"><nav aria-label="Footer">'
         + "".join(f'<a href="{href}">{text}</a>' for text, href in links)
-        + "</nav><p>Written by Natanon Kittimongkolsuk for anyone revising for the NL1. "
-        'You are welcome to share and adapt it under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence.</p>'
-        "<p>These are one student’s study notes, not clinical advice, so please check anything that matters "
-        "against current guidelines before relying on it.</p></footer>"
+        + "</nav><p>Natanon Kittimongkolsuk wrote these notes while revising for the NL1. "
+        'Share and adapt them under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>'
+        "<p>Check doses and management against current guidelines before you rely on them with a patient.</p></footer>"
     )
 
 
@@ -356,7 +355,7 @@ def home_page(root: Path, entries: list[dict]) -> str:
     extra = "".join(
         f'<a href="{page}">{label}</a>' for page, label in
         [("main.html", "Front Matter and Detailed Contents"), ("Bibliography.html", "Bibliography"),
-         ("Book-NL.pdf", "Download PDF"), ("downloads.html", "Chapter PDFs"), ("search.html", "Advanced Search")]
+         ("Book-NL.pdf", "Whole book (PDF)"), ("downloads.html", "Chapter PDFs"), ("search.html", "Search")]
         if page.endswith(".pdf") or page in ("search.html", "downloads.html") or (root / page).is_file())
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -373,7 +372,7 @@ def home_page(root: Path, entries: list[dict]) -> str:
 <main>
 <h1 class="wordmark">Book NL</h1>
 <p class="subtitle">{SUBTITLE}</p>
-<form class="home-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search" aria-label="Search the book"></form>
+<form class="home-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search the book" aria-label="Search the book"></form>
 <div class="home-nav"><nav class="book-site-nav" aria-label="Book NL site navigation">{extra}</nav></div>
 <h2 class="toc-heading">Table <i>of</i> Contents</h2>
 {"".join(out)}
@@ -411,8 +410,8 @@ def main() -> None:
     order = page_order(entries)
     write_site_js(root, entries)
     (root / "downloads.html").write_text(
-        simple_page("Chapter PDFs", "<p>Chapter PDFs are added when the site is packaged. "
-                    '<a href="Book-NL.pdf">Download the complete book.</a></p>'), encoding="utf-8")
+        simple_page("Chapter PDFs", "<p>The chapter PDFs for this version aren’t ready yet. "
+                    'You can <a href="Book-NL.pdf">download the whole book</a> instead.</p>'), encoding="utf-8")
     for page in sorted(root.rglob("*.html")):
         page_name = page.relative_to(root).as_posix()
         if page_name in SKIP | {"downloads.html"} or (page_name == "index.html" and entries):
