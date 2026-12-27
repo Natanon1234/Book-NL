@@ -133,9 +133,13 @@ if [[ -d "$WORK_DIR/main-images" ]]; then cp -a "$WORK_DIR/main-images" "$SITE_D
 # Preserve source image paths so all chapter and appendix figures resolve.
 python3 - "$WORK_DIR" "$SITE_DIR" <<'PY'
 from pathlib import Path
+from urllib.parse import unquote
+import re
 import shutil
 import sys
 source, site = map(Path, sys.argv[1:])
+pages = [page.read_text(encoding="utf-8", errors="replace") for page in site.rglob("*.html")]
+linked = {unquote(name) for page in pages for name in re.findall(r'[^"/]+\.(?:png|jpe?g|svg|gif|webp)(?=")', page, re.I)}
 assets = source / "assets"
 if assets.is_dir():
     shutil.copytree(assets, site / "assets", dirs_exist_ok=True)
@@ -147,12 +151,33 @@ for image_dir in source.rglob("images"):
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists():
         shutil.rmtree(target)
-    shutil.copytree(image_dir, target)
+    # Leave out pictures that no page shows.
+    shutil.copytree(image_dir, target, ignore=lambda _, names: [
+        name for name in names if Path(name).suffix and name not in linked])
 PY
 
 if [[ ! -s "$SITE_DIR/main.html" ]]; then
   echo "Lwarp did not generate dist/html/main.html." >&2
   exit 1
 fi
+
+# Every chapter in the LaTeX source must have reached the website.
+python3 - "$ROOT_DIR" "$SITE_DIR" <<'PY'
+from pathlib import Path
+import sys
+root, site = map(Path, sys.argv[1:])
+sys.path.insert(0, str(root / "scripts"))
+from generate_tex_includes import book_chapter_count
+from inject_site_nav import read_contents
+entries = read_contents((site / "main.html").read_text(encoding="utf-8", errors="replace"))
+found = sum(entry["level"] == "chapter" and bool(entry["number"]) for entry in entries)
+expected = book_chapter_count(root)
+if found != expected:
+    raise SystemExit(f"The LaTeX source has {expected} numbered chapters, but the website contents list {found}.")
+absent = sorted({entry["page"] for entry in entries if not (site / entry["page"]).is_file()})
+if absent:
+    raise SystemExit("Contents entries without a page: " + ", ".join(absent))
+print(f"All {found} chapters in the LaTeX source are on the website.")
+PY
 
 echo "HTML conversion files are ready for site finalization: $SITE_DIR"

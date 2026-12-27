@@ -10,10 +10,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from index_terms import index_terms
-from inject_site_nav import SYMBOLS, simple_page
+from inject_site_nav import SYMBOLS, guide_pages, read_contents, simple_page
 
-# Pages for authors (planning table, LaTeX examples) and special pages are not book text.
-EXCLUDED_PAGES = {"LaTeX-Cookbook-Content-Planning.html", "Example-Code.html", "downloads.html", "404.html", "search.html", "index.html", "main.html", "main_html.html"}
+SPECIAL_PAGES = {"downloads.html", "404.html", "search.html", "index.html", "main.html", "main_html.html"}
 
 
 SUPPRESSED = {"script", "style", "header", "nav", "footer"}
@@ -101,9 +100,11 @@ def readable_math(text: str) -> str:
     return re.sub(r"\\\((.*?)\\\)", convert, text, flags=re.S)
 
 
-def is_excluded_page(page_url: str) -> bool:
-    """Exclude generated special pages only at the site root."""
-    return page_url in EXCLUDED_PAGES
+def excluded_pages(root: Path) -> set[str]:
+    """Pages that are not book text: generated ones, and the LaTeX help for authors."""
+    contents = root / "main.html"
+    entries = read_contents(contents.read_text(encoding="utf-8", errors="replace")) if contents.is_file() else []
+    return SPECIAL_PAGES | guide_pages(entries)
 
 
 def term_pattern(term: str) -> re.Pattern[str]:
@@ -156,10 +157,11 @@ def main() -> None:
 
     documents: list[dict[str, object]] = []
     matcher = TermMatcher(sorted(index_terms(), key=str.casefold))
+    excluded = excluded_pages(root)
     pages = 0
     for page in sorted(root.rglob("*.html")):
         page_url = page.relative_to(root).as_posix()
-        if is_excluded_page(page_url):
+        if page_url in excluded:
             continue
         parser = Extract()
         parser.feed(page.read_text(encoding="utf-8", errors="replace"))
