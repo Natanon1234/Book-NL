@@ -525,3 +525,10 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - respiratory-system-review.tex: diphenhydramine “ACh receptor (NMDA receptor blocked)” → muscarinic acetylcholine receptor blocked
 - respiratory-system-review.tex: left atrial enlargement, carinal angle “>90–100°” in one place and “>70°” in another → > 70°, and surely > 90–100°
 - respiratory-system-review.tex: omalizumab “≥12 yrs” in one place and “≥6 yrs” in another → from 6 years
+- endocrinology-principles-review.tex: δ cell “gastrin, somatostatin” → somatostatin (gastrin only in the fetal islet)
+- endocrinology-principles-review.tex: prolactin regulation “dopamine stimulating” → dopamine inhibits prolactin
+- endocrinology-principles-review.tex: prolactin 198 amino acids → 199
+- endocrinology-principles-review.tex: MEN 2B → medullary thyroid carcinoma added
+- endocrinology-principles-review.tex: metabolic syndrome, “hyperinsulinaemia” as a criterion → the five measured criteria
+- endocrinology-principles-review.tex: hypoglycaemia response table, values converted from mmol/L with false precision (79.28, 68.47 …) → rounded, with mmol/L
+- endocrinology-principles-review.tex: hyperpigmentation in secondary adrenal insufficiency → absent; seen in primary insufficiency (high ACTH)
