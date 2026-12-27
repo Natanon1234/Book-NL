@@ -115,8 +115,18 @@
   for(const m of marks)if(m===now)m.a.setAttribute("aria-current","location");else m.a.removeAttribute("aria-current");
   while(chain.length)chain.pop().remove();
   if(!now||!crumbs)return;
-  const trail=[now];
-  if(now.li.className==="lvl-subsection"){let i=marks.indexOf(now);while(i>=0&&marks[i].li.className!=="lvl-section")i--;if(i>=0)trail.unshift(marks[i]);}
+  const trail=[now], parentClass={
+   "lvl-subsubsection":"lvl-subsection",
+   "lvl-subsection":"lvl-section",
+   "lvl-section":"lvl-chapter"
+  };
+  let parent=parentClass[now.li.className], before=marks.indexOf(now)-1;
+  while(parent){
+   while(before>=0&&marks[before].li.className!==parent)before--;
+   if(before<0)break;
+   const ancestor=marks[before];trail.unshift(ancestor);
+   parent=parentClass[ancestor.li.className];before--;
+  }
   for(const m of trail){if(m.li.className==="lvl-chapter")continue;
    const item=make("li",m===now?null:"short");
    const a=make("a",null,m===now?m.a.textContent:(m.a.querySelector(".sectionnumber")||m.a).textContent.trim());
