@@ -191,10 +191,10 @@ def main() -> None:
 
 SEARCH_FORM = """<form class="search-form" id="search-form" role="search">
 <label for="search-query" class="visually-hidden">Search terms</label>
-<input id="search-query" name="q" type="search" placeholder="Topic, term or phrase" autocomplete="off" autofocus required>
+<input id="search-query" name="q" type="search" placeholder="Disease, drug or mechanism" autocomplete="off" autofocus required>
 <button type="submit">Search</button>
 </form>
-<p id="search-status" role="status" aria-live="polite">Loading the book index…</p>
+<p id="search-status" role="status" aria-live="polite">Getting search ready…</p>
 <ol id="search-results" aria-label="Search results"></ol>
 <script src="search.js" defer></script>"""
 

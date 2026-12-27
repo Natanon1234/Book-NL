@@ -25,9 +25,9 @@
  const menu=button("menu-button","\u2630","Menu of all chapters"), drawer=make("nav","drawer");
  menu.title="Menu (m)";menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-controls","book-drawer");
  drawer.id="book-drawer";drawer.hidden=true;drawer.setAttribute("aria-label","All chapters");
- const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Complete PDF","Book-NL.pdf"),link("Chapter PDFs","downloads.html"));
- const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Filter chapters and sections";filter.setAttribute("aria-label",filter.placeholder);
- const list=make("ul"), empty=make("p","drawer-empty","Nothing matches.");empty.hidden=true;
+ const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Whole book (PDF)","Book-NL.pdf"),link("Chapter PDFs","downloads.html"));
+ const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Find a chapter or section";filter.setAttribute("aria-label",filter.placeholder);
+ const list=make("ul"), empty=make("p","drawer-empty","No chapter or section has that name.");empty.hidden=true;
  for(const c of window.BOOK_NAV||[]){
   const li=make("li"), current=path(c.u)===location.pathname;
   if(c.s.length){const d=make("details"), s=make("summary"), inner=make("ul");s.append(link(c.t,c.u));d.open=current;

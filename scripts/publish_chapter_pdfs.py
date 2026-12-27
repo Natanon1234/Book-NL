@@ -78,7 +78,7 @@ def main() -> None:
             continue
         key = match_key(html.unescape(title.group(1)))
         if key in links and 'class="chapter-pdf"' not in text:
-            anchor = f' <a class="chapter-pdf" href="{links[key]}" download>Download PDF</a></h1>'
+            anchor = f' <a class="chapter-pdf" href="{links[key]}" download>Download this chapter (PDF)</a></h1>'
             text, n = re.subn(r"</h1>", anchor, text, count=1)
             linked += n
             page.write_text(text, encoding="utf-8")
