@@ -313,6 +313,8 @@ def secure_blank_target_links(text: str) -> str:
         return tag[:insertion] + f' rel="{value}"' + tag[insertion:]
 
     return anchor_tag.sub(secure_anchor, text)
+
+
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
     prefix = root_prefix(name)
     text = text.replace("\\\n(", "\n\\(").replace("\\\n)", "\n\\)")
