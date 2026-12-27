@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from inject_site_nav import (EDITOR_NOTE, breadcrumb, contents_tree, ensure_utf8_charset, footer, head_script, header, home_page, navigation_tree, page_contents, page_trail, pager, root_prefix, secure_blank_target_links, write_site_js)
+from inject_site_nav import (EDITOR_NOTE, breadcrumb, build_key_term_targets, contents_tree, ensure_utf8_charset, footer, head_script, header, home_page, link_key_terms, navigation_tree, page_contents, page_trail, pager, root_prefix, secure_blank_target_links, write_site_js)
 
 
 class SiteNavigationTests(unittest.TestCase):
@@ -137,6 +137,150 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertEqual(subparagraph["level"], "subparagraph")
         self.assertTrue(subparagraph["link"])
         self.assertEqual(subparagraph["t"], "D1.1.1.1.1.1 Clinical subdetail")
+
+    def test_key_terms_are_derived_from_heading_ngrams(self):
+        entries = [
+            dict(page="cells.html", anchor="#transport", level="chapter", number="1", title="Cell membrane transport"),
+        ]
+        targets = build_key_term_targets(entries)
+        self.assertEqual(targets[("cell", "membrane")], ("cells.html", "#transport"))
+        self.assertEqual(targets[("membrane", "transport")], ("cells.html", "#transport"))
+        self.assertEqual(targets[("cell", "membrane", "transport")], ("cells.html", "#transport"))
+
+    def test_generic_and_front_matter_titles_do_not_become_key_terms(self):
+        entries = [
+            dict(page="chapter.html", anchor="#r", level="chapter", number="", title="General Principles"),
+            dict(page="main.html", anchor="#p", level="chapter", number="", title="Preface"),
+            dict(page="Bibliography.html", anchor="#b", level="chapter", number="", title="Cell Membrane"),
+        ]
+        targets = build_key_term_targets(entries)
+        self.assertNotIn(("general", "principles"), targets)
+        self.assertNotIn(("preface",), targets)
+        self.assertNotIn(("cell", "membrane"), targets)
+
+    def test_ambiguous_key_terms_on_different_pages_are_not_linked(self):
+        entries = [
+            dict(page="cell.html", anchor="#cell", level="chapter", number="", title="Cell membrane"),
+            dict(page="tissue.html", anchor="#tissue", level="chapter", number="", title="Cell membrane"),
+        ]
+        self.assertNotIn(("cell", "membrane"), build_key_term_targets(entries))
+
+    def test_duplicate_heading_on_same_page_prefers_chapter_anchor(self):
+        entries = [
+            dict(page="cell.html", anchor="#section", level="section", number="1", title="Cell membrane"),
+            dict(page="cell.html", anchor="#chapter", level="chapter", number="1", title="Cell membrane"),
+        ]
+        self.assertEqual(build_key_term_targets(entries)[("cell", "membrane")], ("cell.html", "#chapter"))
+
+    def test_key_terms_link_case_insensitively_and_support_conservative_plurals(self):
+        targets = {
+            ("cell", "membrane"): ("cells.html", "#membrane"),
+            ("kidney",): ("kidney.html", "#kidney"),
+        }
+        source = "<p>The CELL MEMBRANE controls transport; cell membranes are selective. Kidneys filter blood.</p>"
+        result, count = link_key_terms(source, "chapter.html", targets)
+        self.assertEqual(count, 3)
+        self.assertIn('href="cells.html#membrane">CELL MEMBRANE</a>', result)
+        self.assertIn('href="cells.html#membrane">cell membranes</a>', result)
+        self.assertIn('href="kidney.html#kidney">Kidneys</a>', result)
+
+    def test_longest_overlapping_term_wins_without_suppressing_later_short_terms(self):
+        targets = {
+            ("cell",): ("cell.html", "#cell"),
+            ("cell", "membrane"): ("cell.html", "#membrane"),
+        }
+        source = "<p>Cell membrane, then a cell.</p>"
+        result, count = link_key_terms(source, "chapter.html", targets)
+        self.assertEqual(count, 2)
+        self.assertIn('href="cell.html#membrane">Cell membrane</a>', result)
+        self.assertIn('href="cell.html#cell">cell</a>', result)
+
+    def test_key_terms_respect_word_boundaries_and_punctuation(self):
+        targets = {("cell", "membrane"): ("cell.html", "#membrane")}
+        source = "<p>Cell-membrane, cell/membrane, cellular membrane, and cell membranes.</p>"
+        result, count = link_key_terms(source, "chapter.html", targets)
+        self.assertEqual(count, 3)
+        self.assertIn('>Cell-membrane</a>', result)
+        self.assertIn('>cell/membrane</a>', result)
+        self.assertNotIn('>cellular membrane</a>', result)
+        self.assertIn('>cell membranes</a>', result)
+
+    def test_existing_links_code_math_headings_and_navigation_are_not_nested(self):
+        targets = {("cell", "membrane"): ("cells.html", "#membrane")}
+        source = (
+            '<p>cell membrane in prose</p>'
+            '<a href="external.html">cell membrane already linked</a>'
+            '<code>cell membrane</code><pre>cell membrane</pre>'
+            '<script>const term = "cell membrane";</script>'
+            '<style>.x::after { content: "cell membrane"; }</style>'
+            '<h2>cell membrane heading</h2><nav>cell membrane navigation</nav>'
+            '<span class="math">cell membrane formula</span>'
+            '<span class="MathJax">cell membrane rendered math</span>'
+            '<p title="cell membrane attribute">cell membrane visible</p>'
+        )
+        result, count = link_key_terms(source, "chapter.html", targets)
+        self.assertEqual(count, 2)
+        self.assertEqual(result.count('class="key-term-link"'), 2)
+        self.assertIn('<a href="external.html">cell membrane already linked</a>', result)
+        self.assertIn('<code>cell membrane</code>', result)
+        self.assertIn('<pre>cell membrane</pre>', result)
+        self.assertIn('<script>const term = "cell membrane";</script>', result)
+        self.assertIn('<h2>cell membrane heading</h2>', result)
+        self.assertIn('<span class="math">cell membrane formula</span>', result)
+        self.assertIn('title="cell membrane attribute"', result)
+
+    def test_key_term_linker_escapes_text_without_changing_entity_meaning(self):
+        targets = {("cell", "membrane"): ("cells.html", "#membrane")}
+        source = "<p>R &amp; D; <strong>cell membrane</strong> &amp; transport.</p>"
+        result, count = link_key_terms(source, "chapter.html", targets)
+        self.assertEqual(count, 1)
+        self.assertIn("R &amp; D", result)
+        self.assertIn('<strong><a class="key-term-link" href="cells.html#membrane">cell membrane</a></strong>', result)
+
+    def test_key_term_links_use_relative_paths_for_nested_pages(self):
+        targets = {("cell", "membrane"): ("chapters/cell.html", "#membrane")}
+        result, count = link_key_terms(
+            "<p>cell membrane</p>",
+            "appendices/review/renal.html",
+            targets,
+        )
+        self.assertEqual(count, 1)
+        self.assertIn('href="../../chapters/cell.html#membrane"', result)
+
+    def test_same_page_terms_link_to_anchors_but_not_to_the_page_top(self):
+        targets = {
+            ("cell", "membrane"): ("chapter.html", "#membrane"),
+            ("mitochondria",): ("chapter.html", ""),
+        }
+        result, count = link_key_terms(
+            "<p>cell membrane and mitochondria</p>",
+            "chapter.html",
+            targets,
+        )
+        self.assertEqual(count, 1)
+        self.assertIn('href="#membrane"', result)
+        self.assertIn("and mitochondria", result)
+
+    def test_key_term_linking_is_idempotent(self):
+        targets = {("cell", "membrane"): ("cells.html", "#membrane")}
+        first, first_count = link_key_terms("<p>cell membrane</p>", "chapter.html", targets)
+        second, second_count = link_key_terms(first, "chapter.html", targets)
+        self.assertEqual(first_count, 1)
+        self.assertEqual(second_count, 0)
+        self.assertEqual(second, first)
+
+    def test_inline_formatting_does_not_create_broken_cross_element_links(self):
+        targets = {("cell", "membrane"): ("cells.html", "#membrane")}
+        source = "<p>cell <em>membrane</em> is intact.</p>"
+        result, count = link_key_terms(source, "chapter.html", targets)
+        self.assertEqual(count, 0)
+        self.assertEqual(result, source)
+
+    def test_unicode_key_terms_are_supported(self):
+        targets = {("เซลล์", "membrane"): ("cells.html", "#membrane")}
+        result, count = link_key_terms("<p>เซลล์ membrane</p>", "chapter.html", targets)
+        self.assertEqual(count, 1)
+        self.assertIn('href="cells.html#membrane"', result)
 
     def test_nested_page_prefix_returns_to_site_root(self):
         self.assertEqual(root_prefix("appendices/review/chapter.html"), "../../")
