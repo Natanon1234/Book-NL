@@ -33,7 +33,7 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertEqual([x[0] for x in page_trail(entries, "one.html")], ["2 General Principles"])
         self.assertEqual([x[0] for x in page_trail(entries, "d1.html")], ["D Topic Reviews", "D1 Heart"])
         self.assertEqual([x[0] for x in page_trail(entries, "d2.html")], ["D Topic Reviews", "D2 Kidney"])
-        self.assertIn('href="../d2.html#d2">D2 Kidney', header("../", page_trail(entries, "d2.html")))
+        self.assertIn('<span aria-current="page">D2 Kidney</span>', header("../", page_trail(entries, "d2.html")))
 
     def test_footer_has_human_disclaimer_and_useful_links(self):
         html = footer()
