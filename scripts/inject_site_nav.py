@@ -184,7 +184,7 @@ def page_trail(entries: list[dict], page: str) -> list[tuple[str, str | None]]:
 
 
 def page_contents(entries: list[dict], page: str) -> str:
-    local = [e for e in entries if e["page"] == page and e["level"] not in {"part", "subsubsection"}]
+    local = [e for e in entries if e["page"] == page and e["level"] != "part"]
     if len(local) < 3:
         return ""
     items = "".join(
