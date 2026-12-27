@@ -1,0 +1,27 @@
+name: Suggest new content
+description: A missing topic, a clearer explanation, or a picture.
+title: "Add: "
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Where should it go?
+      description: The chapter or section, if you know it.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Your notes
+      description: Paste text or attach files. Leave out patient details, names and student numbers.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Where the notes and any pictures come from.

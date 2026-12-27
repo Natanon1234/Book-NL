@@ -1,3 +1,10 @@
+% HOW TO USE THIS TEMPLATE
+%   1. Copy this file. Do not edit the original.
+%   2. Name the copy chapters/chapter<number>.tex, using the next free number.
+%   3. Change the number in \standalonechaptersetup to match.
+%   4. Replace "my-topic" everywhere with a short key that no other chapter uses.
+%   Then delete these notes and any example below that you do not need.
+%   More examples: chapters/chapter0.tex and docs/writing-in-latex.md
 % !TEX program = xelatex
 \IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
   \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
@@ -8,13 +15,51 @@
 }
 \begin{document}
 \ifSubfilesClassLoaded{\standalonechaptersetup{12}}{}
-\chapter{Chapter title}
-\labch{chapter-key}
+\chapter{Chapter Title}
+\labch{my-topic}
 \margintoc
 
-% Add sections and chapter content below.
-% Example:
-% \section{Section title}
-% \labsec{section-key}
+\section{First Topic}\labsec{my-topic-first-topic}\index{first topic}
+\begin{itemize}
+  \item \textbf{Key term}\index{key term}: what it means, in one short sentence.
+  \item Cause \(\rightarrow\) effect \(\rightarrow\) clinical sign.
+  \item A fact from a textbook \parencite{Costanzo2014BRS}.
+\end{itemize}
+
+\subsection{A Smaller Topic}
+Write in short sentences. Link to another place with \refsec{my-topic-first-topic} or \reftab{my-topic-comparison}.
+
+% A table. The caption goes above it: [short title for the list of tables]{full caption}.
+\begin{table}[htbp]
+  \centering
+  \caption[Comparison of two conditions.]{Comparison of two conditions. Say what the reader should notice.}
+  \labtab{my-topic-comparison}
+  \begin{tabular}{@{}p{0.26\textwidth}p{0.32\textwidth}p{0.32\textwidth}@{}}
+    \toprule
+    \textbf{Feature} & \textbf{Condition A} & \textbf{Condition B} \\
+    \midrule
+    Cause & & \\
+    Clinical signs & & \\
+    Treatment & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% A picture. Save the file in chapters/images/, change the file name below, then
+% remove the % signs.
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.8\textwidth]{\booknlroot chapters/images/chapter-12-short-description.png}
+%   \caption[Short title.]{Short title. Full description, with the source of the picture.}
+%   \labfig{my-topic-short-description}
+% \end{figure}
+
+\begin{clinicalcorrelation}
+  How this topic appears in a patient.
+\end{clinicalcorrelation}
+
+\begin{testcorrelation}
+  What the examination tends to ask.
+\end{testcorrelation}
 
 \end{document}

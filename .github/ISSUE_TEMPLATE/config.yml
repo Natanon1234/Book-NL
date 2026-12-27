@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to contribute
+    url: https://github.com/Natanon1234/Book-NL#contributing
+    about: Step-by-step guide to changing the book yourself.
