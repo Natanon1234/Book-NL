@@ -219,7 +219,7 @@ appendices/chapters/
   directory structure.
 
 appendices/volumes/
-  The combined appendix collection and the five individual appendix volumes.
+  One PDF for each LaTeX file matching *-volume.tex under appendices/.
 
 The complete book, including front matter, main chapters, appendices,
 bibliography, and index, is distributed separately as Book-NL.pdf.
