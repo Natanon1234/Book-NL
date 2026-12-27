@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from inject_site_nav import head_script, header, pager, root_prefix
+from inject_site_nav import EDITOR_NOTE, head_script, header, page_trail, pager, root_prefix
 
 
 class SiteNavigationTests(unittest.TestCase):
@@ -20,6 +20,28 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('href="../../search.html"', html)
         self.assertIn('href="../../Book-NL.pdf"', html)
         self.assertIn('action="../../search.html"', html)
+
+    def test_trail_shows_appendix_and_chapter(self):
+        def entry(level, number, title, page, anchor=""):
+            return dict(level=level, number=number, title=title, page=page, anchor=anchor)
+        entries = [
+            entry("chapter", "2", "General Principles", "one.html"),
+            entry("part", "D", "Topic Reviews", "d1.html", "#d"),
+            entry("chapter", "D1", "Heart", "d1.html", "#d1"),
+            entry("chapter", "D2", "Kidney", "d2.html", "#d2"),
+        ]
+        self.assertEqual([x[0] for x in page_trail(entries, "one.html")], ["2 General Principles"])
+        self.assertEqual([x[0] for x in page_trail(entries, "d1.html")], ["D Topic Reviews", "D1 Heart"])
+        self.assertEqual([x[0] for x in page_trail(entries, "d2.html")], ["D Topic Reviews", "D2 Kidney"])
+        self.assertIn('href="../d2.html#d2">D2 Kidney', header("../", page_trail(entries, "d2.html")))
+
+    def test_saved_theme_and_layout_are_applied_before_drawing(self):
+        self.assertIn("booknl-theme", head_script())
+        self.assertIn("booknl-toc", head_script())
+
+    def test_editor_notes_are_restyled_but_other_bold_text_is_not(self):
+        self.assertTrue(EDITOR_NOTE.search("<b>[Accuracy check: a <i>b</i> [c] d.]</b>"))
+        self.assertFalse(EDITOR_NOTE.search("<b>[illegible]</b> <b>[Editorial</b>"))
 
     def test_nested_page_loads_root_shared_script(self):
         self.assertIn('src="../../site.js" defer', head_script("../../"))

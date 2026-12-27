@@ -1,102 +1,128 @@
 "use strict";
-/* Shared Book NL navigation, theme and page-wayfinding behaviours.
-   Resolve all site links from site.js itself so nested content URLs work. */
+/* Shared Book NL behaviours: menu, light/dark mode, contents column, location
+   trail and keyboard shortcuts. inject_site_nav.py writes BOOK_NAV above this
+   code and an inline script in each <head> that applies the saved choices
+   before the page is drawn. Links are resolved from site.js itself, so pages in
+   subfolders work too. */
 (() => {
- const script=document.currentScript;
- const siteBase=new URL("./",script&&script.src?script.src:location.href);
- const siteHref=href=>new URL(href,siteBase).href;
- const sitePath=href=>new URL(href,siteBase).pathname;
+ const script=document.currentScript, root=document.documentElement;
+ const base=new URL("./",script&&script.src?script.src:location.href);
+ const href=h=>new URL(h,base).href, path=h=>new URL(h,base).pathname;
  const header=document.querySelector(".site-header"); if(!header)return;
- /* Apply the Thai fallback font and larger line box to real text blocks which
-    contain Thai code points, without requiring authors to add HTML classes. */
- const thai = /[\u0E00-\u0E7F]/u;
- for (const node of document.querySelectorAll("p,li,td,th,dd,dt,blockquote,figcaption,caption,h1,h2,h3,h4,h5,h6,span")) {
-  if (thai.test(node.textContent)) node.classList.add("thai-text");
- }
+ const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
- const link=(text,href)=>{const a=make("a",null,text);a.href=siteHref(href);return a;};
- const here=location.pathname;
- const menu=make("button","menu-button","\u2630 Menu"), drawer=make("nav","drawer");
- menu.type="button";menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-controls","book-drawer");
+ const link=(text,to)=>{const a=make("a",null,text);a.href=href(to);return a;};
+ const button=(cls,text,label)=>{const b=make("button","tool "+cls,text);b.type="button";if(label)b.setAttribute("aria-label",label);return b;};
+ const save=(key,value)=>{try{localStorage.setItem(key,value);}catch(e){/* private mode: the choice lasts for this page */}};
+ const byId=hash=>hash.length>1?document.getElementById(decodeURIComponent(hash.slice(1))):null;
+ root.classList.add("has-script");
+
+ /* Thai text gets its own font and more line space without markup by authors. */
+ const thai=/[\u0E00-\u0E7F]/u;
+ for(const e of $$("p,li,td,th,dd,dt,blockquote,figcaption,caption,h1,h2,h3,h4,h5,h6,span"))if(thai.test(e.textContent))e.classList.add("thai-text");
+
+ /* Menu of all chapters. */
+ const menu=button("menu-button","\u2630","Menu of all chapters"), drawer=make("nav","drawer");
+ menu.title="Menu (m)";menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-controls","book-drawer");
  drawer.id="book-drawer";drawer.hidden=true;drawer.setAttribute("aria-label","All chapters");
- const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Chapter PDFs","downloads.html"));
- const list=make("ul");
+ const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Complete PDF","Book-NL.pdf"),link("Chapter PDFs","downloads.html"));
+ const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Filter chapters and sections";filter.setAttribute("aria-label",filter.placeholder);
+ const list=make("ul"), empty=make("p","drawer-empty","Nothing matches.");empty.hidden=true;
  for(const c of window.BOOK_NAV||[]){
-  const li=make("li"), page=sitePath(c.u);
-  if(c.s.length){const d=make("details"), s=make("summary");s.append(link(c.t,c.u));d.open=page===here;
-   const inner=make("ul");for(const [t,u] of c.s){const x=make("li");x.append(link(t,u));inner.append(x);}d.append(s,inner);li.append(d);}
+  const li=make("li"), current=path(c.u)===location.pathname;
+  if(c.s.length){const d=make("details"), s=make("summary"), inner=make("ul");s.append(link(c.t,c.u));d.open=current;
+   for(const [t,u] of c.s){const x=make("li");x.append(link(t,u));inner.append(x);}d.append(s,inner);li.append(d);}
   else li.append(link(c.t,c.u));
-  if(page===here)li.className="current";
+  if(current)li.className="current";
   list.append(li);
  }
- drawer.append(top,list);
- const toggle=open=>{drawer.hidden=!open;menu.setAttribute("aria-expanded",String(open));};
+ drawer.append(top,filter,list,empty);
+ const toggle=open=>{drawer.hidden=!open;menu.setAttribute("aria-expanded",String(open));if(open){const c=$(".current",drawer);if(c)c.scrollIntoView({block:"center"});}};
  menu.addEventListener("click",()=>toggle(drawer.hidden));
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!drawer.hidden){toggle(false);menu.focus();}});
  drawer.addEventListener("click",e=>{if(e.target.closest("a"))toggle(false);});
- const theme=make("button","theme-button","\u25D0 Theme");theme.type="button";theme.setAttribute("aria-label","Switch between light and dark mode");
- theme.addEventListener("click",()=>{const r=document.documentElement;
-  const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-  r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("booknl-theme",r.dataset.theme);}catch(e){}});
- header.prepend(menu);header.append(theme);document.body.append(drawer);
-})();
-
-/* Wayfinding: breadcrumb, menu filter, current section, back to top, arrow keys. */
-(() => {
- const script=document.currentScript;
- const siteBase=new URL("./",script&&script.src?script.src:location.href);
- const siteHref=href=>new URL(href,siteBase).href;
- const sitePath=href=>new URL(href,siteBase).pathname;
- const header=document.querySelector(".site-header"), drawer=document.getElementById("book-drawer"); if(!header||!drawer)return;
- const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
- const here=location.pathname;
- const height=()=>document.documentElement.style.setProperty("--header-h",header.offsetHeight+"px");
- height();addEventListener("resize",height);
-
- /* Breadcrumb: Home > chapter > section being read. */
- const chapter=(window.BOOK_NAV||[]).find(c=>sitePath(c.u)===here);
- let section=null;
- if(chapter){
-  const crumbs=make("nav","crumbs");crumbs.setAttribute("aria-label","Breadcrumb");
-  const home=make("a",null,"Home");home.href=siteHref("index.html");
-  const top=make("a",null,chapter.t);top.href=siteHref(chapter.u);
-  section=make("span","crumb-section");
-  crumbs.append(home,make("span",null," \u203a "),top,section);header.append(crumbs);height();
- }
-
- /* Type to filter the menu: chapters and sections. */
- const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Filter chapters and sections";
- filter.setAttribute("aria-label",filter.placeholder);
- const list=drawer.querySelector("ul"), empty=make("p","drawer-empty","Nothing matches.");empty.hidden=true;
- drawer.insertBefore(filter,list);drawer.append(empty);
+ document.addEventListener("click",e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menu.contains(e.target))toggle(false);});
  filter.addEventListener("input",()=>{const q=filter.value.trim().toLowerCase();let any=false;
-  for(const li of list.children){const d=li.querySelector("details"), own=(d?d.querySelector("summary"):li).textContent.toLowerCase().includes(q);
-   let inside=false;for(const x of li.querySelectorAll("li")){const m=!q||own||x.textContent.toLowerCase().includes(q);x.hidden=!m;if(m&&q&&!own)inside=true;}
+  for(const li of list.children){const d=$("details",li), own=(d?$("summary",d):li).textContent.toLowerCase().includes(q);let inside=false;
+   for(const x of $$("li",li)){const m=!q||own||x.textContent.toLowerCase().includes(q);x.hidden=!m;if(m&&q&&!own)inside=true;}
    li.hidden=!!q&&!own&&!inside;if(!li.hidden)any=true;
    if(d)d.open=q?inside:li.classList.contains("current");}
   empty.hidden=any;});
 
- /* Mark the section being read, in the page contents and the breadcrumb. */
- const marks=[...document.querySelectorAll(".page-toc a[href^='#']")].map(a=>{
-  const t=a.getAttribute("href").length>1&&document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
-  return t?{a,t}:null;}).filter(Boolean);
- const up=make("button","to-top","\u2191 Top");up.type="button";up.hidden=true;
- up.addEventListener("click",()=>scrollTo({top:0}));document.body.append(up);
- let waiting=false;
- const update=()=>{waiting=false;up.hidden=scrollY<600;
-  let now=null;for(const m of marks){if(m.t.getBoundingClientRect().top<=header.offsetHeight+40)now=m;else break;}
-  for(const m of marks){if(m===now)m.a.setAttribute("aria-current","location");else m.a.removeAttribute("aria-current");}
-  if(section)section.textContent=now?" \u203a "+now.a.textContent:"";};
+ /* Light and dark mode: follows the device until the reader chooses, then the
+    choice is kept for every page and every open tab. */
+ const system=matchMedia("(prefers-color-scheme: dark)"), theme=button("theme-button");
+ const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":system.matches;
+ const showTheme=()=>{const d=isDark();theme.textContent=d?"\u2600 Light":"\u263E Dark";theme.setAttribute("aria-label","Switch to "+(d?"light":"dark")+" mode");};
+ theme.addEventListener("click",()=>{root.dataset.theme=isDark()?"light":"dark";save("booknl-theme",root.dataset.theme);showTheme();});
+ if(system.addEventListener)system.addEventListener("change",showTheme);
+
+ /* Contents column: hide it to give the text the full width. */
+ const contents=$(".page-toc"), column=contents?button("toc-button"):null;
+ const showColumn=()=>{if(!column)return;const off=root.dataset.toc==="hidden";column.textContent=off?"\u00AB Contents":"Hide contents \u00BB";column.setAttribute("aria-expanded",String(!off));};
+ if(column)column.addEventListener("click",()=>{
+  /* Keep the reader's place while the text is laid out again. */
+  const line=header.offsetHeight+10, at=$$("main h1,main h2,main h3,main h4,main p,main li,main table,main figure").find(e=>e.getBoundingClientRect().bottom>line);
+  const before=at?at.getBoundingClientRect().top:0;
+  root.dataset.toc=root.dataset.toc==="hidden"?"shown":"hidden";save("booknl-toc",root.dataset.toc);showColumn();
+  if(at&&scrollY>0)scrollBy(0,at.getBoundingClientRect().top-before);update();});
+ addEventListener("storage",e=>{
+  if(e.key==="booknl-theme"&&e.newValue){root.dataset.theme=e.newValue;showTheme();}
+  if(e.key==="booknl-toc"&&e.newValue){root.dataset.toc=e.newValue;showColumn();}});
+ header.prepend(menu);header.append(theme);if(column)header.append(column);document.body.append(drawer);
+ showTheme();showColumn();
+ const height=()=>root.style.setProperty("--header-h",header.offsetHeight+"px");height();addEventListener("resize",height);
+
+ /* Location trail: Book NL > appendix > chapter come with the page; the section
+    and subsection being read are added here and follow the scrolling. */
+ const crumbs=$(".crumbs"), chain=[];
+ const marks=$$(".page-toc a[href^='#']").map(a=>({a,t:byId(a.getAttribute("href")),li:a.closest("li")})).filter(m=>m.t);
+ const up=button("to-top","\u2191 Top","Back to the top");up.hidden=true;up.addEventListener("click",()=>scrollTo({top:0}));document.body.append(up);
+ let last=null, waiting=false;
+ function update(){
+  waiting=false;up.hidden=scrollY<600;
+  let now=null;const line=header.offsetHeight+40;for(const m of marks){if(m.t.getBoundingClientRect().top<=line)now=m;else break;}
+  if(now===last)return;last=now;
+  for(const m of marks)if(m===now)m.a.setAttribute("aria-current","location");else m.a.removeAttribute("aria-current");
+  while(chain.length)chain.pop().remove();
+  if(!now||!crumbs)return;
+  const trail=[now];
+  if(now.li.className==="lvl-subsection"){let i=marks.indexOf(now);while(i>=0&&marks[i].li.className!=="lvl-section")i--;if(i>=0)trail.unshift(marks[i]);}
+  for(const m of trail){if(m.li.className==="lvl-chapter")continue;
+   const sep=make("span","sep","\u00BB"), a=make("a",m===now?null:"short",m===now?m.a.textContent:(m.a.querySelector(".sectionnumber")||m.a).textContent.trim());sep.setAttribute("aria-hidden","true");a.href=m.a.getAttribute("href");
+   if(m===now)a.setAttribute("aria-current","location");
+   crumbs.append(sep,a);chain.push(sep,a);}
+  /* Keep the marked line in view inside a long contents column. */
+  const box=now.a.closest("details");
+  if(box&&box.scrollHeight>box.clientHeight){const r=now.a.getBoundingClientRect(), b=box.getBoundingClientRect();
+   if(r.top<b.top+40||r.bottom>b.bottom-40)box.scrollTop+=r.top-b.top-b.height/2;}
+ }
  addEventListener("scroll",()=>{if(!waiting){waiting=true;requestAnimationFrame(update);}},{passive:true});update();
 
- /* Keys: m menu, / search, left and right arrows for previous and next chapter. */
+ /* Arriving from a search result: mark the words that matched in that section. */
+ const wanted=new URLSearchParams(location.search).get("hl");
+ if(wanted&&byId(location.hash)){
+  const parts=wanted.split(" ").filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  if(parts.length){
+   const word=new RegExp("("+parts.join("|")+")","giu"), start=byId(location.hash);
+   const heads=$$("main h1[id],main h2[id],main h3[id],main h4[id]"), end=heads[heads.indexOf(start)+1];
+   const walk=document.createTreeWalker($("main"),NodeFilter.SHOW_TEXT), nodes=[];let n;
+   while((n=walk.nextNode())){
+    if(end&&!(end.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_PRECEDING))break;
+    if(start.compareDocumentPosition(n)&(Node.DOCUMENT_POSITION_FOLLOWING|Node.DOCUMENT_POSITION_CONTAINED_BY)&&!/\\[([]/.test(n.data)&&!n.parentElement.closest("script,style,mjx-container"))nodes.push(n);}
+   for(const t of nodes){const bits=t.data.split(word);if(bits.length<2)continue;
+    const f=document.createDocumentFragment();bits.forEach((b,i)=>{if(b)f.append(i%2?make("mark",null,b):b);});t.replaceWith(f);}
+  }
+ }
+
+ /* Keys: m menu, / search, c contents column, d dark mode, arrows change chapter. */
  document.addEventListener("keydown",e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey&&e.key!=="/"||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
-  const go=rel=>{const a=document.querySelector(".pager a[rel="+rel+"]");if(a)location.href=a.getAttribute("href");};
-  if(e.key==="ArrowLeft"&&scrollX===0&&!e.target.closest(".table-scroll,pre,mjx-container"))go("prev");
-  else if(e.key==="ArrowRight"&&scrollX===0&&!e.target.closest(".table-scroll,pre,mjx-container"))go("next");
-  else if(e.key==="m"){header.querySelector(".menu-button").click();if(!drawer.hidden)filter.focus();}
-  else if(e.key==="/"){e.preventDefault();const s=document.querySelector("#search-query,.site-search input,.home-search input");
-   if(s&&s.offsetParent)s.focus();else location.href=siteHref("search.html");}
+  if(e.key==="Escape"&&!drawer.hidden){toggle(false);menu.focus();return;}
+  if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  const go=rel=>{const a=$(".pager a[rel="+rel+"]");if(a&&scrollX===0&&!e.target.closest(".table-scroll,pre,mjx-container,table"))location.href=a.href;};
+  if(e.key==="ArrowLeft")go("prev");else if(e.key==="ArrowRight")go("next");
+  else if(e.key==="m"){toggle(drawer.hidden);if(!drawer.hidden)filter.focus();e.preventDefault();}
+  else if(e.key==="c"&&column)column.click();
+  else if(e.key==="d")theme.click();
+  else if(e.key==="/"){e.preventDefault();const s=$$("#search-query,.site-search input,.home-search input").find(x=>x.offsetParent);if(s)s.focus();else location.href=href("search.html");}
  });
 })();

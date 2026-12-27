@@ -32,33 +32,15 @@ cp "$ROOT_DIR/scripts/search.js" "$SITE_DIR/search.js"
 node --check "$SITE_DIR/search.js"
 node "$ROOT_DIR/scripts/test_search.js" "$SITE_DIR/search.js"
 
-cat > "$SITE_DIR/404.html" <<'HTML'
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found — Book NL</title>
-  <link rel="stylesheet" href="booknl.css">
-  <script src="site.js" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <a class="site-brand" href="index.html">Book NL</a>
-    <nav class="book-site-nav" aria-label="Book NL site navigation">
-      <a href="index.html">Contents</a><a href="search.html">Search</a><a href="Book-NL.pdf">PDF</a>
-    </nav>
-  </header>
-  <main class="search-panel">
-    <section>
-      <h1>Page not found</h1>
-      <p>This page may have moved in a newer edition of the book.</p>
-      <p><a href="index.html">Return to the Book NL contents</a></p>
-    </section>
-  </main>
-</body>
-</html>
-HTML
+python3 - "$ROOT_DIR/scripts" "$SITE_DIR/404.html" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from inject_site_nav import simple_page
+Path(sys.argv[2]).write_text(simple_page("Page not found",
+    "<p>This page may have moved in a newer edition of the book.</p>"
+    '<p><a href="index.html">Return to the Book NL contents</a></p>'), encoding="utf-8")
+PY
 
 python3 "$ROOT_DIR/scripts/validate_html.py" "$SITE_DIR"
 
