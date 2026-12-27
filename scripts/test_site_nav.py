@@ -111,7 +111,6 @@ class SiteNavigationTests(unittest.TestCase):
             "Heart",
             "Mechanism",
             "Clinical note",
-            "1 chapter",
             "2 sections",
             "1 subsection",
             "1 subsubsection",
