@@ -99,7 +99,8 @@ def text_metrics(text: str, page_count: int) -> dict[str, int]:
             f"(minimum {minimum_nonempty}); check for blank or image-only pages"
         )
     characters = len(re.sub(r"\s+", "", text))
-    if characters < max(80, page_count * 15):
+    # A new chapter may still be only a heading, so the minimum depends on length alone.
+    if characters < page_count * 15:
         raise RuntimeError(
             f"PDF has suspiciously little extractable text ({characters} characters for {page_count} pages)"
         )
