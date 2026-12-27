@@ -127,6 +127,19 @@ def test_pages(base_url: str) -> None:
     downloads = get("downloads.html")
     if b"Chapter PDFs" not in downloads:
         raise RuntimeError("The deployed chapter-download page is missing.")
+    for name in CHAPTER_PDFS:
+        if f"downloads/{name}".encode("ascii") not in downloads:
+            raise RuntimeError(f"The deployed downloads page does not link {name}.")
+
+    search_js = get("search.js")
+    site_js = get("site.js")
+    stylesheet = get("booknl.css")
+    if b"BookSearch" not in search_js:
+        raise RuntimeError("The deployed offline search engine is missing.")
+    if b"BOOK_NAV" not in site_js:
+        raise RuntimeError("The deployed shared navigation script is missing.")
+    if b".site-header" not in stylesheet:
+        raise RuntimeError("The deployed site stylesheet is missing its navigation styles.")
 
     search_raw = get("search-index.json")
     try:
