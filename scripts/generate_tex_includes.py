@@ -65,8 +65,10 @@ def natural_sort_key(value: str) -> tuple[tuple[int, object], ...]:
 def main_chapters(root: Path) -> list[Path]:
     directory = root / "chapters"
     sources = [
-        path for path in directory.glob("chapter[0-9]*.tex")
-        if path.is_file() and has_chapter(path.read_text(encoding="utf-8", errors="replace"))
+        path for path in directory.iterdir()
+        if path.is_file()
+        and re.fullmatch(r"chapter\d+\.tex", path.name)
+        and has_chapter(path.read_text(encoding="utf-8", errors="replace"))
     ]
     return sorted(sources, key=lambda path: natural_sort_key(path.name))
 
@@ -87,15 +89,19 @@ def appendix_volumes(root: Path) -> list[Path]:
     return sorted(sources, key=volume_key)
 
 
-def appendix_chapters(volume: Path) -> list[Path]:
-    """Find top-level chapter files, excluding nested subfiles and templates."""
-    candidates = [
+def appendix_topics(volume: Path) -> list[Path]:
+    """Every chapter or topic file of a volume; each also has its own PDF."""
+    return sorted((
         path for path in volume.parent.glob("*.tex")
         if path.is_file()
-        and path != volume
         and path.name not in EXCLUDED_SOURCE_NAMES
         and not path.name.endswith("-volume.tex")
-    ]
+    ), key=lambda path: natural_sort_key(path.name))
+
+
+def appendix_chapters(volume: Path) -> list[Path]:
+    """The chapters a volume includes directly, in chapter order."""
+    candidates = appendix_topics(volume)
     candidate_names = {path.name for path in candidates}
     referenced: set[str] = set()
     for source in candidates:
@@ -184,12 +190,28 @@ def generate(root: Path, output_dir: Path) -> dict[str, int]:
     }
 
 
+def list_sources(root: Path, kind: str) -> list[Path]:
+    """Sources of one kind, in book order, for the standalone PDF builds."""
+    if kind == "main":
+        return main_chapters(root)
+    volumes = appendix_volumes(root)
+    if kind == "volumes":
+        return volumes
+    return [source for volume in volumes for source in appendix_topics(volume)]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("root", nargs="?", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--list", choices=("main", "appendices", "volumes"),
+                        help="print these source paths instead of writing the includes")
     args = parser.parse_args()
     root = args.root.resolve()
+    if args.list:
+        for source in list_sources(root, args.list):
+            print(source.relative_to(root).as_posix())
+        return 0
     output_dir = args.output_dir.resolve() if args.output_dir else root / "build"
     try:
         counts = generate(root, output_dir)
