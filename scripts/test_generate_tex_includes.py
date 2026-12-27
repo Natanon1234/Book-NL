@@ -32,7 +32,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         return (self.root / "build" / relative).read_text(encoding="utf-8")
 
     def add_main_source(self) -> None:
-        self.write("chapters/chapter99.tex", r"\\chapter{Fixture main chapter}")
+        self.write("chapters/chapter99.tex", r"\chapter{Fixture main chapter}")
 
     def add_volume(self) -> None:
         self.write("appendices/appendix 9-Fixture/fixture-volume.tex", r"\\begin{document}")
@@ -157,8 +157,8 @@ class GenerateTexIncludesTests(unittest.TestCase):
 
     def test_duplicate_volume_manifest_names_fail_instead_of_overwriting(self) -> None:
         self.add_main_source()
-        self.write("appendices/appendix 1-A/volume.tex", r"\begin{document}")
-        self.write("appendices/appendix 2-B/volume.tex", r"\begin{document}")
+        self.write("appendices/appendix 1-A/alpha-volume.tex", r"\begin{document}")
+        self.write("appendices/appendix 2-B/alpha-volume.tex", r"\begin{document}")
         with self.assertRaisesRegex(RuntimeError, "manifest name collision"):
             generate(self.root, self.root / "build")
 
