@@ -501,3 +501,59 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - renal-urinary-reproductive-review.tex: “Pseudohypoaldosteronism? --- inhibit by something” → “Pseudohypoaldosteronism --- kidney resistant to aldosterone”
 - neuroscience-behaviour-review.tex: putamen and globus pallidus “sep. by striae medullare” → “sep. by lateral medullary lamina”
 - renal-urinary-reproductive-review.tex: “hCG doubling 3--4 months” → “hCG doubles every 2--3 days in early pregnancy”
+- neuroscience-behaviour-review.tex: nerve fibre table: Golgi tendon organ (Ib) under Aβ → under Aα
+- neuroscience-behaviour-review.tex: “Diencephalon: basal plate: retina, optic nerve, pituitary gland (post.)” → outgrowths of the diencephalon, which has no basal plate
+- neuroscience-behaviour-review.tex: corpus striatum “separate[d] by lateral ventricle” → divided by the internal capsule
+- renal-urinary-reproductive-review.tex: natriuretic factors, “reduced excretion” of sodium and chloride → “increased excretion”
+- renal-urinary-reproductive-review.tex: acidosis, kidney “excrete[s] glutamine” → “takes up glutamine and excretes ammonium”
+- renal-urinary-reproductive-review.tex: Goodpasture syndrome under loss of nephrin → antibody to type IV collagen
+- renal-urinary-reproductive-review.tex: male urethra “14 cm” → about 20 cm
+- renal-urinary-reproductive-review.tex: specific gravity table, “increase or decrease” for every disease → the direction for each disease
+- renal-urinary-reproductive-review.tex: “sodium polystyrene sulfate” → “sodium polystyrene sulfonate”
+- renal-urinary-reproductive-review.tex: secondary hydrocele “w/o underlying cause” → from disease of the testis
+- renal-urinary-reproductive-review.tex: testicular tumour markers, percentages written as ages (“age 40–60”, “age 5–10”) → “5–10%” of seminomas
+- renal-urinary-reproductive-review.tex: progesterone inhibits “release of LH from the hypothalamus” → GnRH from the hypothalamus and LH from the pituitary
+- renal-urinary-reproductive-review.tex: Chlamydia “Gram + culture” → not seen on Gram stain; PCR
+- renal-urinary-reproductive-review.tex: testosterone secretion “µmol/dL” → 4–9 mg a day
+- renal-urinary-reproductive-review.tex: thirteen figure captions that did not describe their picture (for example “If corpus luteum becomes inactive” under a basal temperature chart) → captions that describe the picture
+- gastrointestinal-nutrition-review.tex: stylopharyngeus “supply by vagus nerve, glossopharyngeal nerve” → glossopharyngeal nerve only
+- respiratory-system-review.tex: laboratory checklist, epiglottis “Anterior/pharyngeal surface” → lingual (anterior) surface
+- respiratory-system-review.tex: “Dorsal: oropharynx” → the dorsal part of the foregut forms the oropharynx and oesophagus
+- respiratory-system-review.tex: arch 2 “lateral wall of pharynx, where air passes” → removed; the second arch does not form the airway
+- respiratory-system-review.tex: canalicular stage “16–23” weeks in one table, “16–26” in the text → 16–26
+- respiratory-system-review.tex: “Hyperpnoea → increased RR ± volume of breath” → deeper breathing (± faster) that matches the metabolic need
+- respiratory-system-review.tex: diphenhydramine “ACh receptor (NMDA receptor blocked)” → muscarinic acetylcholine receptor blocked
+- respiratory-system-review.tex: left atrial enlargement, carinal angle “>90–100°” in one place and “>70°” in another → > 70°, and surely > 90–100°
+- respiratory-system-review.tex: omalizumab “≥12 yrs” in one place and “≥6 yrs” in another → from 6 years
+- endocrinology-principles-review.tex: δ cell “gastrin, somatostatin” → somatostatin (gastrin only in the fetal islet)
+- endocrinology-principles-review.tex: prolactin regulation “dopamine stimulating” → dopamine inhibits prolactin
+- endocrinology-principles-review.tex: prolactin 198 amino acids → 199
+- endocrinology-principles-review.tex: MEN 2B → medullary thyroid carcinoma added
+- endocrinology-principles-review.tex: metabolic syndrome, “hyperinsulinaemia” as a criterion → the five measured criteria
+- endocrinology-principles-review.tex: hypoglycaemia response table, values converted from mmol/L with false precision (79.28, 68.47 …) → rounded, with mmol/L
+- endocrinology-principles-review.tex: hyperpigmentation in secondary adrenal insufficiency → absent; seen in primary insufficiency (high ACTH)
+- integumentary-musculoskeletal-review.tex: skin-infection photographs carried each other’s captions (impetigo as necrotising fasciitis, erysipelas as impetigo, cellulitis as *Erysipelothrix*, folliculitis as cellulitis, gas gangrene as folliculitis) → captions match the pictures
+- integumentary-musculoskeletal-review.tex: somite diagram captioned “Spina bifida” → “Somites and the sclerotome”; muscle comparison chart captioned as smooth-muscle ATPase → comparison of the three muscle types
+- integumentary-musculoskeletal-review.tex: erysipelas and erysipeloid mixed → erysipelas (*S. pyogenes*, face), erysipeloid (*Erysipelothrix*, hands)
+- integumentary-musculoskeletal-review.tex: anatomical snuffbox tenderness under Colles fracture → scaphoid fracture
+- integumentary-musculoskeletal-review.tex: tennis elbow “lateral epicondyle may be fractured” → extensor tendinopathy at the lateral epicondyle
+- integumentary-musculoskeletal-review.tex: atlanto-occipital joint “hinge” → ellipsoidal
+- integumentary-musculoskeletal-review.tex: “genu/coxa varus … femur angle decrease” → varum = bow legs, valgum = knock knees
+- integumentary-musculoskeletal-review.tex: sugammadex as a cholinesterase inhibitor → encapsulates steroid blockers
+- integumentary-musculoskeletal-review.tex: succinylcholine “continuous IV” → single dose; atropine in practice question 11 prevents succinylcholine bradycardia
+- integumentary-musculoskeletal-review.tex: “cyclobenzodiazepines” → cyclobenzaprine and similar drugs
+- integumentary-musculoskeletal-review.tex: “white bone marrow” → yellow bone marrow
+- integumentary-musculoskeletal-review.tex: total bone remodelling “every 3–4 months” → one remodelling cycle
+- integumentary-musculoskeletal-review.tex: fracture remodelling “weeks” → months
+- integumentary-musculoskeletal-review.tex: gout “adaptive immune response” → innate (macrophages, IL-1, neutrophils)
+- integumentary-musculoskeletal-review.tex: aspirin recommended for gout → avoid; low dose retains uric acid
+- integumentary-musculoskeletal-review.tex: colchicine “for those unable to tolerate xanthine oxidase inhibitors” → for those who cannot take an NSAID
+- integumentary-musculoskeletal-review.tex: allopurinol “cannot be given safely to renally impaired patients” → lower starting dose
+- integumentary-musculoskeletal-review.tex: compartment syndrome “raise limb above heart” → keep at heart level
+- integumentary-musculoskeletal-review.tex: spondylodiscitis “primary site at pedicle (winking owl)” → vertebral end plate; the winking owl sign belongs to metastasis
+- integumentary-musculoskeletal-review.tex: calcium in pregnancy “1,500 mg” → 1,000–1,300 mg, as in the table
+- integumentary-musculoskeletal-review.tex: chondrosarcoma age “>60” in one place, “after 40” in another → over 40
+- life-cycle-genetics-ageing-review.tex: calcium and vitamin D deficiency in children “Osteomalacia” → “Rickets”
+- life-cycle-genetics-ageing-review.tex: “Wt for age -15” → weight for age < −2 SD = underweight; stunting (height for age) added
+- life-cycle-genetics-ageing-review.tex: “The drawing of shapes (3,3.5,4,6,...)” → circle at 3 years, cross at 3½, square at 4, triangle at 5, diamond at 6
+- cardiovascular-respiratory-system-review.tex: empty “Mediastinum” bullet → divisions and contents
