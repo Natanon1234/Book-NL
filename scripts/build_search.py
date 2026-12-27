@@ -10,11 +10,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from index_terms import index_terms
+from inject_site_nav import SYMBOLS, simple_page
 
-EXCLUDED_PAGES = {"downloads.html", "404.html", "search.html", "index.html", "main.html", "main_html.html"}
+# Pages for authors (planning table, LaTeX examples) and special pages are not book text.
+EXCLUDED_PAGES = {"LaTeX-Cookbook-Content-Planning.html", "Example-Code.html", "downloads.html", "404.html", "search.html", "index.html", "main.html", "main_html.html"}
 
 
 SUPPRESSED = {"script", "style", "header", "nav", "footer"}
+BLOCK = {"p", "li", "div", "td", "th", "tr", "table", "ul", "ol", "dd", "dt", "figure", "figcaption", "h1", "h2", "h3", "h4", "h5", "h6", "br"}
 VOID = {"br", "hr", "img", "input", "link", "meta", "source", "wbr", "col"}
 
 
@@ -31,6 +34,8 @@ class Extract(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        if tag in BLOCK:
+            self.add(" ")
         if self.hidden_depth:
             if tag not in VOID:
                 self.hidden_depth += 1
@@ -47,34 +52,53 @@ class Extract(HTMLParser):
             return
         if tag == "title":
             self.in_title = True
-        if tag in {"h1", "h2", "h3"}:
+        if tag in {"h1", "h2", "h3", "h4"}:
             self.heading = []
             if attributes.get("id"):
                 self.sections.append({"id": attributes["id"], "heading": "", "parts": []})
 
+    def add(self, data: str) -> None:
+        """Keep the text exactly as set, so H<sub>2</sub>O is indexed as H2O."""
+        if self.hidden_depth or self.in_title:
+            return
+        self.sections[-1]["parts"].append(data)
+        if self.heading is not None:
+            self.heading.append(data)
+
     def handle_endtag(self, tag: str) -> None:
+        if tag in BLOCK:
+            self.add(" ")
         if self.hidden_depth:
             if tag not in VOID:
                 self.hidden_depth -= 1
             return
         if tag == "title":
             self.in_title = False
-        if tag in {"h1", "h2", "h3"} and self.heading is not None:
-            value = " ".join(" ".join(self.heading).split())
+        if tag in {"h1", "h2", "h3", "h4"} and self.heading is not None:
+            value = " ".join("".join(self.heading).split())
             if value and not self.sections[-1]["heading"]:
                 self.sections[-1]["heading"] = value
             self.heading = None
 
     def handle_data(self, data: str) -> None:
-        value = " ".join(data.split())
-        if self.hidden_depth or not value:
+        if self.in_title and not self.hidden_depth:
+            self.title_parts.append(" ".join(data.split()))
             return
-        if self.in_title:
-            self.title_parts.append(value)
-            return
-        self.sections[-1]["parts"].append(value)
-        if self.heading is not None:
-            self.heading.append(value)
+        self.add(data)
+
+
+GREEK = {name: chr(code) for name, code in dict(
+    alpha=0x3B1, beta=0x3B2, gamma=0x3B3, delta=0x3B4, epsilon=0x3B5, kappa=0x3BA, lambda_=0x3BB,
+    mu=0x3BC, pi=0x3C0, sigma=0x3C3, omega=0x3C9, Delta=0x394).items()}
+
+
+def readable_math(text: str) -> str:
+    """Formulas are searched and shown as plain text: \\(\\alpha_1\\) becomes α1."""
+    def convert(match: re.Match) -> str:
+        body = re.sub(r"\\(?:mathrm|text|mathbf|mathit|frac)\b", " ", match.group(1))
+        body = re.sub(r"\\([A-Za-z]+) ?", lambda m: SYMBOLS.get(m.group(1), GREEK.get(m.group(1), " ")), body)
+        return re.sub(r"[{}_^\\]", "", body).strip()
+    return re.sub(r"\\\((.*?)\\\)", convert, text, flags=re.S)
 
 
 def is_excluded_page(page_url: str) -> bool:
@@ -121,11 +145,15 @@ def main() -> None:
         title = title.removesuffix(" — Book NL")
         found = False
         for section in parser.sections:
-            text = " ".join(section["parts"])
-            if not text.strip():
+            text = " ".join(readable_math("".join(section["parts"])).split())
+            if section["heading"] in {"Index", "Bibliography"}:
+                continue
+            # The heading is stored apart; its number and words need not repeat.
+            text = text.removeprefix(section["heading"]).strip()
+            if not text and not section["heading"]:
                 continue
             heading = section["heading"] or title
-            normal_text = unicodedata.normalize("NFKC", text).casefold()
+            normal_text = unicodedata.normalize("NFKC", heading + " " + text).casefold()
             documents.append(
                 {
                     "url": page_url + (f"#{section['id']}" if section["id"] else ""),
@@ -153,7 +181,7 @@ def main() -> None:
         json.dumps(documents, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
-    (root / "search.html").write_text(SEARCH_HTML, encoding="utf-8")
+    (root / "search.html").write_text(simple_page("Search the book", SEARCH_FORM), encoding="utf-8")
     print(
         f"Built offline search index: {len(documents)} sections on {pages} pages "
         f"{sum(len(d.get('terms', [])) for d in documents)} key-term matches "
@@ -161,34 +189,14 @@ def main() -> None:
     )
 
 
-SEARCH_HTML = """<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Search the complete Book NL online edition.">
-  <title>Search — Book NL</title>
-  <link rel="stylesheet" href="booknl.css">
-  <script src="site.js" defer></script>
-</head>
-<body>
-  <header class="site-header"><a class="site-brand" href="index.html">Book NL</a>
-    <nav class="book-site-nav" aria-label="Book navigation"><a href="index.html">Contents</a><a href="search.html">Search</a><a href="Book-NL.pdf">PDF</a></nav>
-  </header>
-  <main class="search-panel">
-      <h1>Search the book</h1>
-      <form class="search-form" id="search-form" role="search">
-        <label for="search-query" class="visually-hidden">Search terms</label>
-        <input id="search-query" name="q" type="search" placeholder="Topic, term or phrase" autocomplete="off" required>
-        <button type="submit">Search</button>
-      </form>
-      <p id="search-status" role="status" aria-live="polite">Loading the book index…</p>
-      <ol id="search-results" aria-label="Search results"></ol>
-  </main>
-  <script src="search.js" defer></script>
-</body>
-</html>
-"""
+SEARCH_FORM = """<form class="search-form" id="search-form" role="search">
+<label for="search-query" class="visually-hidden">Search terms</label>
+<input id="search-query" name="q" type="search" placeholder="Topic, term or phrase" autocomplete="off" autofocus required>
+<button type="submit">Search</button>
+</form>
+<p id="search-status" role="status" aria-live="polite">Loading the book index…</p>
+<ol id="search-results" aria-label="Search results"></ol>
+<script src="search.js" defer></script>"""
 
 
 if __name__ == "__main__":
