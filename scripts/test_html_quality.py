@@ -46,7 +46,7 @@ class HtmlQualityTests(unittest.TestCase):
 
     def test_missing_image_file_fails(self) -> None:
         (self.root / "diagram.svg").unlink()
-        self.assertTrue(any("image is invalid" in item for item in audit_page(self.page, self.root)))
+        self.assertTrue(any("image reference 'diagram.svg' is invalid" in item for item in audit_page(self.page, self.root)))
 
     def test_duplicate_ids_fail(self) -> None:
         self.replace('<h1>Example</h1>', '<h1 id="top">Example</h1>')
