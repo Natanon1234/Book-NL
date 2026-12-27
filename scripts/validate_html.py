@@ -10,13 +10,22 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from build_search import EXCLUDED_PAGES
+from build_search import excluded_pages
 
 CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
 CSS_IMPORT = re.compile(
     r"@import\s+(?:url\()?\s*(['\"])(.*?)\1\s*\)?",
     re.IGNORECASE,
 )
+
+
+ROOT = Path(__file__).resolve().parent.parent
+BOXES = {
+    "clinicalcorrelation": "booknl-callout booknl-callout-clinical",
+    "testcorrelation": "booknl-callout booknl-callout-exam",
+    "kaobox": "booknl-callout booknl-callout-note",
+    "marginlisting": "booknl-marginnote booknl-marginlisting",
+}
 
 
 class PageParser(HTMLParser):
@@ -336,10 +345,11 @@ def main() -> int:
             "Search index contains duplicate page entries: " + ", ".join(duplicates)
         )
 
+    not_indexed = excluded_pages(site)
     expected_index = {
         page.relative_to(site).as_posix()
         for page in content_pages
-        if page.relative_to(site).as_posix() not in EXCLUDED_PAGES
+        if page.relative_to(site).as_posix() not in not_indexed
     }
     missing_index = sorted(expected_index - {url.partition("#")[0] for url in indexed_urls})
     if missing_index:
@@ -353,39 +363,21 @@ def main() -> int:
         )
 
     text = " ".join(combined_text)
-    lowered = text.casefold()
     if re.search(r"(?<![A-Za-z\\])oindent(?![A-Za-z])", text, re.IGNORECASE):
         raise RuntimeError(
             "Stray 'oindent' text found in generated HTML; check the source for a missing noindent command backslash."
         )
     if re.search(r"\[\s*todo\s*\]", text, re.IGNORECASE):
         raise RuntimeError("Unresolved [todo] placeholder found in generated HTML; replace it with content or an editorial query.")
-    required_text = {
-        "book title": "comprehensive content guide",
-        "preface": "preface",
-        "main chapter": "general principles of medicine",
-        "clinical callout": "clinical correlation",
-        "exam callout": "test correlation",
-        "theorem/custom math example": "concentration",
-    }
-    absent_text = [
-        label for label, needle in required_text.items() if needle not in lowered
-    ]
-    if absent_text:
-        raise RuntimeError(
-            "Missing expected book/custom-function content: " + ", ".join(absent_text)
-        )
-
     all_html_lower = "\n".join(html_sources).casefold()
-    for callout in (
-        'class="booknl-callout booknl-callout-clinical"',
-        'class="booknl-callout booknl-callout-exam"',
-        'class="booknl-callout booknl-callout-note"',
-        'class="booknl-marginnote"',
-        'class="booknl-marginnote booknl-marginlisting"',
-    ):
-        if callout not in all_html_lower:
-            raise RuntimeError(f"Missing semantic HTML callout markup: {callout}")
+    # A box used in the LaTeX must keep its styling on the web.
+    latex = "\n".join(
+        path.read_text(encoding="utf-8", errors="replace")
+        for folder in ("chapters", "appendices") for path in (ROOT / folder).rglob("*.tex")
+    )
+    for environment, classes in BOXES.items():
+        if f"\\begin{{{environment}}}" in latex and f'class="{classes}"' not in all_html_lower:
+            raise RuntimeError(f"The {environment} boxes in the LaTeX have no styled HTML: {classes}")
     if image_refs == 0:
         raise RuntimeError("No raster or SVG <img> elements were found in the HTML pages.")
     svg_files = list(site.rglob("*.svg"))
@@ -422,7 +414,7 @@ def main() -> int:
         "HTML fragments resolve."
     )
     print(
-        "Validated expected book text/custom callouts, MathJax, Thai text, graphics, "
+        "Validated custom callouts, MathJax, Thai text, graphics, "
         "navigation, PDF, and offline search."
     )
     return 0

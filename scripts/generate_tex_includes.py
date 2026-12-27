@@ -14,13 +14,11 @@ from pathlib import Path, PurePosixPath
 
 CHAPTER_COMMAND = re.compile(r"\\chapter\*?(?:\s*\[[^\]]*\])?\s*\{")
 SUBFILE_COMMAND = re.compile(r"\\subfile\s*\{([^{}]+)\}")
+VOLUME_LETTER = re.compile(r"\\appendixchaptergroup\s*\{\s*([A-Za-z])\s*\}")
 APPENDIX_CHAPTER_ORDER = re.compile(
     r"\\standaloneappendixchaptersetup\s*\{\s*([A-Za-z])\s*\}\s*\{\s*(\d+)\s*\}"
 )
-EXCLUDED_SOURCE_NAMES = {
-    "chapter-template.tex",
-    "review-notes-standalone.tex",
-}
+EXCLUDED_SOURCE_NAMES = {"chapter-template.tex"}
 
 
 def strip_comments(source: str) -> str:
@@ -146,6 +144,59 @@ def write_manifest(path: Path, lines: list[str]) -> int:
     return len(lines)
 
 
+def chapter_count(source: str) -> int:
+    """How many numbered chapters a file adds to the book."""
+    return len(re.findall(r"\\chapter(?!\*)\s*[\[{]", strip_comments(source)))
+
+
+def chapter_numbers(root: Path) -> list[str]:
+    """Give every file the number it has in the complete book.
+
+    A chapter PDF is compiled alone, so it cannot count the chapters before it.
+    Each line defines a macro named after the file, which main.tex looks up.
+    """
+    lines = []
+
+    def record(source: Path, before: int, letter: str = "") -> None:
+        lines.append(rf"\expandafter\def\csname booknlnumber@{source.stem}\endcsname{{{{{letter}}}{{{before}}}}}")
+
+    before = 0
+    for source in main_chapters(root):
+        record(source, before)
+        before += chapter_count(source.read_text(encoding="utf-8", errors="replace"))
+    letters: dict[str, Path] = {}
+    for volume in appendix_volumes(root):
+        found = VOLUME_LETTER.search(strip_comments(volume.read_text(encoding="utf-8", errors="replace")))
+        letter, before = (found.group(1) if found else ""), 0
+        if letter in letters:
+            raise ValueError(f"Appendix letter {letter} is used by both {letters[letter].name} and {volume.name}.")
+        if letter:
+            letters[letter] = volume
+        for source in appendix_chapters(volume):
+            text = source.read_text(encoding="utf-8", errors="replace")
+            record(source, before, letter)
+            for topic in sorted(referenced_subfiles(text)):
+                if (source.parent / topic).is_file():
+                    record(source.parent / topic, before, letter)
+            before += chapter_count(text)
+    return lines
+
+
+def book_chapter_count(root: Path) -> int:
+    """Numbered chapters in the complete book, including those in volume files."""
+    volumes = appendix_volumes(root)
+    sources = main_chapters(root) + volumes + [path for volume in volumes for path in appendix_chapters(volume)]
+    return sum(chapter_count(path.read_text(encoding="utf-8", errors="replace")) for path in sources)
+
+
+def image_path_line(root: Path) -> str:
+    """The \\graphicspath command for assets/ and every images/ folder."""
+    folders = ["assets"] + sorted(
+        path.relative_to(root).as_posix()
+        for top in ("chapters", "appendices") for path in (root / top).rglob("images") if path.is_dir())
+    return r"\graphicspath{" + "".join(rf"{{\booknlpath{{{folder}/}}}}" for folder in folders) + "}"
+
+
 def generate(root: Path, output_dir: Path) -> dict[str, int]:
     root = root.resolve()
     output_dir = output_dir.resolve()
@@ -168,7 +219,9 @@ def generate(root: Path, output_dir: Path) -> dict[str, int]:
         output_dir / "generated-appendix-volumes.tex",
         [include_line(source, root, "appendices", "booknlmainbook") for source in volumes])
 
-    chapter_count = 0
+    write_manifest(output_dir / "generated-settings.tex", [image_path_line(root), *chapter_numbers(root)])
+
+    appendix_count = 0
     manifest_names: set[str] = set()
     for volume in volumes:
         manifest_name = volume.stem + ".tex"
@@ -179,14 +232,14 @@ def generate(root: Path, output_dir: Path) -> dict[str, int]:
             )
         manifest_names.add(manifest_name)
         folder = volume.parent.relative_to(root).as_posix()
-        chapter_count += write_manifest(
+        appendix_count += write_manifest(
             generated_dir / manifest_name,
             [include_line(source, root, folder, "appendixcollectionparent") for source in appendix_chapters(volume)])
 
     return {
         "main_chapters": main_count,
         "appendix_volumes": volume_count,
-        "appendix_chapters": chapter_count,
+        "appendix_chapters": appendix_count,
     }
 
 

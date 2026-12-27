@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate_tex_includes import generate, list_sources
+from generate_tex_includes import book_chapter_count, generate, list_sources
 
 
 class GenerateTexIncludesTests(unittest.TestCase):
@@ -53,6 +53,42 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertNotIn("chapter-template.tex", manifest)
         self.assertNotIn("notes.tex", manifest)
         self.assertNotIn("chapter2-draft.tex", manifest)
+
+    def test_chapter_numbers_follow_the_files(self) -> None:
+        self.write("chapters/chapter1.tex", r"\chapter{One}")
+        self.write("chapters/chapter3.tex", r"\chapter[Short]{Three}")
+        folder = "appendices/appendix 1-Fixture/"
+        self.write(folder + "fixture-volume.tex", r"\appendixchaptergroup{A}")
+        self.write(folder + "01-first.tex", r"\chapter{First}\chapter{Second}\chapter*{Not numbered}")
+        self.write(folder + "02-next.tex", r"\chapter{Third}")
+        generate(self.root, self.root / "build")
+        settings = self.read("generated-settings.tex")
+        self.assertIn(r"booknlnumber@chapter3\endcsname{{}{1}}", settings)
+        self.assertIn(r"booknlnumber@02-next\endcsname{{A}{2}}", settings)
+        self.assertEqual(book_chapter_count(self.root), 5)
+
+        # Adding a chapter in front renumbers the rest; removing one closes the gap.
+        self.write("chapters/chapter2.tex", r"\chapter{Two}")
+        (self.root / folder / "01-first.tex").unlink()
+        generate(self.root, self.root / "build")
+        settings = self.read("generated-settings.tex")
+        self.assertIn(r"booknlnumber@chapter3\endcsname{{}{2}}", settings)
+        self.assertIn(r"booknlnumber@02-next\endcsname{{A}{0}}", settings)
+        self.assertNotIn("01-first", settings)
+
+    def test_image_folders_are_found(self) -> None:
+        self.add_main_source()
+        self.add_volume()
+        (self.root / "appendices/appendix 9-Fixture/images").mkdir()
+        generate(self.root, self.root / "build")
+        self.assertIn(r"{\booknlpath{appendices/appendix 9-Fixture/images/}}", self.read("generated-settings.tex"))
+
+    def test_repeated_appendix_letter_is_reported(self) -> None:
+        self.add_main_source()
+        for name in ("one", "two"):
+            self.write(f"appendices/{name}/{name}-volume.tex", r"\appendixchaptergroup{A}")
+        with self.assertRaisesRegex(ValueError, "Appendix letter A"):
+            generate(self.root, self.root / "build")
 
     def test_discovers_volumes_and_top_level_chapters_in_appendix_order(self) -> None:
         self.add_main_source()

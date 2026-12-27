@@ -352,9 +352,7 @@ def build_key_term_targets(entries: list[dict]) -> dict[tuple[str, ...], tuple[s
     A heading used on more than one page is left out, because either link could
     be the wrong one. On a single page, the highest-level heading wins.
     """
-    guides = {
-        node["page"] for top in contents_tree(entries) for node in [top, *top["children"]] if is_guide(node)
-    }
+    guides = guide_pages(entries)
     found: dict[tuple[str, ...], list[dict]] = {}
     for entry in entries:
         if entry["level"] != "part" and entry["page"] not in UNLISTED_PAGES | guides:
@@ -602,6 +600,10 @@ def is_guide(node: dict) -> bool:
     return "LaTeX" in node["title"] or any(
         child["level"] == "section" and child["page"] == node["page"] for child in node["children"]
     ) and node["level"] == "part"
+
+
+def guide_pages(entries: list[dict]) -> set[str]:
+    return {node["page"] for top in contents_tree(entries) for node in [top, *top["children"]] if is_guide(node)}
 
 
 def group(title: str, children: list[dict]) -> dict:

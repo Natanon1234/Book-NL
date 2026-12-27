@@ -360,6 +360,13 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('<span aria-current="page">D12 Neuroscience</span>', html)
         self.assertTrue(html.endswith("</ol></nav>"))
 
+    def test_thai_text_keeps_its_font_and_mark_positioning(self):
+        root = Path(__file__).resolve().parent.parent
+        css = (root / "booknl.css").read_text(encoding="utf-8")
+        for rule in ("U+0E00-0E7F", '"mkmk" 1', '"mark" 1'):
+            self.assertIn(rule, css)
+        self.assertIn('classList.add("thai-text")', (root / "scripts/site.js").read_text(encoding="utf-8"))
+
     def test_saved_theme_and_layout_are_applied_before_drawing(self):
         self.assertIn("booknl-theme", head_script())
         self.assertIn("booknl-toc", head_script())

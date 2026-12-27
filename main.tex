@@ -88,17 +88,21 @@
 % HTML-only adaptations for the book's custom kaobook layout and helpers.
 \usepackage{booknl-lwarp}
 
-\graphicspath{{\booknlpath{assets/}}{\booknlpath{chapters/images/}}{\booknlpath{appendices/appendix 1-Physiology/images/}}{\booknlpath{appendices/appendix 2-Pharmacology/images/}}{\booknlpath{appendices/appendix 3-Medical Microbiology and Immunology/images/}}{\booknlpath{appendices/appendix 4-Review Notes/images/}}{\booknlpath{./}}} % Paths where images are looked for
+% Image folders and chapter numbers, written by scripts/generate_tex_includes.py.
+\input{\booknlpath{build/generated-settings.tex}}
 \newcommand{\bookrunningtitle}{NL1 Guide --- Natanon Kittimongkolsuk}
 \renewcommand{\chaptermark}[1]{\markboth{\bookrunningtitle}{\thechapter\enspace#1}}
 \renewcommand{\sectionmark}[1]{\markright{\thesection\enspace#1}}
 \renewcommand{\subsectionmark}[1]{}
-\newcommand{\standalonechaptersetup}[1]{\mainmatter\setchapterstyle{kao}\setcounter{chapter}{#1}}
-\newcommand{\standaloneappendixsetup}[1]{\mainmatter\setchapterstyle{kao}\appendix\setcounter{chapter}{#1}}
+\newcommand{\standalonechaptersetup}[1]{\mainmatter\setchapterstyle{kao}\setcounter{chapter}{#1}\booknlusebooknumber}
 % Lwarp's hyperref emulation does not define \theHchapter.
 \providecommand{\theHchapter}{\thechapter}
 \newcommand{\appendixchaptergroup}[1]{\setcounter{chapter}{0}\renewcommand{\thechapter}{#1\arabic{chapter}}\renewcommand{\theHchapter}{appendix#1\arabic{chapter}}\setcounter{secnumdepth}{3}}
-\newcommand{\standaloneappendixchaptersetup}[2]{\mainmatter\setchapterstyle{kao}\appendix\appendixchaptergroup{#1}\setcounter{chapter}{\numexpr#2-1\relax}}
+\newcommand{\standaloneappendixchaptersetup}[2]{\mainmatter\setchapterstyle{kao}\appendix\appendixchaptergroup{#1}\setcounter{chapter}{\numexpr#2-1\relax}\booknlusebooknumber}
+% A chapter compiled alone takes the number it has in the complete book.
+\newcommand{\booknlsetnumber}[2]{\if\relax\detokenize{#1}\relax\else\appendixchaptergroup{#1}\fi\setcounter{chapter}{#2}}
+\newcommand{\booknlusebooknumber}{\ifcsname booknlnumber@\jobname\endcsname
+  \expandafter\expandafter\expandafter\booknlsetnumber\csname booknlnumber@\jobname\endcsname\fi}
 
 % The kaobook template loads imakeidx in noautomatic mode, so the full-book build
 % must run MakeIndex (the documented latexmk command does this automatically).

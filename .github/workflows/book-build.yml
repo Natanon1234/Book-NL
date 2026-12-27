@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   formatting:
-    name: LaTeX source formatting
+    name: Source checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -29,49 +29,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check changed LaTeX formatting
+      - name: Check the source, scripts and tests
         env:
           BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE_REF"
-          python3 scripts/check_tex_formatting.py --base "origin/$BASE_REF"
-
-      - name: Run cheap source and site-finalization preflight checks
-        run: |
-          python3 scripts/check_lwarp_compat.py
-          python3 scripts/test_index_terms.py
-          python3 scripts/test_build_search.py
-          python3 scripts/test_validate_html.py
-          python3 scripts/test_html_quality.py
-          python3 scripts/test_pdf_artifacts.py
-          python3 scripts/test_build_artifacts.py
-          python3 scripts/test_release_assets.py
-          python3 scripts/test_deployment.py --self-test
-          python3 scripts/test_generate_tex_includes.py
-          python3 scripts/test_site_nav.py
-          python3 scripts/test_optimise_web_images.py
-          python3 - <<'PY'
-          from pathlib import Path
-          css = Path('booknl.css').read_text(encoding='utf-8')
-          js = Path('scripts/site.js').read_text(encoding='utf-8')
-          assert 'U+0E00-0E7F' in css and '"mkmk" 1' in css and '"mark" 1' in css
-          assert 'classList.add("thai-text")' in js and '\\u0E00-\\u0E7F' in js
-          assert '.site-header { position: sticky;' in css
-          assert '.home .site-header { position: static; }' not in css
-          print('Thai web font and combining-mark safeguards passed.')
-          PY
-          python3 - <<'PY'
-          import ast
-          from pathlib import Path
-          for path in sorted(Path("scripts").glob("*.py")):
-              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-          print("Python syntax preflight passed.")
-          PY
-          bash -n scripts/build_book.sh scripts/build_html.sh scripts/finalize_html.sh scripts/test_lwarp_html.sh scripts/test_finalize_html.sh
-          node --check scripts/search.js
-          node --check scripts/site.js
-          node scripts/test_search.js scripts/search.js
-          bash scripts/test_finalize_html.sh
+          git fetch --no-tags origin "$BASE_REF"
+          bash scripts/check_source.sh "origin/$BASE_REF"
 
   build:
     name: Compile, render, and package the book

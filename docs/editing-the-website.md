@@ -17,21 +17,10 @@ A new custom command or environment needs a web form in `booknl-lwarp.sty`
 ## Checks before pushing
 
 ```bash
-python3 scripts/check_tex_formatting.py --base origin/main
-python3 scripts/check_lwarp_compat.py
-node scripts/test_search.js
-python3 scripts/test_site_nav.py
-python3 scripts/test_validate_html.py
-python3 scripts/test_html_quality.py
-python3 scripts/test_pdf_artifacts.py
-python3 scripts/test_build_artifacts.py
-python3 scripts/test_release_assets.py
-python3 scripts/test_deployment.py --self-test
-bash scripts/test_finalize_html.sh
-python3 scripts/normalise_index.py   # report duplicate index keys; --write merges them
+bash scripts/check_source.sh
 ```
 
-The full web build needs `lwarpmk`; GitHub Actions runs it on every pull request.
+This runs the formatting check and every test that needs no TeX. GitHub runs it on every pull request, then builds the whole book. `python3 scripts/normalise_index.py` reports index terms spelt in two ways, and `--write` merges them.
 
 What each check covers:
 
