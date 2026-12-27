@@ -501,3 +501,18 @@ Each line replaces a flagged, unambiguous error; its accuracy note was then remo
 - renal-urinary-reproductive-review.tex: “Pseudohypoaldosteronism? --- inhibit by something” → “Pseudohypoaldosteronism --- kidney resistant to aldosterone”
 - neuroscience-behaviour-review.tex: putamen and globus pallidus “sep. by striae medullare” → “sep. by lateral medullary lamina”
 - renal-urinary-reproductive-review.tex: “hCG doubling 3--4 months” → “hCG doubles every 2--3 days in early pregnancy”
+- neuroscience-behaviour-review.tex: nerve fibre table: Golgi tendon organ (Ib) under Aβ → under Aα
+- neuroscience-behaviour-review.tex: “Diencephalon: basal plate: retina, optic nerve, pituitary gland (post.)” → outgrowths of the diencephalon, which has no basal plate
+- neuroscience-behaviour-review.tex: corpus striatum “separate[d] by lateral ventricle” → divided by the internal capsule
+- renal-urinary-reproductive-review.tex: natriuretic factors, “reduced excretion” of sodium and chloride → “increased excretion”
+- renal-urinary-reproductive-review.tex: acidosis, kidney “excrete[s] glutamine” → “takes up glutamine and excretes ammonium”
+- renal-urinary-reproductive-review.tex: Goodpasture syndrome under loss of nephrin → antibody to type IV collagen
+- renal-urinary-reproductive-review.tex: male urethra “14 cm” → about 20 cm
+- renal-urinary-reproductive-review.tex: specific gravity table, “increase or decrease” for every disease → the direction for each disease
+- renal-urinary-reproductive-review.tex: “sodium polystyrene sulfate” → “sodium polystyrene sulfonate”
+- renal-urinary-reproductive-review.tex: secondary hydrocele “w/o underlying cause” → from disease of the testis
+- renal-urinary-reproductive-review.tex: testicular tumour markers, percentages written as ages (“age 40–60”, “age 5–10”) → “5–10%” of seminomas
+- renal-urinary-reproductive-review.tex: progesterone inhibits “release of LH from the hypothalamus” → GnRH from the hypothalamus and LH from the pituitary
+- renal-urinary-reproductive-review.tex: Chlamydia “Gram + culture” → not seen on Gram stain; PCR
+- renal-urinary-reproductive-review.tex: testosterone secretion “µmol/dL” → 4–9 mg a day
+- renal-urinary-reproductive-review.tex: thirteen figure captions that did not describe their picture (for example “If corpus luteum becomes inactive” under a basal temperature chart) → captions that describe the picture
