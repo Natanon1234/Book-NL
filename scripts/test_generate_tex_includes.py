@@ -74,8 +74,12 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertEqual(counts["appendix_volumes"], 2)
         self.assertEqual(counts["appendix_chapters"], 2)
         self.assertLess(volumes.index("appendix 1-Physiology"), volumes.index("appendix 2-Pharmacology"))
-        self.assertNotIn("appendix-volume.tex", volumes)\n        self.assertIn(r"appendix 1-Physiology/physiology-volume.tex", volumes)\n        self.assertNotIn(r"appendices/appendix 1-Physiology", volumes)
-        self.assertLess(chapters.index("01-foundations.tex"), chapters.index("02-membrane.tex"))\n        self.assertIn(r"\\subfile{\\booknlpath{01-foundations.tex}}", chapters)\n        self.assertNotIn("appendices/appendix 1-Physiology", chapters)
+        self.assertNotIn("appendix-volume.tex", volumes)
+        self.assertIn(r"appendix 1-Physiology/physiology-volume.tex", volumes)
+        self.assertNotIn(r"appendices/appendix 1-Physiology", volumes)
+        self.assertLess(chapters.index("01-foundations.tex"), chapters.index("02-membrane.tex"))
+        self.assertIn(r"\\subfile{\\booknlpath{01-foundations.tex}}", chapters)
+        self.assertNotIn("appendices/appendix 1-Physiology", chapters)
         self.assertNotIn("chapter-template.tex", chapters)
 
     def test_nested_subfiles_are_not_duplicated_as_volume_chapters(self) -> None:
