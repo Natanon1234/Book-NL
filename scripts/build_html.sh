@@ -28,6 +28,11 @@ ignored = shutil.ignore_patterns(".git", "build", "dist", "__pycache__", ".DS_St
 shutil.copytree(source, destination, dirs_exist_ok=True, ignore=ignored)
 PY
 
+# Rebuild all TeX include manifests from the current source tree in this clean
+# workspace. New/deleted chapters therefore flow into HTML without editing the
+# web adapter or maintaining a second chapter list.
+python3 "$WORK_DIR/scripts/generate_tex_includes.py" "$WORK_DIR" --output-dir "$WORK_DIR/build"
+
 cd "$WORK_DIR"
 echo "Initial no-PDF XeLaTeX pass (creates the Lwarp project configuration)..."
 run xelatex -no-pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
