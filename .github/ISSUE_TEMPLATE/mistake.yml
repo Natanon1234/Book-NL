@@ -1,0 +1,29 @@
+name: Report a mistake
+description: A wrong fact, a spelling mistake, or something that looks broken.
+title: "Mistake: "
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Where is it?
+      description: Chapter and section, or the address of the web page.
+      placeholder: D8.9.2, Action of insulin
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What does it say now?
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: For a medical fact, the textbook and page, guideline or lecture.
