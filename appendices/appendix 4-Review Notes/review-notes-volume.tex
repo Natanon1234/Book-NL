@@ -28,31 +28,5 @@
 \pagelayout{margin}
 
 \def\appendixchapterparent{true}
-\ifcsname appendixcollectionparent\endcsname
-  \subfile{cardiovascular-respiratory-system-review.tex}
-  \subfile{research-methods-critical-appraisal.tex}
-  \subfile{cellular-molecular-biology-review-questions.tex}
-  \subfile{metabolism-molecular-biology-genetics-review.tex}
-  \subfile{integumentary-musculoskeletal-review.tex}
-  \subfile{renal-urinary-reproductive-review.tex}
-  \subfile{life-cycle-genetics-ageing-review.tex}
-  \subfile{endocrinology-principles-review.tex}
-  \subfile{gastrointestinal-nutrition-review.tex}
-  \subfile{respiratory-system-review.tex}
-  \subfile{cell-biology-laboratory-review.tex}
-  \subfile{neuroscience-behaviour-review.tex}
-\else
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/cardiovascular-respiratory-system-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/research-methods-critical-appraisal.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/cellular-molecular-biology-review-questions.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/metabolism-molecular-biology-genetics-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/integumentary-musculoskeletal-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/renal-urinary-reproductive-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/life-cycle-genetics-ageing-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/endocrinology-principles-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/gastrointestinal-nutrition-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/respiratory-system-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/cell-biology-laboratory-review.tex}
-  \subfile{\booknlroot appendices/appendix 4-Review Notes/neuroscience-behaviour-review.tex}
-\fi
+\input{\booknlpath{build/generated-appendix-chapters/review-notes-volume.tex}}
 \end{document}

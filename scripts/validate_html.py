@@ -104,6 +104,13 @@ def main() -> int:
             f"Expected a home page and chapter pages; found {len(pages)} HTML files."
         )
 
+    required_html_pages = ("index.html", "search.html", "404.html", "downloads.html")
+    absent_pages = [name for name in required_html_pages if not (site / name).is_file()]
+    if absent_pages:
+        raise RuntimeError(
+            "Missing required site pages: " + ", ".join(absent_pages)
+        )
+
     page_data: dict[Path, tuple[str, PageParser]] = {}
     combined_text: list[str] = []
     html_sources: list[str] = []
@@ -235,8 +242,11 @@ def main() -> int:
         "search.html",
         "search-index.json",
         "search.js",
+        "site.js",
         "booknl.css",
         "Book-NL.pdf",
+        "404.html",
+        "downloads.html",
     )
     absent_files = [
         name for name in required_files
@@ -301,11 +311,22 @@ def main() -> int:
                 f"Search index repeats a key term for {document['url']}."
             )
         indexed_urls.append(document["url"])
-        target = (site / unquote(document["url"].partition("#")[0])).resolve()
+        resolved = local_target(site, site / "search-index.json", document["url"])
+        if resolved is None:
+            raise RuntimeError(
+                f"Search index contains a non-local page URL: {document['url']}"
+            )
+        target, fragment = resolved
         if not target.is_file() or target.suffix.casefold() not in {".html", ".htm"}:
             raise RuntimeError(
                 f"Search index points to a missing or non-HTML page: {document['url']}"
             )
+        if fragment:
+            target_data = page_data.get(target.resolve())
+            if target_data is None or fragment not in target_data[1].anchors:
+                raise RuntimeError(
+                    f"Search index points to a missing fragment: {document['url']}"
+                )
 
     duplicates = sorted(
         url for url, count in Counter(indexed_urls).items() if count > 1

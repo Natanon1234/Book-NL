@@ -143,7 +143,10 @@ validate_main_log() {
   fi
 }
 
+export BOOKNL_INCLUDES_READY=1
 if [[ "$MODE" != "package" ]]; then
+  echo "Generating chapter and appendix includes from the current LaTeX sources..."
+  python3 scripts/generate_tex_includes.py "$ROOT_DIR" --output-dir "$ROOT_DIR/build"
   echo "Building the complete book..."
   compile_tex "main.tex" "$DIST_DIR/Book-NL.pdf"
 fi
@@ -197,13 +200,8 @@ fi
 
 # The volumes retypeset every appendix a second and third time, so CI builds
 # them only for releases (BUILD_VOLUMES=0 skips them).
-APPENDIX_VOLUMES=(
-  "appendices/appendix-volume.tex"
-  "appendices/appendix 1-Physiology/physiology-volume.tex"
-  "appendices/appendix 2-Pharmacology/pharmacology-volume.tex"
-  "appendices/appendix 3-Medical Microbiology and Immunology/medical-microbiology-volume.tex"
-  "appendices/appendix 4-Review Notes/review-notes-volume.tex"
-  "appendices/appendix 5-Step 1 Basic Medical Sciences/step1-basic-medical-sciences-volume.tex"
+mapfile -d '' APPENDIX_VOLUMES < <(
+  find appendices -type f -name '*-volume.tex' -print0 | sort -z
 )
 [[ "${BUILD_VOLUMES:-1}" == "1" ]] || APPENDIX_VOLUMES=()
 for source in "${APPENDIX_VOLUMES[@]}"; do
@@ -224,7 +222,7 @@ appendices/chapters/
   directory structure.
 
 appendices/volumes/
-  The combined appendix collection and the five individual appendix volumes.
+  One PDF for each LaTeX file matching *-volume.tex under appendices/.
 
 The complete book, including front matter, main chapters, appendices,
 bibliography, and index, is distributed separately as Book-NL.pdf.
