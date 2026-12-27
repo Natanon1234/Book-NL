@@ -795,6 +795,25 @@ def main() -> None:
         if secured != text:
             page.write_text(secured, encoding="utf-8")
 
+    # Link terminology to the page/anchor that introduced it in the LaTeX TOC.
+    # Ambiguous phrases are omitted by the resolver rather than pointing to the
+    # wrong chapter. Only the current set of TOC pages is processed.
+    term_targets = build_key_term_targets(entries)
+    linked_total = 0
+    for page_name in sorted({entry["page"] for entry in entries}):
+        page = root / page_name
+        if not page.is_file():
+            continue
+        text = page.read_text(encoding="utf-8", errors="replace")
+        linked, count = link_key_terms(text, page_name, term_targets)
+        if linked != text:
+            page.write_text(linked, encoding="utf-8")
+        linked_total += count
+    print(
+        f"Automatic internal links: {linked_total} link(s) from "
+        f"{len(term_targets)} unambiguous LaTeX heading term(s)."
+    )
+
 
 if __name__ == "__main__":
     main()
