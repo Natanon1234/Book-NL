@@ -31,7 +31,14 @@ class GenerateTexIncludesTests(unittest.TestCase):
     def read(self, relative: str) -> str:
         return (self.root / "build" / relative).read_text(encoding="utf-8")
 
+    def add_main_source(self) -> None:
+        self.write("chapters/chapter99.tex", r"\\chapter{Fixture main chapter}")
+
+    def add_volume(self) -> None:
+        self.write("appendices/appendix 9-Fixture/fixture-volume.tex", r"\\begin{document}")
+
     def test_discovers_main_chapters_numerically_and_omits_templates(self) -> None:
+        self.add_volume()
         self.write("chapters/chapter10.tex", r"\chapter{Ten}")
         self.write("chapters/chapter2.tex", r"\chapter{Two}")
         self.write("chapters/chapter0.tex", r"\chapter{Planning}")
@@ -45,6 +52,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertNotIn("notes.tex", manifest)
 
     def test_discovers_volumes_and_top_level_chapters_in_appendix_order(self) -> None:
+        self.add_main_source()
         self.write("appendices/appendix-volume.tex", r"\chapter{Collection}")
         self.write("appendices/appendix 2-Pharmacology/pharmacology-volume.tex", r"\begin{document}")
         self.write("appendices/appendix 1-Physiology/physiology-volume.tex", r"\begin{document}")
@@ -71,6 +79,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertNotIn("chapter-template.tex", chapters)
 
     def test_nested_subfiles_are_not_duplicated_as_volume_chapters(self) -> None:
+        self.add_main_source()
         self.write("appendices/appendix 2-Pharmacology/pharmacology-volume.tex", r"\begin{document}")
         self.write(
             "appendices/appendix 2-Pharmacology/overview.tex",
@@ -98,6 +107,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertNotIn("01-pharmacokinetics.tex", chapters)
 
     def test_commented_and_verbatim_chapter_commands_do_not_create_pages(self) -> None:
+        self.add_volume()
         self.write("chapters/chapter1.tex", r"""
             % \chapter{Commented out}
             \begin{verbatim}
@@ -112,6 +122,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertNotIn("chapter1.tex", self.read("generated-main-chapters.tex"))
 
     def test_added_and_deleted_chapters_are_reflected_on_each_run(self) -> None:
+        self.add_volume()
         self.write("chapters/chapter1.tex", r"\chapter{First}")
         generate(self.root, self.root / "build")
         initial = self.read("generated-main-chapters.tex")
@@ -130,6 +141,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertIn("chapter2.tex", after_delete)
 
     def test_deleted_appendix_volume_manifest_is_removed(self) -> None:
+        self.add_main_source()
         volume_a = self.write("appendices/appendix 1-A/alpha-volume.tex", r"\begin{document}")
         volume_b = self.write("appendices/appendix 2-B/beta-volume.tex", r"\begin{document}")
         generate(self.root, self.root / "build")
@@ -144,12 +156,14 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertIn("beta-volume.tex", manifest)
 
     def test_duplicate_volume_manifest_names_fail_instead_of_overwriting(self) -> None:
+        self.add_main_source()
         self.write("appendices/appendix 1-A/volume.tex", r"\begin{document}")
         self.write("appendices/appendix 2-B/volume.tex", r"\begin{document}")
         with self.assertRaisesRegex(RuntimeError, "manifest name collision"):
             generate(self.root, self.root / "build")
 
     def test_sources_without_appendix_volume_are_rejected(self) -> None:
+        self.add_main_source()
         with self.assertRaisesRegex(RuntimeError, "No appendix"):
             generate(self.root, self.root / "build")
 
