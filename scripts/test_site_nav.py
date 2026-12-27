@@ -4,12 +4,20 @@ from __future__ import annotations
 
 import unittest
 
-from inject_site_nav import EDITOR_NOTE, breadcrumb, footer, head_script, header, page_trail, pager, root_prefix
+from inject_site_nav import EDITOR_NOTE, breadcrumb, ensure_utf8_charset, footer, head_script, header, page_trail, pager, root_prefix
 
 
 class SiteNavigationTests(unittest.TestCase):
     def test_root_page_prefix_is_empty(self):
         self.assertEqual(root_prefix("chapter1.html"), "")
+
+    def test_missing_utf8_charset_is_inserted_without_duplicating_existing_one(self):
+        source = "<html><head><title>Chapter</title></head><body></body></html>"
+        result = ensure_utf8_charset(source)
+        self.assertIn('<meta charset="utf-8">', result)
+        self.assertEqual(result.count("charset="), 1)
+        already_encoded = '<html><head><meta charset="utf-8"><title>Chapter</title></head></html>'
+        self.assertEqual(ensure_utf8_charset(already_encoded), already_encoded)
 
     def test_nested_page_prefix_returns_to_site_root(self):
         self.assertEqual(root_prefix("appendices/review/chapter.html"), "../../")

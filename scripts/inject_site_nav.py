@@ -259,6 +259,26 @@ def describe_images(text: str) -> str:
     return re.sub(r"<img\b(?![^>]*loading=)", '<img loading="lazy" decoding="async"', text)
 
 
+def ensure_utf8_charset(text: str) -> str:
+    """Make the generated document's UTF-8 byte encoding explicit."""
+    has_charset = re.search(r"<meta\\b[^>]*\\bcharset\\s*=", text, re.I)
+    has_http_equiv = re.search(
+        r"<meta\\b(?=[^>]*http-equiv\\s*=\\s*['\\\"]?content-type)"
+        r"(?=[^>]*content\\s*=\\s*['\\\"][^'\\\"]*charset\\s*=\\s*utf-8)",
+        text,
+        re.I,
+    )
+    if has_charset or has_http_equiv:
+        return text
+    return re.sub(
+        r"(<head\\b[^>]*>)",
+        r'\\1<meta charset="utf-8">',
+        text,
+        count=1,
+        flags=re.I,
+    )
+
+
 def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]) -> str:
     prefix = root_prefix(name)
     text = text.replace("\\\n(", "\n\\(").replace("\\\n)", "\n\\)")
@@ -308,7 +328,7 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
     nav = pager(order, name, prefix)
     if nav:
         text = text.replace("</main>", nav + "</main>", 1)
-    return text
+    return ensure_utf8_charset(text)
 
 
 def word_count(path: Path) -> int:
@@ -437,7 +457,7 @@ def main() -> None:
             if 'src="site.js" defer' not in text:
                 text = text.replace("</head>", head_script(prefix) + "</head>", 1)
             text = rebase_existing_page_links(text, prefix)
-            page.write_text(text, encoding="utf-8")
+            page.write_text(ensure_utf8_charset(text), encoding="utf-8")
     if entries:
         (root / "index.html").write_text(home_page(root, entries), encoding="utf-8")
 
