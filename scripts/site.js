@@ -21,33 +21,63 @@
  const thai=/[\u0E00-\u0E7F]/u;
  for(const e of $$("p,li,td,th,dd,dt,blockquote,figcaption,caption,h1,h2,h3,h4,h5,h6,span"))if(thai.test(e.textContent))e.classList.add("thai-text");
 
- /* Menu of all chapters. */
+ /* The menu is built recursively from the current LaTeX table of contents.
+    New chapters and heading levels therefore need no hand-maintained JS list. */
  const menu=button("menu-button","\u2630","Menu of all chapters"), drawer=make("nav","drawer");
  menu.title="Menu (m)";menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-controls","book-drawer");
  drawer.id="book-drawer";drawer.hidden=true;drawer.setAttribute("aria-label","All chapters");
  const top=make("p","drawer-top");top.append(link("Home","index.html"),link("Search","search.html"),link("Complete PDF","Book-NL.pdf"),link("Chapter PDFs","downloads.html"));
- const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Filter chapters and sections";filter.setAttribute("aria-label",filter.placeholder);
+ const filter=make("input","drawer-filter");filter.type="search";filter.placeholder="Filter chapters and headings";filter.setAttribute("aria-label",filter.placeholder);
  const list=make("ul"), empty=make("p","drawer-empty","Nothing matches.");empty.hidden=true;
- for(const c of window.BOOK_NAV||[]){
-  const li=make("li"), current=path(c.u)===location.pathname;
-  if(c.s.length){const d=make("details"), s=make("summary"), inner=make("ul");s.append(link(c.t,c.u));d.open=current;
-   for(const [t,u] of c.s){const x=make("li");x.append(link(t,u));inner.append(x);}d.append(s,inner);li.append(d);}
-  else li.append(link(c.t,c.u));
-  if(current)li.className="current";
-  list.append(li);
+
+ function makeMenuItem(node){
+  const children=(node.children||[]).map(makeMenuItem);
+  const target=new URL(node.u,base);
+  const samePage=target.pathname===location.pathname;
+  const current=samePage&&(
+   target.hash===location.hash||
+   (!location.hash&&(node.level==="part"||node.level==="chapter"))
+  );
+  const hasCurrent=current||children.some(child=>child.hasCurrent);
+  const li=make("li"), a=link(node.t,node.u);
+  let details=null;
+  if(children.length){
+   details=make("details");
+   const summary=make("summary"), inner=make("ul");
+   summary.append(a);
+   for(const child of children)inner.append(child.element);
+   details.open=hasCurrent;
+   details.append(summary,inner);
+   li.append(details);
+  }else li.append(a);
+  if(hasCurrent)li.className="current";
+  return {element:li,node,children,details,current,hasCurrent};
  }
- drawer.append(top,filter,list,empty);
+ const menuItems=(window.BOOK_NAV||[]).map(makeMenuItem);
+ for(const item of menuItems)list.append(item.element);
  const toggle=open=>{drawer.hidden=!open;menu.setAttribute("aria-expanded",String(open));if(open){const c=$(".current",drawer);if(c)c.scrollIntoView({block:"center"});}};
  menu.addEventListener("click",()=>toggle(drawer.hidden));
  drawer.addEventListener("click",e=>{if(e.target.closest("a"))toggle(false);});
  document.addEventListener("click",e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menu.contains(e.target))toggle(false);});
- filter.addEventListener("input",()=>{const q=filter.value.trim().toLowerCase();let any=false;
-  for(const li of list.children){const d=$("details",li), own=(d?$("summary",d):li).textContent.toLowerCase().includes(q);let inside=false;
-   for(const x of $$("li",li)){const m=!q||own||x.textContent.toLowerCase().includes(q);x.hidden=!m;if(m&&q&&!own)inside=true;}
-   li.hidden=!!q&&!own&&!inside;if(!li.hidden)any=true;
-   if(d)d.open=q?inside:li.classList.contains("current");}
-  empty.hidden=any;});
 
+ function filterMenuItem(item,q,forceShow=false){
+  const own=item.node.t.toLowerCase().includes(q);
+  const showChildren=forceShow||!q||own;
+  let childMatch=false;
+  for(const child of item.children){
+   if(filterMenuItem(child,q,showChildren))childMatch=true;
+  }
+  const visible=!q||forceShow||own||childMatch;
+  item.element.hidden=!visible;
+  if(item.details)item.details.open=q?(!own&&childMatch):item.hasCurrent;
+  return visible;
+ }
+ filter.addEventListener("input",()=>{
+  const q=filter.value.trim().toLowerCase();
+  const any=menuItems.map(item=>filterMenuItem(item,q)).some(Boolean);
+  empty.hidden=any;
+ });
+ drawer.append(top,filter,list,empty);
  /* Light and dark mode: follows the device until the reader chooses, then the
     choice is kept for every page and every open tab. */
  const system=matchMedia("(prefers-color-scheme: dark)"), theme=button("theme-button");
