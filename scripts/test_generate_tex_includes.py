@@ -78,7 +78,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertIn(r"appendix 1-Physiology/physiology-volume.tex", volumes)
         self.assertNotIn(r"appendices/appendix 1-Physiology", volumes)
         self.assertLess(chapters.index("01-foundations.tex"), chapters.index("02-membrane.tex"))
-        self.assertIn(r"\\subfile{\\booknlpath{01-foundations.tex}}", chapters)
+        self.assertIn(r"\subfile{\booknlpath{01-foundations.tex}}", chapters)
         self.assertNotIn("appendices/appendix 1-Physiology", chapters)
         self.assertNotIn("chapter-template.tex", chapters)
 
