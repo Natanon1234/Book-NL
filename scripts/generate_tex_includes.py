@@ -182,7 +182,11 @@ def generate(root: Path, output_dir: Path) -> dict[str, int]:
         manifest_names.add(manifest_name)
         chapters = appendix_chapters(volume)
         chapter_count += write_manifest(
-            generated_dir / manifest_name, chapters, root, relative_to=volume.parent
+            generated_dir / manifest_name,
+            chapters,
+            root,
+            relative_to=volume.parent,
+            use_booknlpath=False,
         )
 
     return {
