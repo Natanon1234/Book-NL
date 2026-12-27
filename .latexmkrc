@@ -5,3 +5,6 @@ unless ($ENV{BOOKNL_INCLUDES_READY}) {
   system("python3 $script") == 0 or system("python $script") == 0
     or die "Could not list the chapter files. Is Python 3 installed?\n";
 }
+
+# The complete book needs more memory than TeX allows by default.
+$ENV{main_memory} ||= 7500000;
