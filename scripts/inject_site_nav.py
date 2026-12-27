@@ -25,7 +25,6 @@ BOOK = INFO["shortname"]
 CORE_TITLE = INFO["coreheading"]
 GUIDE_WORD = INFO["authorguides"]
 UNLISTED_PAGES = {"main.html", "Bibliography.html"}  # Linked separately on the home page.
-OUTLINE_WORDS = 250  # A chapter shorter than this is shown as an outline.
 LEVELS = {level: depth for depth, level in enumerate(
     ("part", "chapter", "section", "subsection", "subsubsection", "paragraph", "subparagraph"))}
 SUBTITLE = INFO["subtitle"]
@@ -581,13 +580,6 @@ def style_page(text: str, name: str, entries: list[dict], order: dict[str, dict]
     return ensure_utf8_charset(text)
 
 
-def word_count(path: Path) -> int:
-    text = path.read_text(encoding="utf-8", errors="replace")
-    start = text.find('<section class="textbody">')
-    text = re.sub(r"<(script|style)\b.*?</\1>|<div data-nosnippet.*?</div>", " ", text[max(start, 0):], flags=re.S)
-    return len(plain(text).split())
-
-
 def contents_tree(entries: list[dict]) -> list[dict]:
     """Nest the flat LaTeX table of contents by heading level."""
     roots: list[dict] = []
@@ -644,9 +636,6 @@ def home_entry(root: Path, node: dict) -> str:
     size = ""
     if children:
         size = f'{len(children)} {children[0]["level"]}{"" if len(children) == 1 else "s"}'
-    page = root / node["page"]
-    if node["level"] == "chapter" and page.is_file() and word_count(page) < OUTLINE_WORDS:
-        size = "outline"
     more = f'<span class="n">{size}</span>' if size else ""
     if children:
         more = (
