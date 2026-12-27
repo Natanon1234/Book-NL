@@ -311,10 +311,10 @@ Viruses within the bloodstream may either be present in the plasma or contained 
     {\textbf{\small Secondary viraemia}\\[3pt]{\scriptsize virus shed from\\ organs; further\\ transmission}};
 
   % main arrows
-  \drawflow (entry) -- (lymph);
-  \drawflow (lymph) -- (prim);
-  \drawflow (prim)  -- (organs);
-  \drawflow (organs) -- (sec);
+  \draw[flow] (entry) -- (lymph);
+  \draw[flow] (lymph) -- (prim);
+  \draw[flow] (prim)  -- (organs);
+  \draw[flow] (organs) -- (sec);
 
   % brace labelled ``Dissemination''
   \draw[decorate, decoration={brace, amplitude=8pt}, line width=1pt, draw=black!60]
@@ -336,31 +336,31 @@ Viruses within the bloodstream may either be present in the plasma or contained 
 
   % header + examples of common viruses for each site
   \node[sitehead=vShed] at (0.525,-3.93)  {Skin};
-  \nodesitelist       at (0.525,-4.78)
+  \node[sitelist]       at (0.525,-4.78)
     {Varicella-zoster\\virus\\[3pt]Mpox virus\\[3pt]Human\\papillomavirus};
 
   \node[sitehead=vShed] at (3.275,-3.93)  {Mucous membranes};
-  \nodesitelist       at (3.275,-4.78)
+  \node[sitelist]       at (3.275,-4.78)
     {Herpes simplex\\virus\\[3pt]HIV\\[3pt]Epstein-Barr\\virus};
 
   \node[sitehead=vShed] at (6.025,-3.93)  {Lungs};
-  \nodesitelist       at (6.025,-4.78)
+  \node[sitelist]       at (6.025,-4.78)
     {Influenza virus\\[3pt]SARS-CoV-2\\[3pt]Measles virus};
 
   \node[sitehead=vShed] at (8.775,-3.93)  {Kidneys};
-  \nodesitelist       at (8.775,-4.78)
+  \node[sitelist]       at (8.775,-4.78)
     {Cytomegalovirus\\[3pt]BK polyomavirus\\[3pt]Mumps virus};
 
   \node[sitehead=vShed] at (11.525,-3.93) {Gastrointestinal tract};
-  \nodesitelist       at (11.525,-4.78)
+  \node[sitelist]       at (11.525,-4.78)
     {Norovirus\\[3pt]Rotavirus\\[3pt]Poliovirus};
 
   % dashed shedding arrows from every stage
-  \drawshed (entry.south)  -- (entry.south  |- shed.north);
-  \drawshed (lymph.south)  -- (lymph.south  |- shed.north);
-  \drawshed (prim.south)   -- (prim.south   |- shed.north);
-  \drawshed (organs.south) -- (organs.south |- shed.north);
-  \drawshed (sec.south)    -- (sec.south    |- shed.north);
+  \draw[shed] (entry.south)  -- (entry.south  |- shed.north);
+  \draw[shed] (lymph.south)  -- (lymph.south  |- shed.north);
+  \draw[shed] (prim.south)   -- (prim.south   |- shed.north);
+  \draw[shed] (organs.south) -- (organs.south |- shed.north);
+  \draw[shed] (sec.south)    -- (sec.south    |- shed.north);
 
   % ---------------- onward transmission ------------------------------
   \node[stage=vHost, rounded corners=12pt, minimum height=0.9cm,
@@ -465,7 +465,7 @@ In the convalescent phase\index{viral infection!convalescent phase} of viral inf
 \newcommand{\Nonviral}{\vhead{prioncol}{Non-viral agent}}
 \newcommand{\vsub}[1]{\par\noindent\hspace*{1.6ex}\textit{#1}\par}
 \newcommand{\vitem}[2]{\par\noindent\hangindent=1.6ex\hangafter=1%
-  \makebox[1.6ex]l{\textcolor{#1}{\scalebox{0.6}{\ding{108}}}}#2}
+  \makebox[1.6ex][l]{\textcolor{#1}{\scalebox{0.6}{\ding{108}}}}#2}
 \newcommand{\vD}[1]{\vitem{dnacol}{#1}}
 \newcommand{\vR}[1]{\vitem{rnacol}{#1}}
 \newcommand{\vP}[1]{\vitem{prioncol}{#1}}
@@ -620,7 +620,7 @@ In the convalescent phase\index{viral infection!convalescent phase} of viral inf
 \coordinate (midR) at ($(resp-h.north)!0.5!(skin.south)$);
 \coordinate (mid)  at ($(midL)!0.5!(midR)$);
 
-\nodehub (hub) at ($(mid)+(0,2.2)$) {Human viral infections by site};
+\node[hub] (hub) at ($(mid)+(0,2.2)$) {Human viral infections by site};
 
 \node[legend, below=6mm of hub] (leg) {%
   {\bfseries Genome type}\par
@@ -720,7 +720,7 @@ Identification of viral pathogens starts with the collection of an appropriate s
     \coordinate (R) at (3.15,0);
 
     % ================= TOP: SPECIMEN SOURCES =================
-    \noderoot (root) at (O) {Clinical specimen sources};
+    \node[root] (root) at (O) {Clinical specimen sources};
 
     % ---- Sterile sites ----
     \node[sterilehead, anchor=north] (st-h) at (-3.15,-1.1)
@@ -1106,7 +1106,7 @@ Diagnosis may be made with clinical features in addition to serological methods 
 % ---- private bullet list ----
 \warpprintonly{%
 \newlist{heplist}{itemize}{1}
-\setlistheplist{nosep, itemsep=1.5pt, leftmargin=1.1em,
+\setlist[heplist]{nosep, itemsep=1.5pt, leftmargin=1.1em,
   label={\color{hepfld}\textbullet}}
 }
 % Lwarp turns enumitem lists into HTML tags even inside a diagram image, and a
@@ -1115,7 +1115,7 @@ Diagnosis may be made with clinical features in addition to serological methods 
 \warpHTMLonly{%
 \newenvironment{heplist}{%
   \renewcommand{\item}{\par\vspace{1.5pt}\noindent\hangindent=1.1em\hangafter=1%
-    \makebox[1.1em]l{{\color{hepfld}\textbullet}}\ignorespaces}}{\par}
+    \makebox[1.1em][l]{{\color{hepfld}\textbullet}}\ignorespaces}}{\par}
 }
 
 % ---- TikZ styles ----
@@ -1144,7 +1144,7 @@ Diagnosis may be made with clinical features in addition to serological methods 
 
 \begin{tikzpicture}[hep-viruses]
   % =============================== ROOT ================================
-\nodehep root (root) at (16,0)
+\node[hep root] (root) at (16,0)
  {{\LARGE\bfseries Viral Hepatitis: Hepatitis A--E \& Other Hepatitis Viruses}\\[4pt]
   {\normalsize Classified by natural history (acute / chronic / co-infection)
    $\rightarrow$ virology, virulence, pathogenesis, transmission,
@@ -1167,7 +1167,7 @@ Diagnosis may be made with clinical features in addition to serological methods 
   Non-A--E ``hepatitis'' viruses \& systemic viruses causing hepatitis};
 
 \foreach \hepcat in {acat,ccat,dcat,ocat}
-  \drawhep conn (root.south) -- ++(0,-0.55) -| (\hepcat.north);
+  \draw[hep conn] (root.south) -- ++(0,-0.55) -| (\hepcat.north);
 
 % ============================ HEADERS ================================
 \node[hep vhead=hepAcute,   anchor=north] (havh) at (0,-6.6)
@@ -1183,12 +1183,12 @@ Diagnosis may be made with clinical features in addition to serological methods 
 \node[hep vhead=hepOther,   anchor=north] (othh) at (32,-6.6)
   {{\Large OTHERS}\\{\normalsize\mdseries Non-A--E \& systemic viruses}};
 
-\drawhep conn (acat.south) -- ++(0,-0.5) -| (havh.north);
-\drawhep conn (acat.south) -- ++(0,-0.5) -| (hevh.north);
-\drawhep conn (ccat.south) -- ++(0,-0.5) -| (hbvh.north);
-\drawhep conn (ccat.south) -- ++(0,-0.5) -| (hcvh.north);
-\drawhep conn (dcat.south) -- (hdvh.north);
-\drawhep conn (ocat.south) -- (othh.north);
+\draw[hep conn] (acat.south) -- ++(0,-0.5) -| (havh.north);
+\draw[hep conn] (acat.south) -- ++(0,-0.5) -| (hevh.north);
+\draw[hep conn] (ccat.south) -- ++(0,-0.5) -| (hbvh.north);
+\draw[hep conn] (ccat.south) -- ++(0,-0.5) -| (hcvh.north);
+\draw[hep conn] (dcat.south) -- (hdvh.north);
+\draw[hep conn] (ocat.south) -- (othh.north);
 
 % HDV depends on HBV
 \draw[hepCoinf!80!black, dashed, line width=1.2pt, -{Stealth[length=3mm]}]
