@@ -74,7 +74,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         self.assertEqual(counts["appendix_volumes"], 2)
         self.assertEqual(counts["appendix_chapters"], 2)
         self.assertLess(volumes.index("appendix 1-Physiology"), volumes.index("appendix 2-Pharmacology"))
-        self.assertNotIn("appendices/appendix-volume.tex", volumes)
+        self.assertNotIn("appendix-volume.tex", volumes)\n        self.assertIn(r"appendix 1-Physiology/physiology-volume.tex", volumes)\n        self.assertNotIn(r"appendices/appendix 1-Physiology", volumes)
         self.assertLess(chapters.index("01-foundations.tex"), chapters.index("02-membrane.tex"))
         self.assertNotIn("chapter-template.tex", chapters)
 
