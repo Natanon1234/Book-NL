@@ -160,7 +160,15 @@ fi
 
 echo "Building every numbered main-book chapter..."
 mapfile -t MAIN_CHAPTERS < <(
-  find chapters -maxdepth 1 -type f -name 'chapter[0-9]*.tex' -print | sort -V
+  python3 - "$ROOT_DIR" <<'PY'
+from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root / "scripts"))
+from generate_tex_includes import main_chapters
+for source in main_chapters(root):
+    print(source.relative_to(root))
+PY
 )
 if [[ "${#MAIN_CHAPTERS[@]}" -eq 0 ]]; then
   echo "No numbered main-book chapter sources were found." >&2
@@ -174,18 +182,20 @@ for source in "${MAIN_CHAPTERS[@]}"; do
 done
 
 echo "Building each standalone appendix chapter/topic..."
-mapfile -d '' APPENDIX_SOURCES < <(
-  find appendices -type f -name '*.tex' -print0 | sort -z
+mapfile -t APPENDIX_SOURCES < <(
+  python3 - "$ROOT_DIR" <<'PY'
+from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root / "scripts"))
+from generate_tex_includes import appendix_chapters, appendix_volumes
+for volume in appendix_volumes(root):
+    for source in appendix_chapters(volume):
+        print(source.relative_to(root))
+PY
 )
 APPENDIX_COUNT=0
 for source in "${APPENDIX_SOURCES[@]}"; do
-  filename="$(basename "$source")"
-  case "$filename" in
-    *volume.tex|chapter-template.tex|review-notes-standalone.tex)
-      continue
-      ;;
-  esac
-
   relative_path="${source#appendices/}"
   relative_stem="${relative_path%.tex}"
   PAIRS+=("$source" "$PACKAGE_DIR/appendices/chapters/$relative_stem.pdf")
@@ -199,8 +209,16 @@ fi
 
 # The volumes retypeset every appendix a second and third time, so CI builds
 # them only for releases (BUILD_VOLUMES=0 skips them).
-mapfile -d '' APPENDIX_VOLUMES < <(
-  find appendices -type f -name '*-volume.tex' -print0 | sort -z
+mapfile -t APPENDIX_VOLUMES < <(
+  python3 - "$ROOT_DIR" <<'PY'
+from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root / "scripts"))
+from generate_tex_includes import appendix_volumes
+for source in appendix_volumes(root):
+    print(source.relative_to(root))
+PY
 )
 [[ "${BUILD_VOLUMES:-1}" == "1" ]] || APPENDIX_VOLUMES=()
 for source in "${APPENDIX_VOLUMES[@]}"; do
