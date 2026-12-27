@@ -7,4 +7,5 @@ unless ($ENV{BOOKNL_INCLUDES_READY}) {
 }
 
 # The complete book needs more memory than TeX allows by default.
-$ENV{main_memory} ||= 7500000;
+$ENV{extra_mem_top} ||= 2500000;
+$ENV{extra_mem_bot} ||= 2500000;
