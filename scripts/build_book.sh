@@ -144,6 +144,8 @@ validate_main_log() {
 }
 
 if [[ "$MODE" != "package" ]]; then
+  echo "Generating chapter and appendix includes from the current LaTeX sources..."
+  python3 scripts/generate_tex_includes.py "$ROOT_DIR" --output-dir "$ROOT_DIR/build"
   echo "Building the complete book..."
   compile_tex "main.tex" "$DIST_DIR/Book-NL.pdf"
 fi
