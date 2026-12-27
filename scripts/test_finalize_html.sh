@@ -82,3 +82,53 @@ grep -q 'class="booknl-callout booknl-callout-exam"' "$SITE_DIR/main.html"
 grep -q 'class="booknl-callout booknl-callout-note"' "$SITE_DIR/main.html"
 grep -q 'class="booknl-marginnote"' "$SITE_DIR/main.html"
 grep -q 'class="booknl-marginnote booknl-marginlisting"' "$SITE_DIR/main.html"
+
+expect_validation_failure() {
+  local expected="$1"
+  local log="$2"
+  if python3 "$ROOT_DIR/scripts/validate_html.py" "$SITE_DIR" >"$log" 2>&1; then
+    echo "Expected HTML validator failure containing: $expected" >&2
+    exit 1
+  fi
+  if ! grep -Fq "$expected" "$log"; then
+    cat "$log" >&2
+    echo "HTML validator failed for the wrong reason; expected: $expected" >&2
+    exit 1
+  fi
+}
+
+cp "$SITE_DIR/search-index.json" "$TEST_DIR/search-index.good.json"
+python3 - "$SITE_DIR/search-index.json" <<'PY'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+documents = json.loads(path.read_text(encoding="utf-8"))
+documents[0]["url"] = "../outside-the-site.html"
+path.write_text(json.dumps(documents), encoding="utf-8")
+PY
+expect_validation_failure "Resource escapes the published site" "$TEST_DIR/escape.log"
+cp "$TEST_DIR/search-index.good.json" "$SITE_DIR/search-index.json"
+
+python3 - "$SITE_DIR/search-index.json" <<'PY'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+documents = json.loads(path.read_text(encoding="utf-8"))
+documents[0]["url"] = "chapter1.html#missing-preflight-anchor"
+path.write_text(json.dumps(documents), encoding="utf-8")
+PY
+expect_validation_failure "Search index points to a missing fragment" "$TEST_DIR/fragment.log"
+cp "$TEST_DIR/search-index.good.json" "$SITE_DIR/search-index.json"
+
+cp "$SITE_DIR/chapter1.html" "$TEST_DIR/chapter1.good.html"
+python3 - "$SITE_DIR/chapter1.html" <<'PY'
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+text = text.replace("</body>", '<a href="missing-preflight-target.html">broken link probe</a></body>', 1)
+path.write_text(text, encoding="utf-8")
+PY
+expect_validation_failure "broken local HTML/CSS resources" "$TEST_DIR/broken-link.log"
+cp "$TEST_DIR/chapter1.good.html" "$SITE_DIR/chapter1.html"
+echo "Negative preflight checks correctly rejected site traversal, missing anchors, and broken local links."
