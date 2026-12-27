@@ -281,7 +281,7 @@ def ensure_utf8_charset(text: str) -> str:
 
 def secure_blank_target_links(text: str) -> str:
     """Add opener protections to links that open a new browsing context."""
-    anchor_tag = re.compile(r"<a\b(?:[^>"']|\"[^\"]*\"|'[^']*')*>", re.I | re.S)
+    anchor_tag = re.compile(r"<a\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I | re.S)
     blank_target = re.compile(
         r"\s+target\s*=\s*(?:\"_blank\"|'_blank'|_blank)(?=\s|/?>)",
         re.I,
