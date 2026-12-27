@@ -20,6 +20,7 @@ cat > "$SITE_DIR/main.html" <<'HTML'
 <nav class="toc">
 <a href="chapter1.html#chapter1" class="tocchapter" ><span class="sectionnumber">D1</span>&#x2003;General Principles of Medicine</a>
 <a href="chapter1.html#s1" class="tocsection" ><span class="sectionnumber">1</span>&#x2003;Cells</a>
+<a href="chapter1.html#membrane" class="tocsection" ><span class="sectionnumber">2</span>&#x2003;Cell Membrane</a>
 <a href="chapter2.html#chapter2" class="tocchapter" ><span class="sectionnumber">D2</span>&#x2003;Heart</a>
 </nav>
 <img src="main-images/diagram.svg" alt="Example diagram"></main></section></body></html>
@@ -28,12 +29,12 @@ cat > "$SITE_DIR/chapter1.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="booknl.css"></head>
 <body><main class="bodycontainer"><h1>main</h1><h3 id="chapter1"><span class="sectionnumber">D1&#x2003;</span>General Principles of Medicine</h3><p>Clinical correlation and test correlation in chapter text.</p>
 <h4 id="s1"><span class="sectionnumber">1&#x2003;</span>Cells</h4><p>Organelle \(\rightarrow \) cell \
-(\rightarrow \) tissue ภาษาไทย</p><a href="index.html">Contents</a></main></body></html>
+(\rightarrow \) tissue ภาษาไทย</p><h4 id="membrane"><span class="sectionnumber">2&#x2003;</span>Cell Membrane</h4><p>The cell membrane maintains the cell boundary.</p><a href="index.html">Contents</a></main></body></html>
 HTML
 cat > "$SITE_DIR/chapter2.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="booknl.css"></head>
 <body><main class="bodycontainer"><h3 id="chapter2"><span class="sectionnumber">D2&#x2003;</span>Heart</h3><p><b>Cardiac</
-b> output.</p></main></body></html>
+b> output. The cell membrane regulates transport.</p></main></body></html>
 HTML
 cat > "$SITE_DIR/appendices/review/review.html" <<'HTML'
 <!doctype html><html lang="en"><head><title>Nested review</title><link rel="stylesheet" href="../../booknl.css"></head>
@@ -61,6 +62,7 @@ grep -q 'class="site-header"' "$SITE_DIR/search.html"
 grep -q 'href="index.html"' "$SITE_DIR/search.html"
 grep -q 'src="site.js" defer' "$SITE_DIR/search.html"
 grep -q 'D1.1' "$SITE_DIR/chapter1.html"
+grep -q 'class="key-term-link" href="chapter1.html#membrane">cell membrane</a>' "$SITE_DIR/chapter2.html"
 grep -q '<b>Cardiac</b> output' "$SITE_DIR/chapter2.html"
 grep -q '<title>D1 General Principles of Medicine' "$SITE_DIR/chapter1.html"
 grep -q 'rel="next" href="chapter2.html"' "$SITE_DIR/chapter1.html"
