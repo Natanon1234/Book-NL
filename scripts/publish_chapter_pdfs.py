@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -23,18 +24,88 @@ def package_dir(dist: Path) -> Path:
     return published
 
 
-def title_of(source: Path) -> str:
-    text = re.sub(r"(?m)(?<!\\)%.*$", "", source.read_text(encoding="utf-8", errors="replace"))
-    found = re.search(r"\\chapter\*?(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})+)\}", text)
-    title = found.group(1) if found else source.stem.replace("-", " ").title()
+CHAPTER = re.compile(r"\\chapter\*?(?:\[([^\]]*)\])?\{((?:[^{}]|\{[^{}]*\})+)\}")
+SUBFILE = re.compile(r"\\subfile\{([^{}]+)\}")
+
+
+def read(source: Path) -> str:
+    """The source without comments."""
+    return re.sub(r"(?m)(?<!\\)%.*$", "", source.read_text(encoding="utf-8", errors="replace"))
+
+
+def tidy(title: str) -> str:
+    title = re.sub(r"\\protect\s*\\footnote\w*", "", title)
     return " ".join(title.replace("\\&", "&").replace("--", "–").split())
 
 
-def short_title_of(source: Path) -> str | None:
-    """The web page is named after the contents title: \\chapter[short]{long}."""
-    text = re.sub(r"(?m)(?<!\\)%.*$", "", source.read_text(encoding="utf-8", errors="replace"))
-    found = re.search(r"\\chapter\[([^\]]+)\]", text)
-    return " ".join(found.group(1).replace("\\&", "&").replace("--", "–").split()) if found else None
+def chapters_of(source: Path) -> list[tuple[str, str | None]]:
+    """(title, contents title) for every chapter in a file, in order."""
+    return [(tidy(long), tidy(short) if short else None) for short, long in CHAPTER.findall(read(source))]
+
+
+def chapter_sources(root: Path) -> list[Path]:
+    """Files that hold whole chapters: not templates, volumes, or pieces of another chapter."""
+    files = [p for p in [*root.glob("chapters/*.tex"), *root.glob("appendices/**/*.tex")]
+             if not p.stem.endswith("template")]
+    files = [p for p in files if chapters_of(p)]
+    pieces = {(p.parent / Path(name.strip()).name).resolve()
+              for p in files for name in SUBFILE.findall(read(p))}
+    return sorted(p for p in files if p.resolve() not in pieces)
+
+
+def built_pdf(source: Path, root: Path, package: Path) -> Path:
+    """Where build_book.sh puts the standalone PDF of a source file."""
+    relative = source.relative_to(root).with_suffix(".pdf")
+    if relative.parts[0] == "chapters":
+        return package / relative
+    return package / "appendices" / "chapters" / Path(*relative.parts[1:])
+
+
+def chapter_pages(pdf: Path) -> list[int]:
+    """First page of each chapter, from the destinations hyperref writes."""
+    listing = subprocess.run(["pdfinfo", "-dests", str(pdf)], check=True, capture_output=True, text=True).stdout
+    return sorted({int(page) for page in re.findall(r'^\s*(\d+)\s.*"(?:chapter|appendix)\.\d+"', listing, re.M)})
+
+
+def extract(pdf: Path, first: int, last: int | None, target: Path) -> None:
+    pages = [f"-dFirstPage={first}"] + ([f"-dLastPage={last}"] if last else [])
+    subprocess.run(["gs", "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pdfwrite", "-dPDFSETTINGS=/prepress",
+                    "-dAutoRotatePages=/None", *pages, f"-sOutputFile={target}", str(pdf)], check=True)
+
+
+def slug(title: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "-", title).strip("-") or "chapter"
+
+
+def publish(package: Path, downloads: Path, root: Path = ROOT) -> list[tuple[str, str | None, str]]:
+    """One PDF per chapter in downloads/; returns (title, contents title, file name)."""
+    downloads.mkdir(parents=True, exist_ok=True)
+    published: list[tuple[str, str | None, str]] = []
+    missing: list[str] = []
+    used: set[str] = set()
+    for source in chapter_sources(root):
+        chapters, pdf = chapters_of(source), built_pdf(source, root, package)
+        if not pdf.is_file():
+            missing.append(f"{source.relative_to(root)} (no PDF was built)")
+            continue
+        starts = chapter_pages(pdf) if len(chapters) > 1 else [1]
+        if len(starts) != len(chapters):
+            missing.append(f"{source.relative_to(root)} ({len(chapters)} chapters, {len(starts)} found in its PDF)")
+            continue
+        for index, (title, short) in enumerate(chapters):
+            name = slug(title)
+            while name.casefold() in used:
+                name += "-" + slug(source.stem)
+            used.add(name.casefold())
+            target = downloads / f"{name}.pdf"
+            if len(chapters) == 1:
+                shutil.copy(pdf, target)
+            else:
+                extract(pdf, starts[index], starts[index + 1] - 1 if index + 1 < len(starts) else None, target)
+            published.append((title, short, target.name))
+    if missing:
+        raise SystemExit("Chapters without a download:\n  " + "\n  ".join(missing))
+    return published
 
 
 def match_key(title: str) -> str:
@@ -47,23 +118,13 @@ def match_key(title: str) -> str:
 def main() -> None:
     dist = Path(sys.argv[1])
     package, site = package_dir(dist), dist / "html"
-    pdfs = sorted(p for p in package.rglob("*.pdf") if "volumes" not in p.parts)
-    if not pdfs:
-        raise SystemExit(f"No chapter PDFs found under {package}")
+    published = publish(package, site / "downloads")
+    if not published:
+        raise SystemExit(f"No chapter sources found under {ROOT}")
     links: dict[str, str] = {}
     rows = []
-    for pdf in pdfs:
-        relative = pdf.relative_to(package)
-        if relative.parts[0] == "chapters":
-            source = ROOT / "chapters" / (pdf.stem + ".tex")
-        else:
-            source = ROOT / "appendices" / Path(*relative.parts[2:]).with_suffix(".tex")
-        name = re.sub(r"[^A-Za-z0-9.]+", "-", pdf.name)
-        (site / "downloads").mkdir(exist_ok=True)
-        shutil.copy(pdf, site / "downloads" / name)
-        title = title_of(source)
+    for title, short, name in published:
         links[match_key(title)] = f"downloads/{name}"
-        short = short_title_of(source)
         if short:
             links.setdefault(match_key(short), f"downloads/{name}")
         rows.append(f'<li><a href="downloads/{name}" download>{html.escape(title)}</a></li>')
@@ -84,8 +145,15 @@ def main() -> None:
             page.write_text(text, encoding="utf-8")
         elif key not in links:
             unmatched.append(page.name)
+    # A chapter whose page was not recognised is still listed on downloads.html.
+    reached = {m for page in site.glob("*.html") if page.name != "downloads.html"
+               for m in re.findall(r'class="chapter-pdf" href="downloads/([^"]+)"',
+                                   page.read_text(encoding="utf-8", errors="replace"))}
+    for title, _, name in published:
+        if name not in reached:
+            print(f"::warning::No web page link for the chapter “{title}”")
     if unmatched:
-        print("Pages without their own chapter PDF: " + ", ".join(sorted(unmatched)))
+        print("Pages that are not chapters: " + ", ".join(sorted(unmatched)))
     print(f"Published {len(rows)} chapter PDFs; linked {linked} chapter pages.")
 
 

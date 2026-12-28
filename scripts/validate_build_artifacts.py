@@ -10,6 +10,8 @@ import zipfile
 from collections import Counter
 from pathlib import Path, PurePosixPath
 
+import publish_chapter_pdfs as publisher
+
 
 AUXILIARY_SUFFIXES = {
     ".aux", ".bbl", ".bcf", ".blg", ".fdb_latexmk", ".fls",
@@ -118,6 +120,23 @@ def compare_archive_to_tree(archive: Path, root: Path, prefix: str) -> int:
     return len(files)
 
 
+def check_chapter_downloads(download_pdfs: list[Path], package: Path, root: Path = publisher.ROOT) -> None:
+    """One download per chapter; a file holding one chapter is offered unchanged."""
+    actual = Counter(sha256_file(path) for path in download_pdfs)
+    expected = 0
+    for source in publisher.chapter_sources(root):
+        chapters = len(publisher.chapters_of(source))
+        expected += chapters
+        if chapters == 1:
+            pdf = publisher.built_pdf(source, root, package)
+            digest = sha256_file(pdf)
+            if not actual[digest]:
+                raise RuntimeError(f"no website download matches {pdf.relative_to(package)}")
+            actual[digest] -= 1
+    if len(download_pdfs) != expected:
+        raise RuntimeError(f"expected one website download per chapter ({expected}), found {len(download_pdfs)}")
+
+
 def validate_dist(dist: Path) -> dict[str, int]:
     dist = dist.resolve()
     main_pdf = dist / "Book-NL.pdf"
@@ -143,21 +162,11 @@ def validate_dist(dist: Path) -> dict[str, int]:
     if sha256_file(main_pdf) != sha256_file(site_main_pdf):
         raise RuntimeError("HTML site's complete-book PDF differs from dist/Book-NL.pdf")
 
-    chapter_pdfs = [
-        path for path in package_pdfs
-        if "volumes" not in path.relative_to(package).parts
-    ]
     downloads_dir = site / "downloads"
     download_pdfs = sorted(downloads_dir.glob("*.pdf")) if downloads_dir.is_dir() else []
     for pdf in download_pdfs:
         validate_pdf_file(pdf)
-    expected_hashes = Counter(sha256_file(path) for path in chapter_pdfs)
-    actual_hashes = Counter(sha256_file(path) for path in download_pdfs)
-    if expected_hashes != actual_hashes:
-        raise RuntimeError(
-            "website chapter-PDF downloads do not exactly match the non-volume standalone PDFs "
-            f"(expected {len(chapter_pdfs)}, found {len(download_pdfs)})"
-        )
+    check_chapter_downloads(download_pdfs, package)
 
     return {
         "standalone_pdfs": len(package_pdfs),
