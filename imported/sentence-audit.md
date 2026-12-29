@@ -3,7 +3,7 @@
 ## Read in full
 - Appendix A: both physiology chapters.
 - Appendix B: safe and rational prescribing.
-- Appendix C: medical mycology, parasitology, immunology and vaccines.
+- Appendix C: medical mycology, parasitology, immunology and vaccines, and virology (prose and table text).
 - Appendix D: cardiovascular and respiratory review; research methods and critical appraisal.
 
 ## Read in part
@@ -11,7 +11,7 @@
 - Very long table cells were shown cut off after about 500 characters, so their ends are unread.
 
 ## Not yet read
-Main chapters, pharmacology 1, virology and all other Appendix D chapters. These are most of the book.
+Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapters. These are most of the book.
 
 ## Left as written, for the author to decide
 - Mycology, Trichosporon row: "note the absent budding cells and lateral conidia for its description of T. asahii" is unclear.
@@ -19,6 +19,14 @@ Main chapters, pharmacology 1, virology and all other Appendix D chapters. These
 - Research methods: "two main approaches to minimising random error" is followed by only one.
 - Research methods: that list says it "increases accuracy" under a heading about precision.
 - Research methods: two consecutive bullets both say randomisation is the point of departure.
+
+- Virology: the content-alignment table still lists several diseases as not yet covered, although the reference table now covers them.
+- Virology: "viral titre" is defined as the minimum infective inoculum; a titre is a concentration.
+- Virology: "the majority of viruses cause disease" overstates.
+- Virology: mpox mortality figures and "human infections rare" predate the 2022 outbreak.
+- Virology: pegylated interferon is listed as a typical hepatitis C regimen, which is outdated.
+- Virology: co-infection with HDV is called more severe in the text, superinfection in the footnote.
+- Virology: BK and JC polyomavirus cancer associations are uncertain.
 
 ## Changes made
 - 01-physiology-foundations.tex: “micro environment” → “microenvironment”
@@ -53,3 +61,4 @@ Main chapters, pharmacology 1, virology and all other Appendix D chapters. These
 - research-methods-critical-appraisal.tex: “Minimises confounders.” → “It minimises confounding.”
 - research-methods-critical-appraisal.tex: “may result in unequal participants in the control and treatment groups” → “may result in unequal numbers of participants in the control and treatment groups”
 - research-methods-critical-appraisal.tex: “study design is the case-control, as it cannot” → “study design is the case-control study, as it cannot”
+
