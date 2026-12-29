@@ -1,0 +1,55 @@
+# Sentence-by-sentence audit
+
+## Read in full
+- Appendix A: both physiology chapters.
+- Appendix B: safe and rational prescribing.
+- Appendix C: medical mycology, parasitology, immunology and vaccines.
+- Appendix D: cardiovascular and respiratory review; research methods and critical appraisal.
+
+## Read in part
+- Appendix E (Step 1): the running paragraphs, not the tables.
+- Very long table cells were shown cut off after about 500 characters, so their ends are unread.
+
+## Not yet read
+Main chapters, pharmacology 1, virology and all other Appendix D chapters. These are most of the book.
+
+## Left as written, for the author to decide
+- Mycology, Trichosporon row: "note the absent budding cells and lateral conidia for its description of T. asahii" is unclear.
+- Mycology, Sporothrix row: "Mickey Mouse ears" is usually a description of Paracoccidioides.
+- Research methods: "two main approaches to minimising random error" is followed by only one.
+- Research methods: that list says it "increases accuracy" under a heading about precision.
+- Research methods: two consecutive bullets both say randomisation is the point of departure.
+
+## Changes made
+- 01-physiology-foundations.tex: “micro environment” → “microenvironment”
+- 01-physiology-foundations.tex: “internal and outer” → “internal and external”
+- cardiovascular-respiratory-system-review.tex: “Majority of water in body =” → “Most water in the body =”
+- 05-immunology-bacterial-infection.tex: “Adverse effects include those caused by the vaccine, and other factors” → “Adverse events include those caused by the vaccine and those due to other factors”
+- 05-immunology-bacterial-infection.tex: “Contraindications include: an anaphylactic reaction to previous doses and moderate to severe illness.” → “Contraindications include an anaphylactic reaction to a previous dose; moderate to severe acute illness is a precaution.”
+- 05-immunology-bacterial-infection.tex: “BCG vaccine for \emph{Mycobacterium tuberculosis}” → “BCG vaccine against \emph{Mycobacterium tuberculosis}”
+- 05-immunology-bacterial-infection.tex: “There are 4 serotypes and 2 types of vaccine.” → “There are 4 dengue virus serotypes and 2 types of vaccine.”
+- 05-immunology-bacterial-infection.tex: “in the context of immunodeficiency or patients at risk of infection” → “in immunodeficiency or for patients at risk of infection”
+- 05-immunology-bacterial-infection.tex: “inducing protective immunity from the host” → “inducing protective immunity in the host”
+- 05-immunology-bacterial-infection.tex: “for cancer treatments, as CAR-T cells,” → “for cancer treatments, since CAR-T cells,”
+- 05-immunology-bacterial-infection.tex: “to target specific mutations found in each cancer” → “to target antigens specific to each cancer”
+- 03-medical-mycology.tex: “Sabouraud dextrose (SDA) agar” → “Sabouraud dextrose agar (SDA)”
+- research-methods-critical-appraisal.tex: “Causal research is often used to treat.” → “Causal research often informs treatment.”
+- research-methods-critical-appraisal.tex: “Systematic error may either be fixed amounts or proportions.” → “Systematic error may be a fixed amount or proportional.”
+- research-methods-critical-appraisal.tex: “Study designs should have relevant patient domains to the target population and good monitored outcomes and relevant predictors” → “Study designs should have patient domains relevant to the target population, well-monitored outcomes and relevant predictors”
+- research-methods-critical-appraisal.tex: “assess validity (distance from the truth)” → “assess validity (closeness to the truth)”
+- 01-physiology-foundations.tex: “differ depending on if” → “differ depending on whether”
+- 01-physiology-foundations.tex: “lipid soluble” → “lipid-soluble”
+- 01-physiology-foundations.tex: “major mechanism for particles” → “major mechanism for moving particles”
+- 03-medical-mycology.tex: “conidia produce mitospores.” → “conidia are mitospores.”
+- research-methods-critical-appraisal.tex: “selective of the paper chosen.” → “selective about the papers you choose.”
+- research-methods-critical-appraisal.tex: “a fact level of understanding” → “a factual level of understanding”
+- research-methods-critical-appraisal.tex: “Discusses potential limitations and potential or necessitation for further studies.” → “Discusses potential limitations and the potential or need for further studies.”
+- research-methods-critical-appraisal.tex: “Look at and determine if the methods” → “Determine whether the methods”
+- research-methods-critical-appraisal.tex: “the number of measured positives divided by the total number of disease-positive patients” → “the number of true positives divided by the total number of disease-positive patients”
+- research-methods-critical-appraisal.tex: “the number of measured negative patients over total negative patients” → “the number of true negatives divided by the total number of disease-negative patients”
+- research-methods-critical-appraisal.tex: “Require accurate records for retrospective studies.” → “Requires accurate records for retrospective studies.”
+- research-methods-critical-appraisal.tex: “It is often used in the study of rare diseases.” → “They are often used in the study of rare diseases.”
+- research-methods-critical-appraisal.tex: “Confounders are determinants not in the chain of effect but are capable” → “Confounders are determinants that are not in the chain of effect but are capable”
+- research-methods-critical-appraisal.tex: “Minimises confounders.” → “It minimises confounding.”
+- research-methods-critical-appraisal.tex: “may result in unequal participants in the control and treatment groups” → “may result in unequal numbers of participants in the control and treatment groups”
+- research-methods-critical-appraisal.tex: “study design is the case-control, as it cannot” → “study design is the case-control study, as it cannot”
