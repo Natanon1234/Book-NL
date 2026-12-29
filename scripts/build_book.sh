@@ -196,6 +196,19 @@ fi
 mapfile -t APPENDIX_VOLUMES < <(
   python3 scripts/generate_tex_includes.py "$ROOT_DIR" --list volumes
 )
+# A "volume" file with a chapter of its own (Step 1) is that chapter: build it
+# with the other chapters, always, so that it can be downloaded.
+COMBINED=()
+for source in "${APPENDIX_VOLUMES[@]}"; do
+  if grep -qE '^[^%]*\\chapter\*?[[{]' "$source"; then
+    relative_path="${source#appendices/}"
+    PAIRS+=("$source" "$PACKAGE_DIR/appendices/chapters/${relative_path%.tex}.pdf")
+    APPENDIX_COUNT=$((APPENDIX_COUNT + 1))
+  else
+    COMBINED+=("$source")
+  fi
+done
+APPENDIX_VOLUMES=("${COMBINED[@]}")
 [[ "${BUILD_VOLUMES:-1}" == "1" ]] || APPENDIX_VOLUMES=()
 for source in "${APPENDIX_VOLUMES[@]}"; do
   volume_name="$(basename "${source%.tex}")"
