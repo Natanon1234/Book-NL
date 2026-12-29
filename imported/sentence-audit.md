@@ -62,3 +62,31 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - research-methods-critical-appraisal.tex: “may result in unequal participants in the control and treatment groups” → “may result in unequal numbers of participants in the control and treatment groups”
 - research-methods-critical-appraisal.tex: “study design is the case-control, as it cannot” → “study design is the case-control study, as it cannot”
 
+- 02-virology.tex: “with the ability to re-infect if host immunity drops” → “with the ability to reactivate if host immunity drops”
+- 02-virology.tex: “chronic infections often present as asymptomatic” → “chronic infections are often asymptomatic”
+- 02-virology.tex: “The Baltimore classification for viruses classifies viruses based on their genetic material.” → “The Baltimore classification groups viruses according to their genetic material.”
+- 02-virology.tex: “depending on both factors determined by the host cell and virus” → “depending on factors determined by both the host cell and the virus”
+- 02-virology.tex: “(such as immunocompromise or breaches of the cutaneous barrier)” → “(for example, through immunocompromise or breaches of the cutaneous barrier)”
+- 02-virology.tex: “This includes physical barriers and secreted substances such as” → “This includes secreted substances such as”
+- 02-virology.tex: “Immunosuppression is quite specific to HIV infections.” → “Immunosuppression is most marked in HIV infection, but also occurs with others, such as measles.”
+- 02-virology.tex: “(3) the convalescent phase of a virus,” → “(3) the convalescent phase of infection,”
+- 02-virology.tex: “also known as the incidence, this statistic refers to the number of events over a period of time. It is usually expressed as cases per standard population size.” → “a type of incidence: the proportion of an at-risk population that becomes ill during a defined period, such as an outbreak.”
+- 02-virology.tex: “the proportion of individuals with immunity against a given agent in a population” → “the proportion of individuals with antibodies against a given agent in a population”
+- 02-virology.tex: “This can either be through contact or bites.” → “This can occur, for example, through contact or bites.”
+- 02-virology.tex: “the occurrence of a disease in more than one country concurrently” → “the spread of an epidemic across several countries or continents”
+- 02-virology.tex: “pocks or lesions within the cell membrane” → “pocks or lesions on the egg membranes”
+- 02-virology.tex: “the greatest titre of virus which is still able to induce agglutination” → “the highest dilution of virus which is still able to induce agglutination”
+- 02-virology.tex: “It is the most common form of the virus worldwide.” → “It was the most common form of the virus worldwide.”
+- 02-virology.tex: “mortality rate that only exists in some countries” → “mortality rate that occurred only in some countries”
+- 02-virology.tex: “death from smallpox is relatively common” → “death from smallpox was relatively common”
+- 02-virology.tex: “Signs and symptoms of the invasion phase are:” → “Reported signs and symptoms include:”
+- 02-virology.tex: “Two strains of mpox exist.” → “Two clades of mpox virus exist.”
+- 02-virology.tex: “Treatment is oral cimetidine, though the infection is typically self-resolving” → “Oral cimetidine has been used, although evidence for it is limited; the infection is typically self-resolving”
+- 02-virology.tex: “the most clinically significant genus is the Erythrovirus, also known as Parvovirus B19, erythema infectiosum, or fifth disease” → “the most clinically significant genus is Erythrovirus, which includes parvovirus B19, the cause of erythema infectiosum (fifth disease)”
+- 02-virology.tex: “most common exanthem.” → “of the classic childhood exanthems to be numbered.”
+- 02-virology.tex: “and liver for children.” → “and in the liver for the fetus.”
+- 02-virology.tex: “or anaemia in younger patients.” → “or anicteric illness in younger patients.”
+- 02-virology.tex: “The immunoglobulin is only administered for wounds with bleeding/on broken skin, but vaccine is given for all exposures.” → “The immunoglobulin is given for category III exposures (transdermal wounds, or saliva on mucosa or broken skin); vaccine is given for category II and III exposures.”
+- 02-virology.tex: “(both major components that regulate the cell cycle and cell proliferation) into oncogenes which induce uncontrolled proliferation. This occurs either through loss-of-function mutations or gain-of-function mutations.” → “(both major components that regulate the cell cycle and cell proliferation): proto-oncogenes become oncogenes, and anti-oncogenes are inactivated, which together induce uncontrolled proliferation. This occurs through gain-of-function mutations and loss-of-function mutations respectively.”
+- 02-virology.tex: “16, 18, 26, 34 and 53” → “16, 18, 31, 33, 45, 52 and 58”
+- 02-virology.tex: “(abnormal, potentially cancerous cells)” → “(squamous cells with a perinuclear halo, a sign of HPV infection)”
