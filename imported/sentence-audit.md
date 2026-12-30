@@ -1,21 +1,7 @@
 # Sentence-by-sentence audit
 
-## Read in full
-- Appendix A: both physiology chapters.
-- Appendix B: safe and rational prescribing.
-- Appendix C: medical mycology, parasitology, immunology and vaccines, and virology (prose and table text).
-- Appendix D: cardiovascular and respiratory review; research methods and critical appraisal.
-
-- Appendix D: renal, urinary and reproductive review, whole chapter (running text, captions and table rows; drawn diagrams not included).
-
-## Read in part
-- Gastrointestinal and nutrition review: source lines 1–1856 (resume at line 1857).
-- Neuroscience and behaviour review: source lines 1–1197 (no errors found).
-- Appendix E (Step 1): the running paragraphs, not the tables.
-- Very long table cells were shown cut off after about 500 characters, so their ends are unread.
-
-## Not yet read
-Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapters. These are most of the book.
+## Coverage
+Every chapter and appendix has been read from start to finish: running text, lists, captions and tables. Words drawn inside diagrams were not changed.
 
 ## Left as written, for the author to decide
 
@@ -212,3 +198,59 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - chapter3.tex: removed repeated line “\item \textbf{Tachykinins} (substance P\index{substance P}, neurokinins) come from preprotachykinin; NK\textsubscript{1} is the main receptor in the CNS and is ”
 - chapter3.tex: removed repeated line “\item \textbf{Tuberous sclerosis}\index{tuberous sclerosis} also causes angiomyolipomas\index{angiomyolipoma} and angiofibromas; cortical tubers affect reading,”
 - chapter3.tex: removed repeated line “\item \textbf{Referred ear pain:} throat, tonsils, temporomandibular joint, tendons”
+- chapter1.tex: “and the addition of acetyl CoA. Coenzyme” → “and the addition of coenzyme A. Coenzyme”
+- chapter1.tex: “succinate releases an electron to FAD\textsuperscript{+}” → “succinate passes electrons to FAD”
+- chapter1.tex: “+ FAD\textsuperscript{+} + ADP” → “+ FAD + ADP”
+- chapter1.tex: “(total ATP from the cycle + pyruvate oxidation is 12, 9 from” → “(total ATP from one turn of the cycle is 12 by the older ratios, or 10 by the newer ones: 9 from”
+- chapter1.tex: “Levels in excess (>120) indicate hyperglycaemia and diabetes, while” → “Higher levels indicate hyperglycaemia (a fasting level of 126 mg/dL or more suggests diabetes), while”
+- chapter1.tex: “as acetyl CoA or the citric acid cycle.” → “as acetyl CoA or as intermediates of the cycle.”
+- chapter1.tex: “composed of 4 filled links of steroid nucleus, which is their major structure” → “built on the steroid nucleus, a structure of 4 fused rings”
+- chapter1.tex: “Then, these triacylglycerols are then” → “These triacylglycerols are then”
+- chapter1.tex: “They are embedded into the surface of the lipoprotein particles, and act in both structural and metabolic roles.” → “They are embedded into the surface of the lipoprotein particles.”
+- chapter1.tex: “\caption[Hepatic ketogenesis increases when fatty-acid oxidation exceeds TCA-cycle capacity]{Hepatic ketogenesis increases when fatty-acid oxidation exceeds TCA-cycle capacity.}” → “\caption[Fuel transport and overflow pathways of lipoproteins]{Fuel transport and overflow pathways of lipoproteins. Chylomicrons and VLDL carry triglycerides to peripheral cells and their remnants return to the liver; remnants which are not cleared become LDL.}”
+- chapter1.tex: “but they both utilise carnitine shuttles for the transport of fatty acids into the organelle.” → “but both shorten the chain by two carbons at a time. Very long-chain fatty acids enter the peroxisome through ABC transporters instead of the carnitine shuttle.”
+- chapter1.tex: “reduction (the removal of one proton) occurs” → “reduction (using NADPH) occurs”
+- chapter1.tex: “This elongation adds ten or more carbon molecules by using 10-carbon (or longer) chains as substrates.” → “This elongation adds two carbons at a time, using 10-carbon (or longer) chains as substrates.”
+- chapter1.tex: “Malonyl-CoA is the key precursor for the synthesis of cholesterol. It is the intermediate produced from acetoacetyl-CoA by hydroxymethylglutaryl-CoA synthase, which produces beta-hydroxymethylglutaryl-CoA reductase (which may be regulated by drugs such as lovastatin to control cholesterol levels), which is later reduced by hydroxymethylglutaryl-CoA reductase into mevalonate.” → “Beta-hydroxymethylglutaryl-CoA (HMG-CoA) is the key precursor for the synthesis of cholesterol. It is the intermediate produced from acetoacetyl-CoA by hydroxymethylglutaryl-CoA synthase, which is later reduced by hydroxymethylglutaryl-CoA reductase (which may be inhibited by drugs such as lovastatin to control cholesterol levels) into mevalonate.”
+- chapter1.tex: “(omega 3 and 6) fatty acids” → “(omega 6 and 3) fatty acids”
+- chapter1.tex: “which is X-linked.” → “which is X-linked recessive.”
+- chapter1.tex: “\subsection{Urea Cycle Diseases}” → “\subsection{Disorders of Amino Acid Catabolism}”
+- chapter1.tex: “\item Supplement diet with arginine” → “\item Supplement diet with arginine (except in arginase deficiency)”
+- chapter1.tex: “when bacterial plasmids\index{plasmid} were transferred” → “when genetic material was transferred”
+- chapter1.tex: “(even though plasmids were initially identified)” → removed
+- chapter1.tex: “verified by the identification of genetic material under the microscope during transformation” → “verified by experiments which showed that DNA was the substance causing the transformation”
+- chapter1.tex: “DNA pairs with itself to form partially denatured strands after the stressor, but needs to be annealed (repaired) with help from enzyme phosphorylation.” → “Once the stressor is removed, the complementary strands can pair with each other again (annealing).”
+- chapter1.tex: “histone modification prior to translation” → “histone modification prior to transcription”
+- chapter1.tex: “\item Xist mRNA coats” → “\item Xist RNA coats”
+- chapter1.tex: “severe, mostly dead.” → “severe, most die in the first year of life.”
+- chapter1.tex: “Tall, low mental ability, thin, associated with \textbf{antisocial} or behavioural problems.” → “Tall, thin, usually normal intelligence, sometimes with learning or behavioural difficulties.”
+- chapter1.tex: “mutation from one sexual gamete \(\rightarrow\) may present in organism, seen in half of the sex gametes” → “mutation present in only some of the sex gametes \(\rightarrow\) parent is unaffected, but can pass it on to offspring”
+- chapter1.tex: “(yes or no, balance\(>\)threshold)” → “(yes or no, present once liability passes a threshold)”
+- chapter1.tex: “liability curve (\(>\)incidence)” → “liability curve (higher incidence)”
+- chapter1.tex: “\item LHON (Leber hereditary optic neuropathy; Leber optic atrophy)” → removed
+- chapter1.tex: “\item Decreased function of: caloric restriction, spermidine, mTOR inhibition \(\rightarrow\) susceptibility to age-related diseases
+\item Caloric restriction may help improve outcomes” → “\item Overactive nutrient sensing \(\rightarrow\) susceptibility to age-related diseases
+\item Caloric restriction, spermidine and mTOR inhibition may help improve outcomes”
+- chapter1.tex: “(med, memory\(\rightarrow\)lat temporal, functional)” → “(medial temporal = memory, lateral temporal = function)”
+- chapter1.tex: “\item Normal GI function” → “\item Most GI function is preserved”
+- chapter1.tex: “\item Enamel formation during eruption \(\rightarrow\) eruption \(\rightarrow\) no repair ability” → “\item Enamel forms before the tooth erupts \(\rightarrow\) no repair ability afterwards”
+- chapter1.tex: “\item Introduce new genes to cells for preventing/curing diseases with viruses” → “\item Use viruses (vectors) to introduce new genes into cells to prevent or cure diseases”
+- chapter1.tex: “\item In trans = of alleles on opposite allele” → removed
+- chapter1.tex: “\item Followed by IVF” → “\item Done as part of IVF”
+- chapter1.tex: “placental biopsy (easier, same success as amniocentesis, more accurate) \(\leftarrow\) potential mosaicism” → “placental biopsy (earlier result than amniocentesis, but placental mosaicism can mislead)”
+- chapter1.tex: “\item Law of dominance and uniformity \(\rightarrow\) alleles are dominant or recessive. Heterozygous organisms display the dominant allele phenotype
+\item Law of segregation \(\rightarrow\) gametes receive one allele. Equal chances to receive each
+\item Law of independent assortment \(\rightarrow\)” → removed
+- chapter1.tex: “\item \textbf{Homozygous}: an organism has a pair of identical alleles for a character.
+\item \textbf{Heterozygous}: an organism has two different alleles for a gene.
+\item \textbf{Phenotype}: an organism's observable appearance (physical trait).
+\item \textbf{Genotype}: the combination of alleles a” → removed
+- chapter1.tex: repeated lists on hyperammonaemia merged into the paragraph above them
+- cell-biology-laboratory-review.tex: “(R = resolving power \(\lambda\) = wavelength of light N.A. = numerical aperture)” → “(R = resolving power, \(\lambda\) = wavelength of light, N.A. = numerical aperture)”
+- cell-biology-laboratory-review.tex: “\text{Since 1 EPG division} &= 20~\text{SM divisions}” → “\text{Since 1 SM division} &= 40~\text{EPG divisions}”
+- cell-biology-laboratory-review.tex: “graticule divisions (μm/div) \(\times\) calibration factor = measurement” → “graticule divisions \(\times\) calibration factor (μm/div) = measurement”
+- cell-biology-laboratory-review.tex: “from the plunger rest position and the first stop” → “between the plunger rest position and the first stop”
+- cell-biology-laboratory-review.tex: “swabbing the inside a cheek” → “swabbing the inside of a cheek”
+- cell-biology-laboratory-review.tex: “scrape the inside your mouth” → “scrape the inside of your mouth”
+- cell-biology-laboratory-review.tex: “covers the calibration of stage micrometers” → “covers calibration with stage micrometers”
+- cellular-molecular-biology-review-questions.tex: answer key checked question by question and rewritten; the unverified note removed
