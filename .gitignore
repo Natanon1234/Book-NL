@@ -344,8 +344,13 @@ __pycache__/
 *.lwarpmkconf
 *_html.tex
 lwarp*.css
+lwarpmk.conf
+main.lwarpmkconf
+*.css
 lwarp.ist
 lwarp_mathjax.txt
 lwarp_one_limage.txt
 lwarpmk.conf
 sample_project.css
+*.lwarpmkconf
+*_html.tex
