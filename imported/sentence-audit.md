@@ -8,7 +8,7 @@
 
 ## Read in part
 - Neuroscience and behaviour review: source lines 1–1197 (no errors found).
-- Renal, urinary and reproductive review: source lines 1–1812.
+- Renal, urinary and reproductive review: source lines 1–3621 (resume at line 3622). Table rows were read in full here.
 - Appendix E (Step 1): the running paragraphs, not the tables.
 - Very long table cells were shown cut off after about 500 characters, so their ends are unread.
 
@@ -16,6 +16,9 @@
 Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapters. These are most of the book.
 
 ## Left as written, for the author to decide
+- Renal: centrifuging is given as "3,000 rpm (450 g)"; rpm and g depend on the rotor and may not match.
+- Renal: the urethral nutrient table lists citric acid twice (prostate and seminal fluid).
+- Renal: Kegel exercises "30 times a minute" is far faster than usual advice.
 - Renal: bladder capacity is given as 700–800 mL in the histology section and 400–500 mL under micturition.
 - Renal: the vasoactive-factor table says angiotensin II lowers GFR, while the text says it helps maintain GFR.
 - Renal: the urea figure caption says 70% is excreted, while the text says 50% is reabsorbed proximally.
@@ -102,3 +105,4 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - renal-urinary-reproductive-review.tex:74: “Obturator externus, pectineus;” → “Obturator externus, adductors, gracilis, pectineus;”
 - renal-urinary-reproductive-review.tex:153: “A rupture leaks blood and urine” → “A rupture of the spongy urethra leaks blood and urine”
 - renal-urinary-reproductive-review.tex:959: “intestinal phosphate reabsorption” → “intestinal phosphate absorption”
+- renal-urinary-reproductive-review.tex:3286: “moderate efficacy; moderate pill burden” → “moderate efficacy”
