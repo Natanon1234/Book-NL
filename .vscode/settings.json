@@ -1,4 +1,30 @@
 {
+    // LaTeX Workshop: open any chapter and press Build (Ctrl+Alt+B, or Cmd+Option+B on a Mac).
+    "latex-workshop.latex.recipes": [
+        { "name": "Book NL (XeLaTeX)", "tools": ["booknl"] }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "booknl",
+            "command": "latexmk",
+            "args": [
+                "-r", "%WORKSPACE_FOLDER%/.latexmkrc",
+                "-xelatex", "-synctex=1", "-interaction=nonstopmode", "-file-line-error",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipe.default": "first",
+    "latex-workshop.latex.build.enableMagicComments": false,
+    // Build the chapter that is open, not the whole book.
+    "latex-workshop.latex.rootFile.doNotPrompt": true,
+    "latex-workshop.latex.rootFile.useSubFile": true,
+    "latex-workshop.latex.autoBuild.run": "never",
+    "latex-workshop.linting.chktex.enabled": true,
+    "files.exclude": {
+        "**/lwarp*.css": true,
+        "**/lwarp*.txt": true
+    },
     "cSpell.words": [
         "Arabic",
         "fontspec",
@@ -19,5 +45,4 @@
         "อัตตานัง",
         "อุปมัง"
     ]
-"latex-workshop.latex.build.fromFolder": "."
 }

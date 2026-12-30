@@ -1,27 +1,24 @@
-% HOW TO USE THIS TEMPLATE
+% HOW TO ADD A CHAPTER TO AN APPENDIX
 %   1. Copy this file. Do not edit the original.
 %   2. Put the copy in the folder of the right appendix, with a name that
 %      describes the topic, such as acid-base-balance.tex.
 %   3. In \standaloneappendixchaptersetup, set the appendix letter and the
 %      chapter's place in it. The number decides the order of the chapters.
 %   4. Replace "my-topic" everywhere with a short key that no other chapter uses.
+%   5. Press Compile (or Build) in your editor. This file makes its own PDF.
 %   Then delete these notes and any example below that you do not need.
+%   The book, contents, website and search pick the chapter up by themselves.
+%   Do not add it to a list.
+%
+% HOW TO REMOVE A CHAPTER
+%   Delete its file, and any \ref... commands elsewhere that point to it.
+%
 %   More examples: chapters/chapter0.tex and docs/writing-in-latex.md
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{A}{4}
-  \fi
-}{}
+\standaloneappendixchaptersetup{A}{4}
 \chapter{Chapter Title}
 \labch{my-topic}
 \margintoc
@@ -52,11 +49,11 @@ Write in short sentences. Link to another place with \refsec{my-topic-first-topi
   \end{tabular}
 \end{table}
 
-% A picture. Save the file in the appendix's images/ folder, change the file name below, then
-% remove the % signs.
+% A picture. Save the file in the appendix's images/ folder, write its file name below without
+% a folder, then remove the % signs.
 % \begin{figure}[htbp]
 %   \centering
-%   \includegraphics[width=0.8\textwidth]{\booknlroot appendices/appendix 1-Physiology/images/a4-short-description.png}
+%   \includegraphics[width=0.8\textwidth]{a4-short-description.png}
 %   \caption[Short title.]{Short title. Full description, with the source of the picture.}
 %   \labfig{my-topic-short-description}
 % \end{figure}

@@ -1,49 +1,12 @@
 # Sentence-by-sentence audit
 
-## Read in full
-- Appendix A: both physiology chapters.
-- Appendix B: safe and rational prescribing.
-- Appendix C: medical mycology, parasitology, immunology and vaccines, and virology (prose and table text).
-- Appendix D: cardiovascular and respiratory review; research methods and critical appraisal.
-
-- Appendix D: renal, urinary and reproductive review, whole chapter (running text, captions and table rows; drawn diagrams not included).
-
-## Read in part
-- Gastrointestinal and nutrition review: source lines 1–1856 (resume at line 1857).
-- Neuroscience and behaviour review: source lines 1–1197 (no errors found).
-- Appendix E (Step 1): the running paragraphs, not the tables.
-- Very long table cells were shown cut off after about 500 characters, so their ends are unread.
-
-## Not yet read
-Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapters. These are most of the book.
+## Coverage
+Every chapter and appendix has been read from start to finish: running text, lists, captions and tables. Words drawn inside diagrams were not changed.
 
 ## Left as written, for the author to decide
-- Gastrointestinal: protein need is given as 60–150 g a day, or about 1 g/kg with exercise; usual figures are 0.8 g/kg at rest and more with exercise.
-- Gastrointestinal: the amino-acid table lists asparagine and serine as conditionally essential and cysteine as non-essential; most sources differ.
-- Gastrointestinal: best vitamin D level is given as 50–70 ng/mL; many guidelines suggest a lower range.
-- Renal: average age of menopause in Thai women is given as about 47; published figures are usually nearer 49.
-- Renal: in the ovum and follicle table, the fetal primary oocyte is shown in a primary rather than primordial follicle.
-- Renal: renal cell carcinoma "chemotherapy and radiotherapy do not work" omits targeted and immune therapy.
-- Renal: centrifuging is given as "3,000 rpm (450 g)"; rpm and g depend on the rotor and may not match.
-- Renal: the urethral nutrient table lists citric acid twice (prostate and seminal fluid).
-- Renal: Kegel exercises "30 times a minute" is far faster than usual advice.
-- Renal: bladder capacity is given as 700–800 mL in the histology section and 400–500 mL under micturition.
-- Renal: the vasoactive-factor table says angiotensin II lowers GFR, while the text says it helps maintain GFR.
-- Renal: the urea figure caption says 70% is excreted, while the text says 50% is reabsorbed proximally.
-- Renal: urge incontinence voiding "often under 30 minutes apart" looks very frequent for a typical case.
-- Mycology, Trichosporon row: "note the absent budding cells and lateral conidia for its description of T. asahii" is unclear.
-- Mycology, Sporothrix row: "Mickey Mouse ears" is usually a description of Paracoccidioides.
-- Research methods: "two main approaches to minimising random error" is followed by only one.
-- Research methods: that list says it "increases accuracy" under a heading about precision.
-- Research methods: two consecutive bullets both say randomisation is the point of departure.
 
-- Virology: the content-alignment table still lists several diseases as not yet covered, although the reference table now covers them.
-- Virology: "viral titre" is defined as the minimum infective inoculum; a titre is a concentration.
-- Virology: "the majority of viruses cause disease" overstates.
-- Virology: mpox mortality figures and "human infections rare" predate the 2022 outbreak.
-- Virology: pegylated interferon is listed as a typical hepatitis C regimen, which is outdated.
-- Virology: co-infection with HDV is called more severe in the text, superinfection in the footnote.
-- Virology: BK and JC polyomavirus cancer associations are uncertain.
+- Gastrointestinal: best vitamin D level is given as 50–70 ng/mL; many guidelines suggest a lower range.
+- Renal: the vasoactive-factor table says angiotensin II lowers GFR (true at high levels), while the text says it helps maintain GFR (true at low levels).
 
 ## Changes made
 
@@ -130,3 +93,164 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - gastrointestinal-nutrition-review.tex:1546: “<85\% SD” → “<85\%”
 - gastrointestinal-nutrition-review.tex:1603: “& >40 &” → “& \(\geq\)40 &”
 - gastrointestinal-nutrition-review.tex:1196: “B12 prevent degradation” → “Protects B12 from degradation”
+- 02-virology.tex: “is a measure used to establish infectivity and it is defined as the minimum inoculum of a virus required to establish an infection. Various” → “is the concentration of infectious virus in a sample, and is a measure of infectivity. Various”
+- 02-virology.tex: “Central African clade (Clade I) with a mortality rate of 10\% and West African clade (Clade II) with a mortality rate of 1\%. Mpox is endemic in Central and Western Africa (Benin, Cameroon, Congo, Gabon). The treatment for mpox is \textbf{tecovirimat}\index{antiviral drugs!tecovirimat} or \textbf{brincidofovir}\index{antiviral drugs!brincidofovir}.” → “Central African clade (Clade I) with a mortality rate of up to 10\% and West African clade (Clade II) with a mortality rate of about 1\% or less. Mpox is endemic in Central and Western Africa (Benin, Cameroon, Congo, Gabon), and Clade II has spread worldwide since 2022. Treatment is mainly supportive; \textbf{tecovirimat}\index{antiviral drugs!tecovirimat} or \textbf{brincidofovir}\index{antiviral drugs!brincidofovir} may be considered in severe disease.”
+- 02-virology.tex: “  \item \textbf{Direct-acting antivirals}\index{antiviral drugs!direct-acting antivirals}.” → “  \item \textbf{Direct-acting antivirals}\index{antiviral drugs!direct-acting antivirals}, the first-line treatment.”
+- 02-virology.tex: “\index{antiviral drugs!pegylated interferon}, potentially with \textbf{ribavirin}\index{antiviral drugs!ribavirin}.” → “\index{antiviral drugs!pegylated interferon}, potentially with \textbf{ribavirin}\index{antiviral drugs!ribavirin}: the older regimen, now largely replaced.”
+- 02-virology.tex: “with HBV on the naive host, which presents with a higher severity and risk of fulminant hepatitis\index{fulminant hepatitis} and (2)” → “with HBV in a naive host, which usually clears but may cause fulminant hepatitis\index{fulminant hepatitis}, and (2)”
+- 02-virology.tex: “The superinfection form is more severe, and presents a higher risk” → “The superinfection form usually becomes chronic, and presents a higher risk”
+- 02-virology.tex: “the blood-brain barrier\index{blood-brain barrier} or inducing colon cancer.” → “the blood-brain barrier\index{blood-brain barrier}. A link with colon cancer is unproven.”
+- 02-virology.tex: “It is a cause of renal dysfunction (following reactivation), bladder cancer\index{bladder cancer} and renal cell carcinoma\index{renal cell carcinoma}.” → “It is a cause of renal dysfunction (following reactivation), and has been linked to bladder cancer\index{bladder cancer} and renal cell carcinoma\index{renal cell carcinoma}.”
+- 02-virology.tex: “ & Partial: foundational virology and classification are introduced; detailed replication and clinical disease content remain to be covered. \\” → “ & Covered. \\”
+- 02-virology.tex: “ & Partial: host-cell dependence and Baltimore routes to mRNA are introduced; complete replication cycles remain to be covered. \\” → “ & Covered: the steps of infection and the Baltimore classification. \\”
+- 02-virology.tex: “laboratory diagnosis & Not yet covered. \\” → “laboratory diagnosis & Covered under identification of viruses. \\”
+- 02-virology.tex: “ & Partial: immune evasion is mentioned, but mechanisms of pathogenesis are not explained. \\” → “ & Covered under mechanisms of viral pathology. \\”
+- 02-virology.tex: “Pathophysiology of infection & Not yet covered. \\” → “Pathophysiology of infection & Covered under viral infection. \\”
+- 02-virology.tex: “Latent and persistent infections & Not yet covered. \\” → “Latent and persistent infections & Partial: covered with the individual viruses. \\”
+- 02-virology.tex: “ & Partial: general transmission routes are listed; virus-specific epidemiology is not covered. \\” → “ & Covered under epidemiology of viral infection. \\”
+- 02-virology.tex: “Oncogenic viruses & Not yet covered. \\” → “Oncogenic viruses & Covered under oncoviruses. \\”
+- 02-virology.tex: “Not yet covered: these diseases are not discussed clinically. \\” → “Summarised in the viral pathogen reference table. \\”
+- 03-medical-mycology.tex: “Culture with species identification; note the absent budding cells and lateral conidia for its description of \textit{T. asahii}, L-arabinose assimilation, lack of melibiose assimilation, and growth at 37\,°C.” → “Culture with species identification. \textit{T. asahii} has no budding cells or lateral conidia, assimilates L-arabinose but not melibiose, and grows at 37\,°C.”
+- 03-medical-mycology.tex: “asteroid bodies on H\&E staining (sometimes described as ``Mickey Mouse ears'').” → “asteroid bodies on H\&E staining.”
+- chapter1.tex: “\item There are two main approaches to minimising random error and increasing the precision of measurements:” → “\item There are two main approaches to minimising random error and increasing the precision of measurements: meticulous methodology and larger samples.”
+- chapter1.tex: “\item Meticulous methodology increases accuracy:” → “\item Meticulous methodology includes:”
+- chapter8.tex: “about 1 g/kg with exercise. More with” → “at least 0.8 g/kg at rest and 1 g/kg or more with exercise. More with”
+- chapter8.tex: “Isoleucine & Asparagine & Aspartate \\” → “Isoleucine & Cysteine & Asparagine \\”
+- chapter8.tex: “Methionine & Glutamine & Cysteine \\” → “Methionine & Glutamine & Aspartate \\”
+- chapter8.tex: “Tryptophan & Serine &  \\” → “Tryptophan & Tyrosine & Serine \\”
+- chapter8.tex: “Valine & Tyrosine &  \\” → “Valine &  &  \\”
+- chapter9.tex: “\textbf{Bladder:} holds 700--800 mL.” → “\textbf{Bladder:} holds up to 700--800 mL.”
+- chapter9.tex: “often under 30 minutes apart, with” → “often more than 8 times a day, with”
+- chapter9.tex: “at 3,000 rpm (450\(g\)) for” → “at about 450\(g\) (often 1,500--2,000 rpm, depending on the rotor) for”
+- chapter10.tex: “average about 47 in Thai women” → “average about 49 in Thai women”
+- chapter10.tex: “Primary oocyte & Primary follicle \\” → “Primary oocyte & Primordial follicle \\”
+- chapter8.tex: removed repeated line “\item \textbf{Hepatoblasts} become hepatocytes; Kupffer cells\index{Kupffer cells} come from mesoderm; sinusoids come from the vitelline veins”
+- chapter8.tex: “\item \textbf{Stone:} pain at mealtimes.” → “\item \textbf{Stone (sialolithiasis):} calcium salts and debris block saliva \(\rightarrow\) \textbf{pain at mealtimes}.”
+- chapter8.tex: removed repeated line “\item \textbf{Sialolithiasis} (salivary stone): calcium salts and debris block saliva \(\rightarrow\) \textbf{pain at mealtimes}”
+- chapter8.tex: “Can cont. to grow (very slow) & Normal \\” → “Can continue to grow (very slowly) & Normal variant \\”
+- chapter8.tex: “Same presentation & Same presentation \\” → “Hard bony lump & Hard bony lump \\”
+- chapter8.tex: “Syndrome assoc. & Non syndrome assoc. \\” → “Can be part of a syndrome & Not part of a syndrome \\”
+- chapter8.tex: “Susceptible, no infect &” → “Susceptible, never infected &”
+- chapter8.tex: “Previous vaccine &” → “Previously vaccinated &”
+- chapter8.tex: “Past infect, “cleared” from blood &” → “Past infection, “cleared” from blood &”
+- chapter8.tex: “False positive & + & \(-\) &  \\” → “False positive & +ve & \(-\)ve & \(-\)ve \\”
+- chapter8.tex: “Min--2 hrs &” → “Minutes to 2 h &”
+- chapter8.tex: “1--6 hrs & Emetic” → “1--6 h & Emetic”
+- chapter8.tex: “8--24 hrs & Diarrhoeal toxin/infection” → “8--24 h & Diarrhoeal toxin or infection”
+- chapter8.tex: “>24 hrs & Infect/delayed toxin” → “Over 24 h & Infection or delayed toxin”
+- chapter8.tex: removed repeated line “\item \textbf{By timing:} \emph{S. aureus} = rapid vomiting; \emph{Bacillus cereus}\index{Bacillus cereus} = reheated rice; \emph{Clostridium perfringens}\index”
+- chapter8.tex: removed repeated line “\item \textbf{Scombroid} fish are tuna, mackerel and bonito stored badly; bacteria turn histidine into histamine. \textbf{Ciguatoxin} builds up along the food c”
+- chapter8.tex: “\item Heal in 1--2 weeks. \textbf{Topical steroid} (triamcinolone in an oral base), pain relief (lidocaine\index{lidocaine}, benzocaine), vitamins if deficient.” → “\item Heal in 1--2 weeks. \textbf{Topical steroid} (triamcinolone in an oral base, hydrocortisone\index{hydrocortisone}, betamethasone), pain relief (lidocaine\index{lidocaine}, benzocaine), amlexanox, or diphenhydramine\index{diphenhydramine} with milk of magnesia; vitamins if deficient.”
+- chapter8.tex: removed repeated line “\item \textbf{Topical:} steroid (hydrocortisone\index{hydrocortisone}, triamcinolone, betamethasone), amlexanox, benzocaine or lidocaine; diphenhydramine\index{”
+- chapter8.tex: “\item \textbf{Vein tone:} diosmin, hesperidin” → “\item \textbf{Vein tone:} diosmin, hesperidin, aescin, \emph{Ginkgo biloba}”
+- chapter8.tex: “\item Steroid suppository” → “\item Steroid suppository: fluocortolone”
+- chapter8.tex: removed repeated line “\item \textbf{Venous tone} \(\uparrow\): diosmin, hesperidin, aescin, \emph{Ginkgo biloba}. \textbf{Antiseptic:} bismuth subgallate. \textbf{Steroid:} fluocorto”
+- chapter11.tex: removed repeated line “\item Inflammation releases stored hormone \(\rightarrow\) a passing \textbf{thyrotoxicosis}; treat with an NSAID and a β-blocker”
+- chapter11.tex: removed repeated line “\item \textbf{Ectopic sites:} lingual, sublingual, above the thyroid, in the thymus”
+- chapter11.tex: removed repeated line “\item \textbf{Causes of chronic primary failure:} autoimmune adrenalitis (60--70\%), tuberculosis or fungal infection, AIDS, metastasis”
+- chapter11.tex: “stops on its way down, e.g.~lingual.” → “stops on its way down: lingual, sublingual, above the thyroid, in the thymus.”
+- chapter11.tex: “A rare form has no antibodies (idiopathic).” → “A rare form has no antibodies (idiopathic); non-HLA genes also add risk.”
+- chapter11.tex: removed repeated line “\item \textbf{Mass effects:} dysphagia, dyspnoea or orthopnoea, hoarseness (recurrent laryngeal nerve)”
+- chapter11.tex: removed repeated line “\item \textbf{Idiopathic type 1} (rare): no insulin and no autoantibodies; \textbf{non-HLA genes} also add risk”
+- chapter11.tex: “hyperthyroid \textbf{without} exophthalmos” → “hyperthyroid, but \textbf{without} exophthalmos”
+- chapter11.tex: “None & Chromophobe &  & Empty or resting cell” → “None & Chromophobe & None & Empty or resting cell”
+- chapter11.tex: “\emph{The exam blueprint lists 9 questions.}” → “\emph{The course exam blueprint lists 9 questions.}”
+- chapter11.tex: “initial emergency management prior to or alongside subcutaneous insulin administration” → “initial emergency management, before or alongside intravenous insulin”
+- chapter4.tex: “\emph{The lecturer said this is not in the exam!}” → “\emph{Not in the exam!}”
+- chapter5.tex: removed repeated line “\item \textbf{Move:} active and passive range against the other limb; feel for pain, \textbf{crepitation} and spasticity”
+- chapter11.tex: removed repeated line “\item High triglycerides\index{triglycerides} with gout\index{gout} \(\rightarrow\) \textbf{fenofibrate}\index{fenofibrate}”
+- chapter11.tex: removed repeated line “\item \(\star\) SGLT2 inhibitors\index{SGLT2 inhibitors} can cause \textbf{euglycaemic ketoacidosis}\index{euglycaemic ketoacidosis}: ketoacidosis\index{ketoaci”
+- chapter11.tex: “\emph{The exam blueprint lists 6 questions” → “\emph{The course exam blueprint lists 6 questions”
+- chapter11.tex: “Omega-3 ethyl esters &  &” → “Omega-3 ethyl esters & Liver makes less VLDL &”
+- chapter11.tex: “3 hours &  & 140 \\” → “3 hours & Not measured & 140 \\”
+- chapter4.tex: “Injection drug use (``skin popping'') & Extremities, neck & \emph{S. aureus}, streptococci (groups A, C, F, G)* \\” → “Injection drug use (“skin popping”) & Extremities, neck & \emph{S. aureus}, streptococci (groups A, C, F, G) \\”
+- chapter5.tex: “\textbf{Paracetamol} (acetaminophen) for pain in children; avoid aspirin” → “\textbf{Children:} paracetamol (acetaminophen) for pain; avoid aspirin”
+- chapter5.tex: “Less glutamate, blocks Na\textsuperscript{+} channel & \textbf{Amyotrophic lateral sclerosis} &  \\” → “Less glutamate, blocks Na\textsuperscript{+} channel & \textbf{Amyotrophic lateral sclerosis} & Nausea, weakness, liver enzymes \(\uparrow\) \\”
+- chapter5.tex: “\(\star\) \textbf{X-ray: Codman triangle, sunburst.} \(\star\) MRI for extent.” → “\(\star\) \textbf{X-ray: Codman triangle, sunburst.} \(\star\) Sometimes “hair-on-end”. MRI for extent.”
+- chapter5.tex: removed repeated line “\item \textbf{Two peaks:} 10--14 years (commonest) and older adults. X-ray may also show a “hair-on-end” pattern”
+- chapter6.tex: removed repeated line “\item \textbf{Mountain sickness} (before acclimatisation): headache, depression, loss of appetite, nausea, vomiting”
+- chapter6.tex: removed repeated line “\item \textbf{Natural:} volatile oils, liquorice, camphor, water (care in kidney or heart failure)”
+- chapter6.tex: removed repeated line “\item \textbf{FAST} (focused sonography) looks at four areas for free fluid”
+- chapter6.tex: removed repeated line “\item \textbf{Other risks:} industrial exposure, pollution, genetics”
+- chapter5.tex: “normal activity at about 3 weeks. \textbf{Child with a sprain \(\rightarrow\) paracetamol.}” → “normal activity at about 3 weeks.”
+- chapter5.tex: “benign but aggressive, 30--50 years,” → “benign but aggressive, 20--40 years,”
+- chapter5.tex: “Pegloticase, rasburicase &  \\” → “Pegloticase, rasburicase & Not in G6PD deficiency (haemolysis); infusion reactions \\”
+- chapter5.tex: “Gold & Macrophages \(\downarrow\) &  \\” → “Gold & Macrophages \(\downarrow\) & Rash, mouth ulcers, kidney, marrow \\”
+- chapter5.tex: “adalimumab, golimumab, certolizumab &  &” → “adalimumab, golimumab, certolizumab & Bind TNF-α &”
+- chapter6.tex: removed repeated line “\item \textbf{Leukotriene B4} calls neutrophils; \textbf{C4, D4 and E4} (cysteinyl) \(\rightarrow\) bronchoconstriction, mucosal oedema, mucus”
+- chapter6.tex: removed repeated line “\item \textbf{For:} age \(\geq\)12 with moderate or severe persistent asthma, a positive skin test to a \textbf{year-round allergen} (house dust mite, animal da”
+- chapter6.tex: “Scapula & Periphery thorax & Over lung fields \\” → “Scapula & At the edge of the chest & Over the lung fields \\”
+- chapter6.tex: “Clavicles & Over lung fields & Periphery thorax \\” → “Clavicles & Over the lung fields & Above the lung apices \\”
+- chapter6.tex: “Ribs & Post. distinct & Ant. distinct \\” → “Ribs & Posterior ribs distinct & Anterior ribs distinct \\”
+- chapter6.tex: “Nerve &  & Glossopharyngeal” → “Nerve & None: already in the brainstem & Glossopharyngeal”
+- chapter6.tex: “Rule &  & \textbf{Never alone” → “Rule & Only when needed & \textbf{Never alone”
+- chapter3.tex: removed repeated line “\item \textbf{Side:} corticopontine fibres stay on the same side, pontocerebellar fibres cross; cerebro-olivary fibres cross; reticulocerebellar fibres stay on ”
+- chapter3.tex: removed repeated line “\item \textbf{Tests and signs:} no slowing of the heart with carotid massage; no rise in blood pressure with cold; loss of sweating; slow gastric emptying\index”
+- chapter3.tex: removed repeated line “\item \textbf{Dystonia}\index{dystonia} eases with a \textbf{sensory trick}\index{sensory trick} (\emph{geste antagoniste}), such as touching the face”
+- chapter3.tex: “Vomit, hypopigment macule &” → “Vomiting, hypopigmented macules &”
+- chapter3.tex: “Altered mental state, vomit, left weak &” → “Altered mental state, vomiting, left-sided weakness &”
+- chapter3.tex: “Headache, vomit, R weak &” → “Headache, vomiting, right-sided weakness &”
+- chapter3.tex: “Headache, L focal seizure &” → “Headache, left focal seizure &”
+- chapter3.tex: “Face weak, hearing loss, ataxia &” → “Facial weakness, hearing loss, ataxia &”
+- chapter3.tex: “Early AM vomit, headache, double vision &” → “Early-morning vomiting, headache, double vision &”
+- chapter3.tex: “About 1 mm thick,” → “0.5--1 mm thick,”
+- chapter3.tex: “(tachykinins\index{tachykinins}): pain and vomiting. NK\textsubscript{1} antagonists prevent” → “(tachykinins\index{tachykinins}, made from preprotachykinin): pain and vomiting. NK\textsubscript{1} is their main receptor in the CNS, and its antagonists prevent”
+- chapter3.tex: removed repeated line “\item \textbf{Tachykinins} (substance P\index{substance P}, neurokinins) come from preprotachykinin; NK\textsubscript{1} is the main receptor in the CNS and is ”
+- chapter3.tex: removed repeated line “\item \textbf{Tuberous sclerosis}\index{tuberous sclerosis} also causes angiomyolipomas\index{angiomyolipoma} and angiofibromas; cortical tubers affect reading,”
+- chapter3.tex: removed repeated line “\item \textbf{Referred ear pain:} throat, tonsils, temporomandibular joint, tendons”
+- chapter1.tex: “and the addition of acetyl CoA. Coenzyme” → “and the addition of coenzyme A. Coenzyme”
+- chapter1.tex: “succinate releases an electron to FAD\textsuperscript{+}” → “succinate passes electrons to FAD”
+- chapter1.tex: “+ FAD\textsuperscript{+} + ADP” → “+ FAD + ADP”
+- chapter1.tex: “(total ATP from the cycle + pyruvate oxidation is 12, 9 from” → “(total ATP from one turn of the cycle is 12 by the older ratios, or 10 by the newer ones: 9 from”
+- chapter1.tex: “Levels in excess (>120) indicate hyperglycaemia and diabetes, while” → “Higher levels indicate hyperglycaemia (a fasting level of 126 mg/dL or more suggests diabetes), while”
+- chapter1.tex: “as acetyl CoA or the citric acid cycle.” → “as acetyl CoA or as intermediates of the cycle.”
+- chapter1.tex: “composed of 4 filled links of steroid nucleus, which is their major structure” → “built on the steroid nucleus, a structure of 4 fused rings”
+- chapter1.tex: “Then, these triacylglycerols are then” → “These triacylglycerols are then”
+- chapter1.tex: “They are embedded into the surface of the lipoprotein particles, and act in both structural and metabolic roles.” → “They are embedded into the surface of the lipoprotein particles.”
+- chapter1.tex: “\caption[Hepatic ketogenesis increases when fatty-acid oxidation exceeds TCA-cycle capacity]{Hepatic ketogenesis increases when fatty-acid oxidation exceeds TCA-cycle capacity.}” → “\caption[Fuel transport and overflow pathways of lipoproteins]{Fuel transport and overflow pathways of lipoproteins. Chylomicrons and VLDL carry triglycerides to peripheral cells and their remnants return to the liver; remnants which are not cleared become LDL.}”
+- chapter1.tex: “but they both utilise carnitine shuttles for the transport of fatty acids into the organelle.” → “but both shorten the chain by two carbons at a time. Very long-chain fatty acids enter the peroxisome through ABC transporters instead of the carnitine shuttle.”
+- chapter1.tex: “reduction (the removal of one proton) occurs” → “reduction (using NADPH) occurs”
+- chapter1.tex: “This elongation adds ten or more carbon molecules by using 10-carbon (or longer) chains as substrates.” → “This elongation adds two carbons at a time, using 10-carbon (or longer) chains as substrates.”
+- chapter1.tex: “Malonyl-CoA is the key precursor for the synthesis of cholesterol. It is the intermediate produced from acetoacetyl-CoA by hydroxymethylglutaryl-CoA synthase, which produces beta-hydroxymethylglutaryl-CoA reductase (which may be regulated by drugs such as lovastatin to control cholesterol levels), which is later reduced by hydroxymethylglutaryl-CoA reductase into mevalonate.” → “Beta-hydroxymethylglutaryl-CoA (HMG-CoA) is the key precursor for the synthesis of cholesterol. It is the intermediate produced from acetoacetyl-CoA by hydroxymethylglutaryl-CoA synthase, which is later reduced by hydroxymethylglutaryl-CoA reductase (which may be inhibited by drugs such as lovastatin to control cholesterol levels) into mevalonate.”
+- chapter1.tex: “(omega 3 and 6) fatty acids” → “(omega 6 and 3) fatty acids”
+- chapter1.tex: “which is X-linked.” → “which is X-linked recessive.”
+- chapter1.tex: “\subsection{Urea Cycle Diseases}” → “\subsection{Disorders of Amino Acid Catabolism}”
+- chapter1.tex: “\item Supplement diet with arginine” → “\item Supplement diet with arginine (except in arginase deficiency)”
+- chapter1.tex: “when bacterial plasmids\index{plasmid} were transferred” → “when genetic material was transferred”
+- chapter1.tex: “(even though plasmids were initially identified)” → removed
+- chapter1.tex: “verified by the identification of genetic material under the microscope during transformation” → “verified by experiments which showed that DNA was the substance causing the transformation”
+- chapter1.tex: “DNA pairs with itself to form partially denatured strands after the stressor, but needs to be annealed (repaired) with help from enzyme phosphorylation.” → “Once the stressor is removed, the complementary strands can pair with each other again (annealing).”
+- chapter1.tex: “histone modification prior to translation” → “histone modification prior to transcription”
+- chapter1.tex: “\item Xist mRNA coats” → “\item Xist RNA coats”
+- chapter1.tex: “severe, mostly dead.” → “severe, most die in the first year of life.”
+- chapter1.tex: “Tall, low mental ability, thin, associated with \textbf{antisocial} or behavioural problems.” → “Tall, thin, usually normal intelligence, sometimes with learning or behavioural difficulties.”
+- chapter1.tex: “mutation from one sexual gamete \(\rightarrow\) may present in organism, seen in half of the sex gametes” → “mutation present in only some of the sex gametes \(\rightarrow\) parent is unaffected, but can pass it on to offspring”
+- chapter1.tex: “(yes or no, balance\(>\)threshold)” → “(yes or no, present once liability passes a threshold)”
+- chapter1.tex: “liability curve (\(>\)incidence)” → “liability curve (higher incidence)”
+- chapter1.tex: “\item LHON (Leber hereditary optic neuropathy; Leber optic atrophy)” → removed
+- chapter1.tex: “\item Decreased function of: caloric restriction, spermidine, mTOR inhibition \(\rightarrow\) susceptibility to age-related diseases
+\item Caloric restriction may help improve outcomes” → “\item Overactive nutrient sensing \(\rightarrow\) susceptibility to age-related diseases
+\item Caloric restriction, spermidine and mTOR inhibition may help improve outcomes”
+- chapter1.tex: “(med, memory\(\rightarrow\)lat temporal, functional)” → “(medial temporal = memory, lateral temporal = function)”
+- chapter1.tex: “\item Normal GI function” → “\item Most GI function is preserved”
+- chapter1.tex: “\item Enamel formation during eruption \(\rightarrow\) eruption \(\rightarrow\) no repair ability” → “\item Enamel forms before the tooth erupts \(\rightarrow\) no repair ability afterwards”
+- chapter1.tex: “\item Introduce new genes to cells for preventing/curing diseases with viruses” → “\item Use viruses (vectors) to introduce new genes into cells to prevent or cure diseases”
+- chapter1.tex: “\item In trans = of alleles on opposite allele” → removed
+- chapter1.tex: “\item Followed by IVF” → “\item Done as part of IVF”
+- chapter1.tex: “placental biopsy (easier, same success as amniocentesis, more accurate) \(\leftarrow\) potential mosaicism” → “placental biopsy (earlier result than amniocentesis, but placental mosaicism can mislead)”
+- chapter1.tex: “\item Law of dominance and uniformity \(\rightarrow\) alleles are dominant or recessive. Heterozygous organisms display the dominant allele phenotype
+\item Law of segregation \(\rightarrow\) gametes receive one allele. Equal chances to receive each
+\item Law of independent assortment \(\rightarrow\)” → removed
+- chapter1.tex: “\item \textbf{Homozygous}: an organism has a pair of identical alleles for a character.
+\item \textbf{Heterozygous}: an organism has two different alleles for a gene.
+\item \textbf{Phenotype}: an organism's observable appearance (physical trait).
+\item \textbf{Genotype}: the combination of alleles a” → removed
+- chapter1.tex: repeated lists on hyperammonaemia merged into the paragraph above them
+- cell-biology-laboratory-review.tex: “(R = resolving power \(\lambda\) = wavelength of light N.A. = numerical aperture)” → “(R = resolving power, \(\lambda\) = wavelength of light, N.A. = numerical aperture)”
+- cell-biology-laboratory-review.tex: “\text{Since 1 EPG division} &= 20~\text{SM divisions}” → “\text{Since 1 SM division} &= 40~\text{EPG divisions}”
+- cell-biology-laboratory-review.tex: “graticule divisions (μm/div) \(\times\) calibration factor = measurement” → “graticule divisions \(\times\) calibration factor (μm/div) = measurement”
+- cell-biology-laboratory-review.tex: “from the plunger rest position and the first stop” → “between the plunger rest position and the first stop”
+- cell-biology-laboratory-review.tex: “swabbing the inside a cheek” → “swabbing the inside of a cheek”
+- cell-biology-laboratory-review.tex: “scrape the inside your mouth” → “scrape the inside of your mouth”
+- cell-biology-laboratory-review.tex: “covers the calibration of stage micrometers” → “covers calibration with stage micrometers”
+- cellular-molecular-biology-review-questions.tex: answer key checked question by question and rewritten; the unverified note removed

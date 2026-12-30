@@ -15,8 +15,10 @@ pass() {
   local source="$1" out="$OUT_DIR/$(echo "${1%.tex}" | tr '/ ' '__')"
   mkdir -p "$out"
   echo "Checking $source"
-  if ! timeout --foreground "${STEP_TIMEOUT:-900}" xelatex -no-pdf -interaction=nonstopmode \
-      -halt-on-error -file-line-error -output-directory="$out" "$source" </dev/null >"$out/console.log" 2>&1; then
+  # Compile in the file's own folder, as an editor does.
+  if ! (cd "$(dirname "$source")" && timeout --foreground "${STEP_TIMEOUT:-900}" \
+      xelatex -no-pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+      -output-directory="$out" "$(basename "$source")") </dev/null >"$out/console.log" 2>&1; then
     echo "::error file=$source::LaTeX pass failed"
     grep -a -E -A6 '^!|^[^ ]+\.tex:[0-9]+:|capacity exceeded' "$out/console.log" | head -n 40 || true
     tail -n 15 "$out/console.log"
@@ -33,6 +35,8 @@ if [[ -n "${BASE_REF:-}" ]]; then
   while IFS= read -r -d '' source; do
     [[ -f "$source" ]] && grep -q '^[[:space:]]*\\documentclass' "$source" || continue
     [[ "$source" == "main.tex" ]] && continue
+    # These two compile only from an appendix folder; test_single_chapter.sh tests copies.
+    [[ "$source" == appendices/*-template.tex ]] && continue
     pass "$source" || failed=1
   done < <(git diff --name-only -z --diff-filter=AMR "$BASE_REF...HEAD" -- 'chapters/*.tex' 'appendices/*.tex')
 fi

@@ -1,31 +1,19 @@
-% HOW TO USE THIS TEMPLATE
+% HOW TO ADD A WHOLE APPENDIX
 %   1. Make a folder: appendices/appendix <number>-<Title>/
 %   2. Copy this file into it. The new name must end in -volume.tex, such as
 %      my-appendix-volume.tex.
 %   3. Below, change the letter, the title, and the file name in \input so that
 %      it is the same as this file's name.
 %   4. Add chapters to the folder with appendices/chapter-template.tex.
-%   Then delete these notes.
+%   Then delete these notes. To remove an appendix, delete its folder.
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixcollectionparent\endcsname
-  \else
-    \mainmatter
-    \setchapterstyle{kao}
-    \appendix
-  \fi
-}{}
-\appendixchaptergroup{F}
+\standalonevolumesetup
+\appendixchaptergroup{D}
 \pagelayout{wide}
-\addpart{Appendix F: Appendix Title}
+\addpart{Appendix D: Appendix Title}
 \pagelayout{margin}
 
 \def\appendixchapterparent{true}

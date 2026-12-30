@@ -173,4 +173,8 @@
     }%
   }%
 }
+
+% The number of examination questions after a heading; file names leave it out.
+\AtBeginDocument{\renewcommand{\examquestionsstyle}[1]{\InlineClass{examquestions}{[#1 questions]}}}
+\FilenameNullify{\def\examquestions#1{}}
 \end{warpHTML}

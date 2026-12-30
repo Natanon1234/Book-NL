@@ -101,19 +101,15 @@ def expand(target: str) -> str:
 
 
 def check_files(path: Path, text: str) -> None:
-    image_dirs = [ROOT / "images", ROOT / "template", path.parent / "images"]
-    image_macros = dict(re.findall(r"\\(?:edef|def)\\(\w+)\{([^{}]*)\}", text))
-    image_macros |= {name: value for name, value in
-                     re.findall(r"\\(?:re)?newcommand\*?\{?\\(\w+)\}?\{([^{}]*)\}", text)}
+    # A chapter compiled alone looks for its pictures in these folders only.
+    image_dirs = [path.parent / "images", ROOT / "assets", ROOT / "chapters" / "images"]
     for match in re.finditer(r"\\includegraphics\*?\s*(?:\[[^\]]*\])?\s*\{([^{}]+)\}", text):
-        target = match[1]
-        for _ in range(3):
-            target = re.sub(r"\\(\w+)\s*", lambda m: image_macros.get(m[1], m[0]), target)
-        target = expand(target)
+        target = expand(match[1])
         if "\\" in target or "#" in target:
-            continue  # built from a macro defined elsewhere; the TeX pass covers it
+            continue  # built from a macro; the TeX pass covers it
         if not exists(path.parent, target, IMAGE_TYPES, image_dirs):
-            report(path, line_of(text, match.start()), f"missing image: {target}")
+            report(path, line_of(text, match.start()),
+                   f"missing image: {target} (put it in {(path.parent / 'images').relative_to(ROOT)}/)")
     for match in re.finditer(r"\\(input|include|subfile)\s*\{([^{}]+)\}", text):
         target = expand(match[2])
         if "\\" in target or "#" in target:
@@ -123,6 +119,18 @@ def check_files(path: Path, text: str) -> None:
     for match in re.finditer(r"\\newlist\{[^{}]*\}\{([^{}]*)\}", text):
         if match[1] not in ("itemize", "enumerate", "description"):
             report(path, line_of(text, match.start()), f"\\newlist type must not be '{match[1]}'")
+
+
+def check_header(path: Path, text: str) -> None:
+    """Without these lines a chapter does not compile on its own."""
+    if path.parent == ROOT or r"\chapter" not in text:
+        return
+    found = re.search(r"\\documentclass\[([^\]]*)\]\{subfiles\}", text)
+    if not found or not (path.parent / found[1]).resolve() == ROOT / "main.tex":
+        up = "../" * len(path.parent.relative_to(ROOT).parts)
+        report(path, 1, f"the file must start with \\documentclass[{up}main.tex]{{subfiles}}")
+    if not re.search(r"\\standalone\w*setup", text):
+        report(path, 1, "a \\standalonechaptersetup or \\standaloneappendixchaptersetup line is missing")
 
 
 def master_files() -> list[Path]:
@@ -145,7 +153,7 @@ def master_files() -> list[Path]:
     return seen
 
 
-LABEL_PREFIX = {"ch": "ch", "sec": "sec", "fig": "fig", "tab": "tab", "eq": "eq", "part": "part"}
+LABEL_PREFIX = {"ch": "ch", "sec": "sec", "subsec": "subsec", "fig": "fig", "tab": "tab", "eq": "eq", "part": "part"}
 
 
 def check_references(sources: dict[Path, str]) -> None:
@@ -155,14 +163,14 @@ def check_references(sources: dict[Path, str]) -> None:
             continue
         for match in re.finditer(r"\\label\{([^{}#\\]+)\}", text):
             labels[match[1]].append((path, line_of(text, match.start())))
-        for match in re.finditer(r"\\lab(ch|sec|fig|tab|eq|part)\{([^{}#\\]+)\}", text):
+        for match in re.finditer(r"\\lab(ch|sec|subsec|fig|tab|eq|part)\{([^{}#\\]+)\}", text):
             labels[f"{LABEL_PREFIX[match[1]]}:{match[2]}"].append((path, line_of(text, match.start())))
     for name, places in labels.items():
         if len(places) > 1:
             first = places[0][0].relative_to(ROOT)
             report(places[1][0], places[1][1], f"label '{name}' is also defined in {first}:{places[0][1]}")
     reference = re.compile(r"\\(ref|pageref|nameref|autoref|eqref|vref|cref|Cref|hyperref\s*\[|"
-                           r"refch|refsec|reffig|reftab|refeq|refpart|vrefch|vrefsec|vreffig|vreftab)"
+                           r"refch|refsec|refsubsec|reffig|reftab|refeq|refpart|vrefch|vrefsec|vreffig|vreftab)"
                            r"(?:\{|(?<=\[))([^{}\]#\\]+)[}\]]")
     keys = set()
     for bib in ROOT.glob("*.bib"):
@@ -172,7 +180,7 @@ def check_references(sources: dict[Path, str]) -> None:
             continue
         for match in reference.finditer(text):
             command, names = match[1], match[2]
-            short = re.fullmatch(r"v?ref(ch|sec|fig|tab|eq|part)", command)
+            short = re.fullmatch(r"v?ref(ch|sec|subsec|fig|tab|eq|part)", command)
             for name in names.split(","):
                 name = name.strip()
                 full = f"{LABEL_PREFIX[short[1]]}:{name}" if short else name
@@ -192,6 +200,7 @@ def main() -> int:
         check_structure(path, text)
         if path.name not in EXAMPLES:
             check_files(path, text)
+            check_header(path, text)
     check_references({p: code(p.read_text(encoding="utf-8", errors="replace")) for p in master_files()})
     if errors:
         print(f"Preflight found {len(errors)} problem(s):")

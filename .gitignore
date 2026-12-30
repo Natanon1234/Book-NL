@@ -336,15 +336,16 @@ TSWLatexianTemp*
 /build/
 /dist/
 __pycache__/
-lwarpmk.conf
-main.lwarpmkconf
-lwarp.css
-lwarp_formal.css
+
+# PDFs and files that editors write beside a chapter
+/main.pdf
+/chapters/*.pdf
+/appendices/**/*.pdf
+*.lwarpmkconf
+*_html.tex
+lwarp*.css
 lwarp.ist
 lwarp_mathjax.txt
 lwarp_one_limage.txt
-lwarp_sagebrush.css
+lwarpmk.conf
 sample_project.css
-main_html.tex
-chapter1.lwarpmkconf
-chapter1_html.tex

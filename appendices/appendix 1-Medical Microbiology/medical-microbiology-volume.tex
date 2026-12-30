@@ -1,0 +1,13 @@
+% !TEX program = xelatex
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\standalonevolumesetup
+\appendixchaptergroup{A}
+\pagelayout{wide}
+\addpart{Appendix A: Medical Microbiology\examquestions{14}}
+\pagelayout{margin}
+
+\def\appendixchapterparent{true}
+\input{\booknlpath{build/generated-appendix-chapters/medical-microbiology-volume.tex}}
+\end{document}

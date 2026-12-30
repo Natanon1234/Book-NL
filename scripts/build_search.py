@@ -42,9 +42,10 @@ class Extract(HTMLParser):
             return
         # data-nosnippet marks Lwarp's block of MathJax macro definitions.
         classes = set((attributes.get("class") or "").split())
-        # Hide only the page contents aside; callout and margin-note text is content.
+        # Hide the question counts and the page contents aside; callout and margin-note text is content.
         if (
             tag in SUPPRESSED
+            or "examquestions" in classes
             or (tag == "aside" and "page-toc" in classes)
             or (tag == "div" and "data-nosnippet" in attributes)
         ):

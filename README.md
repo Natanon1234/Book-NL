@@ -27,7 +27,7 @@ You need only a free GitHub account.
 1. [Fork the repository](https://github.com/Natanon1234/Book-NL/fork) and clone your copy.
 2. Make a branch: `git switch -c my-change`.
 3. Edit the `.tex` files, or start a new one from a [template](#templates).
-4. Build the chapter to see how it looks ([how to build](#building-on-your-own-computer)).
+4. Open the chapter in your editor and press **Compile** to see it as a PDF ([how to set up](#building-on-your-own-computer)).
 5. Commit, push the branch and open a pull request.
 
 ### What happens next
@@ -41,7 +41,7 @@ By contributing, you agree to share your work under the book's [licence](#licenc
 
 ## Templates
 
-Copy a template; do not edit the original. Each one starts with instructions and has examples of a list, table, picture, link, reference and coloured box.
+Copy a template; do not edit the original. Each one says how to add and remove a chapter, and has examples of a list, table, picture, link, reference and coloured box.
 
 | To add | Copy | Save it as |
 | --- | --- | --- |
@@ -55,11 +55,13 @@ Edit only the LaTeX files. The contents, chapter numbers, menu, page links, sear
 
 | To | Do this |
 | --- | --- |
+| Add a chapter | Copy a [template](#templates), name it, and write. Do not add it to any list |
 | Edit a chapter | Change its `.tex` file |
 | Remove a chapter | Delete its file, and any `\ref...` commands that point to it |
 | Reorder main chapters | Rename the files: they are printed in order of file number |
 | Reorder appendix chapters | Change the last number in `\standaloneappendixchaptersetup{<letter>}{<number>}` at the top of each file |
-| Add a picture | Put it in the `images/` folder beside the chapter, then copy the picture example from a template |
+| Add a picture | Put it in the `images/` folder beside the chapter, and use its file name alone: `\includegraphics{my-picture.png}` |
+| Show the number of examination questions | Write `\examquestions{14}` at the end of a heading |
 | Add a reference | Add it to `main.bib`, then cite it with `\parencite{key}` |
 
 Main chapters are numbered in order without gaps, starting from `chapter0.tex`, which is Chapter 1. The printed number is therefore one more than the number in the file name.
@@ -84,15 +86,16 @@ Work in LaTeX only; no script needs editing.
 - **Titles and wording** (book name, title, author, footer, licence and
   home-page group names) are in `book-info.tex`.
 - **Contents and dropdowns** follow your `\addpart`, `\chapter` and `\section`
-  commands. A new `chapters/chapterN.tex` appears on its own.
+  commands. A new `chapters/chapter<number>.tex` appears on its own.
 
 ## Folders
 
 | Path | Contents |
 | --- | --- |
 | `main.tex` | Preamble, front matter, bibliography and index |
-| `chapters/` | Main chapters; `chapter0.tex` holds the content plan and LaTeX examples |
-| `appendices/` | One folder for each appendix |
+| `chapters/` | Main chapters, in the order of the examination outline (B1–B11); `chapter0.tex` holds the content plan and LaTeX examples |
+| `appendices/` | One folder for each appendix: microbiology, laboratory and practice questions, and the examination outline |
+| `assets/` | The cover and the fonts |
 | `.github/` | The automatic build, and the issue and pull request forms |
 | `template/` | The kaobook class and the cover |
 | `main.bib` | References |
@@ -100,24 +103,38 @@ Work in LaTeX only; no script needs editing.
 | `scripts/` | Build scripts and their tests |
 | `docs/` | [Writing in LaTeX](docs/writing-in-latex.md) and [editing the website](docs/editing-the-website.md) |
 | `imported/` | The [list of corrections](imported/corrections-log.md) made to the original notes, and the [source files](imported/README.md) |
+| `archive/` | Covers and pictures that the book no longer uses |
 
 ## Building on your own computer
 
-Install Python 3, a full TeX distribution (MacTeX, or TeX Live on Windows and Linux) and the fonts Noto Sans Condensed and Noto Sans Thai UI. On a Mac with Homebrew:
+Install a full TeX distribution: [MacTeX](https://tug.org/mactex/) on a Mac, or [TeX Live](https://tug.org/texlive/) on Windows and Linux. The fonts are in the repository.
+
+### One chapter
+
+Open its `.tex` file and compile it. The PDF appears beside it, with the same chapter number as in the book. This works in any chapter, straight after cloning.
+
+| Editor | How |
+| --- | --- |
+| VS Code | Install the **LaTeX Workshop** extension, choose **File → Open Folder** and open the whole `Book-NL` folder. Open a chapter and press **Ctrl+Alt+B** (**Cmd+Option+B** on a Mac). |
+| TeXstudio | Open the chapter and press **F5** (Build & View). It reads the right compiler from the top of the file. |
+| Another editor | Choose **XeLaTeX** as the compiler and **Biber** for the bibliography. |
+| Terminal | `latexmk chapters/chapter3.tex` |
+
+A link to another chapter shows as **??** when a chapter is compiled alone. It works in the whole book.
+
+### The whole book
+
+This also needs Python 3. From the project folder:
 
 ```sh
-brew install --cask mactex font-noto-sans font-noto-sans-thai-ui
+latexmk main.tex
 ```
 
-Then, from the project folder:
+To make the PDF and the website together, in `dist/`:
 
 ```sh
-latexmk -xelatex main.tex                                   # the whole book
-latexmk -xelatex -outdir=build chapters/chapter1.tex        # one chapter
-bash scripts/build_html.sh && bash scripts/build_book.sh main && bash scripts/finalize_html.sh   # PDF and website, in dist/
+bash scripts/build_html.sh && bash scripts/build_book.sh main && bash scripts/finalize_html.sh
 ```
-
-A chapter compiled alone has the same number as in the whole book.
 
 ## Licence
 

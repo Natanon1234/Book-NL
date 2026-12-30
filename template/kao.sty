@@ -10,6 +10,7 @@
 \RequirePackage{etoolbox}
 \RequirePackage{silence}
 \WarningFilter{caption}{Unknown document class} % Easy programming to modify TeX stuff
+\WarningFilter{caption}{The option `hypcap=true'}% captions of margin and full-width items link to themselves, as intended
 \RequirePackage{calc} % Make calculations
 \RequirePackage[dvipsnames,table]{xcolor} % Colours
 \RequirePackage{iftex} % Check wether XeTeX is being used
@@ -1061,12 +1062,6 @@
 	\RequirePackage{amssymb} % Must be loaded before unicode-math
 	\RequirePackage[force]{filehook} % Fixes an error
 	\RequirePackage{unicode-math} % Math fonts in xetexorluatex
-    \setromanfont[
-		Scale=1
-	]{Noto Sans Condensed}
-	\setsansfont[
-		Scale=1
-	]{Noto Sans Condensed}
 	\setmonofont[
 		Scale=.89
 	]{lmmono10-regular.otf}

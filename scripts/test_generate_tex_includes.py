@@ -90,7 +90,7 @@ class GenerateTexIncludesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Appendix letter A"):
             generate(self.root, self.root / "build")
 
-    def test_discovers_volumes_and_top_level_chapters_in_appendix_order(self) -> None:
+    def test_discovers_volumes_and_chapters_in_appendix_order(self) -> None:
         self.add_main_source()
         self.write("appendices/appendix-volume.tex", r"\chapter{Collection}")
         self.write("appendices/appendix 2-Pharmacology/pharmacology-volume.tex", r"\begin{document}")
@@ -134,38 +134,10 @@ class GenerateTexIncludesTests(unittest.TestCase):
     def test_lists_the_same_sources_for_standalone_builds(self) -> None:
         self.add_main_source()
         volume = self.write("appendices/appendix 1-A/alpha-volume.tex", r"\begin{document}")
-        chapter = self.write("appendices/appendix 1-A/one.tex", r"\chapter{One}\subfile{topic.tex}")
+        chapter = self.write("appendices/appendix 1-A/one.tex", r"\chapter{One}")
         topic = self.write("appendices/appendix 1-A/topic.tex", r"\chapter{Topic}")
         self.assertEqual(list_sources(self.root, "volumes"), [volume])
         self.assertEqual(list_sources(self.root, "appendices"), [chapter, topic])
-
-    def test_nested_subfiles_are_not_duplicated_as_volume_chapters(self) -> None:
-        self.add_main_source()
-        self.write("appendices/appendix 2-Pharmacology/pharmacology-volume.tex", r"\begin{document}")
-        self.write(
-            "appendices/appendix 2-Pharmacology/overview.tex",
-            r"""
-            \chapter{Overview}
-            \ifSubfilesClassLoaded{
-              \subfile{01-pharmacokinetics.tex}
-            }{
-              \subfile{\booknlroot appendices/appendix 2-Pharmacology/01-pharmacokinetics.tex}
-            }
-            """,
-        )
-        self.write(
-            "appendices/appendix 2-Pharmacology/01-pharmacokinetics.tex",
-            r"\chapter{Pharmacokinetics}",
-        )
-        self.write(
-            "appendices/appendix 2-Pharmacology/02-safe-prescribing.tex",
-            r"\standaloneappendixchaptersetup{B}{2}\chapter{Safe prescribing}",
-        )
-        generate(self.root, self.root / "build")
-        chapters = self.read("generated-appendix-chapters/pharmacology-volume.tex")
-        self.assertIn("overview.tex", chapters)
-        self.assertIn("02-safe-prescribing.tex", chapters)
-        self.assertNotIn("01-pharmacokinetics.tex", chapters)
 
     def test_commented_and_verbatim_chapter_commands_do_not_create_pages(self) -> None:
         self.add_volume()

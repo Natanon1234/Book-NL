@@ -1,0 +1,14 @@
+# ChkTeX settings, read by VS Code (LaTeX Workshop) and by "chktex" in this folder.
+# Switched off: notes about style that do not apply here (Thai text, curly quotes,
+# ranges and compound words, abbreviations, tables read from other files).
+CmdLine { -q -n6 -n8 -n12 -n13 -n19 -n21 -n22 -n27 -n30 -n36 -n41 -n46 }
+
+# Commands that may end a line or be followed by a space.
+Silent {
+  \rm \em \bf \it \sl \sf \sc \tt \rmfamily \sffamily \ttfamily \mdseries \bfseries
+  \slshape \scshape \itshape \upshape \normalfont \selectfont \centering \raggedright
+  \RaggedRight \raggedbottom \footnotesize \small \scriptsize \item \par \noindent
+  \toprule \midrule \bottomrule \hline \endhead \endfirsthead \endfoot \endlastfoot
+  \FloatBarrier \margintoc \chaptercontents \standalonevolumesetup \mrowcell
+  \clearpage \textasciitilde \booknlroot \Delta \ln \let \def \else \fi
+}

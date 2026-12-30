@@ -1,17 +1,12 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../main.tex]{subfiles}
 \begin{document}
 \ifSubfilesClassLoaded{\mainmatter\setchapterstyle{kao}}{}
 \clearpage
 \appendix
 % Give the appendix collection an explicit visible/ToC entry. The individual
-% volume files then provide Appendix A--E and their numbered chapters.
+% volume files then provide the lettered appendices and their numbered chapters.
 \addpart{Appendices}
 \def\appendixcollectionparent{true}
 \ifSubfilesClassLoaded{}{\def\booknlmainbook{true}}

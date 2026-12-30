@@ -46,8 +46,7 @@ class EveryChapterTest(unittest.TestCase):
         (root / "chapters" / "chapter1.tex").write_text(r"\chapter[Short]{A Long Title}")
         (root / "chapters" / "chapter-template.tex").write_text(r"\chapter{Chapter Title}")
         (appendix / "two.tex").write_text("\\chapter{First}\n% \\chapter{Commented}\n\\chapter{Second}")
-        (appendix / "whole.tex").write_text(r"\chapter{Whole}\subfile{piece.tex}")
-        (appendix / "piece.tex").write_text(r"\chapter{Whole}")
+        (appendix / "whole.tex").write_text(r"\chapter{Whole\examquestions{14}}")
         (appendix / "x-volume.tex").write_text(r"\input{list}")
         return root
 

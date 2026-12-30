@@ -341,7 +341,7 @@ class SiteNavigationTests(unittest.TestCase):
 
     def test_index_and_citations_name_the_section(self):
         pages = {
-            "A.html": '<h2 id="s1"><span class="sectionnumber">D8.1</span>One</h2><a id="LWRindex-1"></a>'
+            "A.html": '<h2 id="s1"><span class="sectionnumber">D8.1&#x2003;</span>One</h2><a id="LWRindex-1"></a>'
                       '<a id="LWRindex-2"></a><h2 id="s2"><span class="sectionnumber">D8.2</span>Two</h2>'
                       '<a id="cite"></a><div class="booknl-callout-title">Box C3.1: What?</div>'
                       '<a id="box:smear"></a> See <a href="A.html#box:smear">Box</a>.',

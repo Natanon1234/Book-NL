@@ -48,14 +48,11 @@ jobs:
           lfs: true
           fetch-depth: 0
 
-      - name: Install TeX Live, fonts, rendering, and packaging tools
+      - name: Install TeX Live, rendering, and packaging tools
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends --yes \
             biber \
-            fonts-noto-core \
-            fonts-noto-extra \
-            fonts-noto-ui-core \
             ghostscript \
             latexmk \
             poppler-utils \
@@ -73,12 +70,9 @@ jobs:
             texlive-xetex \
             unzip \
             zip
-          sudo fc-cache --force --verbose
 
       - name: Verify required fonts and renderer
         run: |
-          fc-match -f '%{family}' "Noto Sans Condensed" | grep -qi "Noto Sans Condensed"
-          fc-match -f '%{family}' "Noto Sans Thai UI" | grep -qi "Noto Sans Thai UI"
           kpsewhich lmmono10-regular.otf
           kpsewhich latinmodern-math.otf
           kpsewhich tracklang.sty
@@ -99,6 +93,10 @@ jobs:
         env:
           BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
         run: bash scripts/preflight_latex.sh
+
+      - name: Compile single chapters as an author does, from a fresh clone
+        timeout-minutes: 15
+        run: bash scripts/test_single_chapter.sh
 
       - name: Run a minimal Lwarp feature smoke test
         timeout-minutes: 10
