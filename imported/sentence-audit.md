@@ -7,6 +7,8 @@
 - Appendix D: cardiovascular and respiratory review; research methods and critical appraisal.
 
 ## Read in part
+- Neuroscience and behaviour review: source lines 1–1197 (no errors found).
+- Renal, urinary and reproductive review: source lines 1–1812.
 - Appendix E (Step 1): the running paragraphs, not the tables.
 - Very long table cells were shown cut off after about 500 characters, so their ends are unread.
 
@@ -14,6 +16,10 @@
 Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapters. These are most of the book.
 
 ## Left as written, for the author to decide
+- Renal: bladder capacity is given as 700–800 mL in the histology section and 400–500 mL under micturition.
+- Renal: the vasoactive-factor table says angiotensin II lowers GFR, while the text says it helps maintain GFR.
+- Renal: the urea figure caption says 70% is excreted, while the text says 50% is reabsorbed proximally.
+- Renal: urge incontinence voiding "often under 30 minutes apart" looks very frequent for a typical case.
 - Mycology, Trichosporon row: "note the absent budding cells and lateral conidia for its description of T. asahii" is unclear.
 - Mycology, Sporothrix row: "Mickey Mouse ears" is usually a description of Paracoccidioides.
 - Research methods: "two main approaches to minimising random error" is followed by only one.
@@ -29,6 +35,7 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - Virology: BK and JC polyomavirus cancer associations are uncertain.
 
 ## Changes made
+
 - 01-physiology-foundations.tex: “micro environment” → “microenvironment”
 - 01-physiology-foundations.tex: “internal and outer” → “internal and external”
 - cardiovascular-respiratory-system-review.tex: “Majority of water in body =” → “Most water in the body =”
@@ -90,3 +97,8 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - 02-virology.tex: “(both major components that regulate the cell cycle and cell proliferation) into oncogenes which induce uncontrolled proliferation. This occurs either through loss-of-function mutations or gain-of-function mutations.” → “(both major components that regulate the cell cycle and cell proliferation): proto-oncogenes become oncogenes, and anti-oncogenes are inactivated, which together induce uncontrolled proliferation. This occurs through gain-of-function mutations and loss-of-function mutations respectively.”
 - 02-virology.tex: “16, 18, 26, 34 and 53” → “16, 18, 31, 33, 45, 52 and 58”
 - 02-virology.tex: “(abnormal, potentially cancerous cells)” → “(squamous cells with a perinuclear halo, a sign of HPV infection)”
+- renal-urinary-reproductive-review.tex:69: “Lateral to psoas major, exits medial arcuate ligament” → “Emerges lateral to psoas major, crosses in front of quadratus lumborum”
+- renal-urinary-reproductive-review.tex:70: “Lateral to psoas major, exits medial arcuate ligament” → “Emerges lateral to psoas major, crosses in front of quadratus lumborum”
+- renal-urinary-reproductive-review.tex:74: “Obturator externus, pectineus;” → “Obturator externus, adductors, gracilis, pectineus;”
+- renal-urinary-reproductive-review.tex:153: “A rupture leaks blood and urine” → “A rupture of the spongy urethra leaks blood and urine”
+- renal-urinary-reproductive-review.tex:959: “intestinal phosphate reabsorption” → “intestinal phosphate absorption”
