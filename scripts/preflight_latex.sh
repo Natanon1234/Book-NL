@@ -35,6 +35,8 @@ if [[ -n "${BASE_REF:-}" ]]; then
   while IFS= read -r -d '' source; do
     [[ -f "$source" ]] && grep -q '^[[:space:]]*\\documentclass' "$source" || continue
     [[ "$source" == "main.tex" ]] && continue
+    # These two compile only from an appendix folder; test_single_chapter.sh tests copies.
+    [[ "$source" == appendices/*-template.tex ]] && continue
     pass "$source" || failed=1
   done < <(git diff --name-only -z --diff-filter=AMR "$BASE_REF...HEAD" -- 'chapters/*.tex' 'appendices/*.tex')
 fi

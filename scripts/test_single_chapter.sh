@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A chapter must compile on its own straight after cloning: in its own folder,
 # with no generated files, no fonts installed and no settings. Compiles copies of
-# both chapter templates and one real chapter, or the files given.
+# the three templates and one real chapter, or the files given.
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -18,13 +18,19 @@ else
   appendix="$(dirname "$(find appendices -name '*-volume.tex' -path '*/appendix 1-*' | head -n 1)")"
   cp chapters/chapter-template.tex chapters/chapter99.tex
   cp appendices/chapter-template.tex "$appendix/new-topic.tex"
-  SOURCES=(chapters/chapter99.tex "$appendix/new-topic.tex" chapters/chapter7.tex)
+  volume="appendices/appendix 99-New Appendix"
+  mkdir "$volume"
+  cp appendices/volume-template.tex "$volume/my-appendix-volume.tex"
+  cp appendices/chapter-template.tex "$volume/01-first-topic.tex"
+  SOURCES=(chapters/chapter99.tex "$appendix/new-topic.tex" "$volume/my-appendix-volume.tex" chapters/chapter7.tex)
 fi
 
 compile() {
   local source="$1" copy="$TEMP/$2" name
   cp -al "$CLONE" "$copy"  # two chapters in one folder would share temporary files
   name="$(basename "${source%.tex}")"
+  # A whole appendix takes its chapter list from this script, which .latexmkrc runs.
+  if [[ "$source" == *-volume.tex ]]; then python3 "$copy/scripts/generate_tex_includes.py" "$copy" --output-dir "$copy/build" >/dev/null; fi
   cd "$copy/$(dirname "$source")"
   if ! timeout --foreground "${STEP_TIMEOUT:-600}" \
       latexmk -norc -xelatex -interaction=nonstopmode -file-line-error "$name.tex" </dev/null >"$name.console" 2>&1; then
