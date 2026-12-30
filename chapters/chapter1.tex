@@ -1,13 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{\standalonechaptersetup{1}}{}
+\standalonechaptersetup{1}
 \chapter{General Principles of Medicine (B1)}
 \margintoc
 

@@ -1,22 +1,8 @@
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !TEX program = xelatex
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{3}
-  \fi
-}{}
-\IfFileExists{\booknlroot appendices/appendix 4-Review Notes/images/d3-figure-aquaporin-localization-kidney-cells.png}{
-  \edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
-}{
-  \edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
-}
+\standaloneappendixchaptersetup{D}{3}
 \chapter{Cell Biology Review Questions}
 \labch{appendix-d3-cellular-molecular-biology-review-questions}\index{cell biology!membrane structure and function}\index{cell biology!membrane transport}\index{cell biology!endocytosis}\index{cell biology}
 
@@ -34,14 +20,14 @@
 See \reffig{d3-aquaporin-localization-adh-immunofluorescence}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d3-figure-aquaporin-localization-kidney-cells.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d3-figure-aquaporin-localization-kidney-cells.png}
 \caption[Aquaporin localisation with and without ADH]{Immunofluorescence micrographs comparing aquaporin localisation in untreated and ADH-treated kidney cells.}
 \labfig{d3-aquaporin-localization-adh-immunofluorescence}\label{fig:appendix-figure-d3-aquaporin-localization-adh-immunofluorescence}
 \end{figure}
 See \reffig{d3-cftr-wild-type-mutant-localization}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d3-figure-cftr-localization-wild-type-mutant.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d3-figure-cftr-localization-wild-type-mutant.png}
 \caption[CFTR localisation in mock-infected, wild-type, and mutant cells]{Electron micrographs comparing mock-infected cells, wild-type CFTR localisation, and the delta-F508 CFTR mutant.}
 \labfig{d3-cftr-wild-type-mutant-localization}\label{fig:appendix-figure-d3-cftr-wild-type-mutant-localization}
 \end{figure}

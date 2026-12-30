@@ -7,22 +7,10 @@
 %   4. Add chapters to the folder with appendices/chapter-template.tex.
 %   Then delete these notes.
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixcollectionparent\endcsname
-  \else
-    \mainmatter
-    \setchapterstyle{kao}
-    \appendix
-  \fi
-}{}
+\standalonevolumesetup
 \appendixchaptergroup{F}
 \pagelayout{wide}
 \addpart{Appendix F: Appendix Title}

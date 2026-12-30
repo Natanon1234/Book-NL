@@ -1,13 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{\standalonechaptersetup{11}}{}
+\standalonechaptersetup{11}
 \chapter{Endocrine System (B11)}
 \margintoc
 \section[Normal (B11.1)]{Normal Processes (B11.1)}

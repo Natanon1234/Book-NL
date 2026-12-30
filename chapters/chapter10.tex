@@ -1,13 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{\standalonechaptersetup{10}}{}
+\standalonechaptersetup{10}
 \chapter{Reproductive System (B10)}
 \margintoc
 \section[Normal (B10.1)]{Normal Processes (B10.1)}

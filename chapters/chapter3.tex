@@ -1,13 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{\standalonechaptersetup{3}}{}
+\standalonechaptersetup{3}
 \chapter{Central and Peripheral Nervous Systems (B3)}
 \margintoc
 \section[Normal (B3.1)]{Normal Processes (B3.1)}

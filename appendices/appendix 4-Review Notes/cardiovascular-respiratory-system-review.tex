@@ -1,18 +1,8 @@
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !TEX program = xelatex
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{1}
-  \fi
-}{}
-\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\standaloneappendixchaptersetup{D}{1}
 \chapter{Cardiovascular System Review}
 \labch{appendix-d1-cardiovascular-respiratory-system-review}\index{respiratory system!anatomy and physiology}
 \margintoc
@@ -48,7 +38,7 @@
 \end{itemize}
 \noindent The typical rib and its major landmarks are illustrated in \reffig{d1-thoracic-anatomy-typical-rib-landmarks}.
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.55\textwidth,height=0.42\textheight,keepaspectratio]{\reviewnotesimagepath d1-figure-thoracic-anatomy-typical-rib-landmarks.png}
+\centering\includegraphics[width=0.55\textwidth,height=0.42\textheight,keepaspectratio]{d1-figure-thoracic-anatomy-typical-rib-landmarks.png}
 \caption[Posterior-to-anterior landmarks on a typical rib]{Posterior-to-anterior landmarks on a typical rib, including its articular facets, tubercle, angle, and costal groove.}
 \labfig{d1-thoracic-anatomy-typical-rib-landmarks}\label{fig:appendix-figure-d1-thoracic-anatomy-typical-rib-landmarks}
 \end{figure}
@@ -62,12 +52,12 @@
 \end{itemize}
 \noindent The atypical forms of ribs I, II, XI, and XII are compared in \reffig{d1-thoracic-anatomy-atypical-rib-comparison} and~\reffig{d1-thoracic-anatomy-floating-rib-landmarks}.
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.58\textwidth,height=0.46\textheight,keepaspectratio]{\reviewnotesimagepath d1-figure-thoracic-anatomy-atypical-rib-comparison.png}
+\centering\includegraphics[width=0.58\textwidth,height=0.46\textheight,keepaspectratio]{d1-figure-thoracic-anatomy-atypical-rib-comparison.png}
 \caption[Comparison of the first, second, and eighth ribs with a typical rib]{Comparison of the first, second, and eighth ribs with a typical rib, showing their distinctive articular facets, scalene tubercle, subclavian grooves, and tuberosity for serratus anterior.}
 \labfig{d1-thoracic-anatomy-atypical-rib-comparison}\label{fig:appendix-figure-d1-thoracic-anatomy-atypical-rib-comparison}
 \end{figure}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.72\textwidth,height=0.36\textheight,keepaspectratio]{\reviewnotesimagepath d1-figure-thoracic-anatomy-floating-rib-landmarks.png}
+\centering\includegraphics[width=0.72\textwidth,height=0.36\textheight,keepaspectratio]{d1-figure-thoracic-anatomy-floating-rib-landmarks.png}
 \caption[The eleventh and twelfth floating ribs]{The eleventh and twelfth floating ribs lack the neck and tubercle of typical ribs; the twelfth rib is shorter and has no distinct costal angle.}
 \labfig{d1-thoracic-anatomy-floating-rib-landmarks}\label{fig:appendix-figure-d1-thoracic-anatomy-floating-rib-landmarks}
 \end{figure}
@@ -240,7 +230,7 @@
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d1-figure-cardiovascular-histology-endocardium-purkinje-fibers.png}
+\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d1-figure-cardiovascular-histology-endocardium-purkinje-fibers.png}
 \caption[Endocardial layers and subendocardial Purkinje fibres]{Histologic section distinguishing the endothelium, subendothelial layer, subendocardial connective tissue, Purkinje fibres, and adjacent myocardium.}
 \labfig{d1-cardiovascular-histology-endocardium-purkinje-fibers}\label{fig:appendix-figure-d1-cardiovascular-histology-endocardium-purkinje-fibers}
 \end{figure}

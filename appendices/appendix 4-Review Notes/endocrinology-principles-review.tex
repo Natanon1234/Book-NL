@@ -1,19 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{8}
-  \fi
-}{}
-\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\standaloneappendixchaptersetup{D}{8}
 \chapter[Endocrinology]{Endocrinology: Principles, Pathology, and Pharmacology}
 \labch{appendix-d8-endocrinology-principles-review}
 \setcounter{margintocdepth}{1}
@@ -306,7 +295,7 @@ Effect & \textbf{Fast} & \textbf{Slow}: changes gene expression & Fast; thyroid 
 
 \begin{center}
 \begin{minipage}{\textwidth}
-\captionof{table}{“What receptor for...?” \(\star\)}\labtab{appendix-table-d8-receptor-signalling}
+\captionof{table}{“What receptor for…?” \(\star\)}\labtab{appendix-table-d8-receptor-signalling}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.317\textwidth}>{\raggedright\arraybackslash}X}
@@ -1114,7 +1103,7 @@ Primary nodular hyperplasia & \(\downarrow\) & Large nodules, or small brown-bla
 \toprule
  & \textbf{Primary} & \textbf{Secondary} \\
 \midrule
-Renin & \textbf{\(\downarrow\)} (ratio aldosterone : renin > 20) & \textbf{\(\uparrow\)} \\
+Renin & \textbf{\(\downarrow\)} (ratio aldosterone:renin > 20) & \textbf{\(\uparrow\)} \\
 Causes & \textbf{Adenoma (Conn syndrome)}, bilateral nodular hyperplasia & Low kidney perfusion: renal artery stenosis, heart failure, cirrhosis, nephrotic syndrome; dehydration, pregnancy, renin tumour \\
 \bottomrule
 \end{tabularx}

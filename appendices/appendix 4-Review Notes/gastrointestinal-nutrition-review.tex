@@ -1,19 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{9}
-  \fi
-}{}
-\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\standaloneappendixchaptersetup{D}{9}
 \chapter[Gastroenterology and Nutrition]{Gastrointestinal System and Nutrition}
 \labch{appendix-d9-gastrointestinal-nutrition-review}
 \setcounter{margintocdepth}{1}
@@ -30,7 +19,7 @@
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-upper-aerodigestive-tract.png}
+\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-upper-aerodigestive-tract.png}
 \caption[Oral cavity, pharynx, trachea, and oesophagus.]{Oral cavity, pharynx, trachea, and oesophagus. Schematic showing the nasopharynx, hard palate, oropharynx, tongue and soft tissues on the floor, cheek (lateral walls), epiglottis, soft palate, oral fissure, pharynx, trachea, and oesophagus.}
 \labfig{d9-upper-aerodigestive-tract}\index{pharynx}
 \end{figure}
@@ -41,14 +30,14 @@
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.4\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-lips.png}
+\centering\includegraphics[width=0.4\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-lips.png}
 \caption[Surface landmarks of the lips.]{Surface landmarks of the lips. The lips are circled by orbicularis oris. Cupid’s bow and the vermilion border are labelled.}
 \labfig{d9-lips}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.45\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-mouth-not-to-scale.png}
-\caption[MOUTH!]{MOUTH! A drawing by the author: “MOUTH! AHHHH! BEEP BOOP *not to scale! ... But ... MOUTH (and also GI)”.}
+\centering\includegraphics[width=0.45\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-mouth-not-to-scale.png}
+\caption[MOUTH!]{MOUTH! A drawing by the author: “MOUTH! AHHHH! BEEP BOOP *not to scale!… But … MOUTH (and also GI)”.}
 \labfig{d9-mouth-not-to-scale}\index{oral cavity}
 \end{figure}
 
@@ -245,7 +234,7 @@ Laryngopharynx & Epiglottis to cricoid cartilage & \textbf{Piriform fossa} on ea
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.45\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d10-figure-omenta.png}
+\centering\includegraphics[width=0.45\textwidth,height=0.6\textheight,keepaspectratio]{d10-figure-omenta.png}
 \caption[Lesser and greater omentum.]{Lesser and greater omentum. The lesser omentum lies along the lesser curvature of the stomach and the greater omentum hangs from the greater curvature.}
 \labfig{d10-omenta}\index{omentum}
 \end{figure}
@@ -262,7 +251,7 @@ Laryngopharynx & Epiglottis to cricoid cartilage & \textbf{Piriform fossa} on ea
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d10-figure-stomach-parts.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d10-figure-stomach-parts.png}
 \caption[Parts of the stomach.]{Parts of the stomach. Cardia, fundus, cardiac sphincter, body, pyloric area (its canal allows liquid flow), and pyloric sphincter. The fundus is supplied by the short gastric arteries.}
 \labfig{d10-stomach-parts}\index{stomach!parts}
 \end{figure}
@@ -335,7 +324,7 @@ Lymphoid tissue & Little & \textbf{Peyer’s patches} \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d10-figure-liver-visceral-surface.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d10-figure-liver-visceral-surface.png}
 \caption[Visceral surface of the liver.]{Visceral surface of the liver. Left lobe, quadrate lobe with the gallbladder, porta hepatis (hepatic artery, portal vein, bile duct, etc.), caudate lobe (by the inferior vena cava), and cystic duct. The small drawing shows the right and left lobes from the front.}
 \labfig{d10-liver-visceral-surface}\index{liver!visceral surface}
 \end{figure}
@@ -384,7 +373,7 @@ Lymphoid tissue & Little & \textbf{Peyer’s patches} \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.35\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-tongue-regions.png}
+\centering\includegraphics[width=0.35\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-tongue-regions.png}
 \caption[Regions of the tongue.]{Regions of the tongue. The sulcus terminalis separates the posterior third, which has lingual tonsils and no papillae, from the anterior two thirds, which has lingual papillae.}
 \labfig{d9-tongue-regions}\index{tongue!regions}
 \end{figure}
@@ -410,7 +399,7 @@ Lymphoid tissue & Little & \textbf{Peyer’s patches} \\
 See \reffig{d9-tongue-papillae}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-tongue-papillae.png}
+\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-tongue-papillae.png}
 \caption[The four types of lingual papillae.]{The four types of lingual papillae. Filiform, fungiform (with a taste bud), foliate, and circumvallate papillae.}
 \labfig{d9-tongue-papillae}\index{lingual papillae}
 \end{figure}
@@ -420,14 +409,14 @@ See \reffig{d9-tongue-papillae}.
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-taste-bud.png}
+\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-taste-bud.png}
 \caption[A taste bud.]{A taste bud. Onion-like structure extending through the whole epithelium and opening on the tongue surface.}
 \labfig{d9-taste-bud}\index{taste buds}
 \end{figure}
 
 \subsection{Teeth}\index{teeth!histology}
 
-hey! At least I tried...\par
+hey! At least I tried…\par
 
 \begin{center}
 \begin{minipage}{\textwidth}
@@ -454,7 +443,7 @@ hey! At least I tried...\par
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-decalcified-tooth-section.png}
+\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-decalcified-tooth-section.png}
 \caption[Decalcified section of a tooth.]{Decalcified section of a tooth. Labels show the crown, root, enamel, dentine, cementum (thin, bone-like layer), pulp (innermost), and alveolar bone attached by the periodontal ligament.}
 \labfig{d9-decalcified-tooth-section}\index{teeth!histology}
 \end{figure}
@@ -504,13 +493,13 @@ hey! At least I tried...\par
 See \reffig{d9-stomach-regions} and \reffig{d9-stomach-wall-layers}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-stomach-regions.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-stomach-regions.png}
 \caption[Regions of the stomach.]{Regions of the stomach. The oesophagus, cardia, fundus, body, pylorus, lesser curvature, and greater curvature, with the four histologic layers: mucosa, submucosa, muscularis, and serosa.}
 \labfig{d9-stomach-regions}\index{stomach!regions}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-stomach-wall-layers.png}
+\centering\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-stomach-wall-layers.png}
 \caption[Layers of the stomach wall.]{Layers of the stomach wall. Mucosa with surface epithelium, gastric pits, gastric glands, lamina propria, and muscularis mucosae; submucosa; muscularis externa with oblique, circular, and longitudinal layers; and serosa.}
 \labfig{d9-stomach-wall-layers}\index{stomach!wall layers}
 \end{figure}
@@ -527,7 +516,7 @@ See \reffig{d9-stomach-regions} and \reffig{d9-stomach-wall-layers}.
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.45\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-gastric-gland.png}
+\centering\includegraphics[width=0.45\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-gastric-gland.png}
 \caption[Gastric pit and gland structure.]{Gastric pit and gland structure. Parietal cells, chief cells, and enteroendocrine cells along the gland.}
 \labfig{d9-gastric-gland}\index{gastric glands}
 \end{figure}
@@ -573,8 +562,8 @@ Cardia & Pit = gland & Mucous; no chief cells \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-rainbow-unicorn.png}
-\caption[The space... It’s so empty!]{The space... It’s so empty! A drawing by the author: “Rainbow! UNICORN or jellyfish. Now not so empty!”}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-rainbow-unicorn.png}
+\caption[The space… It’s so empty!]{The space… It’s so empty! A drawing by the author: “Rainbow! UNICORN or jellyfish. Now not so empty!”}
 \labfig{d9-rainbow-unicorn}
 \end{figure}
 
@@ -584,8 +573,8 @@ Cardia & Pit = gland & Mucous; no chief cells \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-plicae-villi-microvilli.png}
-\caption[Folds that increase the surface area of the small intestine.]{Folds that increase the surface area of the small intestine. Plicae circulares, submucosa, villi, microvilli, and crypts of Lieberkühn. A small face beside the drawing says “Insert... msg... here”.}
+\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-plicae-villi-microvilli.png}
+\caption[Folds that increase the surface area of the small intestine.]{Folds that increase the surface area of the small intestine. Plicae circulares, submucosa, villi, microvilli, and crypts of Lieberkühn. A small face beside the drawing says “Insert… msg… here”.}
 \labfig{d9-plicae-villi-microvilli}\index{plicae circulares}
 \end{figure}
 
@@ -686,7 +675,7 @@ Serosa/adventitia & Serosa & Main = serosa & Adventitia & Adventitia \\
 \begin{itemize}
 \item \textbf{Ileocaecal junction:} the villi stop and the muscle thickens.
 \item \textbf{Appendix:} many lymphoid nodules, short crypts, even longitudinal muscle.
-\item \textbf{Rectum:} “prime site for... rectum exams”. No taeniae; thick muscularis mucosae; adventitia.
+\item \textbf{Rectum:} “prime site for… rectum exams”. No taeniae; thick muscularis mucosae; adventitia.
 \item \textbf{Anorectal junction:}\index{anorectal junction} simple columnar \(\rightarrow\) stratified squamous; submucosal venous plexus. \textbf{Internal sphincter} = circular smooth muscle; \textbf{external} = skeletal, voluntary.
 \item \textbf{Inflammatory bowel disease}\index{inflammatory bowel disease}
 \begin{itemize}
@@ -707,7 +696,7 @@ Serosa/adventitia & Serosa & Main = serosa & Adventitia & Adventitia \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.5\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-hepatic-lobule-zones.png}
+\centering\includegraphics[width=0.5\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-hepatic-lobule-zones.png}
 \caption[Hepatic lobule and oxygen zones.]{Hepatic lobule and oxygen zones. The hexagonal lobule has a central vein and a portal triad at each angle. Blood flow and lymph flow are marked. The corners have the most oxygen and the centre has the least.}
 \labfig{d9-hepatic-lobule-zones}\index{hepatic lobule!zones}
 \end{figure}
@@ -757,7 +746,7 @@ Serosa/adventitia & Serosa & Main = serosa & Adventitia & Adventitia \\
 See \reffig{d9-pancreas-parts}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.5\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-pancreas-parts.png}
+\centering\includegraphics[width=0.5\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-pancreas-parts.png}
 \caption[Parts of the pancreas.]{Parts of the pancreas. Head, neck, body, and tail, with the main pancreatic duct, the duodenum, and the connective tissue “capsule”.}
 \labfig{d9-pancreas-parts}\index{pancreas}
 \end{figure}
@@ -947,7 +936,7 @@ Macronutrient range (AMDR) & Carbohydrate 45--65\%, fat 20--35\%, protein 10--35
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.4\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-model-patient.png}
+\centering\includegraphics[width=0.4\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-model-patient.png}
 \caption[“Model patient!”]{“Model patient!” A drawing by the author of the digestive tract, with the caption “Yes or patient model?”}
 \labfig{d9-model-patient}
 \end{figure}
@@ -1093,7 +1082,7 @@ Upper GI stimulation & Motilin & \(\uparrow\) Phase 3 contraction of migrating m
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-peristalsis-segmentation.png}
+\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-peristalsis-segmentation.png}
 \caption[Peristalsis and segmentation.]{Peristalsis and segmentation. In peristalsis, circular muscle contracts in the contracting segment, which raises intraluminal pressure, while longitudinal muscle contracts and circular muscle relaxes in the receiving segment. In mixing, the propulsive and receiving segments swap around repeatedly.}
 \labfig{d9-peristalsis-segmentation}\index{peristalsis}
 \end{figure}
@@ -1325,7 +1314,7 @@ Kupffer cells & Phagocytosis & Infection \\
 
 \subsection{Bile and Gallbladder}\index{bile}\index{gallbladder!physiology}
 \begin{itemize}
-\item \(\star\) \textbf{Bile = bile salts : lecithin : cholesterol 10 : 3 : 1, + bilirubin.}\index{bile salts}\index{lecithin} \(\star\) If cholesterol rises \(\rightarrow\) \textbf{gallstones}\index{gallstones} (bilirubin and calcium stones also occur).
+\item \(\star\) \textbf{Bile = bile salts:lecithin:cholesterol 10:3:1, + bilirubin.}\index{bile salts}\index{lecithin} \(\star\) If cholesterol rises \(\rightarrow\) \textbf{gallstones}\index{gallstones} (bilirubin and calcium stones also occur).
 \item \textbf{Bile salts:} cholesterol \(\rightarrow\) (7α-hydroxylase) \(\rightarrow\) cholic and chenodeoxycholic acid (primary) \(\rightarrow\) + \textbf{taurine or glycine} \(\rightarrow\) soluble in water.
 \item They are a “detergent”: break fat into droplets and form \(\star\) \textbf{micelles}\index{micelles} (fat inside, water outside) \(\star\) that cross the unstirred water layer to the enterocyte\index{enterocytes}.
 \item \textbf{Lecithin} dissolves cholesterol. \textbf{Bilirubin} is waste and gives the colour. Some drugs leave in bile (ampicillin\index{ampicillin}, tetracycline).
@@ -1435,7 +1424,7 @@ Into the blood & \textbf{GLUT2} \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.35\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d9-figure-amino-acid-car.png}
+\centering\includegraphics[width=0.35\textwidth,height=0.6\textheight,keepaspectratio]{d9-figure-amino-acid-car.png}
 \caption[“A lot of AA (amino acid) but no AAA!”]{“A lot of AA (amino acid) but no AAA!” A drawing by the author of a broken-down car.}
 \labfig{d9-amino-acid-car}
 \end{figure}
@@ -1776,7 +1765,7 @@ III (morbid/severe) & \(\geq\)40 & -- \\
 
 \subsection{Fed and Fasted States}\index{fasted state}
 \begin{itemize}
-\item \(\star\) \textbf{The insulin : glucagon ratio decides.}\index{glucagon} Insulin \(\downarrow\) glucose and stores. Glucagon, adrenaline, cortisol, growth hormone\index{growth hormone} and thyroid hormone \(\uparrow\) glucose. \(\star\) (Remember only the final effect.)
+\item \(\star\) \textbf{The insulin:glucagon ratio decides.}\index{glucagon} Insulin \(\downarrow\) glucose and stores. Glucagon, adrenaline, cortisol, growth hormone\index{growth hormone} and thyroid hormone \(\uparrow\) glucose. \(\star\) (Remember only the final effect.)
 \end{itemize}
 
 \begin{center}
@@ -1963,7 +1952,7 @@ Cause & Rapid stretch, strong contraction, ischaemia, inflammation & Inflamed pa
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.62\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d10-figure-visceral-pain-regions.png}
+\centering\includegraphics[width=0.62\textwidth,height=0.6\textheight,keepaspectratio]{d10-figure-visceral-pain-regions.png}
 \caption[Regions of visceral pain.]{Regions of visceral pain. Foregut pain (stomach, first part of the duodenum, liver, gallbladder, pancreas) is felt in the epigastrium, midgut pain (second part of the duodenum to the proximal two thirds of the transverse colon) around the umbilicus, and hindgut pain (distal third of the transverse colon to the rectum) in the suprapubic region.}
 \labfig{d10-visceral-pain-regions}\index{visceral pain!regions}
 \end{figure}
@@ -2643,7 +2632,7 @@ Enzymes & Normal & \textbf{ALT, AST} & \textbf{ALP, GGT} \\
 
 \begin{itemize}
 \item \textbf{ALT > AST:} virus, drug, ischaemia, fatty liver, autoimmune. Very high (thousands) in acute hepatitis.
-\item \(\star\) \textbf{AST : ALT > 2 : 1}, AST < 400 \(\rightarrow\) \textbf{alcohol}. \(\star\) Also cirrhosis. Outside the liver: rhabdomyolysis\index{rhabdomyolysis}, hard exercise, hypothyroidism\index{hypothyroidism}.
+\item \(\star\) \textbf{AST:ALT > 2:1}, AST < 400 \(\rightarrow\) \textbf{alcohol}. \(\star\) Also cirrhosis. Outside the liver: rhabdomyolysis\index{rhabdomyolysis}, hard exercise, hypothyroidism\index{hypothyroidism}.
 \end{itemize}
 
 \section{Portal Hypertension}\index{portal hypertension}

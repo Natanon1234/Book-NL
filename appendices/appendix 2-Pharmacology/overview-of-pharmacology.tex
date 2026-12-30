@@ -1,32 +1,28 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{B}{1}
-  \fi
-}{}
+\standaloneappendixchaptersetup{B}{1}
 \chapter{Overview of Pharmacology}
 \margintoc
 
-\def\overviewpharmacologyparent{true}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-    \subfile{01-pharmacokinetics.tex}
-    \subfile{02-pharmacodynamics.tex}
-  \else
-    \subfile{\booknlroot appendices/appendix 2-Pharmacology/01-pharmacokinetics.tex}
-    \subfile{\booknlroot appendices/appendix 2-Pharmacology/02-pharmacodynamics.tex}
-  \fi
-}{
-  \subfile{01-pharmacokinetics.tex}
-  \subfile{02-pharmacodynamics.tex}
-}
+\section{Pharmacokinetics}\index{pharmacokinetics}
+\labsec{pharmacology_pharmacokinetics}
+
+\subsection{Absorption}\index{drug absorption}
+
+\subsection{Distribution}\index{drug distribution}
+
+\subsection{Metabolism}\index{drug metabolism}
+
+\subsection{Elimination}\index{drug elimination}
+
+\section{Pharmacodynamics}\index{pharmacodynamics}
+\labsec{pharmacology_pharmacodynamics}
+
+\subsection[Drug targets]{Drug Targets and Mechanisms}
+
+\subsection{Dose-response Relationships}\index{dose--response relationships}
+
+\subsection{Agonists and Antagonists}\index{agonist}\index{antagonist}
 \end{document}

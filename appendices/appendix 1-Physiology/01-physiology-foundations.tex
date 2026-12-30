@@ -1,18 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{A}{1}
-  \fi
-}{}
+\standaloneappendixchaptersetup{A}{1}
 \chapter{Introduction to the Cellular and Molecular Basics of Physiology}
 \margintoc
 
@@ -65,7 +55,7 @@ During a neuronal action potential\index{action potential}, voltage-gated Na\tex
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{\booknlroot appendices/appendix 1-Physiology/images/a1-membrane-transport-electrochemical-gradient.png}
+  \includegraphics[width=\textwidth]{a1-membrane-transport-electrochemical-gradient.png}
   \caption[Membrane transport and electrochemical gradients]{Forms of membrane transport and the influence of the membrane. (A) Passive transport moves solutes down their concentration or electrochemical gradient by simple diffusion, channels, or passive carriers. Active transport moves solutes against a gradient and requires metabolic energy. (B) The electrochemical gradient\index{electrochemical gradient} combines the concentration gradient and membrane potential; the electrical and chemical components may reinforce or oppose one another. Source: reproduced from Fig.~11--4 in \textit{Molecular Biology of the Cell}, 7th ed.~\cite[chap.~11, fig.~11--4]{Alberts2022MBoC}.}
   \labfig{a1-membrane-transport-electrochemical-gradient}
 \end{figure}

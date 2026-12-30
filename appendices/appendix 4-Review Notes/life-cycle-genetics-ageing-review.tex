@@ -1,19 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{7}
-  \fi
-}{}
-\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\standaloneappendixchaptersetup{D}{7}
 \chapter{The Cycle of Life: Genetics, Growth, and Ageing}
 \labch{appendix-d7-life-cycle-genetics-ageing-review}\index{genetics!human genetics}\index{ageing}
 \margintoc
@@ -492,7 +481,7 @@ Elderly & Protein & Sarcopenia \\
 \end{minipage}
 \end{center}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{\reviewnotesimagepath d7-figure-fetal-circulation.png}\par\caption[Fetal circulation and its three shunts, with oxygen saturations.]{Fetal circulation and its three shunts, with oxygen saturations. Diagram of the fetal circulation. Oxygenated blood leaves the placenta in the umbilical vein and bypasses the liver through the ductus venosus (90\% saturated) to the inferior vena cava (20\%). In the right atrium (67\%) it is directed through the foramen ovale to the left heart (62\%) and ascending aorta (62\%). Superior vena cava blood (30\%) enters the right heart, and the ductus arteriosus connects the pulmonary trunk to the descending aorta (58\%). Two umbilical arteries return blood to the placenta.}\labfig{d7-fetal-circulation}
+\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{d7-figure-fetal-circulation.png}\par\caption[Fetal circulation and its three shunts, with oxygen saturations.]{Fetal circulation and its three shunts, with oxygen saturations. Diagram of the fetal circulation. Oxygenated blood leaves the placenta in the umbilical vein and bypasses the liver through the ductus venosus (90\% saturated) to the inferior vena cava (20\%). In the right atrium (67\%) it is directed through the foramen ovale to the left heart (62\%) and ascending aorta (62\%). Superior vena cava blood (30\%) enters the right heart, and the ductus arteriosus connects the pulmonary trunk to the descending aorta (58\%). Two umbilical arteries return blood to the placenta.}\labfig{d7-fetal-circulation}
 \end{figure}
 \begin{itemize}
 \item Foramen ovale closes as left atrial pressure exceeds right, by pressure gradient\index{foramen ovale}
@@ -911,10 +900,10 @@ Structure of a tooth\par
 \item Concern = if a tooth is 6 months late (compared to partner tooth)
 \end{itemize}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{\reviewnotesimagepath d7-figure-primary-teeth.png}\par\caption[Primary teeth, upper and lower arches.]{Primary teeth, upper and lower arches. Occlusal view of the 20 primary teeth. In each half of the upper and lower arches, from the midline: central incisor, lateral incisor, canine (cuspid), first molar and second molar.}\labfig{d7-primary-teeth}
+\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{d7-figure-primary-teeth.png}\par\caption[Primary teeth, upper and lower arches.]{Primary teeth, upper and lower arches. Occlusal view of the 20 primary teeth. In each half of the upper and lower arches, from the midline: central incisor, lateral incisor, canine (cuspid), first molar and second molar.}\labfig{d7-primary-teeth}
 \end{figure}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{\reviewnotesimagepath d7-figure-permanent-teeth.png}\par\caption[Permanent teeth, upper and lower arches.]{Permanent teeth, upper and lower arches. Occlusal view of the 32 permanent teeth. In each half of the upper and lower arches, from the midline: central incisor, lateral incisor, canine (cuspid), first premolar (first bicuspid), second premolar (second bicuspid), first molar, second molar and third molar (wisdom tooth).}\labfig{d7-permanent-teeth}
+\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{d7-figure-permanent-teeth.png}\par\caption[Permanent teeth, upper and lower arches.]{Permanent teeth, upper and lower arches. Occlusal view of the 32 permanent teeth. In each half of the upper and lower arches, from the midline: central incisor, lateral incisor, canine (cuspid), first premolar (first bicuspid), second premolar (second bicuspid), first molar, second molar and third molar (wisdom tooth).}\labfig{d7-permanent-teeth}
 \end{figure}
 \begin{center}
 \begin{minipage}{\textwidth}
@@ -1488,7 +1477,7 @@ Oestradiol (E) + norgestimate & Prefest (oestrogen/intermittent progestogen) & 1
 
 \subsubsection{Demographics}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{\reviewnotesimagepath d7-figure-population-pyramids.png}\par\caption[Expansive, stationary and constrictive population pyramids.]{Expansive, stationary and constrictive population pyramids. Three simplified population pyramids. Expansive: an upright triangle, positive (rapid) growth. Stationary: a square, slow (steady) growth. Constrictive: an inverted triangle, negative growth.}\labfig{d7-population-pyramids}
+\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{d7-figure-population-pyramids.png}\par\caption[Expansive, stationary and constrictive population pyramids.]{Expansive, stationary and constrictive population pyramids. Three simplified population pyramids. Expansive: an upright triangle, positive (rapid) growth. Stationary: a square, slow (steady) growth. Constrictive: an inverted triangle, negative growth.}\labfig{d7-population-pyramids}
 \end{figure}
 \begin{itemize}
 \item Expansive = high fertility and mortality \(\rightarrow\) developing countries
@@ -1496,7 +1485,7 @@ Oestradiol (E) + norgestimate & Prefest (oestrogen/intermittent progestogen) & 1
 \item Constrictive = low fertility and mortality \(\rightarrow\) high burden of supporting the elderly population
 \end{itemize}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{\reviewnotesimagepath d7-figure-demographic-transition.png}\par\caption[The five stages of the demographic transition (Our World in Data).]{The five stages of the demographic transition (Our World in Data). Line graph of birth rate, death rate and total population across five stages. Birth and death rates both start near 40 per 1,000 per year; the death rate falls in stage 2, the birth rate falls in stage 3, and both settle near 10 per 1,000 by stage 4. Population rises most in stages 2 and 3, then levels off. Stage 5 is uncertain. Population pyramids below change from a narrow spike to a broad dome.}\labfig{d7-demographic-transition}
+\centering\includegraphics[width=0.82\textwidth,height=0.60\textheight,keepaspectratio]{d7-figure-demographic-transition.png}\par\caption[The five stages of the demographic transition (Our World in Data).]{The five stages of the demographic transition (Our World in Data). Line graph of birth rate, death rate and total population across five stages. Birth and death rates both start near 40 per 1,000 per year; the death rate falls in stage 2, the birth rate falls in stage 3, and both settle near 10 per 1,000 by stage 4. Population rises most in stages 2 and 3, then levels off. Stage 5 is uncertain. Population pyramids below change from a narrow spike to a broad dome.}\labfig{d7-demographic-transition}
 \end{figure}
 \begin{center}
 \begin{minipage}{\textwidth}

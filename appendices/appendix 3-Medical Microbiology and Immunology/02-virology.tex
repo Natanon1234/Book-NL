@@ -1,19 +1,9 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{C}{2}
-  \fi
-}{}
+\standaloneappendixchaptersetup{C}{2}
 \chapter{Virology: Viruses and Viral Diseases}
 \labch{appendix-c2-virology}\index{virus!prevention and control}\index{virus!antiviral treatment}\index{virus!general principles}
 {}\margintoc{}
@@ -154,7 +144,7 @@ The following table summarises selected viruses; see \reftab{viral-pathogen-summ
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\textwidth]{\booknlroot appendices/appendix 3-Medical Microbiology and Immunology/images/transmitroute.png}
+  \includegraphics[width=\textwidth]{transmitroute.png}
   \caption[Common routes of viral transmission]{Common routes of transmission for viruses between humans are depicted, along with viruses that typically utilise each mechanism. Reproduced from \textit{Fenner and White’s Medical Virology}, 5th ed.~\cite{Burrell2017MedicalVirology}.}
   \labfig{transmissionroute}
 
@@ -173,7 +163,7 @@ Capsid morphology provides a useful structural description. Common forms include
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\textwidth]{\booknlroot appendices/appendix 3-Medical Microbiology and Immunology/images/c2-capsid-shapes.png}
+  \includegraphics[width=\textwidth]{c2-capsid-shapes.png}
   \caption[Common viral capsid morphologies]{Three common viral capsid morphologies: helical, icosahedral, and complex. The bacteriophage shown has an icosahedral head and a protein tail with tail fibres. Reproduced from CK-12 Foundation, \textit{The Living Environment}, section 14.2~\cite{CK12CapsidShapes}.}
   \labfig{c2-capsid-shapes}
 
@@ -191,7 +181,7 @@ The Baltimore classification groups viruses according to their genetic material.
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\textwidth]{\booknlroot appendices/appendix 3-Medical Microbiology and Immunology/images/c2-baltimore-classification.png}
+  \includegraphics[width=\textwidth]{c2-baltimore-classification.png}
   \caption[Baltimore classification of viruses]{The seven groups of the Baltimore classification, organised by viral genome type and the pathway used to produce mRNA and viral proteins. Reproduced from ViralZone~\cite{ViralZoneBaltimore}.}
   \labfig{c2-baltimore-classification}
 
@@ -206,7 +196,7 @@ A successful infection may be classified further based on the duration. Infectio
 
 \begin{figure}[htbp]
 \centering
-  \includegraphics[width=\textwidth]{\booknlroot appendices/appendix 3-Medical Microbiology and Immunology/images/c3-infect-stages}
+  \includegraphics[width=\textwidth]{c3-infect-stages.png}
   \caption[General patterns of viral infection]{General patterns of infection. Relative virus particle production is plotted as a function of time after infection
 (blue line). The time during which symptoms are present is indicated by the orange shaded area. Reproduced from~\cite{flint2015principles}.}
   \labfig{c2-viral_stage}
@@ -1385,7 +1375,7 @@ Diagnosis may be made with clinical features in addition to serological methods 
 \hepfld{Others} Dengue, Ebola/Lassa, measles, rubella, parvovirus B19, HHV-6,
  enteroviruses (neonates), SARS-CoV-2};
 
-% ======================= ROW 1 : REFERENCE TABLES =====================
+% ======================= ROW 1: REFERENCE TABLES =====================
 \coordinate (B1) at ([yshift=-1cm]current bounding box.south);
 
 \node[hep panel=hepSlate, anchor=north west, text width=14.2cm] (cmp) at (havh.west |- B1) {%
@@ -1462,7 +1452,7 @@ Long-term & Usually full recovery & Cirrhosis in 5--10\,y, HCC, decompensation\\
  PWID, people from endemic regions, HIV/HCV co-infection, MSM, sex workers,
  unexplained flares or active disease with low HBV DNA.}};
 
-% ======================= ROW 2 : CLINICAL PANELS ======================
+% ======================= ROW 2: CLINICAL PANELS ======================
 \coordinate (B2) at ([yshift=-0.6cm]current bounding box.south);
 
 \node[hep panel=hepAmber, anchor=north west, text width=11.85cm] (clin) at (havh.west |- B2) {%

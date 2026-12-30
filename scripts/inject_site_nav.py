@@ -739,7 +739,7 @@ def locate_anchors(pages: dict[str, str]) -> tuple[dict, dict, dict]:
         section = box = ""
         for heading, box_number, anchor in SECTION_MARK.findall(text):
             if heading:
-                section = heading
+                section = html.unescape(heading).strip()  # Lwarp ends the number with an em space
             elif box_number:
                 box = box_number
             else:

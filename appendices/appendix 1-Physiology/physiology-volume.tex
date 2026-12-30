@@ -1,20 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixcollectionparent\endcsname
-  \else
-    \mainmatter
-    \setchapterstyle{kao}
-    \appendix
-  \fi
-}{}
+\standalonevolumesetup
 \appendixchaptergroup{A}
 \pagelayout{wide}
 \addpart{Appendix A: Physiology}

@@ -1,22 +1,8 @@
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !TEX program = xelatex
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{2}
-  \fi
-}{}
-\IfFileExists{\booknlroot appendices/appendix 4-Review Notes/images/d2-figure-research-study-design-framework.png}{
-  \edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
-}{
-  \edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
-}
+\standaloneappendixchaptersetup{D}{2}
 \chapter{Research Methods and Critical Appraisal}
 \labch{appendix-research-methods-critical-appraisal}\index{research methods!study design}\index{research methods!critical appraisal}\index{research methods!study validity}\index{research methods!bias and error}\index{research methods!diagnostic, therapeutic, and prognostic research}\index{research methods}\index{critical appraisal}
 
@@ -55,7 +41,7 @@
 \subsection{Aspects of Research}\index{research!design and methods}
 \subsubsection{Theoretical Design}\index{research design!theoretical framework}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-research-study-design-framework.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-research-study-design-framework.png}
 \caption[Research-question flow from population to study measurements]{The diagram follows a research question from the target population and phenomenon of interest through the study plan, intended sample, and variables to the actual subjects and measurements, distinguishing truth in the universe, truth in the study, and study findings.}
 \labfig{d2-research-study-design-framework}\label{fig:appendix-figure-d2-research-study-design-framework}
 \end{figure}
@@ -67,7 +53,7 @@
 \end{itemize}
 \end{itemize}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-research-causal-descriptive-designs.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-research-causal-descriptive-designs.png}
 \caption[Causal designs isolate an exposure–outcome relationship]{Causal designs isolate an exposure–outcome relationship, whereas descriptive designs consider several determinants associated with diagnosis or prognosis.}
 \labfig{d2-research-causal-and-descriptive-designs}\label{fig:appendix-figure-d2-research-causal-and-descriptive-designs}
 \end{figure}
@@ -138,7 +124,7 @@ See \reftab{appendix-table-d2-cross-sectional-study-strengths-limitations}.
 See \reffig{d2-study-design-retrospective-prospective-case-control-timelines}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-study-design-retrospective-prospective-case.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-study-design-retrospective-prospective-case.png}
 \caption[Comparison of retrospective and prospective cohort designs]{Comparison of retrospective and prospective cohort designs, which begin with exposure and assess disease, with case--control sampling, which begins with disease status and looks back for prior exposure.}
 \labfig{d2-study-design-retrospective-prospective-case-control-timelines}\label{fig:appendix-figure-d2-study-design-retrospective-prospective-case-control-timelines}
 \end{figure}
@@ -147,7 +133,7 @@ See \reffig{d2-study-design-retrospective-prospective-case-control-timelines}.
 \item Experimental studies assign an intervention; randomised controlled trials use random allocation, while quasi-experimental designs do not.
 \end{itemize}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-research-study-validity-inference-pathway.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-research-study-validity-inference-pathway.png}
 \caption[How study-design errors affect research inference]{The diagram shows how errors in study design and implementation can affect inference between the research question, target population, study plan, intended sample, actual subjects, and measured findings, illustrating external and internal validity.}
 \labfig{d2-research-study-validity-inference-pathway}\label{fig:appendix-figure-d2-research-study-validity-inference-pathway}
 \end{figure}
@@ -179,7 +165,7 @@ See \reffig{d2-study-design-retrospective-prospective-case-control-timelines}.
 See \reffig{d2-evidence-based-medicine-clinical-expertise-evidence-values}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-evidence-based-medicine-clinical-expertise.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-evidence-based-medicine-clinical-expertise.png}
 \caption[Components of evidence-based decisions]{Evidence-based decisions balance the best available research with practitioner expertise and the patient's circumstances and preferences.}
 \labfig{d2-evidence-based-medicine-clinical-expertise-evidence-values}\label{fig:appendix-figure-d2-evidence-based-medicine-clinical-expertise-evidence-values}
 \end{figure}
@@ -196,12 +182,12 @@ See \reffig{d2-evidence-based-medicine-clinical-expertise-evidence-values}.
 \item \textbf{Acquire} the best evidence using the hierarchy of evidence (see Figures~\reffig{d2-evidence-hierarchy-pyramid} and~\reffig{d2-evidence-hierarchy-search-and-processing}).
 \end{itemize}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-evidence-hierarchy-pyramid.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-evidence-hierarchy-pyramid.png}
 \caption[The pyramid summarises a commonly taught ordering of evidence sources]{The pyramid summarises a commonly taught ordering of evidence sources; the most appropriate design depends on the clinical question.}
 \labfig{d2-evidence-hierarchy-pyramid}\label{fig:appendix-figure-d2-evidence-hierarchy-pyramid}
 \end{figure}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-evidence-hierarchy-search-processing.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-evidence-hierarchy-search-processing.png}
 \caption[Question-specific evidence hierarchies and research processing]{The diagram links question-specific evidence hierarchies to primary studies, evidence synthesis, and progressively processed research resources.}
 \labfig{d2-evidence-hierarchy-search-and-processing}\label{fig:appendix-figure-d2-evidence-hierarchy-search-and-processing}
 \end{figure}
@@ -388,7 +374,7 @@ See \reftab{appendix-table-d2-critical-appraisal-discussion-summary-prompts}.
 See \reffig{d2-study-validity-external-internal-inference}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-study-validity-external-internal-inference.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-study-validity-external-internal-inference.png}
 \caption[External and internal validity]{External validity concerns the inference from the target population to the study plan; internal validity concerns the inference from the plan to the observed study findings.}
 \labfig{d2-study-validity-external-internal-inference}\label{fig:appendix-figure-d2-study-validity-external-internal-inference}
 \end{figure}
@@ -613,7 +599,7 @@ Before clinical trials, preclinical laboratory studies, which may take several y
 See \reffig{d2-clinical-trial-development-phases}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-clinical-trial-development-phases.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-clinical-trial-development-phases.png}
 \caption[Phases of clinical trials]{Clinical-trial phases progress from initial human safety evaluation to larger efficacy studies and post-marketing surveillance; the sample sizes shown are illustrative.}
 \labfig{d2-clinical-trial-development-phases}\label{fig:appendix-figure-d2-clinical-trial-development-phases}
 \end{figure}
@@ -774,7 +760,7 @@ Cohort studies & Individuals \\\bottomrule
 \end{itemize}
 \subsection{Sample Allocation}
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-random-allocation-study-groups-outcomes.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-random-allocation-study-groups-outcomes.png}
 \caption[A study sample is randomised into intervention and control groups]{A study sample is randomised into intervention and control groups, with outcomes measured after allocation.}
 \labfig{d2-random-allocation-study-groups-outcomes}\label{fig:appendix-figure-d2-random-allocation-study-groups-outcomes}
 \end{figure}
@@ -845,7 +831,7 @@ Precision is assessed as the reproducibility of repeated measurements. Within-ob
 See \reffig{d2-measurement-repeatability-within-between-observers}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d2-figure-measurement-repeatability-between-observers.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d2-figure-measurement-repeatability-between-observers.png}
 \caption[Assessing repeatability]{Repeatability is assessed by comparing repeated measurements made by one observer and by comparing measurements across observers.}
 \labfig{d2-measurement-repeatability-within-between-observers}\label{fig:appendix-figure-d2-measurement-repeatability-within-between-observers}
 \end{figure}

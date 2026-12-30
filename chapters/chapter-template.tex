@@ -6,15 +6,10 @@
 %   Then delete these notes and any example below that you do not need.
 %   More examples: chapters/chapter0.tex and docs/writing-in-latex.md
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{\standalonechaptersetup{12}}{}
+\standalonechaptersetup{12}
 \chapter{Chapter Title}
 \labch{my-topic}
 \margintoc
@@ -49,7 +44,7 @@ Write in short sentences. Link to another place with \refsec{my-topic-first-topi
 % remove the % signs.
 % \begin{figure}[htbp]
 %   \centering
-%   \includegraphics[width=0.8\textwidth]{\booknlroot chapters/images/chapter-12-short-description.png}
+%   \includegraphics[width=0.8\textwidth]{chapter-12-short-description.png}
 %   \caption[Short title.]{Short title. Full description, with the source of the picture.}
 %   \labfig{my-topic-short-description}
 % \end{figure}

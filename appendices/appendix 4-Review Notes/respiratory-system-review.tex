@@ -1,19 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{10}
-  \fi
-}{}
-\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\standaloneappendixchaptersetup{D}{10}
 \chapter{Respiratory System}
 \labch{appendix-d10-respiratory-system-review}
 \setcounter{margintocdepth}{1}
@@ -236,7 +225,7 @@ Alveolus & Type I + type II pneumocytes & None & None & None \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.9\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-nasal-cavity.png}
+\centering\includegraphics[width=0.9\textwidth,height=0.6\textheight,keepaspectratio]{d11-figure-nasal-cavity.png}
 \caption[Anatomy of the nasal cavity.]{Anatomy of the nasal cavity. Superior, middle, and inferior nasal conchae (the conchae increase surface area); superior meatus (opening of the posterior ethmoidal sinus); middle meatus (opening of the frontal, anterior and middle ethmoidal, and maxillary sinuses); and the opening of the nasolacrimal duct below the inferior concha, above the horizontal palatine. The lower sketch marks the vestibule, respiratory region, and olfactory region.}
 \labfig{d11-nasal-cavity}\index{nasal conchae}\index{nasal meatus}\index{nasolacrimal duct}
 \end{figure}
@@ -261,7 +250,7 @@ Alveolus & Type I + type II pneumocytes & None & None & None \\
 \subsection{Paranasal Sinuses}\index{paranasal sinuses}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.5\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-paranasal-sinuses.png}
+\centering\includegraphics[width=0.5\textwidth,height=0.6\textheight,keepaspectratio]{d11-figure-paranasal-sinuses.png}
 \caption[Paranasal sinuses.]{Paranasal sinuses. Frontal, ethmoid, and maxillary sinuses seen from the front.}
 \labfig{d11-paranasal-sinuses}\index{frontal sinus}\index{ethmoid sinuses}\index{maxillary sinus}
 \end{figure}
@@ -401,7 +390,7 @@ Alveolar macrophage (dust cell) & In the septum and the lumen & Eats dust and de
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d12-figure-circulation-loop.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d12-figure-circulation-loop.png}
 \caption[Circulation between the heart, body, and lung.]{Circulation between the heart, body, and lung. Blood enters the right atrium (RA) and is pumped by the right ventricle (RV) to the lung; it returns to the left atrium (LA) and is pumped to the body.}
 \labfig{d12-circulation-loop}\index{pulmonary circulation}
 \end{figure}
@@ -418,7 +407,7 @@ Alveolar macrophage (dust cell) & In the septum and the lumen & Eats dust and de
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-spirogram.png}
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{d11-figure-spirogram.png}
 \caption[Lung volumes on a spirogram.]{Lung volumes on a spirogram. The author’s tracing shows inspiratory capacity (IC), vital capacity, inspiratory reserve volume (IRV), tidal volume (V\textsubscript{T}), expiratory reserve volume (ERV), residual volume, total lung capacity (TLC), and functional residual capacity (FRC).}
 \labfig{d11-spirogram}\index{spirogram}
 \end{figure}
@@ -455,7 +444,7 @@ Residual & 1,200 mL & TLC & 5,900 mL \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-flow-volume-fev1.png}
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{d11-figure-flow-volume-fev1.png}
 \caption[Flow--volume loop and forced expiration curves.]{Flow--volume loop and forced expiration curves. Left: flow against volume, with peak expiratory flow, FEV1 (volume expired forcibly in the first second), and vital capacity. Right: volume against time for the normal lung, obstructive disease, and restrictive lung disease, with FEV1 and FVC.}
 \labfig{d11-flow-volume-fev1}\index{flow-volume loop}\index{peak expiratory flow}
 \end{figure}
@@ -545,7 +534,7 @@ Result & TLC \(\downarrow\) & FRC \(\uparrow\), hyperinflation, collapsed small 
 \end{center}
 
 \begin{itemize}
-\item \textbf{Barrel-shaped chest:} air trapped for years (COPD for more than 10 years). The antero-posterior : transverse diameter goes from 1:2 to nearly \textbf{1:1}.
+\item \textbf{Barrel-shaped chest:} air trapped for years (COPD for more than 10 years). The antero-posterior:transverse diameter goes from 1:2 to nearly \textbf{1:1}.
 \item \textbf{Emphysema:}\index{emphysema} smoke particles stay in the alveoli \(\rightarrow\) inflammation \(\rightarrow\) alveolar walls dissolve \(\rightarrow\) air spaces with carbon deposits.
 \end{itemize}
 
@@ -738,7 +727,7 @@ Severe & <40 mmHg \\
 \end{center}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-oxyhaemoglobin-curve.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d11-figure-oxyhaemoglobin-curve.png}
 \caption[Oxyhaemoglobin dissociation curve.]{Oxyhaemoglobin dissociation curve. Hb saturation against PO\textsubscript{2} in blood. The steep part is marked as reduced (depleted) blood and the plateau as oxygenated (full) blood.}
 \labfig{d11-oxyhaemoglobin-curve}\index{haemoglobin saturation}
 \end{figure}
@@ -842,7 +831,7 @@ Temperature & Body temperature \(\uparrow\) \(\rightarrow\) hypothalamus & Minut
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.5\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-apneusis.png}
+\centering\includegraphics[width=0.5\textwidth,height=0.6\textheight,keepaspectratio]{d11-figure-apneusis.png}
 \caption[Apneusis compared with normal breathing.]{Apneusis compared with normal breathing. Upper trace: apneusis, with prolonged inspiratory plateaus. Lower trace: normal breathing.}
 \labfig{d11-apneusis}\index{apneusis}
 \end{figure}
@@ -1167,7 +1156,7 @@ Lung & Microbes come by \textbf{micro-aspiration} and the air & Like the orophar
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.85\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-jugular-venous-wave.png}
+\centering\includegraphics[width=0.85\textwidth,height=0.6\textheight,keepaspectratio]{d11-figure-jugular-venous-wave.png}
 \caption[Jugular venous wave.]{Jugular venous wave. a, right atrial contraction; c, right ventricular contraction (tricuspid closure); x, right atrial relaxation (ventricular systole), filling; v, late systolic/early diastolic filling of the right atrium (slowed filling); y, diastolic right atrial emptying as the ventricles fill (early diastole).}
 \labfig{d11-jugular-venous-wave}\index{jugular venous waveform}
 \end{figure}
@@ -1320,7 +1309,7 @@ Auscultation & Vesicular or bronchial breath sounds; crackles, wheeze, rhonchi; 
 
 \subsection{Pneumonia}\index{pneumonia}
 \begin{itemize}
-\item \textbf{{\thaifont ปอดบวม}} (“swollen lung”): infection and inflammation of the lung. The alveoli\index{alveoli} fill with exudate, so the lung is firm (\textbf{consolidation}\index{consolidation}); at autopsy it is waterlogged.
+\item \textbf{ปอดบวม} (“swollen lung”): infection and inflammation of the lung. The alveoli\index{alveoli} fill with exudate, so the lung is firm (\textbf{consolidation}\index{consolidation}); at autopsy it is waterlogged.
 \item \(\star\) \textbf{Fever + cough + shortness of breath}, with crackles. \(\star\) Chest X-ray \(\pm\) CT.
 \item \textbf{Acute} (3--7 days): bacterial or viral. \textbf{Chronic:} tuberculosis, fungal.
 \end{itemize}
@@ -1497,7 +1486,7 @@ Progressive or miliary & Weak immunity: spreads through lymph and blood to the l
 
 \subsubsection{Emphysema}\index{emphysema}
 \begin{itemize}
-\item \(\star\) \textbf{Irreversible} large air spaces beyond the terminal bronchiole\index{terminal bronchioles}; \textbf{walls destroyed without fibrosis} ({\thaifont ถุงลมโป่งพอง}). \(\star\)
+\item \(\star\) \textbf{Irreversible} large air spaces beyond the terminal bronchiole\index{terminal bronchioles}; \textbf{walls destroyed without fibrosis} (ถุงลมโป่งพอง). \(\star\)
 \item \textbf{Smoke and pollution}, or \textbf{α\textsubscript{1}-antitrypsin deficiency:} nothing stops neutrophil elastase from destroying the elastic tissue.
 \end{itemize}
 
@@ -1847,7 +1836,7 @@ Carbocysteine & Changes the kind of mucoprotein made \(\rightarrow\) thinner & P
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d11-figure-bronchodilator-mechanisms.png}
+\centering\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{d11-figure-bronchodilator-mechanisms.png}
 \caption[Bronchodilator mechanisms.]{Bronchodilator mechanisms. Cyclic AMP, made from ATP under β agonists and broken down to AMP (blocked by methylxanthines), relaxes the airway. Acetylcholine and adenosine constrict it, and are opposed by muscarinic antagonists and theophylline.}
 \labfig{d11-bronchodilator-mechanisms}\index{bronchial tone}
 \end{figure}

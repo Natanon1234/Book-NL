@@ -1,19 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{12}
-  \fi
-}{}
-\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\standaloneappendixchaptersetup{D}{12}
 \chapter[Neuroscience and Behaviour]{Nervous System, Special Senses, and Behaviour}
 \labch{appendix-d12-neuroscience-behaviour-review}
 \chaptercontents
@@ -3493,8 +3482,8 @@ Levodopa-induced dyskinesia & A mixture; chorea is the most common & At peak dos
 
 \subsection{Definitions}
 \begin{itemize}
-\item \textbf{Epileptic seizure} ({\thaifont ชัก}): signs caused by excessive or synchronous activity of neurons in the brain.
-\item \textbf{Epilepsy} ({\thaifont โรคลมชัก}): recurrent unprovoked seizures, or one unprovoked seizure with an abnormal EEG. A seizure from a drug or alcohol withdrawal is provoked.
+\item \textbf{Epileptic seizure} (ชัก): signs caused by excessive or synchronous activity of neurons in the brain.
+\item \textbf{Epilepsy} (โรคลมชัก): recurrent unprovoked seizures, or one unprovoked seizure with an abnormal EEG. A seizure from a drug or alcohol withdrawal is provoked.
 \item \textbf{Epilepsy syndrome:}\index{epilepsy syndrome} a specific seizure type with a typical age, pattern and treatment, e.g.~Lennox--Gastaut syndrome\index{Lennox--Gastaut syndrome} and juvenile myoclonic epilepsy.
 \item \textbf{Convulsion:}\index{convulsion} shaking of the body. Not every convulsion is a seizure, and some seizures have no convulsion.
 \item \textbf{Aura:} a warning feeling or perception from a focal seizure\index{focal seizure}, e.g.~déjà vu, the sense that something new is familiar.
@@ -4243,7 +4232,7 @@ Vestibular neuritis, labyrinthitis & Infection, usually viral, of the nerve or l
 \item Presbycusis\index{presbycusis}: high frequencies first
 \item Infection: syphilis\index{syphilis}, viral labyrinthitis\index{labyrinthitis}
 \item Trauma: head injury, loud noise, pressure (divers)
-\item Ménière’s disease ({\thaifont น้ำในหูไม่เท่ากัน}): episodes of vertigo\index{vertigo}, fluctuating hearing loss and tinnitus; treat the symptoms
+\item Ménière’s disease (น้ำในหูไม่เท่ากัน): episodes of vertigo\index{vertigo}, fluctuating hearing loss and tinnitus; treat the symptoms
 \item Acoustic neuroma\index{acoustic neuroma}: loss on one side
 \item Ototoxic drugs
 \item Sudden sensorineural hearing loss: treat with steroids
@@ -5850,7 +5839,7 @@ Mast cell stabiliser & Cromolyn (prevention); olopatadine (also an antihistamine
 
 \subsubsection{Otitis Media}\index{otitis media}
 \begin{itemize}
-\item \textbf{Acute} ({\thaifont หูน้ำหนวก}): a child who pulls the ear, with fever, fussiness and poor feeding
+\item \textbf{Acute} (หูน้ำหนวก): a child who pulls the ear, with fever, fussiness and poor feeding
 \begin{itemize}
 \item 80\% resolve without antibiotics: watch for 24--48 hours if uncomplicated and over 6 months old
 \item First line: \textbf{oral amoxicillin}\index{amoxicillin} (\emph{S. pneumoniae}, \emph{H. influenzae}). No response: amoxicillin--clavulanate. Penicillin allergy: macrolide or, if the allergy is mild, a cephalosporin\index{cephalosporins}

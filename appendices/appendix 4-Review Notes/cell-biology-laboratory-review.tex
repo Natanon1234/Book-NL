@@ -1,19 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{11}
-  \fi
-}{}
-\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\standaloneappendixchaptersetup{D}{11}
 \chapter{Cell Biology Laboratory}\index{cell biology}
 \labch{appendix-d11-cell-biology-laboratory-review}
 \setcounter{margintocdepth}{1}
@@ -88,7 +77,7 @@ Micropipettes\index{micropipette} --- the fancy way to get a consistent volume o
 A labelled diagram of a typical micropipette without a tip installed is shown.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-micropipette.png}
+\centering\includegraphics[width=0.55\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-micropipette.png}
 \caption[Parts of a micropipette.]{Parts of a micropipette. Two views of a micropipette without a tip, labelled plunger, tip eject button, volume adjustment, volume readout, tip eject shaft and tip attachment.}
 \labfig{d13-micropipette}\index{micropipette}
 \end{figure}
@@ -214,7 +203,7 @@ Also known as the reverse pipetting repeat, this technique is intended for repea
 Microscopes are a method to view things which are too small to be seen by the naked human eye (or glasses if you are particularly blind, just kidding). The common lab microscope is also known as the compound light microscope\index{light microscope}. Microscopes have a variety of uses, but they are most commonly utilised to view microorganisms and cells from tissue. In general, lab microscopes have a range of magnification settings which allow the user to easily focus the microscope and view specimens or tissue of various sizes. The total magnification of microscopes is the product of eyepiece and objective lens magnification. Typically, the objective lens magnification is variable (common microscopes have 4X, 10X, 40X and 100X), while the eyepiece magnification is typically 10X. This results in common microscopes having the following magnifications: 40X, 100X, 400X,1000X (side note: 100X objective lens and \textbf{sometimes} 40X lens need lens oil to operate properly and display a clear image).\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-marram-grass-leaf.png}
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-marram-grass-leaf.png}
 \caption[“Happy Grass!”]{“Happy Grass!” Cross section through a stained, closed (unravelled) marram grass leaf, dyed light micrograph, \emph{Ammophila arenaria}.}
 \labfig{d13-marram-grass-leaf}\index{light microscope}
 \end{figure}
@@ -224,7 +213,7 @@ Microscopes are a method to view things which are too small to be seen by the na
 A key concept for microscopy (and the reason that lens oil is needed for higher magnifications) is the resolving power\index{resolving power}; the ability for a microscope to distinguish two close points, as seen below.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-resolution.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-resolution.png}
 \caption[Resolution of two close points.]{Resolution of two close points. Left to right: well resolved, just resolved and not resolved.}
 \labfig{d13-resolution}\index{resolving power}
 \end{figure}
@@ -287,7 +276,7 @@ Stage micrometers are utilised in order to ‘calibrate’ eyepiece graticules\i
 \emph{1 graticule division = number of micrometers \(\div\) number of graticule divisions}\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-graticule-calibration.png}
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-graticule-calibration.png}
 \caption[Calibrating an eyepiece graticule.]{Calibrating an eyepiece graticule. The stage micrometer (top scale, 0.1 mm per division) lies over the eyepiece graticule (bottom scale, 0 to 100). One stage division spans 40 graticule divisions.}
 \labfig{d13-graticule-calibration}\index{eyepiece graticule}\index{stage micrometer}
 \end{figure}
@@ -308,7 +297,7 @@ To find the length of an object in the microscope, we can count the number of ey
 Spectrophotometers\index{spectrophotometer} are a tool utilised to measure the absorbance of a solution at given wavelengths of light. They are often used as a tool to quantitatively measure changes in reactions and polymerisations or to measure substance concentrations (for coloured/light-absorbing or reflective substances). A typical UV-Visible spectrophotometer is able to measure between 190-900 nm. At the simplest level, a wavelength-controllable light source (typically by using a light filter) is pointed towards a cuvette (a type of container of standardised size for use with spectrophotometers) of sample material with a photodetector (light sensor) behind it to measure the amount of absorbed light. The diagram below shows the related spectrofluorometer, which has separate excitation and emission monochromators and reads emitted light at an angle to the beam.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-spectrophotometer.png}
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-spectrophotometer.png}
 \caption[Light path in a spectrophotometer.]{Light path in a spectrophotometer. Xenon lamp, excitation monochromator, excitation laser, lens, sample in the sample cell chamber, emitted photon signal, emission monochromator and display. See the accuracy check in the text.}
 \labfig{d13-spectrophotometer}\index{spectrophotometer}
 \end{figure}
@@ -346,7 +335,7 @@ In order to find the absorption coefficient, it is possible to take a known conc
 Molar absorbance is a physical property of a compound. When working in concentration units of molarity, the unit of \(\varepsilon\) is M\textsuperscript{-1}cm\textsuperscript{-1}, so absorbance is unitless. Examining the absorbance of Allura red over the visible spectrum, you can see that the highest absorbance occurs at 504 nm (shown below). This wavelength is called the absorbance maximum or \(\lambda\)\textsubscript{max}, and is read as lambda max.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-allura-red-spectrum.png}
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-allura-red-spectrum.png}
 \caption[Absorbance of Allura red.]{Absorbance of Allura red. Absorbance against wavelength from 300 to 700 nm, with \(\lambda\)\textsubscript{max} at 504 nm.}
 \labfig{d13-allura-red-spectrum}\index{Allura red}
 \end{figure}
@@ -354,7 +343,7 @@ Molar absorbance is a physical property of a compound. When working in concentra
 On the spectrophotometer in the lab, you are able to measure absorbance at only one wavelength at a time, so you will measure the absorbance at \(\lambda\)\textsubscript{max} (which will show the clearest results). The path length and the molar absorptivity will be kept constant. The experimentally determined absorbance curve for Allura red to be used is displayed below.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-allura-red-standard-curve.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-allura-red-standard-curve.png}
 \caption[Standard curve for Allura red.]{Standard curve for Allura red. Absorbance at 504 nm rises in a straight line with concentration (M), y = \emph{m}x + b.}
 \labfig{d13-allura-red-standard-curve}\index{Allura red}
 \end{figure}
@@ -379,7 +368,7 @@ Key terms in experimental design include:\par
 The difference between accuracy and precision is illustrated in the diagram below.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.62\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-accuracy-precision.png}
+\centering\includegraphics[width=0.62\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-accuracy-precision.png}
 \caption[Accuracy and precision.]{Accuracy and precision. Dartboards and probability curves for the four combinations. Columns: precise and not precise. Rows: accurate and not accurate. Accuracy is the distance of the mean from the reference value, and precision is the width of the spread.}
 \labfig{d13-accuracy-precision}
 \end{figure}
@@ -391,7 +380,7 @@ The difference between accuracy and precision is illustrated in the diagram belo
 Experimental data may be evaluated and presented in a variety of different ways. However, there are several common methods. Among them are bar charts (which may contain error bars to represent the range of data gathered) and line graphs. Bar charts are often utilised to describe discrete data, and line graphs to describe continuous data. Examples are shown below.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-example-graphs.png}
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-example-graphs.png}
 \caption[Example graphs.]{Example graphs. Left: a bar chart with error bars. Right: a line graph.}
 \labfig{d13-example-graphs}
 \end{figure}
@@ -399,7 +388,7 @@ Experimental data may be evaluated and presented in a variety of different ways.
 Another aspect of data analysis is the identification of anomalous data, or data which does not match with the pattern established by the rest of the data. A common method of identifying anomalies is by graphical representation. When a dot plot or other plot showing all data elements are made, anomalous data becomes apparent. An example anomaly is illustrated below.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-anomaly.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-anomaly.png}
 \caption[An anomalous data point.]{An anomalous data point. A dot plot with two clusters and one point anomaly that belongs to neither.}
 \labfig{d13-anomaly}
 \end{figure}
@@ -462,7 +451,7 @@ The lab covers the calibration of stage micrometers\index{stage micrometer}, pre
 Onion skin was sectioned and peeled into thin layers before staining with iodine on a slide, being covered with a coverslip and being viewed under the microscope. Following this, pond water, cyanobacteria and yeast (stained with methylene blue to observe viability) were prepared. Furthermore, human cheek cells were also prepared by swabbing the inside a cheek with a clean swab, and smearing on a slide with saline before staining with methylene blue. All samples were observed under the microscope, photographed and measured for use in subsequent lab reports. Figures below illustrate critical steps in the preparation process. (note that samples prepared for 100X oil magnification should have paraffin seals to prevent movement of the coverslip)\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-onion-slide.png}
+\centering\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-onion-slide.png}
 \caption[Preparing an onion skin slide.]{Preparing an onion skin slide. Left: iodine solution is dropped on the slide. Right: the coverslip is placed over the onion skin.}
 \labfig{d13-onion-slide}\index{iodine stain}
 \end{figure}
@@ -532,14 +521,14 @@ Cytokinesis, or the division of the cytoplasm, begins. In animal cells, cytokine
 \noindent The plant-cell and onion root tip micrographs that follow show the stages of mitosis.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-plant-mitosis.png}
+\centering\includegraphics[width=0.8\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-plant-mitosis.png}
 \caption[Mitosis in plant cells.]{Mitosis in plant cells. Interphase (nucleolus labelled), prophase, prometaphase, metaphase, early anaphase, anaphase and telophase (cell plate labelled).}
 \labfig{d13-plant-mitosis}\index{mitosis}
 \end{figure}
 
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.75\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-onion-root-tip.png}
+\centering\includegraphics[width=0.75\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-onion-root-tip.png}
 \caption[Mitosis in onion root tip cells.]{Mitosis in onion root tip cells. Cells are labelled I (interphase), P (prophase), M (metaphase), A (anaphase) and T (telophase).}
 \labfig{d13-onion-root-tip}\index{mitosis}
 \end{figure}
@@ -552,7 +541,7 @@ Onion roots grow rapidly and in large numbers. The cells at the tip actively div
 \end{enumerate}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-root-zones.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-root-zones.png}
 \caption[Zones of a growing root.]{Zones of a growing root. Labels: cortex, stele, epidermis, root hair, zone of maturation, zone of elongation, zone of cell division (apical and primary meristems), the three primary meristems (protoderm, ground meristem and procambium), apical meristem, quiescent centre and root cap.}
 \labfig{d13-root-zones}\index{apical meristem}
 \end{figure}
@@ -609,7 +598,7 @@ where \emph{n} = P+M+A+T (P is prophase, M is metaphase, A is anaphase, and T is
 Cell death is a typical part of the life cycle of cells, and it plays a critical role in the maintenance of tissue homeostasis. Overall, there are three main types of cell death, programmed cell death (apoptosis\index{apoptosis}), unintentional cell death typically due to the environment (necrosis) and degradation by lysosomes (autophagy\index{autophagy}, though this typically occurs to organelles). A diagram showcasing the types of cell death is shown below.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-cell-death.png}
+\centering\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-cell-death.png}
 \caption[Apoptosis, necrosis and autophagy.]{Apoptosis, necrosis and autophagy. A: cell shrinkage and chromatin condensation, nuclear fragmentation and membrane blebbing, then apoptotic bodies. B: swelling of the cell and organelles, rupture of the cell membrane, then cell content release. C: autophagosome and lysosome form and fuse, then organelles are lost.}
 \labfig{d13-cell-death}\index{apoptosis}\index{autophagy}
 \end{figure}
@@ -695,7 +684,7 @@ In the first step, the staff prepares yeast cultures by inoculating one colony e
 Next, the student performs the cell disruption. To each cell pellet, the student adds 0.1 g of glass beads and 300 μL of solution E into tubes labelled A-D (with A-C previously prepared by staff). The tubes are vortexed vigorously for 15 minutes to ensure complete cell lysis. Once the cells are disrupted, the student prepares the lysates by centrifuging the samples at 13,000 \(\times\) g for 10 minutes. A 200 μL aliquot of the supernatant (lysate) from each sample is then transferred into new 1.5 mL Eppendorf tubes labelled A-D. Protein concentration is measured by mixing 10 μL of each lysate with 1 mL of Bradford reagent and measuring absorbance at 595 nm. The protein concentration for each lysate is determined using a standard curve.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-protein-standard-curve.png}
+\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-protein-standard-curve.png}
 \caption[Protein standard curve.]{Protein standard curve. Absorbance at 595 nm against protein concentration (μg/μL), y = 0.8938x, R\textsuperscript{2} = 0.999. The inset shows the cuvettes used.}
 \labfig{d13-protein-standard-curve}\index{Bradford assay}
 \end{figure}
@@ -710,7 +699,7 @@ To compare the catalase activity in wild-type yeast cells and \(\Delta\)\emph{ct
 \subsection{Hypothesis \& Expected Results}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-catalase-activity.png}
+\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-catalase-activity.png}
 \caption[Expected catalase activity.]{Expected catalase activity. Catalase activity (U/mg) in wild-type (WT) and \(\Delta\)\emph{ctt1} yeast grown without (\(-\)) and with (+) 0.2 mM H\textsubscript{2}O\textsubscript{2}. The approximate values are 10 and 18 for WT, and 0.5 and 1 for \(\Delta\)\emph{ctt1}.}
 \labfig{d13-catalase-activity}\index{catalase}
 \end{figure}
@@ -841,21 +830,21 @@ Cells were then incubated at 37 °C with shaking for 1 hour to allow for recover
 \textbf{Result analysis:} The prepared plates were incubated overnight at 37 °C before counting the number of colonies and selecting a colony for inoculation into ampicillin LB broth to verify antibiotic resistance.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-transformation-one.png}
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-transformation-one.png}
 \caption[Transformation: heat shock.]{Transformation: heat shock. Competent cells and pRS306: transfer 5 μL plasmid or DI water into the competent cell solution in ice (30 min), brief heat shock (42 °C) treatment for 45 sec, then immediately on ice for 2 min.}
 \labfig{d13-transformation-one}\index{heat shock}\index{competent cell}
 \end{figure}
 
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-transformation-two.png}
+\centering\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-transformation-two.png}
 \caption[Transformation: recovery and plating.]{Transformation: recovery and plating. Add 900 μL LB broth, incubate at 37 °C with shaking for 1 h, pipet 100 μL of transformation mixture onto LB and LB + Amp, spread the mixture using a spreader, then keep at 37 °C for 24 h.}
 \labfig{d13-transformation-two}\index{competent cell}
 \end{figure}
 
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-prs306-map.png}
+\centering\includegraphics[width=0.6\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-prs306-map.png}
 \caption[Map of the plasmid pRS306.]{Map of the plasmid pRS306. The plasmid has 4,381 base pairs. The map marks \emph{Amp}\textsuperscript{r}, \emph{URA3}, \emph{ori} and \emph{lacZ}, the restriction sites and the cloning region between T3 and T7.}
 \labfig{d13-prs306-map}\index{plasmid}\index{restriction enzyme}
 \end{figure}
@@ -934,7 +923,7 @@ Meiosis follows phases similar to those in mitosis\index{mitosis}, but the outco
 \textbf{Telophase II and Cytokinesis:} The chromosomes complete their move to the opposite poles of the cell. At each pole of the cell, a full set of chromosomes gathers together. Two nuclei form, the chromosomes begin decondensing, and cytokinesis occurs. The meiotic division of one parent cell produces four haploid daughter cells, which are genetically distinct from one another and from the parent cell.\par
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{\reviewnotesimagepath d13-figure-meiosis.png}
+\centering\includegraphics[width=0.65\textwidth,height=0.6\textheight,keepaspectratio]{d13-figure-meiosis.png}
 \caption[Stages of meiosis.]{Stages of meiosis. Prophase, metaphase, anaphase and telophase of the first division, then of the second. The labels “Telephase 1” and “Telephase 2” in the picture should read telophase.}
 \labfig{d13-meiosis}\index{meiosis}
 \end{figure}

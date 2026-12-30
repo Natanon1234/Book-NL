@@ -190,11 +190,11 @@ def book_chapter_count(root: Path) -> int:
 
 
 def image_path_line(root: Path) -> str:
-    """The \\graphicspath command for assets/ and every images/ folder."""
+    """The pictures folders: assets/ and every images/ folder."""
     folders = ["assets"] + sorted(
         path.relative_to(root).as_posix()
         for top in ("chapters", "appendices") for path in (root / top).rglob("images") if path.is_dir())
-    return r"\graphicspath{" + "".join(rf"{{\booknlpath{{{folder}/}}}}" for folder in folders) + "}"
+    return r"\bookimagefolders{" + "".join(rf"{{\booknlpath{{{folder}/}}}}" for folder in folders) + "}"
 
 
 def generate(root: Path, output_dir: Path) -> dict[str, int]:

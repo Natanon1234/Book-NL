@@ -1,19 +1,8 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{
-  \ifcsname appendixchapterparent\endcsname
-  \else
-    \standaloneappendixchaptersetup{D}{6}
-  \fi
-}{}
-\edef\reviewnotesimagepath{\booknlroot appendices/appendix 4-Review Notes/images/}
+\standaloneappendixchaptersetup{D}{6}
 \chapter{Renal, Urinary, and Reproductive Systems}
 \labch{appendix-d6-renal-urinary-reproductive-review}\index{renal system!structure and physiology}\index{renal system!fluid and electrolyte balance}\index{renal system!renal disorders}\index{urinary system!diagnostic assessment}\index{reproductive system!physiology}\index{reproductive system!urological disorders}
 \setcounter{margintocdepth}{1}
@@ -101,7 +90,7 @@ Obturator nerve & L2--4 & Medial to psoas major & Obturator externus, adductors,
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-urinary-gross-structure.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-urinary-gross-structure.png}
 \caption[Gross anatomy of the kidney]{Gross anatomy of the kidney.}
 \labfig{d6-histology-urinary-gross-structure}\label{fig:appendix-figure-d6-histology-urinary-gross-structure}
 \end{figure}
@@ -113,7 +102,7 @@ Obturator nerve & L2--4 & Medial to psoas major & Obturator externus, adductors,
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-urinary-internal-gross-structure-kidney.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-urinary-internal-gross-structure-kidney.png}
 \caption[Internal (gross) structure of the kidney]{Internal (gross) structure of the kidney.}
 \labfig{d6-histology-urinary-internal-gross-structure-kidney}\label{fig:appendix-figure-d6-histology-urinary-internal-gross-structure-kidney}
 \end{figure}
@@ -124,7 +113,7 @@ Obturator nerve & L2--4 & Medial to psoas major & Obturator externus, adductors,
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-urinary-renal-papilla-sieve-like.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-urinary-renal-papilla-sieve-like.png}
 \caption[Renal papilla and area cribrosa]{Renal papilla: sieve-like region (w/ small openings of the ducts of Bellini). Papilla surface = area cribrosa.}
 \labfig{d6-histology-urinary-renal-papilla-sieve-like}\label{fig:appendix-figure-d6-histology-urinary-renal-papilla-sieve-like}
 \end{figure}
@@ -177,7 +166,7 @@ Obturator nerve & L2--4 & Medial to psoas major & Obturator externus, adductors,
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-urinary-nephrons-around-lobule-drain.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-urinary-nephrons-around-lobule-drain.png}
 \caption[Nephrons around a lobule drain to one collecting duct]{Nephrons around a lobule drain to one collecting duct.}
 \labfig{d6-histology-urinary-nephrons-around-lobule-drain}\label{fig:appendix-figure-d6-histology-urinary-nephrons-around-lobule-drain}
 \end{figure}
@@ -194,7 +183,7 @@ Obturator nerve & L2--4 & Medial to psoas major & Obturator externus, adductors,
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-urinary-microscopic-structure-nephron.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-urinary-microscopic-structure-nephron.png}
 \caption[Microscopic structure of the nephron]{Microscopic structure of the nephron.}
 \labfig{d6-histology-urinary-microscopic-structure-nephron}\label{fig:appendix-figure-d6-histology-urinary-microscopic-structure-nephron}
 \end{figure}
@@ -237,7 +226,7 @@ Role & Most filtration and reabsorption & Osmotic gradient: concentrates the uri
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-urinary-filtration-slit-diaphragm-links.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-urinary-filtration-slit-diaphragm-links.png}
 \caption[The filtration slit diaphragm]{The filtration slit diaphragm links adjacent podocyte pedicels through nephrin; podocin, ZO-1, and CD2AP connect the slit diaphragm to the actin cytoskeleton.}
 \labfig{d6-histology-urinary-filtration-slit-diaphragm-links}\label{fig:appendix-figure-d6-histology-urinary-filtration-slit-diaphragm-links}
 \end{figure}
@@ -334,7 +323,7 @@ Collecting duct & Cuboidal with clear cell borders & Final adjustment under ADH 
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-urinary-ureter-long-straight-muscle.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-urinary-ureter-long-straight-muscle.png}
 \caption[The ureter is a long, straight, muscular tube]{The ureter is a long, straight, muscular tube.}
 \labfig{d6-histology-urinary-ureter-long-straight-muscle}\label{fig:appendix-figure-d6-histology-urinary-ureter-long-straight-muscle}
 \end{figure}
@@ -385,7 +374,7 @@ Collecting duct & Cuboidal with clear cell borders & Final adjustment under ADH 
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-urine-formation.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-urine-formation.png}
 \caption[Factors determining glomerular filtration rate and filtered load]{Factors determining glomerular filtration rate and filtered load, including perfusion pressure, afferent and efferent arteriolar resistance, filtration surface and permeability, Bowman’s-space pressure, capillary oncotic pressure, and the free plasma concentration of a solute.}
 \labfig{d6-urine-formation}\label{fig:appendix-figure-d6-urine-formation-urine-formation}
 \end{figure}
@@ -440,19 +429,19 @@ Natriuretic peptides (ANP and B-type) & Increased ECFV & Increase & No change\\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-protein-reabsorption-pinocytosis-receptor.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-protein-reabsorption-pinocytosis-receptor.png}
 \caption[Protein reabsorption by pinocytosis]{Protein reabsorption - pinocytosis, receptor-mediated uptake (with carriers for amino acids).}
 \labfig{d6-urine-formation-protein-reabsorption-pinocytosis-receptor}\label{fig:appendix-figure-d6-urine-formation-protein-reabsorption-pinocytosis-receptor}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-urine-formation-02.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-urine-formation-02.png}
 \caption[Tubular uptake of filtered oligopeptides]{Proximal-tubule uptake of filtered oligopeptides: brush-border hydrolysis of larger peptides, H$^+$-dependent PepT1 uptake of short peptides, intracellular peptidase activity, and basolateral amino-acid transport.}
 \labfig{d6-urine-formation-02}\label{fig:appendix-figure-d6-urine-formation-urine-formation-02}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-urine-formation-03.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-urine-formation-03.png}
 \caption[Proximal-tubule reabsorption of filtered proteins]{Proximal-tubule reabsorption of filtered proteins by clathrin-coated endocytosis, endosomal and lysosomal processing, and release of amino acids.}
 \labfig{d6-urine-formation-03}\label{fig:appendix-figure-d6-urine-formation-urine-formation-03}
 \end{figure}
@@ -462,7 +451,7 @@ Natriuretic peptides (ANP and B-type) & Increased ECFV & Increase & No change\\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-urea-70-excreted-absorbed.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-urea-70-excreted-absorbed.png}
 \caption[Urea: 70\% excreted, absorbed less at high urine flow]{Urea: 70\% excreted, absorbed less at high urine flow (low GFR \(\rightarrow\) low flow \(\rightarrow\) urea retained \(\rightarrow\) blood urea nitrogen increased).}
 \labfig{d6-urine-formation-urea-70-excreted-absorbed}\label{fig:appendix-figure-d6-urine-formation-urea-70-excreted-absorbed}
 \end{figure}
@@ -478,7 +467,7 @@ Natriuretic peptides (ANP and B-type) & Increased ECFV & Increase & No change\\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-urine-formation-04.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-urine-formation-04.png}
 \caption[Transport in the thick ascending limb and distal tubule]{Segment-specific ion and water transport in the thick ascending limb, early distal tubule, and late distal tubule/collecting duct, with the sites of loop, thiazide, and potassium-sparing diuretic action.}
 \labfig{d6-urine-formation-04}\label{fig:appendix-figure-d6-urine-formation-urine-formation-04}
 \end{figure}
@@ -511,13 +500,13 @@ alpha-Intercalated & H+ sec, K+ reabsorption & H+ ATPase & Aldo increases H+ & K
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-passive-secretion-driven-concentration.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-passive-secretion-driven-concentration.png}
 \caption[Passive secretion]{Passive secretion - driven by concentration/electrical gradient (may depend on energy for gradient creation).}
 \labfig{d6-urine-formation-passive-secretion-driven-concentration}\label{fig:appendix-figure-d6-urine-formation-passive-secretion-driven-concentration}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth]{\reviewnotesimagepath d6-figure-urine-formation-urine-formation-05.png}
+\centering\includegraphics[width=0.82\textwidth]{d6-figure-urine-formation-urine-formation-05.png}
 \caption[Summary of filtration, tubular reabsorption, and secretion along the nephron]{Summary of filtration, tubular reabsorption, and secretion along the nephron, showing major segment-specific handling of water, ions, and nutrients.}
 \labfig{d6-urine-formation-05}\label{fig:appendix-figure-d6-urine-formation-urine-formation-05}
 \end{figure}
@@ -541,7 +530,7 @@ Chlorides, phosphates, sulphates, and oxalates & Included in the 2\% above \\
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-urine-formation-06.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-urine-formation-06.png}
 \caption[Integrated renal handling of filtered substances]{Integrated renal handling of filtered substances, showing glomerular filtration, active tubular reabsorption, transport-dependent handling, and final excretion.}
 \labfig{d6-urine-formation-06}\label{fig:appendix-figure-d6-urine-formation-urine-formation-06}
 \end{figure}
@@ -556,7 +545,7 @@ Chlorides, phosphates, sulphates, and oxalates & Included in the 2\% above \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-urine-formation-creatinine-be-calculate-gfr.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-urine-formation-creatinine-be-calculate-gfr.png}
 \caption[Creatinine can be used to estimate GFR]{Creatinine can be used to estimate GFR. It is produced by skeletal-muscle creatine metabolism, released into the bloodstream, and freely filtered at the glomerulus; it is not significantly reabsorbed, although a small amount is secreted.}
 \labfig{d6-urine-formation-creatinine-be-calculate-gfr}\label{fig:appendix-figure-d6-urine-formation-creatinine-be-calculate-gfr}
 \end{figure}
@@ -623,13 +612,13 @@ Result of dysfunction & Hypovolaemia, hypervolaemia, oedema & Hypernatraemia, hy
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-effector-adh-sympathetic-nervous.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-effector-adh-sympathetic-nervous.png}
 \caption[ADH and aquaporin 2]{ADH moves aquaporin 2 into the luminal membrane of the late distal tubule and collecting duct.}
 \labfig{d6-fluid-electrolyte-balance-effector-adh-sympathetic-nervous}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-effector-adh-sympathetic-nervous}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance.png}
+\centering\includegraphics[width=0.82\textwidth]{d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance.png}
 \caption[Countercurrent concentration and ADH-dependent water permeability along the nephron]{Countercurrent concentration and ADH-dependent water permeability along the nephron, with segmental water reabsorption.}
 \labfig{d6-fluid-electrolyte-balance}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-fluid-electrolyte-balance}
 \end{figure}
@@ -661,7 +650,7 @@ Late DCT and collecting duct (CD) & Variable water reabsorption & Aquaporin-2 (A
 \pagelayout{margin}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-02.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-02.png}
 \caption[Osmolality and effective circulating volume regulate thirst and AVP secretion]{Osmolality and effective circulating volume regulate thirst and AVP secretion, which adjust water intake and renal water excretion.}
 \labfig{d6-fluid-electrolyte-balance-02}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-fluid-electrolyte-balance-02}
 \end{figure}
@@ -699,7 +688,7 @@ Gain of hypertonic fluid & Hypertonic saline; hypertonic mannitol & \(\uparrow\)
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-hypervolemia-excess-fluid-accumulation.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-hypervolemia-excess-fluid-accumulation.png}
 \caption[Darrow--Yannet diagrams for fluid loss and gain]{Darrow--Yannet diagrams for fluid loss and gain. Each small diagram in the last column shows how the volume and osmolarity of the body fluid compartments change; the rest of the table is typed out in \reftab{appendix-table-d6-fluid-shift-volume-osmolarity}.}
 \labfig{d6-fluid-electrolyte-balance-hypervolemia-excess-fluid-accumulation}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-hypervolemia-excess-fluid-accumulation}
 \end{figure}
@@ -767,7 +756,7 @@ PO\textsubscript{4}\textsuperscript{3--} & Low-mineral ion product causes bone l
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-long-term-control-hours.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-long-term-control-hours.png}
 \caption[Long-term control of sodium excretion]{Long-term control (hours-days) - autonomic, hormonal and renal mechanisms regulating Na+ excretion (kidney as main effector responding to ECF volume changes).}
 \labfig{d6-fluid-electrolyte-balance-long-term-control-hours}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-long-term-control-hours}
 \end{figure}
@@ -778,20 +767,20 @@ PO\textsubscript{4}\textsuperscript{3--} & Low-mineral ion product causes bone l
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-urinary-dendritic-cells-mononuclear-phagocyte.png}
+\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-urinary-dendritic-cells-mononuclear-phagocyte.png}
 \caption[Stimuli for renin release]{Reduced extracellular-fluid volume, lower renal perfusion pressure, and decreased NaCl delivery to the macula densa stimulate renin release. The renin--angiotensin--aldosterone system then promotes vasoconstriction, aldosterone and ADH secretion, and renal sodium and water reabsorption.}
 \labfig{d6-fluid-electrolyte-balance-raas-tubuloglomerular-feedback}
 \label{fig:appendix-figure-d6-fluid-electrolyte-balance-raas-tubuloglomerular-feedback}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-raas-axis-raas-drives.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-raas-axis-raas-drives.png}
 \caption[The RAAS axis]{RAAS axis: RAAS drives the conservation of water, increased water intake and vasoconstriction to compensate for hypovolaemia.}
 \labfig{d6-fluid-electrolyte-balance-raas-axis-raas-drives}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-raas-axis-raas-drives}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-angiotensin-ii-drives-na.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-angiotensin-ii-drives-na.png}
 \caption[Actions of angiotensin II on the kidney]{Angiotensin II promotes renal sodium reabsorption and alters renal haemodynamics; it also stimulates aldosterone secretion from the adrenal cortex, which further increases sodium reabsorption and reduces water excretion.}
 \labfig{d6-fluid-electrolyte-balance-angiotensin-ii-drives-na}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-angiotensin-ii-drives-na}
 \end{figure}
@@ -805,7 +794,7 @@ PO\textsubscript{4}\textsuperscript{3--} & Low-mineral ion product causes bone l
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-04.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-04.png}
 \caption[Segment-specific ion transport along the nephron]{Segment-specific ion transport along the nephron, showing NaCl and water movement in the proximal tubule, thick ascending limb, distal convoluted tubule, and collecting duct.}
 \labfig{d6-fluid-electrolyte-balance-04}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-fluid-electrolyte-balance-04}
 \end{figure}
@@ -836,7 +825,7 @@ Spironolactone, eplerenone & \(\downarrow\) & Block aldosterone \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-natriuretic-humoral-factors-reduced.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-natriuretic-humoral-factors-reduced.png}
 \caption[Natriuretic humoral factors]{Natriuretic humoral factors \(\rightarrow\) increased excretion of Na\textsuperscript{+} and Cl\textsuperscript{\(-\)}.}
 \labfig{d6-fluid-electrolyte-balance-natriuretic-humoral-factors-reduced}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-natriuretic-humoral-factors-reduced}
 \end{figure}
@@ -866,19 +855,19 @@ Renal secretion & More: aldosterone, high urine flow, loop and thiazide diuretic
 See \reffig{d6-fluid-electrolyte-balance-07}, \reffig{d6-fluid-electrolyte-balance-low-intake-resorption-pumps} and \reffig{d6-fluid-electrolyte-balance-08}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.42\textwidth]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-07.png}
+\centering\includegraphics[width=0.42\textwidth]{d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-07.png}
 \caption[Cellular potassium shifts]{Cellular potassium shifts mediated by the Na$^+$/K$^+$-ATPase and related acid--base and hormonal effects.}
 \labfig{d6-fluid-electrolyte-balance-07}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-fluid-electrolyte-balance-07}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-low-intake-resorption-pumps.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-low-intake-resorption-pumps.png}
 \caption[Potassium reabsorption when intake is low]{Low K+ intake: resorption by H-[K] pumps in distal nephron.}
 \labfig{d6-fluid-electrolyte-balance-low-intake-resorption-pumps}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-low-intake-resorption-pumps}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-08.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-08.png}
 \caption[Renal potassium handling and dietary intake]{Renal potassium handling during low versus normal-to-high dietary potassium intake, showing changes in potassium reabsorption and secretion along the nephron.}
 \labfig{d6-fluid-electrolyte-balance-08}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-fluid-electrolyte-balance-08}
 \end{figure}
@@ -892,7 +881,7 @@ See \reffig{d6-fluid-electrolyte-balance-07}, \reffig{d6-fluid-electrolyte-balan
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-high-increases-membrane-potential.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-high-increases-membrane-potential.png}
 \caption[Effect of high K+ on membrane potential]{High K+ increases membrane potential \(\rightarrow\) hyperexcitable.}
 \labfig{d6-fluid-electrolyte-balance-high-increases-membrane-potential}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-high-increases-membrane-potential}
 \end{figure}
@@ -908,7 +897,7 @@ See \reffig{d6-fluid-electrolyte-balance-07}, \reffig{d6-fluid-electrolyte-balan
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-ca2-sensing-receptor-interstitium.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-ca2-sensing-receptor-interstitium.png}
 \caption[Calcium-sensing receptor feedback]{Ca2+-sensing receptor in interstitium: feedback regulation on extracellular Ca²⁺.}
 \labfig{d6-fluid-electrolyte-balance-ca2-sensing-receptor-interstitium}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-ca2-sensing-receptor-interstitium}
 \end{figure}
@@ -918,7 +907,7 @@ See \reffig{d6-fluid-electrolyte-balance-07}, \reffig{d6-fluid-electrolyte-balan
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-regulated-ph-na-intracellular.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-regulated-ph-na-intracellular.png}
 \caption[pH effects on proximal-tubule phosphate reabsorption]{Proximal-tubule phosphate reabsorption via NaPi cotransport is pH-sensitive: a more acidic tubular lumen reduces sodium-dependent phosphate uptake by changing phosphate protonation and transporter activity.}
 \labfig{d6-fluid-electrolyte-balance-regulated-ph-na-intracellular}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-regulated-ph-na-intracellular}
 \end{figure}
@@ -955,7 +944,7 @@ ECF expansion & $\downarrow$ & Parallel to Na$^+$ excretion \\
 \pagelayout{margin}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-06.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-fluid-electrolyte-balance-06.png}
 \caption[Effects of raised plasma phosphate and FGF23]{Elevated plasma phosphate stimulates FGF23, reduces renal calcitriol production and intestinal phosphate absorption, and promotes renal phosphate excretion.}
 \labfig{d6-fluid-electrolyte-balance-06}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-fluid-electrolyte-balance-06}
 \end{figure}
@@ -965,7 +954,7 @@ ECF expansion & $\downarrow$ & Parallel to Na$^+$ excretion \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-fluid-electrolyte-balance-calcium-sensing-receptor-lumen.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-fluid-electrolyte-balance-calcium-sensing-receptor-lumen.png}
 \caption[Magnesium and calcium handling]{Calcium-sensing receptor, lumen positive voltage \(\rightarrow\) Mg2+, Ca2+ handling (linked).}
 \labfig{d6-fluid-electrolyte-balance-calcium-sensing-receptor-lumen}\label{fig:appendix-figure-d6-fluid-electrolyte-balance-calcium-sensing-receptor-lumen}
 \end{figure}
@@ -1037,7 +1026,7 @@ Protein metabolism & Non-volatile acids (e.g.\ H\textsubscript{2}SO\textsubscrip
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-acid-base-balance-acid-base-balance.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-acid-base-balance-acid-base-balance.png}
 \caption[Overall acid--base balance]{Overall acid--base balance: metabolic and dietary acid loads are buffered in extracellular fluid, while the lungs regulate carbon dioxide and the kidneys reabsorb and generate bicarbonate and excrete acid.}
 \labfig{d6-acid-base-balance}\label{fig:appendix-figure-d6-acid-base-balance-acid-base-balance}
 \end{figure}
@@ -1047,13 +1036,13 @@ Protein metabolism & Non-volatile acids (e.g.\ H\textsubscript{2}SO\textsubscrip
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-acid-base-balance-co2-h2o-converted-bicarbonate.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-acid-base-balance-co2-h2o-converted-bicarbonate.png}
 \caption[Generation of bicarbonate by carbonic anhydrase]{CO2 and H\textsubscript{2}O are converted to/from bicarbonate by carbonic anhydrase (proximal tubule).}
 \labfig{d6-acid-base-balance-co2-h2o-converted-bicarbonate}\label{fig:appendix-figure-d6-acid-base-balance-co2-h2o-converted-bicarbonate}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-acid-base-balance-acid-base-balance-02.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-acid-base-balance-acid-base-balance-02.png}
 \caption[Renal handling of bicarbonate and hydrogen ions]{Renal handling of bicarbonate and hydrogen ions in the proximal tubule and collecting tubule.}
 \labfig{d6-acid-base-balance-02}\label{fig:appendix-figure-d6-acid-base-balance-acid-base-balance-02}
 \end{figure}
@@ -1067,7 +1056,7 @@ Protein metabolism & Non-volatile acids (e.g.\ H\textsubscript{2}SO\textsubscrip
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-acid-base-balance-ammonium-excretion-proximal-tubules.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-acid-base-balance-ammonium-excretion-proximal-tubules.png}
 \caption[Ammonium excretion and glutamine]{Ammonium excretion \(\rightarrow\) proximal tubules take up glutamine and excrete ammonium.}
 \labfig{d6-acid-base-balance-ammonium-excretion-proximal-tubules}\label{fig:appendix-figure-d6-acid-base-balance-ammonium-excretion-proximal-tubules}
 \end{figure}
@@ -1078,7 +1067,7 @@ Protein metabolism & Non-volatile acids (e.g.\ H\textsubscript{2}SO\textsubscrip
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-acid-base-balance-acidosis-be-compensation-no.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-acid-base-balance-acidosis-be-compensation-no.png}
 \caption[Compensated and uncompensated acidosis]{Acidosis can be with compensation (no acidaemia) or with insufficient compensation (acidaemia) \(\leftarrow\) also applies for alkalaemia.}
 \labfig{d6-acid-base-balance-acidosis-be-compensation-no}\label{fig:appendix-figure-d6-acid-base-balance-acidosis-be-compensation-no}
 \end{figure}
@@ -1112,7 +1101,7 @@ Metabolic alkalosis (\(\uparrow\) HCO\textsubscript{3}\textsuperscript{\(-\)}) &
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-acid-base-balance-shifts-out-cells-po43.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-acid-base-balance-shifts-out-cells-po43.png}
 \caption[Potassium and phosphate shifts with hydrogen ions]{H+ shifts out of cells, K+, PO43- shifts into cells \(\rightarrow\) hypokalaemia, hypophosphataemia \(\rightarrow\) decreased 2,3-DPG \(\rightarrow\) increased O\textsubscript{2} affinity of RBC.}
 \labfig{d6-acid-base-balance-shifts-out-cells-po43}\label{fig:appendix-figure-d6-acid-base-balance-shifts-out-cells-po43}
 \end{figure}
@@ -1164,7 +1153,7 @@ Fully compensated & Full compensation limited by the need for oxygen & Full comp
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-acid-base-balance-acid-base-balance-03.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-acid-base-balance-acid-base-balance-03.png}
 \caption[Interpreting acid-base disorders using pH and PaCO\textsubscript{2}]{Clinical interpretation of acid--base disorders using pH, PaCO\textsubscript{2}, bicarbonate, the anion gap, and expected compensation.}
 \labfig{d6-acid-base-balance-03}\label{fig:appendix-figure-d6-acid-base-balance-acid-base-balance-03}
 \end{figure}
@@ -1179,7 +1168,7 @@ Fully compensated & Full compensation limited by the need for oxygen & Full comp
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-micturition-abnormality-levator-ani-muscles-pubococcygeus.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-micturition-abnormality-levator-ani-muscles-pubococcygeus.png}
 \caption[Levator ani muscles]{Levator ani muscles: pubococcygeus, iliococcygeus, puborectalis \(\rightarrow\) support pelvic organs, control flow of defecation and urination.}
 \labfig{d6-micturition-abnormality-levator-ani-muscles-pubococcygeus}\label{fig:appendix-figure-d6-micturition-abnormality-levator-ani-muscles-pubococcygeus}
 \end{figure}
@@ -1206,7 +1195,7 @@ Pudendal (somatic) & S2--S4 & Keeps the external sphincter closed; voluntary \\
 See \reffig{d6-micturition-abnormality}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-micturition-abnormality-micturition-abnormality.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-micturition-abnormality-micturition-abnormality.png}
 \caption[Autonomic and somatic control of micturition]{Autonomic and somatic control of micturition: the hypogastric pathway promotes bladder relaxation and internal urethral sphincter contraction, the pelvic pathway activates the detrusor, and the pudendal pathway contracts the external urethral sphincter.}
 \labfig{d6-micturition-abnormality}\label{fig:appendix-figure-d6-micturition-abnormality-micturition-abnormality}
 \end{figure}
@@ -1216,7 +1205,7 @@ See \reffig{d6-micturition-abnormality}.
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-micturition-abnormality-interacts-pmc-spinal-cord.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-micturition-abnormality-interacts-pmc-spinal-cord.png}
 \caption[Periaqueductal grey, PMC and spinal cord]{Interacts with the PMC and spinal cord \(\rightarrow\) controls detrusor.}
 \labfig{d6-micturition-abnormality-interacts-pmc-spinal-cord}\label{fig:appendix-figure-d6-micturition-abnormality-interacts-pmc-spinal-cord}
 \end{figure}
@@ -1226,7 +1215,7 @@ See \reffig{d6-micturition-abnormality}.
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-micturition-abnormality-efferent-pathway-hypogastric-nerve.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-micturition-abnormality-efferent-pathway-hypogastric-nerve.png}
 \caption[Efferent pathway of the urine storage reflex]{Efferent pathway: hypogastric nerve activated \(\rightarrow\) internal urethral sphincter contraction + detrusor relaxation, pudendal nerve activated \(\rightarrow\) external urethral sphincter contraction.}
 \labfig{d6-micturition-abnormality-efferent-pathway-hypogastric-nerve}\label{fig:appendix-figure-d6-micturition-abnormality-efferent-pathway-hypogastric-nerve}
 \end{figure}
@@ -1236,13 +1225,13 @@ See \reffig{d6-micturition-abnormality}.
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-micturition-abnormality-relaxes-internal-urethral-sphincter.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-micturition-abnormality-relaxes-internal-urethral-sphincter.png}
 \caption[Relaxation of the internal urethral sphincter]{Relaxes internal urethral sphincter \(\rightarrow\) allows urine flow.}
 \labfig{d6-micturition-abnormality-relaxes-internal-urethral-sphincter}\label{fig:appendix-figure-d6-micturition-abnormality-relaxes-internal-urethral-sphincter}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-micturition-abnormality-bladder-contraction-urine-expelled.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-micturition-abnormality-bladder-contraction-urine-expelled.png}
 \caption[Bladder contraction and urine expulsion]{Bladder contraction, urine expelled (with help from abdominal wall, pelvic floor).}
 \labfig{d6-micturition-abnormality-bladder-contraction-urine-expelled}\label{fig:appendix-figure-d6-micturition-abnormality-bladder-contraction-urine-expelled}
 \end{figure}
@@ -1261,7 +1250,7 @@ See \reffig{d6-micturition-abnormality}.
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-micturition-abnormality-urinary-incontinence-involuntary-unintentional.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-micturition-abnormality-urinary-incontinence-involuntary-unintentional.png}
 \caption[Types of incontinence]{Types of incontinence. Stress incontinence: due to increased abdominal pressure under stress (weak pelvic floor muscles). Urge incontinence: due to involuntary contraction of the bladder muscles. Overflow incontinence: due to blockage of the urethra. Neurogenic incontinence: due to impaired functioning of the nervous system.}
 \labfig{d6-micturition-abnormality-urinary-incontinence-involuntary-unintentional}\label{fig:appendix-figure-d6-micturition-abnormality-urinary-incontinence-involuntary-unintentional}
 \end{figure}
@@ -1591,7 +1580,7 @@ $>8.0$ & Physiologically impossible \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-principle-urine-specimen-collection-05.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-principle-urine-specimen-collection-05.png}
 \caption[Colour reference chart for reagent-strip urinalysis]{Colour reference chart for reagent-strip urinalysis, showing the colour changes associated with leukocytes, nitrite, urobilinogen, protein, pH, blood, specific gravity, ketones, bilirubin, and glucose.}
 \labfig{d6-principle-urine-specimen-collection-05}\label{fig:appendix-figure-d6-principle-urine-specimen-principle-urine-specimen-collection-05}
 \end{figure}
@@ -1676,7 +1665,7 @@ Postrenal & Urine includes proteins produced by the urinary tract, or it is cont
 \endgroup
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-principle-urine-specimen-collection-07.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-principle-urine-specimen-collection-07.png}
 \caption[Diagnostic approach to persistent proteinuria]{Diagnostic approach to persistent proteinuria, distinguishing transient and orthostatic proteinuria from tubular and glomerular causes.}
 \labfig{d6-principle-urine-specimen-collection-07}\label{fig:appendix-figure-d6-principle-urine-specimen-principle-urine-specimen-collection-07}
 \end{figure}
@@ -1712,7 +1701,7 @@ Dysmorphic RBCs & Indicate glomerular bleeding (glomerulonephritis)\\
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-types-squamous-renal-tubular.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-types-squamous-renal-tubular.png}
 \caption[Urinary erythrocyte morphology]{Urinary erythrocyte morphology, showing isomorphic, crenated, ghost, and dysmorphic red blood cells.}
 \labfig{d6-principle-urine-specimen-types-squamous-renal-tubular}\label{fig:appendix-figure-d6-principle-urine-specimen-types-squamous-renal-tubular}
 \end{figure}
@@ -1722,7 +1711,7 @@ Dysmorphic RBCs & Indicate glomerular bleeding (glomerulonephritis)\\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-d3-cells-doughnut-like.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-d3-cells-doughnut-like.png}
 \caption[D3 cells]{D3 cells \(\rightarrow\) doughnut-like shape w/ mild cytoplasm colour loss w/o membranous protrusions/blebs.}
 \labfig{d6-principle-urine-specimen-d3-cells-doughnut-like}\label{fig:appendix-figure-d6-principle-urine-specimen-d3-cells-doughnut-like}
 \end{figure}
@@ -1746,7 +1735,7 @@ Cells & Leukocytes: polymorphonuclear cell; mononuclear cell; WBC with myelin fo
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-principle-urine-specimen-collection-09.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-principle-urine-specimen-collection-09.png}
 \caption[Urinary sediment: leukocytes and macrophages]{Representative urinary sediment microscopy showing polymorphonuclear and mononuclear cells, leukocytes with myelin-like and worm-like forms, and macrophages.}
 \labfig{d6-principle-urine-specimen-collection-09}\label{fig:appendix-figure-d6-principle-urine-specimen-principle-urine-specimen-collection-09}
 \end{figure}
@@ -1762,7 +1751,7 @@ Cells & Leukocytes: polymorphonuclear cell; mononuclear cell; WBC with myelin fo
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-cylinder-shaped-impression-kidney.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-cylinder-shaped-impression-kidney.png}
 \caption[Cylinder-shaped with impression of kidney tubules]{Cylinder-shaped with impression of kidney tubules.}
 \labfig{d6-principle-urine-specimen-cylinder-shaped-impression-kidney}\label{fig:appendix-figure-d6-principle-urine-specimen-cylinder-shaped-impression-kidney}
 \end{figure}
@@ -1809,7 +1798,7 @@ Hb cast & Hb cast\\
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-principle-urine-specimen-collection-10.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-principle-urine-specimen-collection-10.png}
 \caption[Representative microscopy of urinary casts]{Representative microscopy of urinary casts, including coarsely granular, finely granular, waxy, and haemoglobin casts.}
 \labfig{d6-principle-urine-specimen-collection-10}\label{fig:appendix-figure-d6-principle-urine-specimen-principle-urine-specimen-collection-10}
 \end{figure}
@@ -1850,19 +1839,19 @@ Drugs (sulfonamides, doxycycline) & Variable & Drug history \\
 See \reffig{d6-urine-crystal-microscopy-examples}, \reffig{d6-principle-urine-specimen-collection-11} and \reffig{d6-principle-urine-specimen-collection-12}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-significant-large-numbers-cause.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-significant-large-numbers-cause.png}
 \caption[Microscopic examples of urinary crystals]{Urinary sediment microscopy showing examples labelled calcium oxalate, uric acid, and bilirubin crystals.}
 \labfig{d6-urine-crystal-microscopy-examples}\label{fig:appendix-figure-d6-urine-crystal-microscopy-examples}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-principle-urine-specimen-collection-11.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-principle-urine-specimen-collection-11.png}
 \caption[Crystals found in acidic urine]{Examples of crystals found in acidic urine: tyrosine, leucine, cholesterol, and cystine.}
 \labfig{d6-principle-urine-specimen-collection-11}\label{fig:appendix-figure-d6-principle-urine-specimen-principle-urine-specimen-collection-11}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-principle-urine-specimen-collection-12.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-principle-urine-specimen-collection-12.png}
 \caption[Examples of crystals found in alkaline urine and drug-related crystals]{Examples of crystals found in alkaline urine and drug-related crystals, including triple phosphate, ammonium biurate, and calcium phosphate.}
 \labfig{d6-principle-urine-specimen-collection-12}\label{fig:appendix-figure-d6-principle-urine-specimen-principle-urine-specimen-collection-12}
 \end{figure}
@@ -1873,13 +1862,13 @@ See \reffig{d6-urine-crystal-microscopy-examples}, \reffig{d6-principle-urine-sp
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-principle-urine-specimen-collection-13.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-principle-urine-specimen-collection-13.png}
 \caption[Other elements that may be observed in urine sediment]{Other elements that may be observed in urine sediment, including mucus, macroconidia, spermatozoa, pseudohyphae, budding yeast, and starch.}
 \labfig{d6-principle-urine-specimen-collection-13}\label{fig:appendix-figure-d6-principle-urine-specimen-principle-urine-specimen-collection-13}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-principle-urine-specimen-collection-14.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-principle-urine-specimen-collection-14.png}
 \caption[Parasitic findings in urine specimens]{Parasitic findings that may be encountered in urine specimens: an \emph{Entamoeba coli} cyst, \emph{Trichomonas} spp., \emph{Strongyloides stercoralis} larvae, and a hookworm egg.}
 \labfig{d6-principle-urine-specimen-collection-14}\label{fig:appendix-figure-d6-principle-urine-specimen-principle-urine-specimen-collection-14}
 \end{figure}
@@ -1955,7 +1944,7 @@ Cystitis & Numerous white blood cells and bacteria, but no casts \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-chronic-expresses-more-casts.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-chronic-expresses-more-casts.png}
 \caption[Normal, acute, and chronic glomerular changes]{Schematic comparison of normal glomerular structure with acute glomerulonephritis, showing leakage of red and white blood cells and proteins, and chronic glomerulonephritis, showing immune-complex accumulation, basement-membrane inflammation, and fibrous change.}
 \labfig{d6-glomerulonephritis-morphologic-changes}\label{fig:appendix-figure-d6-glomerulonephritis-morphologic-changes}
 \end{figure}
@@ -1966,7 +1955,7 @@ Cystitis & Numerous white blood cells and bacteria, but no casts \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-principle-urine-specimen-renal-tubular-damage.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-principle-urine-specimen-renal-tubular-damage.png}
 \caption[Renal tubular damage]{Renal tubular damage.}
 \labfig{d6-principle-urine-specimen-renal-tubular-damage}\label{fig:appendix-figure-d6-principle-urine-specimen-renal-tubular-damage}
 \end{figure}
@@ -2449,7 +2438,7 @@ Glucose & Trace \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-normal-flora-genitourinary-urinary-dysbiosis-drive-urinary.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-normal-flora-genitourinary-urinary-dysbiosis-drive-urinary.png}
 \caption[Urinary dysbiosis may drive urinary pathology]{Urinary dysbiosis may drive urinary pathology.}
 \labfig{d6-normal-flora-genitourinary-urinary-dysbiosis-drive-urinary}\label{fig:appendix-figure-d6-normal-flora-genitourinary-urinary-dysbiosis-drive-urinary}
 \end{figure}
@@ -2495,19 +2484,19 @@ Antibodies (IgG, IgA, and IgM) & Inhibit microbial adhesion; antimicrobial; neut
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-normal-flora-genitourinary-hormonal-influences-microbiota.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-normal-flora-genitourinary-hormonal-influences-microbiota.png}
 \caption[Antimicrobial compounds across the menstrual cycle]{Fluctuations in vaginal and cervical antimicrobial compounds during the menstrual cycle. Symbols: lactoferrin, lysozyme, secretory leukocyte protease inhibitor, human defensin-5, and IgA/IgG.}
 \labfig{d6-normal-flora-genitourinary-hormonal-influences-microbiota}\label{fig:appendix-figure-d6-normal-flora-genitourinary-hormonal-influences-microbiota}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-04.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-04.png}
 \caption[Variation in vaginal pH across the menstrual cycle]{Variation in vaginal pH across the menstrual cycle.}
 \labfig{d6-normal-flora-genitourinary-system-04}\label{fig:appendix-figure-d6-normal-flora-genitourinary-normal-flora-genitourinary-system-04}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-05.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-05.png}
 \caption[Variation in cervical pH across the menstrual cycle]{Variation in cervical pH across the menstrual cycle.}
 \labfig{d6-normal-flora-genitourinary-system-05}\label{fig:appendix-figure-d6-normal-flora-genitourinary-normal-flora-genitourinary-system-05}
 \end{figure}
@@ -2564,7 +2553,7 @@ Competitive exclusion & Competes for receptors on epithelial cells\\
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-08.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-08.png}
 \caption[Normal vaginal environment dominated by Lactobacillus flora]{Normal vaginal environment dominated by Lactobacillus flora, which forms a protective biofilm and produces lactic acid that inhibits pathogen growth.}
 \labfig{d6-normal-flora-genitourinary-system-08}\label{fig:appendix-figure-d6-normal-flora-genitourinary-normal-flora-genitourinary-system-08}
 \end{figure}
@@ -2574,7 +2563,7 @@ Competitive exclusion & Competes for receptors on epithelial cells\\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-09.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-09.png}
 \caption[Microbial exposure by mode of delivery]{Comparison of vaginal microbial exposure after vaginal delivery and caesarean delivery, and its relationship to gastrointestinal microbial seeding and immune development.}
 \labfig{d6-normal-flora-genitourinary-system-09}\label{fig:appendix-figure-d6-normal-flora-genitourinary-normal-flora-genitourinary-system-09}
 \end{figure}
@@ -2605,7 +2594,7 @@ Decreased production of biosurfactants & Enables increased numbers of enterococc
 \end{table}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-10.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-normal-flora-genitourinary-normal-flora-genitourinary-system-10.png}
 \caption[Components of the vaginal mucosal environment]{Components of the vaginal mucosal environment, including resident flora, epithelial cells, immune cells, antimicrobial peptides, and cytokines/chemokines.}
 \labfig{d6-normal-flora-genitourinary-system-10}\label{fig:appendix-figure-d6-normal-flora-genitourinary-normal-flora-genitourinary-system-10}
 \end{figure}
@@ -2818,7 +2807,7 @@ Asymptomatic bacteriuria & Do not treat, \textbf{except in pregnancy} or before 
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-medication-kub-major-classifications-carbonic-anhydrase.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-medication-kub-major-classifications-carbonic-anhydrase.png}
 \caption[Sites of action of major diuretic classes along the nephron]{Sites of action of major diuretic classes along the nephron. Source: Todd W. Vanderah, \emph{Basic \& Clinical Pharmacology}, 16th ed.}
 \labfig{d6-medication-kub-major-classifications-carbonic-anhydrase}\label{fig:appendix-figure-d6-medication-kub-major-classifications-carbonic-anhydrase}
 \end{figure}
@@ -3074,7 +3063,7 @@ Ethacrynic acid & $\sim$50 mg \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-medication-kub-iv-fluids.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-medication-kub-iv-fluids.png}
 \caption[Distribution of body water]{Distribution of body water: total body water is divided into intracellular and extracellular water; extracellular water is divided into interstitial and intravascular compartments.}
 \labfig{d6-medication-kub-iv-fluids}\label{fig:appendix-figure-d6-medication-kub-iv-fluids}
 \end{figure}
@@ -3110,7 +3099,7 @@ Phosphate & 2.0 (inorganic) & $\approx 130$ (organic in macromolecules) \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-medication-kub-normal-osmolarity-range-280.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-medication-kub-normal-osmolarity-range-280.png}
 \caption[Distribution of intravenous fluids]{Distribution of isotonic saline, 5\% glucose, and colloid between intracellular, interstitial, and intravascular compartments.}
 \labfig{d6-medication-kub-normal-osmolarity-range-280}\label{fig:appendix-figure-d6-medication-kub-normal-osmolarity-range-280}
 \end{figure}
@@ -3132,7 +3121,7 @@ Phosphate & 2.0 (inorganic) & $\approx 130$ (organic in macromolecules) \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-medication-kub-mineral-bone-disease-hyperphosphatemia.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-medication-kub-mineral-bone-disease-hyperphosphatemia.png}
 \caption[Phosphate retention and secondary hyperparathyroidism]{Reduced GFR impairs phosphate excretion and calcitriol production, increasing serum phosphate and lowering calcium; secondary PTH elevation promotes bone resorption.}
 \labfig{d6-medication-kub-mineral-bone-disease-hyperphosphataemia}\label{fig:appendix-figure-d6-medication-kub-mineral-bone-disease-hyperphosphataemia}
 \end{figure}
@@ -3142,7 +3131,7 @@ Phosphate & 2.0 (inorganic) & $\approx 130$ (organic in macromolecules) \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-medication-kub-medication-kub-system-06.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-medication-kub-medication-kub-system-06.png}
 \caption[Actions of phosphate binders]{Phosphate binders reduce gastrointestinal phosphate absorption, increase faecal phosphate loss, and alter calcium absorption and urinary calcium handling.}
 \labfig{d6-medication-kub-system-06}\label{fig:appendix-figure-d6-medication-kub-medication-kub-system-06}
 \end{figure}
@@ -3154,7 +3143,7 @@ Phosphate & 2.0 (inorganic) & $\approx 130$ (organic in macromolecules) \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-medication-kub-anemia-hb-13-dl.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-medication-kub-anemia-hb-13-dl.png}
 \caption[Mechanisms contributing to anaemia in chronic kidney disease]{Mechanisms contributing to anaemia in chronic kidney disease, including inflammation, reduced erythropoietin production and responsiveness, hepcidin-mediated iron restriction, marrow dysfunction, and reduced red-cell survival.}
 \labfig{d6-medication-kub-anemia-hb-13-dl}\label{fig:appendix-figure-d6-medication-kub-anemia-hb-13-dl}
 \end{figure}
@@ -3441,7 +3430,7 @@ Urogenital groove & Closes & Vestibule \\
 See \reffig{d6-male-reproductive-physiology-testosterone-presence-development-wolffian}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-testosterone-presence-development-wolffian.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-testosterone-presence-development-wolffian.png}
 \caption[Development of the genital ducts and external genitalia]{Development of the genital ducts and external genitalia. From the indifferent stage, the mesonephric (Wolffian) duct persists in the male and the paramesonephric (Müllerian) duct in the female.}
 \labfig{d6-male-reproductive-physiology-testosterone-presence-development-wolffian}\label{fig:appendix-figure-d6-male-reproductive-physiology-testosterone-presence-development-wolffian}
 \end{figure}
@@ -3575,7 +3564,7 @@ Anterior & Umbilical \(\rightarrow\) superior vesical & Bladder; the rest closes
 \begin{itemize}
 \item Imperforate hymen: blood collects in the vagina; cut the hymen
 \item \textbf{Bartholin cyst:} at 4 and 8 o’clock
-\item Folliculitis\index{folliculitis} (\emph{S. aureus}), psoriasis\index{psoriasis}, candidiasis (white discharge), tinea cruris\index{tinea cruris} ({\thaifont สังคัง}, a fungal infection of the groin)
+\item Folliculitis\index{folliculitis} (\emph{S. aureus}), psoriasis\index{psoriasis}, candidiasis (white discharge), tinea cruris\index{tinea cruris} (สังคัง, a fungal infection of the groin)
 \end{itemize}
 \end{itemize}
 
@@ -3585,7 +3574,7 @@ Anterior & Umbilical \(\rightarrow\) superior vesical & Bladder; the rest closes
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-male-reproductive-identify-histology-penis.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-male-reproductive-identify-histology-penis.png}
 \caption[Sperm transport and maturation along the male reproductive tract]{Sperm transport and maturation along the male reproductive tract, with associated epithelial and smooth-muscle changes and the zonal organisation of the prostate.}
 \labfig{d6-histology-male-reproductive-identify-histology-penis}\label{fig:appendix-figure-d6-histology-male-reproductive-identify-histology-penis}
 \end{figure}
@@ -3598,13 +3587,13 @@ Anterior & Umbilical \(\rightarrow\) superior vesical & Bladder; the rest closes
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-male-reproductive-physiology-03.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-male-reproductive-physiology-03.png}
 \caption[Male reproductive tract and testis]{Male reproductive tract anatomy and a section of the testis showing seminiferous tubules, rete testis, and the epididymis.}
 \labfig{d6-male-reproductive-physiology-03}\label{fig:appendix-figure-d6-male-reproductive-physiology-male-reproductive-physiology-03}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-seminiferus-tubule-contd.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-seminiferus-tubule-contd.png}
 \caption[Seminiferous-tubule cross-section and cellular organisation]{Schematic cross-section showing basal spermatogonia, Sertoli cells, luminal spermatozoa, surrounding myoid cells and basal lamina, and interstitial Leydig cells.}
 \labfig{d6-seminiferous-tubule-cellular-architecture}\label{fig:appendix-figure-d6-seminiferous-tubule-cellular-architecture}
 \end{figure}
@@ -3633,19 +3622,19 @@ Anterior & Umbilical \(\rightarrow\) superior vesical & Bladder; the rest closes
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-male-reproductive-histology-male-reproductive-system-02.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-male-reproductive-histology-male-reproductive-system-02.png}
 \caption[Concept map of spermatogenesis]{Concept map of spermatogenesis, showing the basal and adluminal compartments, Sertoli-cell functions, germ-cell maturation, and Leydig-cell hormonal regulation.}
 \labfig{d6-histology-male-reproductive-system-02}\label{fig:appendix-figure-d6-histology-male-reproductive-histology-male-reproductive-system-02}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-male-reproductive-physiology-04.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-male-reproductive-physiology-04.png}
 \caption[Stages of spermatogenesis]{Stages of spermatogenesis within the seminiferous tubule, from spermatogonia through meiosis and spermiogenesis.}
 \labfig{d6-male-reproductive-physiology-04}\label{fig:appendix-figure-d6-male-reproductive-physiology-male-reproductive-physiology-04}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-male-reproductive-spermatogenesis-spermiogenesis-motility.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-male-reproductive-spermatogenesis-spermiogenesis-motility.png}
 \caption[Spermatogenesis and spermiogenesis]{Spermatogenesis and spermiogenesis. Spermatogonia divide and mature into spermatozoa from the basal lamina towards the lumen.}
 \labfig{d6-histology-male-reproductive-spermatogenesis-spermiogenesis-motility}\label{fig:appendix-figure-d6-histology-male-reproductive-spermatogenesis-spermiogenesis-motility}
 \end{figure}
@@ -3703,7 +3692,7 @@ Spermiogenesis & 24 days & Up to the completed \textbf{sperm cells}\\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-temperature-increased-temperature-prevents.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-temperature-increased-temperature-prevents.png}
 \caption[Structures that control testicular temperature]{Structures that control testicular temperature: the cremaster and dartos muscles, the plexus of testicular veins, and the testicular artery.}
 \labfig{d6-male-reproductive-physiology-temperature-increased-temperature-prevents}\label{fig:appendix-figure-d6-male-reproductive-physiology-temperature-increased-temperature-prevents}
 \end{figure}
@@ -3715,19 +3704,19 @@ Spermiogenesis & 24 days & Up to the completed \textbf{sperm cells}\\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-negative-feedback-testosterone-inhibits.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-negative-feedback-testosterone-inhibits.png}
 \caption[Control of GnRH, FSH, and LH in males]{Control of gonadotropin-releasing hormone (GnRH), follicle-stimulating hormone (FSH), and luteinising hormone (LH) secretion in males. Testosterone inhibits the hypothalamus and anterior pituitary; inhibin from Sertoli cells inhibits the anterior pituitary.}
 \labfig{d6-male-reproductive-physiology-negative-feedback-testosterone-inhibits}\label{fig:appendix-figure-d6-male-reproductive-physiology-negative-feedback-testosterone-inhibits}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-male-reproductive-physiology-07.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-male-reproductive-physiology-07.png}
 \caption[Hypothalamic-pituitary-gonadal signalling in the testis]{Hypothalamic--pituitary--gonadal signalling and intratesticular actions of LH, FSH, testosterone, and inhibin B.}
 \labfig{d6-male-reproductive-physiology-07}\label{fig:appendix-figure-d6-male-reproductive-physiology-male-reproductive-physiology-07}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[height=0.66\textheight]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-male-reproductive-physiology-05.png}
+\centering\includegraphics[height=0.66\textheight]{d6-figure-male-reproductive-physiology-male-reproductive-physiology-05.png}
 \caption[Hypothalamic pituitary gonadal regulation of spermatogenesis]{Hypothalamic--pituitary--gonadal regulation of spermatogenesis, showing the actions of LH and FSH on Leydig and Sertoli cells.}
 \labfig{d6-male-reproductive-physiology-05}\label{fig:appendix-figure-d6-male-reproductive-physiology-male-reproductive-physiology-05}
 \end{figure}
@@ -3851,7 +3840,7 @@ Morphology (normal forms) & 4\% & 4\% \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-promote-acrosome-reaction-fertilization.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-promote-acrosome-reaction-fertilization.png}
 \caption[Capacitation of sperm]{Capacitation of sperm. Seminal plasma coats the surface molecules of the sperm; the female tract removes the coat, so the sperm can bind to the zona pellucida.}
 \labfig{d6-male-reproductive-physiology-promote-acrosome-reaction-fertilization}\label{fig:appendix-figure-d6-male-reproductive-physiology-promote-acrosome-reaction-fertilization}
 \end{figure}
@@ -3881,7 +3870,7 @@ Morphology (normal forms) & 4\% & 4\% \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-secondary-sexual-characteristics-determined.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-secondary-sexual-characteristics-determined.png}
 \caption[Secondary sexual characteristics determined by testosterone]{Secondary sexual characteristics determined by testosterone.}
 \labfig{d6-male-reproductive-physiology-secondary-sexual-characteristics-determined}\label{fig:appendix-figure-d6-male-reproductive-physiology-secondary-sexual-characteristics-determined}
 \end{figure}
@@ -3898,7 +3887,7 @@ Morphology (normal forms) & 4\% & 4\% \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-male-reproductive-physiology-age-related-hormonal-changes.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-male-reproductive-physiology-age-related-hormonal-changes.png}
 \caption[Testosterone and luteinising hormone through life]{Testosterone and luteinising hormone through life. Both are active in fetal life, low in childhood, and rise at puberty; in ageing men testosterone falls while luteinising hormone rises.}
 \labfig{d6-male-reproductive-physiology-age-related-hormonal-changes}\label{fig:appendix-figure-d6-male-reproductive-physiology-age-related-hormonal-changes}
 \end{figure}
@@ -3993,7 +3982,7 @@ Normal forms (\%) & 3335 & 3 & 4 & (3.9--4.0) & 5 & 8 & 14 & 23 & 32 & 39 & --- 
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-accessory-sex-organs-genital.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-accessory-sex-organs-genital.png}
 \caption[Female reproductive organs]{Female reproductive organs. The internal genitalia are the ovaries, uterine tubes, uterus and vagina; the external genitalia are the mons pubis, labia and clitoris.}
 \labfig{d6-female-reproductive-physiology-accessory-sex-organs-genital}\label{fig:appendix-figure-d6-female-reproductive-physiology-accessory-sex-organs-genital}
 \end{figure}
@@ -4003,7 +3992,7 @@ Normal forms (\%) & 3335 & 3 & 4 & (3.9--4.0) & 5 & 8 & 14 & 23 & 32 & 39 & --- 
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-female-reproductive-physiology.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-female-reproductive-physiology.png}
 \caption[Three periods of female reproductive life]{Three periods of female reproductive life: from birth to puberty, from puberty to the onset of menopause, and after menopause to the rest of the life.}
 \labfig{d6-female-reproductive-physiology-female-reproductive-physiology}\label{fig:appendix-figure-d6-female-reproductive-physiology-female-reproductive-physiology}
 \end{figure}
@@ -4026,13 +4015,13 @@ Normal forms (\%) & 3335 & 3 & 4 & (3.9--4.0) & 5 & 8 & 14 & 23 & 32 & 39 & --- 
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-female-reproductive-physiology-02.png}
+\centering\includegraphics[width=0.82\textwidth]{d6-figure-female-reproductive-physiology-female-reproductive-physiology-02.png}
 \caption[Oogenesis and follicle development]{Oogenesis and follicle development from fetal life through ovulation and corpus luteum formation.}
 \labfig{d6-female-reproductive-physiology-02}\label{fig:appendix-figure-d6-female-reproductive-physiology-female-reproductive-physiology-02}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-million-primordial-follicles-month.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-million-primordial-follicles-month.png}
 \caption[Follicles from fetal life to ovulation]{Follicles from fetal life to ovulation. Germ cell cysts break down into primordial follicles in the fetal ovary; after sexual maturation, follicles pass through the primary, secondary, and antral stages to ovulation.}
 \labfig{d6-female-reproductive-physiology-million-primordial-follicles-month}\label{fig:appendix-figure-d6-female-reproductive-physiology-million-primordial-follicles-month}
 \end{figure}
@@ -4064,13 +4053,13 @@ Mature (Graafian) & One large antrum & \textbf{Cumulus oophorus} (stalk), corona
 See \reffig{d6-histology-female-reproductive-system-02} and \reffig{d6-female-reproductive-physiology-04}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-female-reproductive-histology-female-reproductive-system-02.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-female-reproductive-histology-female-reproductive-system-02.png}
 \caption[Ovarian follicle development]{Ovarian follicle development from primordial and primary follicles through the secondary and Graafian stages, followed by ovulation, corpus luteum formation, and corpus albicans.}
 \labfig{d6-histology-female-reproductive-system-02}\label{fig:appendix-figure-d6-histology-female-reproductive-histology-female-reproductive-system-02}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-female-reproductive-physiology-04.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-female-reproductive-physiology-04.png}
 \caption[Stages and cells of ovarian follicles]{Stages of ovarian follicle development, showing the growing follicle and the cellular components of ovarian follicles and seminiferous tubules.}
 \labfig{d6-female-reproductive-physiology-04}\label{fig:appendix-figure-d6-female-reproductive-physiology-female-reproductive-physiology-04}
 \end{figure}
@@ -4081,7 +4070,7 @@ See \reffig{d6-histology-female-reproductive-system-02} and \reffig{d6-female-re
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-histology-female-reproductive-key-figures-determine-staging.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-histology-female-reproductive-key-figures-determine-staging.png}
 \caption[Folliculogenesis and the menstrual cycle]{Schematic of follicle development from primordial through primary, secondary, and Graafian follicles; luteinisation and ovarian hormone production; and oestrogen and progesterone effects across the oviduct, uterus, cervix, and vagina.}
 \labfig{d6-folliculogenesis-and-menstrual-cycle}\label{fig:appendix-figure-d6-folliculogenesis-and-menstrual-cycle}
 \end{figure}
@@ -4106,14 +4095,14 @@ See \reffig{d6-histology-female-reproductive-system-02} and \reffig{d6-female-re
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-estrogen-secreted-placenta.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-estrogen-secreted-placenta.png}
 \caption[Two-cell theory of oestrogen synthesis]{Two-cell theory of oestrogen synthesis. Theca interna cells (LH) make androstenedione from cholesterol; granulosa cells (FSH) convert it to oestrogen.}
 \labfig{d6-female-reproductive-physiology-estrogen-secreted-placenta}\label{fig:appendix-figure-d6-female-reproductive-physiology-estrogen-secreted-placenta}
 \end{figure}
 
 \subsubsection{Oestrogen}
 \begin{itemize}
-\item \textbf{Forms:} oestradiol\index{oestradiol} (E\textsubscript{2}, strongest) : oestrone\index{oestrone} (E\textsubscript{1}) : oestriol\index{oestriol} (E\textsubscript{3}) = 10 : 5 : 1. 98\% bound (60\% albumin, 38\% globulin).
+\item \textbf{Forms:} oestradiol\index{oestradiol} (E\textsubscript{2}, strongest) : oestrone\index{oestrone} (E\textsubscript{1}) : oestriol\index{oestriol} (E\textsubscript{3}) = 10:5:1. 98\% bound (60\% albumin, 38\% globulin).
 \item \textbf{Secretion:} 36 µg/day in the early follicular phase\index{follicular phase}, 380 just before ovulation, 250 in the luteal phase\index{luteal phase}; low after menopause. The placenta makes it in pregnancy. In men, excess \(\rightarrow\) gynaecomastia\index{gynaecomastia} and few sperm.
 \item \textbf{Effects: growth and proliferation}
 \begin{itemize}
@@ -4131,13 +4120,13 @@ See \reffig{d6-histology-female-reproductive-system-02} and \reffig{d6-female-re
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.42\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-female-reproductive-physiology-06.png}
+\centering\includegraphics[width=0.42\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-female-reproductive-physiology-06.png}
 \caption[Female secondary sexual characteristics]{Female secondary sexual characteristics and pelvic morphology associated with oestrogen.}
 \labfig{d6-female-reproductive-physiology-06}\label{fig:appendix-figure-d6-female-reproductive-physiology-female-reproductive-physiology-06}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.60\textwidth,height=0.55\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-female-reproductive-physiology-07.png}
+\centering\includegraphics[width=0.60\textwidth,height=0.55\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-female-reproductive-physiology-07.png}
 \caption[Calcium, oestrogen and bone loss]{Low calcium intake and reduced oestrogen levels contribute to bone loss and thin, brittle bone.}
 \labfig{d6-female-reproductive-physiology-07}\label{fig:appendix-figure-d6-female-reproductive-physiology-female-reproductive-physiology-07}
 \end{figure}
@@ -4160,13 +4149,13 @@ See \reffig{d6-histology-female-reproductive-system-02} and \reffig{d6-female-re
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.52\textwidth,height=0.54\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-female-reproductive-physiology-09.png}
+\centering\includegraphics[width=0.52\textwidth,height=0.54\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-female-reproductive-physiology-09.png}
 \caption[Temperature and hormones across the menstrual cycle]{Basal body temperature and serum progesterone and oestrogen concentrations across the follicular and luteal phases.}
 \labfig{d6-female-reproductive-physiology-09}\label{fig:appendix-figure-d6-female-reproductive-physiology-female-reproductive-physiology-09}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-if-corpus-luteum-becomes.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-if-corpus-luteum-becomes.png}
 \caption[Basal body temperature and ovulation]{Basal body temperature and ovulation. Progesterone raises the basal temperature by 0.5--1.0\,°F after ovulation.}
 \labfig{d6-female-reproductive-physiology-if-corpus-luteum-becomes}\label{fig:appendix-figure-d6-female-reproductive-physiology-if-corpus-luteum-becomes}
 \end{figure}
@@ -4217,25 +4206,25 @@ Over 70 mL & Hypermenorrhoea \\
 See \reffig{d6-female-reproductive-physiology-uterine-cycle}, \reffig{d6-female-reproductive-physiology-ovarian-cycle-follicular-ovulation}, \reffig{d6-female-reproductive-physiology-progesterone-leads-endometrial-gland}, \reffig{d6-female-reproductive-physiology-cervical-mucus-increases-viscosity} and \reftab{appendix-table-d16-ucycle}.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-uterine-cycle.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-uterine-cycle.png}
 \caption[Ovarian and uterine-cycle phases]{Ovarian events, oestrogen and progesterone secretion, endometrial thickness, and the corresponding uterine and ovarian cycle phases.}
 \labfig{d6-female-reproductive-physiology-uterine-cycle}\label{fig:appendix-figure-d6-female-reproductive-physiology-uterine-cycle}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-ovarian-cycle-follicular-ovulation.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-ovarian-cycle-follicular-ovulation.png}
 \caption[Ovarian cycle: follicular, ovulation, luteal, menses]{Ovarian cycle: follicular, ovulation, luteal, menses.}
 \labfig{d6-female-reproductive-physiology-ovarian-cycle-follicular-ovulation}\label{fig:appendix-figure-d6-female-reproductive-physiology-ovarian-cycle-follicular-ovulation}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-progesterone-leads-endometrial-gland.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-progesterone-leads-endometrial-gland.png}
 \caption[Hormones of the menstrual cycle and the endometrium]{Hormones of the menstrual cycle and the endometrium. Follicular growth, ovulation, endometrial thickening and shedding, with the hormone that controls each step.}
 \labfig{d6-female-reproductive-physiology-progesterone-leads-endometrial-gland}\label{fig:appendix-figure-d6-female-reproductive-physiology-progesterone-leads-endometrial-gland}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-cervical-mucus-increases-viscosity.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-cervical-mucus-increases-viscosity.png}
 \caption[Feedback control of the ovarian cycle]{Feedback control of the ovarian cycle. Oestrogen inhibits the hypothalamus and pituitary early in the follicular phase; late in the phase the feedback becomes positive and causes the LH surge.}
 \labfig{d6-female-reproductive-physiology-cervical-mucus-increases-viscosity}\label{fig:appendix-figure-d6-female-reproductive-physiology-cervical-mucus-increases-viscosity}
 \end{figure}
@@ -4287,7 +4276,7 @@ Days 20--24, if fertilised & Trophoblast invasion + oedema \(\rightarrow\) impla
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-nutrition-transfers-nutrients-oxygen.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-nutrition-transfers-nutrients-oxygen.png}
 \caption[Exchange across the placenta]{Exchange across the placenta. Oxygen, water, nutrients, antibodies and some drugs pass to the fetus; carbon dioxide, urea and waste pass to the mother.}
 \labfig{d6-female-reproductive-physiology-nutrition-transfers-nutrients-oxygen}\label{fig:appendix-figure-d6-female-reproductive-physiology-nutrition-transfers-nutrients-oxygen}
 \end{figure}
@@ -4303,14 +4292,14 @@ Days 20--24, if fertilised & Trophoblast invasion + oedema \(\rightarrow\) impla
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-first-trimester-corpus-luteum.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-first-trimester-corpus-luteum.png}
 \caption[Hormone concentrations during pregnancy]{Hormone concentrations during pregnancy. hCG peaks at about week 10 and supports the corpus luteum; placental progesterone, oestrogens and placental lactogen then rise until term.}
 \labfig{d6-female-reproductive-physiology-first-trimester-corpus-luteum}\label{fig:appendix-figure-d6-female-reproductive-physiology-first-trimester-corpus-luteum}
 \end{figure}
 
 \subsubsection{Parturition}\index{parturition}
 \begin{itemize}
-\item Progesterone keeps the uterus quiet. Near term the \textbf{oestrogen : progesterone ratio rises} \(\rightarrow\) the uterus becomes sensitive. Oxytocin strengthens the contractions, but what starts labour is unknown.
+\item Progesterone keeps the uterus quiet. Near term the \textbf{oestrogen:progesterone ratio rises} \(\rightarrow\) the uterus becomes sensitive. Oxytocin strengthens the contractions, but what starts labour is unknown.
 \end{itemize}
 
 \subsection{Lactation}\index{lactation}\index{lactation!drugs}
@@ -4322,13 +4311,13 @@ Days 20--24, if fertilised & Trophoblast invasion + oedema \(\rightarrow\) impla
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-antagonist-lh-fsh-ovaries.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-antagonist-lh-fsh-ovaries.png}
 \caption[Suckling reflexes]{Suckling reflexes. Suckling releases oxytocin, which ejects milk, and prolactin, which stimulates its secretion.}
 \labfig{d6-female-reproductive-physiology-antagonist-lh-fsh-ovaries}\label{fig:appendix-figure-d6-female-reproductive-physiology-antagonist-lh-fsh-ovaries}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-female-reproductive-physiology-10.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-female-reproductive-physiology-10.png}
 \caption[Neuroendocrine regulation of prolactin secretion and milk production]{Neuroendocrine regulation of prolactin secretion and milk production, including dopaminergic inhibition and pregnancy-associated stimulation.}
 \labfig{d6-female-reproductive-physiology-10}\label{fig:appendix-figure-d6-female-reproductive-physiology-female-reproductive-physiology-10}
 \end{figure}
@@ -4340,13 +4329,13 @@ Days 20--24, if fertilised & Trophoblast invasion + oedema \(\rightarrow\) impla
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-phases-menopause.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-phases-menopause.png}
 \caption[Phases of menopause]{Phases of menopause. Oestrogen falls during perimenopause; the last period comes at an average age of 51, and symptoms ease after menopause.}
 \labfig{d6-female-reproductive-physiology-phases-menopause}\label{fig:appendix-figure-d6-female-reproductive-physiology-phases-menopause}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-female-reproductive-physiology-female-reproductive-physiology-11.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-female-reproductive-physiology-female-reproductive-physiology-11.png}
 \caption[Hormone changes at menopause]{Changes in FSH, LH, oestrone, and oestradiol concentrations before and after menopause.}
 \labfig{d6-female-reproductive-physiology-11}\label{fig:appendix-figure-d6-female-reproductive-physiology-female-reproductive-physiology-11}
 \end{figure}
@@ -4535,7 +4524,7 @@ Triple negative & All \(-\) & Mainly chemotherapy; gene analysis may find a targ
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-occurs-100-male-children.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-occurs-100-male-children.png}
 \caption[Hypospadias and epispadias: urethral opening position]{Schematic comparison of hypospadias, with the urethral opening on the ventral surface, and epispadias, with the opening on the dorsal surface.}
 \labfig{d6-hypospadias-epispadias-opening-position}\label{fig:appendix-figure-d6-hypospadias-epispadias-opening-position}
 \end{figure}
@@ -4565,7 +4554,7 @@ Triple negative & All \(-\) & Mainly chemotherapy; gene analysis may find a targ
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-spermatocele.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-spermatocele.png}
 \caption[Spermatocele]{Spermatocele.}
 \labfig{d6-common-diseases-urology-spermatocele}\label{fig:appendix-figure-d6-common-diseases-urology-spermatocele}
 \end{figure}
@@ -4595,7 +4584,7 @@ Torsion of the appendix testis & Child; point tenderness, \textbf{blue dot sign}
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.38\textwidth]{\reviewnotesimagepath d6-figure-common-diseases-urology-torsion-testis.png}
+\centering\includegraphics[width=0.38\textwidth]{d6-figure-common-diseases-urology-torsion-testis.png}
 \caption[Testicular torsion and spermatic-cord twisting]{Illustration of testicular torsion showing twisting of the spermatic cord and abnormal testicular position.}
 \labfig{d6-common-diseases-urology-torsion-testis}\label{fig:appendix-figure-d6-common-diseases-urology-torsion-testis}
 \end{figure}
@@ -4622,7 +4611,7 @@ Torsion of the appendix testis & Child; point tenderness, \textbf{blue dot sign}
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-older-adults-bph-prostate.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-older-adults-bph-prostate.png}
 \caption[Intrinsic and extrinsic causes of obstructive uropathy]{Intrinsic and extrinsic causes of obstructive uropathy, showing common sites and causes of obstruction along the renal pelvis, ureter, bladder, and urethra.}
 \labfig{d6-obstructive-uropathy-causes}\label{fig:appendix-figure-d6-obstructive-uropathy-causes}
 \end{figure}
@@ -4656,7 +4645,7 @@ Urethra & \textbf{Blood at the meatus}, cannot void, butterfly bruise, high-ridi
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-investigation-kub-film-ivp.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-investigation-kub-film-ivp.png}
 \caption[Renal injury grades 1 to 5]{Renal injury grades 1 to 5. The drawings show the depth of the laceration and the size of the haematoma at each grade.}
 \labfig{d6-common-diseases-urology-investigation-kub-film-ivp}\label{fig:appendix-figure-d6-common-diseases-urology-investigation-kub-film-ivp}
 \end{figure}
@@ -4666,7 +4655,7 @@ Urethra & \textbf{Blood at the meatus}, cannot void, butterfly bruise, high-ridi
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-urethra.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-urethra.png}
 \caption[Male urethral anatomy]{Male urethral anatomy showing the prostatic, membranous, and spongy segments, their relationship to the bladder and prostate, and the external urethral orifice.}
 \labfig{d6-common-diseases-urology-urethra}\label{fig:appendix-figure-d6-common-diseases-urology-urethra}
 \end{figure}
@@ -4695,7 +4684,7 @@ Urethra & \textbf{Blood at the meatus}, cannot void, butterfly bruise, high-ridi
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-prostate-cancer.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-prostate-cancer.png}
 \caption[Stages of prostate cancer]{Progression of prostate cancer through stages I--IV, illustrating increasing tumour extent and spread beyond the prostate.}
 \labfig{d6-common-diseases-urology-prostate-cancer}\label{fig:appendix-figure-d6-common-diseases-urology-prostate-cancer}
 \end{figure}
@@ -4743,13 +4732,13 @@ Leydig, Sertoli cell (5--10\%) & Usually benign & Hormones \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-cystic-renal-cyst.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-cystic-renal-cyst.png}
 \caption[Illustrated spectrum of renal cystic conditions and related appearances]{Illustrated spectrum of renal cystic conditions and related appearances, including simple cysts, autosomal recessive and dominant polycystic kidneys, medullary sponge kidney, and dialysis-associated cysts.}
 \labfig{d6-common-diseases-urology-cystic-renal-cyst}\label{fig:appendix-figure-d6-common-diseases-urology-cystic-renal-cyst}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-common-diseases-urology-male-02.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-common-diseases-urology-male-02.png}
 \caption[Bosniak classification of renal cysts]{Bosniak classification of renal cystic lesions, from categories I and II through IIF and categories III and IV, with increasing concern for malignancy.}
 \labfig{d6-common-diseases-urology-male-02}\label{fig:appendix-figure-d6-common-diseases-urology-common-diseases-urology-male-02}
 \end{figure}
@@ -4764,7 +4753,7 @@ Leydig, Sertoli cell (5--10\%) & Usually benign & Hormones \\
 \end{itemize}
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{\reviewnotesimagepath d6-figure-common-diseases-urology-risk-factors-male-age.png}
+\centering\includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{d6-figure-common-diseases-urology-risk-factors-male-age.png}
 \caption[Stages of bladder cancer invasion]{Schematic progression of bladder cancer from stage 0 to stage IV, showing increasing invasion through the urothelium, lamina propria, muscular wall, and surrounding tissues.}
 \labfig{d6-bladder-cancer-tumour-stages}\label{fig:appendix-figure-d6-bladder-cancer-tumour-stages}
 \end{figure}
@@ -4917,7 +4906,7 @@ Drug & \textbf{Fluconazole, clotrimazole} (azoles) & \textbf{Metronidazole} & \t
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.210\textwidth}>{\raggedright\arraybackslash}p{0.375\textwidth}>{\raggedright\arraybackslash}X}
 \toprule
- & \textbf{Gonorrhoea ({\thaifont หนองในแท้})} & \textbf{\emph{Chlamydia} ({\thaifont หนองในเทียม})} \\
+ & \textbf{Gonorrhoea (หนองในแท้)} & \textbf{\emph{Chlamydia} (หนองในเทียม)} \\
 \midrule
 Discharge & Thick pus, foul & Thin, less \\
 Symptoms & Men: painful urination after 3--5 days. Women: 90\% none. Pharyngitis, conjunctivitis & Mild or none; painful urination \\
@@ -5150,8 +5139,8 @@ Risk & Invasive mole 15\%, \textbf{choriocarcinoma 2.5\%} & Choriocarcinoma not 
 \toprule
 \textbf{Type} & \textbf{Cervix} & \textbf{Features} & \textbf{Management} \\
 \midrule
-Threatened ({\thaifont แท้งคุกคาม}) & \textbf{Closed} & Light bleeding, mild pain, \textbf{heartbeat present}; about half miscarry & Rest, progesterone \\
-Inevitable ({\thaifont แท้งเลี่ยงไม่ได้}) & \textbf{Open} & Content still inside; heartbeat slow or absent & Observe or evacuate \\
+Threatened (แท้งคุกคาม) & \textbf{Closed} & Light bleeding, mild pain, \textbf{heartbeat present}; about half miscarry & Rest, progesterone \\
+Inevitable (แท้งเลี่ยงไม่ได้) & \textbf{Open} & Content still inside; heartbeat slow or absent & Observe or evacuate \\
 Incomplete & \textbf{Open} & Heavy bleeding, severe cramps, part has passed; hypovolaemia & \textbf{Curettage} \\
 Complete & Closed & All has passed; the uterus contracts & Observe \\
 Missed & Closed & Dead fetus retained; little blood & Evacuate \\
