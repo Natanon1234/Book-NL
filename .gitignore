@@ -336,3 +336,15 @@ TSWLatexianTemp*
 /build/
 /dist/
 __pycache__/
+lwarpmk.conf
+main.lwarpmkconf
+lwarp.css
+lwarp_formal.css
+lwarp.ist
+lwarp_mathjax.txt
+lwarp_one_limage.txt
+lwarp_sagebrush.css
+sample_project.css
+main_html.tex
+chapter1.lwarpmkconf
+chapter1_html.tex
