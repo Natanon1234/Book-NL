@@ -112,9 +112,14 @@
 \makeatother
 \InputIfFileExists{\booknlpath{build/generated-settings.tex}}{}{%
   \bookimagefolders{{images/}{\booknlpath{assets/}}{\booknlpath{chapters/images/}}}}
+% \examquestions{14} at the end of a heading prints a small "[14 questions]": the
+% share of the 250 questions in NL1 Part 1 (2027). Running heads leave it out.
+\newcommand{\examquestionsstyle}[1]{\mbox{\normalfont\footnotesize\color{gray}[#1 questions]}}
+\DeclareRobustCommand{\examquestions}[1]{\texorpdfstring{ \examquestionsstyle{#1}}{ [#1 questions]}}
+\DeclareRobustCommand{\headingwithoutquestions}[1]{{\renewcommand{\examquestions}[1]{}#1}}
 \newcommand{\bookrunningtitle}{NL1 Guide --- Natanon Kittimongkolsuk}
-\renewcommand{\chaptermark}[1]{\markboth{\bookrunningtitle}{\thechapter\enspace#1}}
-\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace#1}}
+\renewcommand{\chaptermark}[1]{\markboth{\bookrunningtitle}{\thechapter\enspace\headingwithoutquestions{#1}}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace\headingwithoutquestions{#1}}}
 \renewcommand{\subsectionmark}[1]{}
 % Lwarp's hyperref emulation does not define \theHchapter.
 \providecommand{\theHchapter}{\thechapter}

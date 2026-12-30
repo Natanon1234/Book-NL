@@ -2,19 +2,21 @@
 
 Where each set of notes went, and what was left out of the book. The original files are too large for the repository. Corrections made to the notes are in [corrections-log.md](corrections-log.md).
 
+The page logs below use the chapter codes from before the notes moved into the main chapters: D1 is now chapter 7, D2 and D4 and D7 chapter 1, D5 chapters 4 and 5, D6 chapters 9 and 10, D8 chapter 11, D9 chapter 8, D10 chapter 6, and D12 chapter 3 (numbers as in the file names). D3 and D11 are in Appendix B.
+
 | Notes | Chapter |
 | --- | --- |
-| CMM233 | D1 (typed), D10 (handwritten) |
-| CMM127 Midterm | D2 |
-| CMM110 Midterm Review Question | D3 |
-| CMM110 Final | D4 |
-| MD212 Summary P1 and P2 | D5 |
-| MD215 Summary P1–P4, MD215/CMM235 lecture scan | D6 |
-| CMM335 | D7 |
-| CMM334, CMM331 | D8 |
-| CMM232 | D9 |
-| CMM111 | D11 |
-| CMM234 | D12 |
+| CMM233 | Cardiovascular (B7) and respiratory (B6) |
+| CMM127 Midterm | Quantitative methods (B1.9) |
+| CMM110 Midterm Review Question | Appendix B: cell biology review questions |
+| CMM110 Final | Biochemistry and genetics (B1.1, B1.3) |
+| MD212 Summary P1 and P2 | Skin (B4) and musculoskeletal (B5) |
+| MD215 Summary P1–P4, MD215/CMM235 lecture scan | Renal (B9) and reproductive (B10) |
+| CMM335 | Growth, genetics, and ageing (B1.3) |
+| CMM334, CMM331 | Endocrine (B11) |
+| CMM232 | Gastrointestinal (B8) |
+| CMM111 | Appendix B: cell biology laboratory |
+| CMM234 | Nervous system (B3) |
 
 ## Word files
 

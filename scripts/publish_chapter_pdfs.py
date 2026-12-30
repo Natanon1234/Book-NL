@@ -25,7 +25,6 @@ def package_dir(dist: Path) -> Path:
 
 
 CHAPTER = re.compile(r"\\chapter\*?(?:\[([^\]]*)\])?\{((?:[^{}]|\{[^{}]*\})+)\}")
-SUBFILE = re.compile(r"\\subfile\{([^{}]+)\}")
 
 
 def read(source: Path) -> str:
@@ -34,7 +33,7 @@ def read(source: Path) -> str:
 
 
 def tidy(title: str) -> str:
-    title = re.sub(r"\\protect\s*\\footnote\w*", "", title)
+    title = re.sub(r"\\protect\s*\\footnote\w*|\\examquestions\{\d+\}", "", title)
     return " ".join(title.replace("\\&", "&").replace("--", "–").split())
 
 
@@ -44,13 +43,10 @@ def chapters_of(source: Path) -> list[tuple[str, str | None]]:
 
 
 def chapter_sources(root: Path) -> list[Path]:
-    """Files that hold whole chapters: not templates, volumes, or pieces of another chapter."""
+    """Files that hold chapters, without the templates."""
     files = [p for p in [*root.glob("chapters/*.tex"), *root.glob("appendices/**/*.tex")]
              if not p.stem.endswith("template")]
-    files = [p for p in files if chapters_of(p)]
-    pieces = {(p.parent / Path(name.strip()).name).resolve()
-              for p in files for name in SUBFILE.findall(read(p))}
-    return sorted(p for p in files if p.resolve() not in pieces)
+    return sorted(p for p in files if chapters_of(p))
 
 
 def built_pdf(source: Path, root: Path, package: Path) -> Path:

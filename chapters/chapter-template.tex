@@ -1,9 +1,17 @@
-% HOW TO USE THIS TEMPLATE
+% HOW TO ADD A CHAPTER
 %   1. Copy this file. Do not edit the original.
 %   2. Name the copy chapters/chapter<number>.tex, using the next free number.
+%      To put it between two others, first rename the later files upwards.
 %   3. Change the number in \standalonechaptersetup to match.
 %   4. Replace "my-topic" everywhere with a short key that no other chapter uses.
+%   5. Press Compile (or Build) in your editor. This file makes its own PDF.
 %   Then delete these notes and any example below that you do not need.
+%   The book, contents, website and search pick the chapter up by themselves.
+%   Do not add it to a list.
+%
+% HOW TO REMOVE A CHAPTER
+%   Delete its file, and any \ref... commands elsewhere that point to it.
+%
 %   More examples: chapters/chapter0.tex and docs/writing-in-latex.md
 % !TEX program = xelatex
 % !BIB program = biber
@@ -40,8 +48,8 @@ Write in short sentences. Link to another place with \refsec{my-topic-first-topi
   \end{tabular}
 \end{table}
 
-% A picture. Save the file in chapters/images/, change the file name below, then
-% remove the % signs.
+% A picture. Save the file in chapters/images/, write its file name below without
+% a folder, then remove the % signs.
 % \begin{figure}[htbp]
 %   \centering
 %   \includegraphics[width=0.8\textwidth]{chapter-12-short-description.png}

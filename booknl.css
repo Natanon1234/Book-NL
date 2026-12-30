@@ -116,6 +116,8 @@ h3 { font-size: 1.55rem; font-style: italic; font-variant: normal; margin: 1.7em
 h4 { font-size: 1.35rem; font-weight: 700; font-variant: normal; margin: 1.5em 0 .4em; }
 h5, h6 { font-size: 1.3125rem; font-style: italic; font-variant: normal; }
 span.paragraph, span.subparagraph { font-weight: 700; font-variant: normal; font-size: inherit; }
+/* Number of examination questions after a heading. */
+.examquestions { color: var(--muted); font-size: .8rem; font-weight: normal; font-variant: normal; white-space: nowrap; }
 h1 .sectionnumber, h2 .sectionnumber, h3 .sectionnumber, h4 .sectionnumber { color: var(--muted); font-variant: normal; font-style: normal; }
 h1 a.chapter-pdf { font-size: 1.1rem; font-style: italic; margin-left: .6em; white-space: nowrap; }
 p { max-width: none; margin: .8em 0; }

@@ -6,6 +6,7 @@
 
 - Begin with `\chapter{...}`, then `\labch{key}` and `\margintoc`, which prints the contents of the chapter in the margin.
 - Use `\section[Short title]{Full title}` when a long heading needs a shorter form in the contents. Put `\labsec{key}` or `\labsubsec{key}` directly after the heading.
+- `\examquestions{14}` at the end of a heading prints a small “[14 questions]”.
 - `\addpart{...}` starts a part of the book.
 - Put `\index{term}` at the first mention of each key term in a section. The website's search uses the same terms.
 
@@ -30,8 +31,8 @@ For figures and tables, put the label immediately after `\caption` or `\captiono
 
 - Use ordinary `itemize`, `enumerate`, and `description` environments. The project styles nested bullets and removes excess list spacing by default.
 - Use `booktabs` rules (`\toprule`, `\midrule`, `\bottomrule`) in tables. Prefer explicit `p{...}` column widths when cells contain prose. Use `\captionof{table}{...}` for a non-floating table and `\labtab{...}` after its caption.
-- Store external graphics in the `images/` folder belonging to their content collection: `chapters/images/` for main-book chapters or the relevant appendix's `images/` folder. Prefix filenames with the chapter identifier (`chapter-0-`, `a1-`, `b1-`, etc.), followed by a concise lowercase, hyphen-separated description of the image. The active cover is `assets/book-cover-minimal-blue-medical-design.png`; unused cover designs are kept in `archive/unused-covers/` with filenames beginning `unused-`.
-- Use `\includegraphics[width=\linewidth]{...}` for an external graphic and give it a descriptive `\caption{...}` followed by `\labfig{...}`. Write paths relative to the project root using `\booknlroot`, for example `\includegraphics[width=\linewidth]{\booknlroot chapters/images/chapter-0-example-diagram.png}`. TikZ is already loaded for native vector diagrams and custom shapes.
+- Store external graphics in the `images/` folder belonging to their content collection: `chapters/images/` for main-book chapters or the relevant appendix's `images/` folder. Prefix filenames with the chapter identifier (`chapter-0-`, `a1-`, `b1-`, etc.), followed by a concise lowercase, hyphen-separated description of the image. Two pictures must not share a name. Pictures and covers no longer used are in `archive/`.
+- Use `\includegraphics[width=\linewidth]{...}` for an external graphic and give it a descriptive `\caption{...}` followed by `\labfig{...}`. Give the file name alone, for example `\includegraphics[width=\linewidth]{chapter-0-example-diagram.png}`: the `images/` folders are searched. TikZ is already loaded for native vector diagrams and custom shapes.
 - `marginfigure` and `margintable` place compact content in the page margin. Keep their contents small enough to fit the margin width. `marginlisting` is provided for a short margin code listing.
 
 ## Page layouts and margin elements

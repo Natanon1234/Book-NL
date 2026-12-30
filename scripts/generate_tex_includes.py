@@ -13,7 +13,6 @@ import shutil
 from pathlib import Path, PurePosixPath
 
 CHAPTER_COMMAND = re.compile(r"\\chapter\*?(?:\s*\[[^\]]*\])?\s*\{")
-SUBFILE_COMMAND = re.compile(r"\\subfile\s*\{([^{}]+)\}")
 VOLUME_LETTER = re.compile(r"\\appendixchaptergroup\s*\{\s*([A-Za-z])\s*\}")
 APPENDIX_CHAPTER_ORDER = re.compile(
     r"\\standaloneappendixchaptersetup\s*\{\s*([A-Za-z])\s*\}\s*\{\s*(\d+)\s*\}"
@@ -37,21 +36,6 @@ def has_chapter(source: str) -> bool:
         flags=re.S,
     )
     return bool(CHAPTER_COMMAND.search(source))
-
-
-def referenced_subfiles(source: str) -> set[str]:
-    """Return sibling .tex filenames included by a source's \\subfile commands."""
-    result: set[str] = set()
-    for raw in SUBFILE_COMMAND.findall(strip_comments(source)):
-        target = raw.strip().replace(r"\booknlroot", "").strip()
-        wrapped = re.search(r"\\booknlpath\s*\{([^{}]+)\}", target)
-        if wrapped:
-            target = wrapped.group(1)
-        target = target.strip().strip("{}").replace("\\", "/")
-        name = PurePosixPath(target).name
-        if name:
-            result.add(name if name.endswith(".tex") else name + ".tex")
-    return result
 
 
 def natural_sort_key(value: str) -> tuple[tuple[int, object], ...]:
@@ -87,28 +71,12 @@ def appendix_volumes(root: Path) -> list[Path]:
     return sorted(sources, key=volume_key)
 
 
-def appendix_topics(volume: Path) -> list[Path]:
-    """Every chapter or topic file of a volume; each also has its own PDF."""
-    return sorted((
-        path for path in volume.parent.glob("*.tex")
-        if path.is_file()
-        and path.name not in EXCLUDED_SOURCE_NAMES
-        and not path.name.endswith("-volume.tex")
-    ), key=lambda path: natural_sort_key(path.name))
-
-
 def appendix_chapters(volume: Path) -> list[Path]:
-    """The chapters a volume includes directly, in chapter order."""
-    candidates = appendix_topics(volume)
-    candidate_names = {path.name for path in candidates}
-    referenced: set[str] = set()
-    for source in candidates:
-        referenced.update(referenced_subfiles(source.read_text(encoding="utf-8", errors="replace")))
-    referenced &= candidate_names
-
-    top_level = [
-        path for path in candidates
-        if path.name not in referenced
+    """The chapters of a volume, in chapter order."""
+    chapters = [
+        path for path in volume.parent.glob("*.tex")
+        if path.name not in EXCLUDED_SOURCE_NAMES
+        and not path.name.endswith("-volume.tex")
         and has_chapter(path.read_text(encoding="utf-8", errors="replace"))
     ]
 
@@ -119,7 +87,7 @@ def appendix_chapters(volume: Path) -> list[Path]:
             return (0, match.group(1).upper(), int(match.group(2)), natural_sort_key(path.name))
         return (1, "", 0, natural_sort_key(path.name))
 
-    return sorted(top_level, key=chapter_key)
+    return sorted(chapters, key=chapter_key)
 
 
 def include_line(source: Path, root: Path, parent: str | None = None, flag: str | None = None) -> str:
@@ -175,9 +143,6 @@ def chapter_numbers(root: Path) -> list[str]:
         for source in appendix_chapters(volume):
             text = source.read_text(encoding="utf-8", errors="replace")
             record(source, before, letter)
-            for topic in sorted(referenced_subfiles(text)):
-                if (source.parent / topic).is_file():
-                    record(source.parent / topic, before, letter)
             before += chapter_count(text)
     return lines
 
@@ -250,7 +215,7 @@ def list_sources(root: Path, kind: str) -> list[Path]:
     volumes = appendix_volumes(root)
     if kind == "volumes":
         return volumes
-    return [source for volume in volumes for source in appendix_topics(volume)]
+    return [source for volume in volumes for source in appendix_chapters(volume)]
 
 
 def main() -> int:
@@ -274,7 +239,7 @@ def main() -> int:
         "Generated LaTeX includes: "
         f"{counts['main_chapters']} main chapter(s), "
         f"{counts['appendix_volumes']} appendix volume(s), "
-        f"{counts['appendix_chapters']} top-level appendix chapter(s)."
+        f"{counts['appendix_chapters']} appendix chapter(s)."
     )
     return 0
 

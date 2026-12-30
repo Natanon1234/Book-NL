@@ -39,6 +39,7 @@ TOC_LINK = re.compile(
     re.S,
 )
 HEADING = re.compile(r"<h([2-6])((?:\s[^>]*)?)>(.*?)</h\1>", re.S)
+QUESTIONS = re.compile(r'\s*<span class="examquestions">\s*(.*?)\s*</span>', re.S)
 NUMBER = re.compile(r'(<span class="sectionnumber">)(.*?)(</span>)', re.S)
 
 # Single-symbol formulas are printed as text: hundreds of them per chapter would
@@ -83,18 +84,25 @@ def read_contents(main_html: str) -> list[dict]:
     block = main_html[start:main_html.find("</nav>", start)]
     entries, chapter = [], ""
     for page, anchor, level, label in TOC_LINK.findall(block):
-        number, title = split_number(label)
+        number, title = split_number(QUESTIONS.sub("", label))
+        questions = QUESTIONS.search(label)
         if level in {"part", "chapter"}:
             chapter = number
         elif chapter and is_decimal(number):
             number = f"{chapter}.{number}"
-        entries.append(dict(page=page, anchor=anchor or "", level=level, number=number, title=title))
+        entries.append(dict(page=page, anchor=anchor or "", level=level, number=number, title=title,
+                            questions=plain(questions[1]) if questions else ""))
     return entries
 
 
 def link_label(entry: dict) -> str:
     number = f'<span class="sectionnumber">{html.escape(entry["number"])}</span> ' if entry["number"] else ""
     return number + html.escape(entry["title"])
+
+
+def questions_label(entry: dict) -> str:
+    """The "[14 questions]" of a heading, for the home page only."""
+    return f' <span class="examquestions">{html.escape(entry["questions"])}</span>' if entry.get("questions") else ""
 
 
 def root_prefix(page_name: str) -> str:
@@ -646,7 +654,7 @@ def home_entry(root: Path, node: dict) -> str:
             f'<details><summary>{size}<span class="visually-hidden"> in {html.escape(node["title"])}</span></summary>'
             f'<ol>{"".join(home_entry(root, child) for child in children)}</ol></details>'
         )
-    return f'<li class="toc-{node["level"]}"><a href="{target}">{link_label(node)}</a>{more}</li>'
+    return f'<li class="toc-{node["level"]}"><a href="{target}">{link_label(node)}</a>{questions_label(node)}{more}</li>'
 
 
 def home_page(root: Path, entries: list[dict]) -> str:
@@ -654,7 +662,7 @@ def home_page(root: Path, entries: list[dict]) -> str:
     sections: list[tuple[str, list[dict]]] = []
     for node in navigation_tree(entries):
         if node["level"] == "part":
-            sections.append((f'<h2>{link_label(node)}</h2>', node["children"]))
+            sections.append((f'<h2>{link_label(node)}{questions_label(node)}</h2>', node["children"]))
         elif sections and not sections[-1][0]:
             sections[-1][1].append(node)
         else:
