@@ -6,9 +6,10 @@
 - Appendix C: medical mycology, parasitology, immunology and vaccines, and virology (prose and table text).
 - Appendix D: cardiovascular and respiratory review; research methods and critical appraisal.
 
+- Appendix D: renal, urinary and reproductive review, whole chapter (running text, captions and table rows; drawn diagrams not included).
+
 ## Read in part
 - Neuroscience and behaviour review: source lines 1–1197 (no errors found).
-- Renal, urinary and reproductive review: source lines 1–3621 (resume at line 3622). Table rows were read in full here.
 - Appendix E (Step 1): the running paragraphs, not the tables.
 - Very long table cells were shown cut off after about 500 characters, so their ends are unread.
 
@@ -16,6 +17,9 @@
 Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapters. These are most of the book.
 
 ## Left as written, for the author to decide
+- Renal: average age of menopause in Thai women is given as about 47; published figures are usually nearer 49.
+- Renal: in the ovum and follicle table, the fetal primary oocyte is shown in a primary rather than primordial follicle.
+- Renal: renal cell carcinoma "chemotherapy and radiotherapy do not work" omits targeted and immune therapy.
 - Renal: centrifuging is given as "3,000 rpm (450 g)"; rpm and g depend on the rotor and may not match.
 - Renal: the urethral nutrient table lists citric acid twice (prostate and seminal fluid).
 - Renal: Kegel exercises "30 times a minute" is far faster than usual advice.
@@ -106,3 +110,10 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - renal-urinary-reproductive-review.tex:153: “A rupture leaks blood and urine” → “A rupture of the spongy urethra leaks blood and urine”
 - renal-urinary-reproductive-review.tex:959: “intestinal phosphate reabsorption” → “intestinal phosphate absorption”
 - renal-urinary-reproductive-review.tex:3286: “moderate efficacy; moderate pill burden” → “moderate efficacy”
+- renal-urinary-reproductive-review.tex:3861: “Finasteride blocks 5α-reductase → benign prostatic hyperplasia.” → “Finasteride blocks 5α-reductase and is used to treat benign prostatic hyperplasia.”
+- renal-urinary-reproductive-review.tex:4253: “↑ Thick of functional layer” → “↑ Thickness of functional layer”
+- renal-urinary-reproductive-review.tex:4253: “t. interna” → “theca interna”
+- renal-urinary-reproductive-review.tex:4254: “Follows ovulate; maintain by corpus luteum” → “Follows ovulation; maintained by corpus luteum”
+- renal-urinary-reproductive-review.tex:4254: “maintain thick of endometrium” → “maintains thickness of endometrium”
+- renal-urinary-reproductive-review.tex:4255: “After day 27” → “Days 20--24, if fertilised”
+- renal-urinary-reproductive-review.tex:5260: “↓ LH and FSH → precocious puberty, breast and prostate cancer.” → “↓ LH and FSH, used to treat precocious puberty, breast and prostate cancer.”
