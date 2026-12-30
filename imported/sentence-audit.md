@@ -138,3 +138,77 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - chapter9.tex: “at 3,000 rpm (450\(g\)) for” → “at about 450\(g\) (often 1,500--2,000 rpm, depending on the rotor) for”
 - chapter10.tex: “average about 47 in Thai women” → “average about 49 in Thai women”
 - chapter10.tex: “Primary oocyte & Primary follicle \\” → “Primary oocyte & Primordial follicle \\”
+- chapter8.tex: removed repeated line “\item \textbf{Hepatoblasts} become hepatocytes; Kupffer cells\index{Kupffer cells} come from mesoderm; sinusoids come from the vitelline veins”
+- chapter8.tex: “\item \textbf{Stone:} pain at mealtimes.” → “\item \textbf{Stone (sialolithiasis):} calcium salts and debris block saliva \(\rightarrow\) \textbf{pain at mealtimes}.”
+- chapter8.tex: removed repeated line “\item \textbf{Sialolithiasis} (salivary stone): calcium salts and debris block saliva \(\rightarrow\) \textbf{pain at mealtimes}”
+- chapter8.tex: “Can cont. to grow (very slow) & Normal \\” → “Can continue to grow (very slowly) & Normal variant \\”
+- chapter8.tex: “Same presentation & Same presentation \\” → “Hard bony lump & Hard bony lump \\”
+- chapter8.tex: “Syndrome assoc. & Non syndrome assoc. \\” → “Can be part of a syndrome & Not part of a syndrome \\”
+- chapter8.tex: “Susceptible, no infect &” → “Susceptible, never infected &”
+- chapter8.tex: “Previous vaccine &” → “Previously vaccinated &”
+- chapter8.tex: “Past infect, “cleared” from blood &” → “Past infection, “cleared” from blood &”
+- chapter8.tex: “False positive & + & \(-\) &  \\” → “False positive & +ve & \(-\)ve & \(-\)ve \\”
+- chapter8.tex: “Min--2 hrs &” → “Minutes to 2 h &”
+- chapter8.tex: “1--6 hrs & Emetic” → “1--6 h & Emetic”
+- chapter8.tex: “8--24 hrs & Diarrhoeal toxin/infection” → “8--24 h & Diarrhoeal toxin or infection”
+- chapter8.tex: “>24 hrs & Infect/delayed toxin” → “Over 24 h & Infection or delayed toxin”
+- chapter8.tex: removed repeated line “\item \textbf{By timing:} \emph{S. aureus} = rapid vomiting; \emph{Bacillus cereus}\index{Bacillus cereus} = reheated rice; \emph{Clostridium perfringens}\index”
+- chapter8.tex: removed repeated line “\item \textbf{Scombroid} fish are tuna, mackerel and bonito stored badly; bacteria turn histidine into histamine. \textbf{Ciguatoxin} builds up along the food c”
+- chapter8.tex: “\item Heal in 1--2 weeks. \textbf{Topical steroid} (triamcinolone in an oral base), pain relief (lidocaine\index{lidocaine}, benzocaine), vitamins if deficient.” → “\item Heal in 1--2 weeks. \textbf{Topical steroid} (triamcinolone in an oral base, hydrocortisone\index{hydrocortisone}, betamethasone), pain relief (lidocaine\index{lidocaine}, benzocaine), amlexanox, or diphenhydramine\index{diphenhydramine} with milk of magnesia; vitamins if deficient.”
+- chapter8.tex: removed repeated line “\item \textbf{Topical:} steroid (hydrocortisone\index{hydrocortisone}, triamcinolone, betamethasone), amlexanox, benzocaine or lidocaine; diphenhydramine\index{”
+- chapter8.tex: “\item \textbf{Vein tone:} diosmin, hesperidin” → “\item \textbf{Vein tone:} diosmin, hesperidin, aescin, \emph{Ginkgo biloba}”
+- chapter8.tex: “\item Steroid suppository” → “\item Steroid suppository: fluocortolone”
+- chapter8.tex: removed repeated line “\item \textbf{Venous tone} \(\uparrow\): diosmin, hesperidin, aescin, \emph{Ginkgo biloba}. \textbf{Antiseptic:} bismuth subgallate. \textbf{Steroid:} fluocorto”
+- chapter11.tex: removed repeated line “\item Inflammation releases stored hormone \(\rightarrow\) a passing \textbf{thyrotoxicosis}; treat with an NSAID and a β-blocker”
+- chapter11.tex: removed repeated line “\item \textbf{Ectopic sites:} lingual, sublingual, above the thyroid, in the thymus”
+- chapter11.tex: removed repeated line “\item \textbf{Causes of chronic primary failure:} autoimmune adrenalitis (60--70\%), tuberculosis or fungal infection, AIDS, metastasis”
+- chapter11.tex: “stops on its way down, e.g.~lingual.” → “stops on its way down: lingual, sublingual, above the thyroid, in the thymus.”
+- chapter11.tex: “A rare form has no antibodies (idiopathic).” → “A rare form has no antibodies (idiopathic); non-HLA genes also add risk.”
+- chapter11.tex: removed repeated line “\item \textbf{Mass effects:} dysphagia, dyspnoea or orthopnoea, hoarseness (recurrent laryngeal nerve)”
+- chapter11.tex: removed repeated line “\item \textbf{Idiopathic type 1} (rare): no insulin and no autoantibodies; \textbf{non-HLA genes} also add risk”
+- chapter11.tex: “hyperthyroid \textbf{without} exophthalmos” → “hyperthyroid, but \textbf{without} exophthalmos”
+- chapter11.tex: “None & Chromophobe &  & Empty or resting cell” → “None & Chromophobe & None & Empty or resting cell”
+- chapter11.tex: “\emph{The exam blueprint lists 9 questions.}” → “\emph{The course exam blueprint lists 9 questions.}”
+- chapter11.tex: “initial emergency management prior to or alongside subcutaneous insulin administration” → “initial emergency management, before or alongside intravenous insulin”
+- chapter4.tex: “\emph{The lecturer said this is not in the exam!}” → “\emph{Not in the exam!}”
+- chapter5.tex: removed repeated line “\item \textbf{Move:} active and passive range against the other limb; feel for pain, \textbf{crepitation} and spasticity”
+- chapter11.tex: removed repeated line “\item High triglycerides\index{triglycerides} with gout\index{gout} \(\rightarrow\) \textbf{fenofibrate}\index{fenofibrate}”
+- chapter11.tex: removed repeated line “\item \(\star\) SGLT2 inhibitors\index{SGLT2 inhibitors} can cause \textbf{euglycaemic ketoacidosis}\index{euglycaemic ketoacidosis}: ketoacidosis\index{ketoaci”
+- chapter11.tex: “\emph{The exam blueprint lists 6 questions” → “\emph{The course exam blueprint lists 6 questions”
+- chapter11.tex: “Omega-3 ethyl esters &  &” → “Omega-3 ethyl esters & Liver makes less VLDL &”
+- chapter11.tex: “3 hours &  & 140 \\” → “3 hours & Not measured & 140 \\”
+- chapter4.tex: “Injection drug use (``skin popping'') & Extremities, neck & \emph{S. aureus}, streptococci (groups A, C, F, G)* \\” → “Injection drug use (“skin popping”) & Extremities, neck & \emph{S. aureus}, streptococci (groups A, C, F, G) \\”
+- chapter5.tex: “\textbf{Paracetamol} (acetaminophen) for pain in children; avoid aspirin” → “\textbf{Children:} paracetamol (acetaminophen) for pain; avoid aspirin”
+- chapter5.tex: “Less glutamate, blocks Na\textsuperscript{+} channel & \textbf{Amyotrophic lateral sclerosis} &  \\” → “Less glutamate, blocks Na\textsuperscript{+} channel & \textbf{Amyotrophic lateral sclerosis} & Nausea, weakness, liver enzymes \(\uparrow\) \\”
+- chapter5.tex: “\(\star\) \textbf{X-ray: Codman triangle, sunburst.} \(\star\) MRI for extent.” → “\(\star\) \textbf{X-ray: Codman triangle, sunburst.} \(\star\) Sometimes “hair-on-end”. MRI for extent.”
+- chapter5.tex: removed repeated line “\item \textbf{Two peaks:} 10--14 years (commonest) and older adults. X-ray may also show a “hair-on-end” pattern”
+- chapter6.tex: removed repeated line “\item \textbf{Mountain sickness} (before acclimatisation): headache, depression, loss of appetite, nausea, vomiting”
+- chapter6.tex: removed repeated line “\item \textbf{Natural:} volatile oils, liquorice, camphor, water (care in kidney or heart failure)”
+- chapter6.tex: removed repeated line “\item \textbf{FAST} (focused sonography) looks at four areas for free fluid”
+- chapter6.tex: removed repeated line “\item \textbf{Other risks:} industrial exposure, pollution, genetics”
+- chapter5.tex: “normal activity at about 3 weeks. \textbf{Child with a sprain \(\rightarrow\) paracetamol.}” → “normal activity at about 3 weeks.”
+- chapter5.tex: “benign but aggressive, 30--50 years,” → “benign but aggressive, 20--40 years,”
+- chapter5.tex: “Pegloticase, rasburicase &  \\” → “Pegloticase, rasburicase & Not in G6PD deficiency (haemolysis); infusion reactions \\”
+- chapter5.tex: “Gold & Macrophages \(\downarrow\) &  \\” → “Gold & Macrophages \(\downarrow\) & Rash, mouth ulcers, kidney, marrow \\”
+- chapter5.tex: “adalimumab, golimumab, certolizumab &  &” → “adalimumab, golimumab, certolizumab & Bind TNF-α &”
+- chapter6.tex: removed repeated line “\item \textbf{Leukotriene B4} calls neutrophils; \textbf{C4, D4 and E4} (cysteinyl) \(\rightarrow\) bronchoconstriction, mucosal oedema, mucus”
+- chapter6.tex: removed repeated line “\item \textbf{For:} age \(\geq\)12 with moderate or severe persistent asthma, a positive skin test to a \textbf{year-round allergen} (house dust mite, animal da”
+- chapter6.tex: “Scapula & Periphery thorax & Over lung fields \\” → “Scapula & At the edge of the chest & Over the lung fields \\”
+- chapter6.tex: “Clavicles & Over lung fields & Periphery thorax \\” → “Clavicles & Over the lung fields & Above the lung apices \\”
+- chapter6.tex: “Ribs & Post. distinct & Ant. distinct \\” → “Ribs & Posterior ribs distinct & Anterior ribs distinct \\”
+- chapter6.tex: “Nerve &  & Glossopharyngeal” → “Nerve & None: already in the brainstem & Glossopharyngeal”
+- chapter6.tex: “Rule &  & \textbf{Never alone” → “Rule & Only when needed & \textbf{Never alone”
+- chapter3.tex: removed repeated line “\item \textbf{Side:} corticopontine fibres stay on the same side, pontocerebellar fibres cross; cerebro-olivary fibres cross; reticulocerebellar fibres stay on ”
+- chapter3.tex: removed repeated line “\item \textbf{Tests and signs:} no slowing of the heart with carotid massage; no rise in blood pressure with cold; loss of sweating; slow gastric emptying\index”
+- chapter3.tex: removed repeated line “\item \textbf{Dystonia}\index{dystonia} eases with a \textbf{sensory trick}\index{sensory trick} (\emph{geste antagoniste}), such as touching the face”
+- chapter3.tex: “Vomit, hypopigment macule &” → “Vomiting, hypopigmented macules &”
+- chapter3.tex: “Altered mental state, vomit, left weak &” → “Altered mental state, vomiting, left-sided weakness &”
+- chapter3.tex: “Headache, vomit, R weak &” → “Headache, vomiting, right-sided weakness &”
+- chapter3.tex: “Headache, L focal seizure &” → “Headache, left focal seizure &”
+- chapter3.tex: “Face weak, hearing loss, ataxia &” → “Facial weakness, hearing loss, ataxia &”
+- chapter3.tex: “Early AM vomit, headache, double vision &” → “Early-morning vomiting, headache, double vision &”
+- chapter3.tex: “About 1 mm thick,” → “0.5--1 mm thick,”
+- chapter3.tex: “(tachykinins\index{tachykinins}): pain and vomiting. NK\textsubscript{1} antagonists prevent” → “(tachykinins\index{tachykinins}, made from preprotachykinin): pain and vomiting. NK\textsubscript{1} is their main receptor in the CNS, and its antagonists prevent”
+- chapter3.tex: removed repeated line “\item \textbf{Tachykinins} (substance P\index{substance P}, neurokinins) come from preprotachykinin; NK\textsubscript{1} is the main receptor in the CNS and is ”
+- chapter3.tex: removed repeated line “\item \textbf{Tuberous sclerosis}\index{tuberous sclerosis} also causes angiomyolipomas\index{angiomyolipoma} and angiofibromas; cortical tubers affect reading,”
+- chapter3.tex: removed repeated line “\item \textbf{Referred ear pain:} throat, tonsils, temporomandibular joint, tendons”
