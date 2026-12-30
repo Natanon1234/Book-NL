@@ -18,32 +18,9 @@
 Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapters. These are most of the book.
 
 ## Left as written, for the author to decide
-- Gastrointestinal: protein need is given as 60–150 g a day, or about 1 g/kg with exercise; usual figures are 0.8 g/kg at rest and more with exercise.
-- Gastrointestinal: the amino-acid table lists asparagine and serine as conditionally essential and cysteine as non-essential; most sources differ.
-- Gastrointestinal: best vitamin D level is given as 50–70 ng/mL; many guidelines suggest a lower range.
-- Renal: average age of menopause in Thai women is given as about 47; published figures are usually nearer 49.
-- Renal: in the ovum and follicle table, the fetal primary oocyte is shown in a primary rather than primordial follicle.
-- Renal: renal cell carcinoma "chemotherapy and radiotherapy do not work" omits targeted and immune therapy.
-- Renal: centrifuging is given as "3,000 rpm (450 g)"; rpm and g depend on the rotor and may not match.
-- Renal: the urethral nutrient table lists citric acid twice (prostate and seminal fluid).
-- Renal: Kegel exercises "30 times a minute" is far faster than usual advice.
-- Renal: bladder capacity is given as 700–800 mL in the histology section and 400–500 mL under micturition.
-- Renal: the vasoactive-factor table says angiotensin II lowers GFR, while the text says it helps maintain GFR.
-- Renal: the urea figure caption says 70% is excreted, while the text says 50% is reabsorbed proximally.
-- Renal: urge incontinence voiding "often under 30 minutes apart" looks very frequent for a typical case.
-- Mycology, Trichosporon row: "note the absent budding cells and lateral conidia for its description of T. asahii" is unclear.
-- Mycology, Sporothrix row: "Mickey Mouse ears" is usually a description of Paracoccidioides.
-- Research methods: "two main approaches to minimising random error" is followed by only one.
-- Research methods: that list says it "increases accuracy" under a heading about precision.
-- Research methods: two consecutive bullets both say randomisation is the point of departure.
 
-- Virology: the content-alignment table still lists several diseases as not yet covered, although the reference table now covers them.
-- Virology: "viral titre" is defined as the minimum infective inoculum; a titre is a concentration.
-- Virology: "the majority of viruses cause disease" overstates.
-- Virology: mpox mortality figures and "human infections rare" predate the 2022 outbreak.
-- Virology: pegylated interferon is listed as a typical hepatitis C regimen, which is outdated.
-- Virology: co-infection with HDV is called more severe in the text, superinfection in the footnote.
-- Virology: BK and JC polyomavirus cancer associations are uncertain.
+- Gastrointestinal: best vitamin D level is given as 50–70 ng/mL; many guidelines suggest a lower range.
+- Renal: the vasoactive-factor table says angiotensin II lowers GFR (true at high levels), while the text says it helps maintain GFR (true at low levels).
 
 ## Changes made
 
@@ -130,3 +107,34 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - gastrointestinal-nutrition-review.tex:1546: “<85\% SD” → “<85\%”
 - gastrointestinal-nutrition-review.tex:1603: “& >40 &” → “& \(\geq\)40 &”
 - gastrointestinal-nutrition-review.tex:1196: “B12 prevent degradation” → “Protects B12 from degradation”
+- 02-virology.tex: “is a measure used to establish infectivity and it is defined as the minimum inoculum of a virus required to establish an infection. Various” → “is the concentration of infectious virus in a sample, and is a measure of infectivity. Various”
+- 02-virology.tex: “Central African clade (Clade I) with a mortality rate of 10\% and West African clade (Clade II) with a mortality rate of 1\%. Mpox is endemic in Central and Western Africa (Benin, Cameroon, Congo, Gabon). The treatment for mpox is \textbf{tecovirimat}\index{antiviral drugs!tecovirimat} or \textbf{brincidofovir}\index{antiviral drugs!brincidofovir}.” → “Central African clade (Clade I) with a mortality rate of up to 10\% and West African clade (Clade II) with a mortality rate of about 1\% or less. Mpox is endemic in Central and Western Africa (Benin, Cameroon, Congo, Gabon), and Clade II has spread worldwide since 2022. Treatment is mainly supportive; \textbf{tecovirimat}\index{antiviral drugs!tecovirimat} or \textbf{brincidofovir}\index{antiviral drugs!brincidofovir} may be considered in severe disease.”
+- 02-virology.tex: “  \item \textbf{Direct-acting antivirals}\index{antiviral drugs!direct-acting antivirals}.” → “  \item \textbf{Direct-acting antivirals}\index{antiviral drugs!direct-acting antivirals}, the first-line treatment.”
+- 02-virology.tex: “\index{antiviral drugs!pegylated interferon}, potentially with \textbf{ribavirin}\index{antiviral drugs!ribavirin}.” → “\index{antiviral drugs!pegylated interferon}, potentially with \textbf{ribavirin}\index{antiviral drugs!ribavirin}: the older regimen, now largely replaced.”
+- 02-virology.tex: “with HBV on the naive host, which presents with a higher severity and risk of fulminant hepatitis\index{fulminant hepatitis} and (2)” → “with HBV in a naive host, which usually clears but may cause fulminant hepatitis\index{fulminant hepatitis}, and (2)”
+- 02-virology.tex: “The superinfection form is more severe, and presents a higher risk” → “The superinfection form usually becomes chronic, and presents a higher risk”
+- 02-virology.tex: “the blood-brain barrier\index{blood-brain barrier} or inducing colon cancer.” → “the blood-brain barrier\index{blood-brain barrier}. A link with colon cancer is unproven.”
+- 02-virology.tex: “It is a cause of renal dysfunction (following reactivation), bladder cancer\index{bladder cancer} and renal cell carcinoma\index{renal cell carcinoma}.” → “It is a cause of renal dysfunction (following reactivation), and has been linked to bladder cancer\index{bladder cancer} and renal cell carcinoma\index{renal cell carcinoma}.”
+- 02-virology.tex: “ & Partial: foundational virology and classification are introduced; detailed replication and clinical disease content remain to be covered. \\” → “ & Covered. \\”
+- 02-virology.tex: “ & Partial: host-cell dependence and Baltimore routes to mRNA are introduced; complete replication cycles remain to be covered. \\” → “ & Covered: the steps of infection and the Baltimore classification. \\”
+- 02-virology.tex: “laboratory diagnosis & Not yet covered. \\” → “laboratory diagnosis & Covered under identification of viruses. \\”
+- 02-virology.tex: “ & Partial: immune evasion is mentioned, but mechanisms of pathogenesis are not explained. \\” → “ & Covered under mechanisms of viral pathology. \\”
+- 02-virology.tex: “Pathophysiology of infection & Not yet covered. \\” → “Pathophysiology of infection & Covered under viral infection. \\”
+- 02-virology.tex: “Latent and persistent infections & Not yet covered. \\” → “Latent and persistent infections & Partial: covered with the individual viruses. \\”
+- 02-virology.tex: “ & Partial: general transmission routes are listed; virus-specific epidemiology is not covered. \\” → “ & Covered under epidemiology of viral infection. \\”
+- 02-virology.tex: “Oncogenic viruses & Not yet covered. \\” → “Oncogenic viruses & Covered under oncoviruses. \\”
+- 02-virology.tex: “Not yet covered: these diseases are not discussed clinically. \\” → “Summarised in the viral pathogen reference table. \\”
+- 03-medical-mycology.tex: “Culture with species identification; note the absent budding cells and lateral conidia for its description of \textit{T. asahii}, L-arabinose assimilation, lack of melibiose assimilation, and growth at 37\,°C.” → “Culture with species identification. \textit{T. asahii} has no budding cells or lateral conidia, assimilates L-arabinose but not melibiose, and grows at 37\,°C.”
+- 03-medical-mycology.tex: “asteroid bodies on H\&E staining (sometimes described as ``Mickey Mouse ears'').” → “asteroid bodies on H\&E staining.”
+- chapter1.tex: “\item There are two main approaches to minimising random error and increasing the precision of measurements:” → “\item There are two main approaches to minimising random error and increasing the precision of measurements: meticulous methodology and larger samples.”
+- chapter1.tex: “\item Meticulous methodology increases accuracy:” → “\item Meticulous methodology includes:”
+- chapter8.tex: “about 1 g/kg with exercise. More with” → “at least 0.8 g/kg at rest and 1 g/kg or more with exercise. More with”
+- chapter8.tex: “Isoleucine & Asparagine & Aspartate \\” → “Isoleucine & Cysteine & Asparagine \\”
+- chapter8.tex: “Methionine & Glutamine & Cysteine \\” → “Methionine & Glutamine & Aspartate \\”
+- chapter8.tex: “Tryptophan & Serine &  \\” → “Tryptophan & Tyrosine & Serine \\”
+- chapter8.tex: “Valine & Tyrosine &  \\” → “Valine &  &  \\”
+- chapter9.tex: “\textbf{Bladder:} holds 700--800 mL.” → “\textbf{Bladder:} holds up to 700--800 mL.”
+- chapter9.tex: “often under 30 minutes apart, with” → “often more than 8 times a day, with”
+- chapter9.tex: “at 3,000 rpm (450\(g\)) for” → “at about 450\(g\) (often 1,500--2,000 rpm, depending on the rotor) for”
+- chapter10.tex: “average about 47 in Thai women” → “average about 49 in Thai women”
+- chapter10.tex: “Primary oocyte & Primary follicle \\” → “Primary oocyte & Primordial follicle \\”
