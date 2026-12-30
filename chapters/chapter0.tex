@@ -16,7 +16,7 @@ General chapter outline:
 
 \section{Content Planning}
 \labsec{contentplan}
-This table organises the Part 1A (Basic Medical Sciences) competencies in Medical Council Notification 12/2555. Weights, item counts, and author assignments are editorial planning fields.
+This table organises the Part 1A (Basic Medical Sciences) competencies in Medical Council Notification 12/2555. The item counts are the number of questions matched to each chapter in the 2027 Part 1 examination, out of 250; Appendix C explains the match. Author assignments are for planning.
 
 \definecolor{alignmentblue}{HTML}{DCEAF7}
 \definecolor{alignmentyellow}{HTML}{FFF2CC}
@@ -340,7 +340,7 @@ The preamble defines small typography helpers: \invitro experiments, \invivo obs
 \section{Boxes and reusable callouts}
 \labsec{cookbook-boxes}
 \begin{clinicalcorrelation}[nobreak=true]
-  Default clinical-correlation title and colors.
+  Default clinical-correlation title and colours.
   \labbox{clinical-correlation-example}
 \end{clinicalcorrelation}
 See \refbox{clinical-correlation-example} for the clinical-correlation example.
@@ -404,9 +404,8 @@ This paragraph demonstrates \texttt{widepar}: it uses the text block plus the ou
 \begin{fullwidthpar}
 This short paragraph demonstrates \texttt{fullwidthpar}, which spans the full printable page width.
 \end{fullwidthpar}
-\pagelayout{fullwidth}
-\noindent This line demonstrates the fullwidth page layout.
 \pagelayout{margin}
+The \texttt{fullwidth} option of \texttt{\string\pagelayout} removes all margins and suits only full-page pictures.
 
 \section{Equations, definitions, and theorems}
 \labsec{cookbook-math}
@@ -445,7 +444,7 @@ The bibliography is stored in \texttt{main.bib} and processed with Biber. The co
 
 Project reference helpers pair each label command with a matching reference command: \texttt{\string\labsec} with \texttt{\string\refsec}, \texttt{\string\labfig} with \texttt{\string\reffig}, and \texttt{\string\labtab} with \texttt{\string\reftab}. For example, see \refsec{cookbook-boxes}, \reftab{example_planning_table}, and \reffig{tikz-flow}. Other helpers cover chapters, subsections, equations, theorem-like environments, examples, and exercises; see \path{template/kaorefs.sty} for the complete list.
 
-\section{TikZ shapes and colors}
+\section{TikZ shapes and colours}
 \labsec{cookbook-tikz}
 TikZ is loaded by the project template. Define nodes with shape, fill, and line options, then connect them with paths:
 \begin{figure}[htbp]
@@ -458,7 +457,7 @@ TikZ is loaded by the project template. Define nodes with shape, fill, and line 
 \caption[Simple TikZ process diagram]{A simple TikZ process diagram.}
 \labfig{tikz-process-example}
 \end{figure}
-See \reffig{tikz-process-example} for the process diagram. Available colors include names from \texttt{xcolor} with the \texttt{dvipsnames} option; mix a color with white, such as \texttt{RoyalBlue!15!White}, for a pale fill. Reusable TikZ styles can be declared locally in picture options or globally in the preamble.
+See \reffig{tikz-process-example} for the process diagram. Available colours include names from \texttt{xcolor} with the \texttt{dvipsnames} option; mix a colour with white, such as \texttt{RoyalBlue!15!White}, for a pale fill. Reusable TikZ styles can be declared locally in picture options or globally in the preamble.
 % The main chapters start a part of their own, so that the contents and the web
 % breadcrumb do not file them under "Example Code".
 \ifSubfilesClassLoaded{}{\addpart{\bookcoreheading}}
