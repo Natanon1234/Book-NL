@@ -9,6 +9,7 @@
 - Appendix D: renal, urinary and reproductive review, whole chapter (running text, captions and table rows; drawn diagrams not included).
 
 ## Read in part
+- Gastrointestinal and nutrition review: source lines 1–1856 (resume at line 1857).
 - Neuroscience and behaviour review: source lines 1–1197 (no errors found).
 - Appendix E (Step 1): the running paragraphs, not the tables.
 - Very long table cells were shown cut off after about 500 characters, so their ends are unread.
@@ -17,6 +18,9 @@
 Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapters. These are most of the book.
 
 ## Left as written, for the author to decide
+- Gastrointestinal: protein need is given as 60–150 g a day, or about 1 g/kg with exercise; usual figures are 0.8 g/kg at rest and more with exercise.
+- Gastrointestinal: the amino-acid table lists asparagine and serine as conditionally essential and cysteine as non-essential; most sources differ.
+- Gastrointestinal: best vitamin D level is given as 50–70 ng/mL; many guidelines suggest a lower range.
 - Renal: average age of menopause in Thai women is given as about 47; published figures are usually nearer 49.
 - Renal: in the ovum and follicle table, the fetal primary oocyte is shown in a primary rather than primordial follicle.
 - Renal: renal cell carcinoma "chemotherapy and radiotherapy do not work" omits targeted and immune therapy.
@@ -117,3 +121,12 @@ Main chapters, pharmacology 1 (headings only so far), all other Appendix D chapt
 - renal-urinary-reproductive-review.tex:4254: “maintain thick of endometrium” → “maintains thickness of endometrium”
 - renal-urinary-reproductive-review.tex:4255: “After day 27” → “Days 20--24, if fertilised”
 - renal-urinary-reproductive-review.tex:5260: “↓ LH and FSH → precocious puberty, breast and prostate cancer.” → “↓ LH and FSH, used to treat precocious puberty, breast and prostate cancer.”
+- gastrointestinal-nutrition-review.tex:675: “(keratinised to non-keratinised)” → “(non-keratinised to keratinised)”
+- gastrointestinal-nutrition-review.tex:678: “(only one)” → “(the only region with them)”
+- gastrointestinal-nutrition-review.tex:780: “Deficiency → ketoacidosis,” → “Deficiency → ketosis,”
+- gastrointestinal-nutrition-review.tex:1079: “Secretion of biliary, bile;” → “Secretion of bile;”
+- gastrointestinal-nutrition-review.tex:1493: “Absorb by small intestine (majority of absorb)” → “Absorbed by small intestine (most absorption)”
+- gastrointestinal-nutrition-review.tex:1545: “<70\% SD” → “<70\%”
+- gastrointestinal-nutrition-review.tex:1546: “<85\% SD” → “<85\%”
+- gastrointestinal-nutrition-review.tex:1603: “& >40 &” → “& \(\geq\)40 &”
+- gastrointestinal-nutrition-review.tex:1196: “B12 prevent degradation” → “Protects B12 from degradation”
