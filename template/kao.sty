@@ -888,6 +888,22 @@
 \newlength{\mtocshift} % Length of the vertical offset used for margin tocs
 \setlength{\mtocshift}{1\vscale}% \mtocshift is overridden by \setchapterstyle
 
+% A margin note is normally an indivisible box. Split a long local TOC at
+% entry boundaries and continue the remaining entries in the outer margin
+% of following pages, without changing or truncating the TOC itself.
+\newbox\booknl@margintocremaining
+\newbox\booknl@margintocchunk
+\newdimen\booknl@margintocavailable
+
+\newcommand{\booknl@continueMargintoc}{%
+    \ifvoid\booknl@margintocremaining\else
+        \global\setbox\booknl@margintocchunk=\vsplit\booknl@margintocremaining
+            to \dimexpr\textheight-2\baselineskip\relax
+        \marginnote[0pt]{\unvbox\booknl@margintocchunk}%
+        \afterpage{\booknl@continueMargintoc}%
+    \fi
+}
+
 % Optional title for margintoc (by hCarlFelix, 
 % https://github.com/fmarotta/kaobook/issues/101)
 % We want to create an additional entries in the toc which is to be used for the margintoc
@@ -1018,8 +1034,28 @@
 		% Set the global style of the toc
         \etocsettocstyle{\usekomafont{section}\small}{}%
 		\etocsetnexttocdepth{\themargintocdepth}%
-        % Print the table of contents in the margin
-        \marginnote[#1]{\localtableofcontents}%
+        % Capture the complete TOC so it can be split at entry boundaries.
+        \par
+        \global\setbox\booknl@margintocremaining=\vbox{%
+            \hsize=\marginparwidth
+            \linewidth=\marginparwidth
+            \localtableofcontents
+        }%
+        % The first chunk starts at this point in the page; leave room for
+        % the existing vertical offset and a small safety margin.
+        \booknl@margintocavailable=\dimexpr\textheight-\pagetotal+#1-2\baselineskip\relax
+        \ifdim\booknl@margintocavailable<3\baselineskip
+            \booknl@margintocavailable=3\baselineskip
+        \fi
+        \ifdim\dimexpr\ht\booknl@margintocremaining+\dp\booknl@margintocremaining\relax
+            >\booknl@margintocavailable
+            \global\setbox\booknl@margintocchunk=\vsplit\booknl@margintocremaining
+                to \booknl@margintocavailable
+            \marginnote[#1]{\unvbox\booknl@margintocchunk}%
+            \afterpage{\booknl@continueMargintoc}%
+        \else
+            \marginnote[#1]{\unvbox\booknl@margintocremaining}%
+        \fi
         \FloatBarrier%
     \endgroup%
 }
