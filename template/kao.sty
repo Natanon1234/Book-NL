@@ -429,18 +429,27 @@
 % Redefine the command to print marginnotes:
 % (a) the optional offset argument goes at the first position
 % (b) the offset can also be a multiple of baselineskip, like for snotez's \sidenote
+% (c) notes outside floats use \marginpar, so marginfix can move them around
+%     adjacent notes and table captions instead of letting fixed notes overlap.
 % Usage: \marginnote[<offset>]{Text of the note.}
 \let\oldmarginnote\marginnote%
 \RenewDocumentCommand\marginnote{ o m }{%
-	\IfNoValueOrEmptyTF{#1}{%
-		\IfInFloatingEnvir{%
-			\oldmarginnote{#2}%
-		}{%
-            \marginpar{\@margin@par#2}%
+    \IfInFloatingEnvir{%
+        % \marginpar is not permitted inside a float or minipage.
+        \IfNoValueOrEmptyTF{#1}{%
+            \oldmarginnote{#2}%
+        }{%
+            \oldmarginnote{#2}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
         }%
-	}{%
-		\oldmarginnote{#2}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
-	}%
+    }{%
+        \marginpar{%
+            \@margin@par
+            \IfNoValueOrEmptyTF{#1}{}{%
+                \vspace*{\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}}%
+            }%
+            #2%
+        }%
+    }%
 }
 
 % Initially set the counter to zero instead of 1, and update it before printing the sidenote.
