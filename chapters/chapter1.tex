@@ -3272,7 +3272,7 @@ Population change & Stable or slowly increasing & Rapidly increasing & Increase 
 % ---------- Outcome ----------
 \node[outcome, anchor=north] (out) at (0,-9.8)
   {\textbf{Outcome:} reduced immune recognition, resistance to immune elimination
-   and suppression of host defences $\rightarrow$ \textbf{parasite persistence and chronic infection}};
+   and suppression of host defences \MVRightArrow{} \textbf{parasite persistence and chronic infection}};
 
 \foreach \e/\col in {e1/avcol, e2/arcol, e3/ihcol, e4/ascol}
   \draw[->, \col, thick] (\e.south) -- (\e.south |- out.north);
