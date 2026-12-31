@@ -133,10 +133,16 @@ logs = list(page.parent.glob("*.log"))
 missing_arrow = [log.name for log in logs if "Missing character: There is no →" in log.read_text(encoding="utf-8", errors="replace")]
 if missing_arrow:
     raise SystemExit("Right-arrow glyph was dropped by the text font in: " + ", ".join(missing_arrow))
-if not re.search(r"MV-ARROW-BEGIN.*?class=\"lateximagesource\".*?alt=\"\\(symbol 58\\)\".*?MV-ARROW-END", html, re.S):
-    raise SystemExit("MarVoSym right arrow did not become a Lwarp inline symbol image.")
-if not re.search(r"MATH-ARROW-BEGIN.*?\\rightarrow.*?MATH-ARROW-END", html, re.S):
-    raise SystemExit("The mathematical right-arrow control was not preserved in MathJax.")
+symbol_begin = html.find("MV-ARROW-BEGIN")
+symbol_end = html.find("MV-ARROW-END", symbol_begin + len("MV-ARROW-BEGIN"))
+symbol_fragment = html[symbol_begin:symbol_end] if symbol_begin >= 0 and symbol_end > symbol_begin else ""
+if 'class="lateximagesource"' not in symbol_fragment or 'alt="(symbol 58)"' not in symbol_fragment:
+    raise SystemExit("MarVoSym right arrow did not become a Lwarp inline symbol image: " + repr(symbol_fragment))
+math_begin = html.find("MATH-ARROW-BEGIN")
+math_end = html.find("MATH-ARROW-END", math_begin + len("MATH-ARROW-BEGIN"))
+math_fragment = html[math_begin:math_end] if math_begin >= 0 and math_end > math_begin else ""
+if r"\rightarrow" not in math_fragment:
+    raise SystemExit("The mathematical right-arrow control was not preserved in MathJax: " + repr(math_fragment))
 if "Continued on next page" in html:
     raise SystemExit("Print-only longtable footer leaked into HTML.")
 if html.count("Competency / Topic") != 1:
