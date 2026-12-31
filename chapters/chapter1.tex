@@ -1,16 +1,12 @@
 % !TEX program = xelatex
-\IfFileExists{main.tex}{\documentclass[main.tex]{subfiles}}{
-  \IfFileExists{../../main.tex}{\documentclass[../../main.tex]{subfiles}}{
-    \IfFileExists{../main.tex}{\documentclass[../main.tex]{subfiles}}{
-      \documentclass[Book\space NL/main.tex]{subfiles}
-    }
-  }
-}
+% !BIB program = biber
+\documentclass[../main.tex]{subfiles}
 \begin{document}
-\ifSubfilesClassLoaded{\standalonechaptersetup{1}}{}
+\standalonechaptersetup{1}
 \chapter{General Principles of Medicine (B1)\examquestions{30}}
-This section covers the fundamental concepts that will be built upon by later chapters แต่เราจะบอกว่าเนื้อหาใน chapter \emph{นี้น่าจะออกสอบไม่มาก} เพราะไม่ได้ตรงกับการเป็นแพทย์ และประกาศของแพทยสภายังบอกว่าออกเป็น clinical vignette แต่จะบอกว่าเนื้อหาใน chapter \emph{นี้น่าจะออกสอบไม่มาก}เพราะไม่ได้ตรงกับการเป็นแพทย์ และประกาศของแพทยสภายังบอกว่าออกเป็น clinical vignette ที่ให้เราทำ `application of knowledge' ด้วย (แต่สุดท้ายแล้ว คนไทยก็คนไทย\ldots{}) ดังนั้น อ่านผ่าน ๆ น่าจะพอนะ
+\labch{general-principles}
 \margintoc
+This section covers the fundamental concepts that will be built upon by later chapters แต่เราจะบอกว่าเนื้อหาใน chapter \emph{นี้น่าจะออกสอบไม่มาก} เพราะไม่ได้ตรงกับการเป็นแพทย์ และประกาศของแพทยสภายังบอกว่าออกเป็น clinical vignette แต่จะบอกว่าเนื้อหาใน chapter \emph{นี้น่าจะออกสอบไม่มาก}เพราะไม่ได้ตรงกับการเป็นแพทย์ และประกาศของแพทยสภายังบอกว่าออกเป็น clinical vignette ที่ให้เราทำ `application of knowledge' ด้วย (แต่สุดท้ายแล้ว คนไทยก็คนไทย\ldots{}) ดังนั้น อ่านผ่าน ๆ น่าจะพอนะ
 
 \section[Biochemistry (B1.1)]{Biochemistry and Molecular Biology (B1.1)}
 \labsec{molbio_B1.1}
@@ -62,6 +58,12 @@ The central dogma is the process that converts genetic material into proteins. I
 
 \section[Immunology (B1.4)]{Normal Immune Responses (B1.4)}
 \labsec{normalimmune_B1.4}
+% Reserved destination for the infection-related immune response references.
+\labsec{immunology-to-infection}
+
+\subsection{Immunological Diagnostics}
+\labsubsec{immuno_diag}
+% TODO: Add the diagnostic methods referenced by the microbiology chapters.
 
 
 \section[Pathology and lab investigation (B1.5)]{Pathogenesis, Pathophysiology, Basic Pathological Process and Laboratory Investigation (B1.5)}

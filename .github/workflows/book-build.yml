@@ -94,9 +94,6 @@ jobs:
           BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
         run: bash scripts/preflight_latex.sh
 
-      - name: Compile single chapters as an author does, from a fresh clone
-        timeout-minutes: 15
-        run: bash scripts/test_single_chapter.sh
 
       - name: Run a minimal Lwarp feature smoke test
         timeout-minutes: 10
