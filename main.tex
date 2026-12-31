@@ -44,6 +44,11 @@
 % Explicitly load fontspec for XeLaTeX font handling
 \usepackage{fontspec}
 \usepackage{unicode-math}
+\usepackage{newunicodechar}
+% Lwarp's text conversion can emit U+2192 for \rightarrow, but the bundled
+% Noto Sans Condensed face does not contain that glyph. Route it through the
+% configured math font so arrows remain visible in both the PDF and HTML editions.
+\newunicodechar{→}{\ensuremath{\rightarrow}}
 
 % Typographic setting package
 \usepackage{microtype}
