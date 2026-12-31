@@ -135,7 +135,7 @@ if missing_arrow:
     raise SystemExit("Right-arrow glyph was dropped by the text font in: " + ", ".join(missing_arrow))
 if not re.search(r"MV-ARROW-BEGIN.*?class=\"lateximagesource\".*?alt=\"\\(symbol 58\\)\".*?MV-ARROW-END", html, re.S):
     raise SystemExit("MarVoSym right arrow did not become a Lwarp inline symbol image.")
-if not re.search(r"MATH-ARROW-BEGIN.*?\\\\rightarrow.*?MATH-ARROW-END", html, re.S):
+if not re.search(r"MATH-ARROW-BEGIN.*?\\rightarrow.*?MATH-ARROW-END", html, re.S):
     raise SystemExit("The mathematical right-arrow control was not preserved in MathJax.")
 if "Continued on next page" in html:
     raise SystemExit("Print-only longtable footer leaked into HTML.")
