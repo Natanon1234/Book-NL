@@ -26,6 +26,9 @@
         "**/lwarp*.txt": true
     },
     "cSpell.words": [
+        "แพทยสภา",
+        "อัตตานัง",
+        "อุปมัง",
         "Arabic",
         "fontspec",
         "imakeidx",
@@ -39,10 +42,8 @@
         "noautomatic",
         "Ohori",
         "Sarabun",
+        "Scopus",
         "subfiles",
-        "xelatex",
-        "แพทยสภา",
-        "อัตตานัง",
-        "อุปมัง"
+        "xelatex"
     ]
 }
