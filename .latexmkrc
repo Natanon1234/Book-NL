@@ -18,3 +18,18 @@ unless ($ENV{BOOKNL_INCLUDES_READY}) {
 # The complete book needs more memory than TeX allows by default.
 $ENV{extra_mem_top} ||= 2500000;
 $ENV{extra_mem_bot} ||= 2500000;
+
+# --------------------------------------------------
+# Lwarp output fix
+# Allow XeLaTeX to write project-level files such
+# as ../lwarp.css when compiling from chapters/.
+# --------------------------------------------------
+
+$xelatex = 'xelatex %O %S'
+    unless defined $xelatex && length $xelatex;
+
+if ($xelatex !~ /--cnf-line=.*openout_any=r/) {
+    $xelatex =~ s{(\bxelatex\b)}{$1 --cnf-line="openout_any=r"}
+        or die "Cannot configure XeLaTeX output permissions\n";
+}
+
