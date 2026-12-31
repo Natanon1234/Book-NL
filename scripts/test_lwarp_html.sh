@@ -11,10 +11,9 @@ cat > "$TEST_DIR/main.tex" <<'TEX'
 \documentclass{scrbook}
 \usepackage{fontspec}
 \usepackage{unicode-math}
-\usepackage{newunicodechar}
 \setmainfont{NotoSans-Condensed}[Path=./,Extension=.ttf,ItalicFont=*Italic,SlantedFont=*Italic,BoldFont=*Bold,BoldItalicFont=*BoldItalic]
-\newunicodechar{→}{\ensuremath{\rightarrow}}
 \usepackage[mathjax,latexmk]{lwarp}
+\usepackage{marvosym}
 \usepackage{amsthm}
 \usepackage{enumitem}
 \setlist[description]{noitemsep}
@@ -65,6 +64,8 @@ Lwarp semantic callout body.
 \warpprintonly{\end{description}}
 \warpHTMLonly{\end{description}}
 \section{Lwarp compatibility smoke test}\label{sec:smoke}
+MV-ARROW-BEGIN \MVRightArrow{} MV-ARROW-END.
+MV-MATH-ARROW-BEGIN \(\text{\MVRightArrow}\) MV-MATH-ARROW-END.
 Right-arrow fallback smoke test: →.
 \subsection{Section and label}\label{subsec:smoke}
 \makeatletter
@@ -116,7 +117,7 @@ page = Path(sys.argv[1])
 if not page.is_file() or page.stat().st_size == 0:
     raise SystemExit("Lwarp did not generate main.html.")
 html = page.read_text(encoding="utf-8")
-required = ("booknl-callout booknl-callout-clinical","booknl-callout-title","Lwarp semantic callout body","Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q")
+required = ("booknl-callout booknl-callout-clinical","booknl-callout-title","Lwarp semantic callout body","Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q","MV-ARROW-BEGIN","MV-ARROW-END","MV-MATH-ARROW-BEGIN","MV-MATH-ARROW-END")
 missing = [item for item in required if item not in html]
 if missing:
     raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))
