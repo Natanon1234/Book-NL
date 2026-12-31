@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 for command in xelatex lwarpmk python3; do
   command -v "$command" >/dev/null 2>&1 || { echo "Missing Lwarp smoke-test tool: $command" >&2; exit 1; }
 done
 TEST_DIR="$(mktemp -d "${TMPDIR:-/tmp}/booknl-lwarp-smoke.XXXXXX")"
+cp "$ROOT_DIR"/assets/fonts/NotoSans-Condensed*.ttf "$TEST_DIR/"
 trap 'rm -rf "$TEST_DIR"' EXIT
 cat > "$TEST_DIR/main.tex" <<'TEX'
 \documentclass{scrbook}
 \usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}
+\setmainfont{NotoSans-Condensed}[Path=./,Extension=.ttf,ItalicFont=*Italic,SlantedFont=*Italic,BoldFont=*Bold,BoldItalicFont=*BoldItalic]
+\newunicodechar{→}{\ensuremath{\rightarrow}}
 \usepackage[mathjax,latexmk]{lwarp}
 \usepackage{amsthm}
 \usepackage{enumitem}
@@ -59,6 +65,7 @@ Lwarp semantic callout body.
 \warpprintonly{\end{description}}
 \warpHTMLonly{\end{description}}
 \section{Lwarp compatibility smoke test}\label{sec:smoke}
+Right-arrow fallback smoke test: →.
 \subsection{Section and label}\label{subsec:smoke}
 \makeatletter
 \warpHTMLonly{\@lowertitleback}
@@ -119,6 +126,10 @@ if not re.search(r"\bBox\s+1\b", visible_text):
     print("Lwarp callout HTML fragment:", callouts, file=sys.stderr)
     print("Lwarp visible text:", visible_text[:1800], file=sys.stderr)
     raise SystemExit("Lwarp smoke output is missing the visible numbered callout label Box 1.")
+logs = list(page.parent.glob("*.log"))
+missing_arrow = [log.name for log in logs if "Missing character: There is no →" in log.read_text(encoding="utf-8", errors="replace")]
+if missing_arrow:
+    raise SystemExit("Right-arrow glyph was dropped by the text font in: " + ", ".join(missing_arrow))
 if "Continued on next page" in html:
     raise SystemExit("Print-only longtable footer leaked into HTML.")
 if html.count("Competency / Topic") != 1:
