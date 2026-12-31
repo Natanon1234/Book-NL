@@ -162,8 +162,25 @@ def audit_page(path: Path, root: Path) -> list[str]:
         raw = path.read_bytes().decode("utf-8")
     except UnicodeDecodeError as error:
         return [f"{relative}: invalid UTF-8 at byte {error.start}"]
-    if "\x00" in raw or "\ufffd" in raw:
-        failures.append(f"{relative}: contains a NUL or Unicode replacement character")
+    corruptions = list(re.finditer("[\\x00\\ufffd]", raw))
+    if corruptions:
+        for match in corruptions[:10]:
+            offset = match.start()
+            line = raw.count("\\n", 0, offset) + 1
+            line_start = raw.rfind("\\n", 0, offset) + 1
+            column = offset - line_start + 1
+            context = raw[max(0, offset - 100):min(len(raw), offset + 100)]
+            codepoint = ord(match.group())
+            byte_offset = len(raw[:offset].encode("utf-8"))
+            failures.append(
+                f"{relative}: invalid character U+{codepoint:04X} at "
+                f"character {offset} (byte {byte_offset}, line {line}, column {column}); "
+                f"context={ascii(context)}"
+            )
+        if len(corruptions) > 10:
+            failures.append(
+                f"{relative}: {len(corruptions) - 10} additional invalid character(s) omitted"
+            )
 
     parser = SemanticParser()
     try:
