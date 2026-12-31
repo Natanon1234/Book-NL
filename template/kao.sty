@@ -888,22 +888,6 @@
 \newlength{\mtocshift} % Length of the vertical offset used for margin tocs
 \setlength{\mtocshift}{1\vscale}% \mtocshift is overridden by \setchapterstyle
 
-% A margin note is normally an indivisible box. Split a long local TOC at
-% entry boundaries and continue the remaining entries in the outer margin
-% of following pages, without changing or truncating the TOC itself.
-\newbox\booknl@margintocremaining
-\newbox\booknl@margintocchunk
-\newdimen\booknl@margintocavailable
-
-\newcommand{\booknl@continueMargintoc}{%
-    \ifvoid\booknl@margintocremaining\else
-        \global\setbox\booknl@margintocchunk=\vsplit\booknl@margintocremaining
-            to \dimexpr\textheight-2\baselineskip\relax
-        \marginnote[0pt]{\unvbox\booknl@margintocchunk}%
-        \afterpage{\booknl@continueMargintoc}%
-    \fi
-}
-
 % Optional title for margintoc (by hCarlFelix, 
 % https://github.com/fmarotta/kaobook/issues/101)
 % We want to create an additional entries in the toc which is to be used for the margintoc
@@ -972,6 +956,62 @@
 \etocsetlevel{mtocsection}{6}% dummy sectioning level
 \etocsetlevel{mtocsubsection}{6}% dummy sectioning level
 
+% Split long margin TOCs into page-sized notes.  The remainder is placed
+% at the beginning of the next page's first paragraph, so the main text flow
+% is not interrupted and no TOC entries are discarded.
+\newbox\kao@margintocbox
+\newbox\kao@margintocchunk
+\newdimen\kao@margintoclimit
+\newdimen\kao@margintocoffset
+\newif\ifkao@margintocpending
+\newif\ifkao@margintocready
+
+\AddToHook{shipout/after}[kao/margintoc]{%
+    \ifkao@margintocpending
+        \global\kao@margintocpendingfalse
+        \global\kao@margintocreadytrue
+    \fi
+}
+\AddToHook{para/begin}[kao/margintoc]{%
+    \ifkao@margintocready
+        \global\kao@margintocreadyfalse
+        \kao@margintoc@continue
+    \fi
+}
+
+\newcommand{\kao@margintoc@availableheight}[1]{%
+    \kao@margintocoffset=\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}\relax
+    \ifdim\pagegoal>\textheight
+        \kao@margintoclimit=\dimexpr\textheight-\marginnotevadjust-\kao@margintocoffset-2\baselineskip\relax
+    \else
+        \kao@margintoclimit=\dimexpr\pagegoal-\pagetotal-\marginnotevadjust-\kao@margintocoffset-2\baselineskip\relax
+    \fi
+}
+
+\newcommand{\kao@margintoc@placechunk}[1]{%
+    \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintoclimit
+    \global\setbox\kao@margintocchunk=\vbox{\unvbox\kao@margintocchunk}%
+    \marginnote[#1]{\vtop{\unvbox\kao@margintocchunk}}%
+    \global\kao@margintocpendingtrue
+}
+
+\newcommand{\kao@margintoc@continue}{%
+    \ifvoid\kao@margintocbox\else
+        \kao@margintoc@availableheight{0pt}%
+        \ifdim\kao@margintoclimit<4\baselineskip
+            % This page has too little room for a readable TOC fragment.
+            % Wait for the next page rather than crowding the bottom margin.
+            \global\kao@margintocpendingtrue
+        \else
+            \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
+                \kao@margintoc@placechunk{0pt}%
+            \else
+                \marginnote[0pt]{\vtop{\unvbox\kao@margintocbox}}%
+            \fi
+        \fi
+    \fi
+}
+
 % Command to print a table of contents in the margin
 \NewDocumentCommand{\margintoc}{O{\mtocshift}}{ % The first parameter is the vertical offset; by default it is \mtocshift
     \begingroup%
@@ -1025,36 +1065,36 @@
         {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth} %
         {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex {\hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
         {}%
-		% Set the style for subsection entries
+        % Set the style for subsection entries
         \etocsetstyle{mtocsubsection}%
         {\parindent 0pt \parskip 0pt \parfillskip 0pt \RaggedRight}%
         {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth}%
         {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex {\hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
         {\parskip 2.5pt}%
-		% Set the global style of the toc
+        % Set the global style of the toc
         \etocsettocstyle{\usekomafont{section}\small}{}%
-		\etocsetnexttocdepth{\themargintocdepth}%
-        % Capture the complete TOC so it can be split at entry boundaries.
-        \par
-        \global\setbox\booknl@margintocremaining=\vbox{%
+        \etocsetnexttocdepth{\themargintocdepth}%
+
+        % Typeset the TOC once, then split only at legal vertical breakpoints.
+        \global\setbox\kao@margintocbox=\vbox{%
             \hsize=\marginparwidth
-            \linewidth=\marginparwidth
-            \localtableofcontents
+            \linewidth=\hsize
+            \kern-\parskip
+            \mn@parboxrestore
+            \marginfont\raggedrightmarginnote\strut\hspace{\z@}%
+            \interlinepenalty=10000
+            \ignorespaces\localtableofcontents\endgraf
         }%
-        % The first chunk starts at this point in the page; leave room for
-        % the existing vertical offset and a small safety margin.
-        \booknl@margintocavailable=\dimexpr\textheight-\pagetotal+#1-2\baselineskip\relax
-        \ifdim\booknl@margintocavailable<3\baselineskip
-            \booknl@margintocavailable=3\baselineskip
-        \fi
-        \ifdim\dimexpr\ht\booknl@margintocremaining+\dp\booknl@margintocremaining\relax
-            >\booknl@margintocavailable
-            \global\setbox\booknl@margintocchunk=\vsplit\booknl@margintocremaining
-                to \booknl@margintocavailable
-            \marginnote[#1]{\unvbox\booknl@margintocchunk}%
-            \afterpage{\booknl@continueMargintoc}%
+        \kao@margintoc@availableheight{#1}%
+        \ifdim\kao@margintoclimit<4\baselineskip
+            % Leave the list queued until the following page.
+            \global\kao@margintocpendingtrue
         \else
-            \marginnote[#1]{\unvbox\booknl@margintocremaining}%
+            \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
+                \kao@margintoc@placechunk{#1}%
+            \else
+                \marginnote[#1]{\vtop{\unvbox\kao@margintocbox}}%
+            \fi
         \fi
         \FloatBarrier%
     \endgroup%
