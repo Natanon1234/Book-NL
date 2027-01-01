@@ -1052,7 +1052,12 @@
 % when the current margin is full. This leaves the main text page flow alone.
 \newcommand{\kao@margintoc@queue}[1]{%
     \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
-        \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintoclimit
+        % Legal TOC entry breakpoints can leave a split shorter than its target;
+        % suppress that expected underfull-box diagnostic for this split only.
+        \begingroup
+            \vbadness=10000
+            \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintoclimit
+        \endgroup
         \global\setbox\kao@margintocchunk=\vbox{\unvbox\kao@margintocchunk}%
         \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocchunk}}%
         \kao@margintoclimit=.60\textheight
