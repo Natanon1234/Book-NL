@@ -675,7 +675,9 @@
 	\@margin@par #1:#2#3%
 	\end{minipage}%
 	\end{lrbox}%
-	\marginnote[0.2cm]{\usebox\mycap}%
+	% The caption is already boxed; use the fixed-note path rather than a
+	% movable marginpar, which can be lost at a chapter/part boundary.
+	\oldmarginnote{\usebox\mycap}[0.2cm]%
 }
 % Set the global caption style
 \captionsetup{
