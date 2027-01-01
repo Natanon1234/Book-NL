@@ -28,8 +28,11 @@ class BookInfoTest(unittest.TestCase):
     def test_footer_uses_the_latex_text(self):
         footer = inject_site_nav.footer()
         visible_text = html.unescape(re.sub(r"<[^>]+>", "", footer))
-        for key in ("footernote", "licence"):
-            self.assertIn(inject_site_nav.INFO[key], visible_text)
+        self.assertIn(inject_site_nav.INFO["footernote"], visible_text)
+        self.assertIn("CC-BY-SA licence", visible_text)
+        self.assertIn(
+            f'href="{html.escape(inject_site_nav.INFO["licenceurl"], quote=True)}"', footer
+        )
         self.assertIn('href="mailto:natanonkitti@gmail.com"', footer)
 
 
