@@ -587,6 +587,7 @@
     \end{minipage}%
   \end{lrbox}%
   \marginnote[#1]{\usebox{\@sidenotes@marginfigurebox}}%
+  \FloatBarrier%
   \marginskip{\kaomarginskipbelow}%
 }
 
@@ -601,6 +602,7 @@
     \end{minipage}%
   \end{lrbox}%
   \marginnote[#1]{\usebox{\@sidenotes@margintablebox}}%
+  \FloatBarrier%
   \marginskip{\kaomarginskipbelow}%
 }
 
@@ -618,6 +620,7 @@
   % The listing is already boxed, so marginfix can place it without
   % re-running the listing or its caption in the output routine.
   \kao@placeboxedmarginnote{#1}{\usebox{\@sidenotes@marginlistingbox}}%
+  \FloatBarrier%
   \marginskip{\kaomarginskipbelow}%
 }
 
@@ -1057,6 +1060,7 @@
 
 % Command to print a table of contents in the margin
 \NewDocumentCommand{\margintoc}{O{\mtocshift}}{ % The first parameter is the vertical offset; by default it is \mtocshift
+    \FloatBarrier%
     \begingroup%
         \hbadness=10000\relax
         % Move regular section and subsection to level 6 so that they won't be included and instead set let the mtoc versions take their place.
@@ -1392,6 +1396,7 @@
 % the output routine and marginfix can still avoid collisions with captions.
 \newbox\kao@margincalloutbox
 \NewDocumentCommand{\marginclinicalcorrelation}{O{} O{} +m}{%
+    \IfInFloatingEnvir{\relax}{\FloatBarrier}%
     \begingroup
     \setbox\kao@margincalloutbox=\vbox{%
         \hsize=\marginparwidth
@@ -1401,9 +1406,11 @@
     }%
     \kao@placeboxedmarginnote{#1}{\usebox{\kao@margincalloutbox}}%
     \endgroup
+    \IfInFloatingEnvir{\relax}{\FloatBarrier}%
 }
 
 \NewDocumentCommand{\margintestcorrelation}{O{} +m}{%
+    \IfInFloatingEnvir{\relax}{\FloatBarrier}%
     \begingroup
     \setbox\kao@margincalloutbox=\vbox{%
         \hsize=\marginparwidth
@@ -1413,6 +1420,7 @@
     }%
     \kao@placeboxedmarginnote{#1}{\usebox{\kao@margincalloutbox}}%
     \endgroup
+    \IfInFloatingEnvir{\relax}{\FloatBarrier}%
 }
 
 %----------------------------------------------------------------------------------------
