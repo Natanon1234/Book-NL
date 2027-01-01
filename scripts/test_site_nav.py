@@ -369,8 +369,10 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn('href="https://github.com/Natanon1234"', html)
         self.assertIn('href="https://creativecommons.org/licenses/by-sa/4.0/"', html)
         self.assertIn('href="https://github.com/Natanon1234/Book-NL/issues/new"', html)
-        self.assertIn("wrote these notes while revising for the NL1", html)
-        self.assertIn("Check doses and management against current guidelines", html)
+        self.assertIn("Created and maintained by", html)
+        self.assertIn("Please check the accuracy and quality of content", html)
+        self.assertIn("For inquiries, please contact", html)
+        self.assertIn('href="mailto:natanonkitti@gmail.com"', html)
 
     def test_footer_links_rebase_on_nested_pages(self):
         html = footer("../../")

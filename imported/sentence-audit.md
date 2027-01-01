@@ -254,3 +254,7 @@ Every chapter and appendix has been read from start to finish: running text, lis
 - cell-biology-laboratory-review.tex: “scrape the inside your mouth” → “scrape the inside of your mouth”
 - cell-biology-laboratory-review.tex: “covers the calibration of stage micrometers” → “covers calibration with stage micrometers”
 - cellular-molecular-biology-review-questions.tex: answer key checked question by question and rewritten; the unverified note removed
+
+
+## Carried over after the notes moved into the main chapters
+- chapters/chapter8.tex: “severe. Rifampicin” → “severe. Drugs such as rifampicin also reduce clearance”

@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-for command in xelatex lwarpmk python3; do
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+for command in xelatex lwarpmk kpsewhich python3; do
   command -v "$command" >/dev/null 2>&1 || { echo "Missing Lwarp smoke-test tool: $command" >&2; exit 1; }
 done
+kpsewhich marvosym.sty >/dev/null || { echo "The marvosym package is not installed." >&2; exit 1; }
 TEST_DIR="$(mktemp -d "${TMPDIR:-/tmp}/booknl-lwarp-smoke.XXXXXX")"
+cp "$ROOT_DIR"/assets/fonts/NotoSans-Condensed*.ttf "$TEST_DIR/"
 trap 'rm -rf "$TEST_DIR"' EXIT
 cat > "$TEST_DIR/main.tex" <<'TEX'
 \documentclass{scrbook}
 \usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{NotoSans-Condensed}[Path=./,Extension=.ttf,ItalicFont=*Italic,SlantedFont=*Italic,BoldFont=*Bold,BoldItalicFont=*BoldItalic]
 \usepackage[mathjax,latexmk]{lwarp}
+\usepackage{marvosym}
 \usepackage{amsthm}
 \usepackage{enumitem}
 \setlist[description]{noitemsep}
@@ -59,6 +65,8 @@ Lwarp semantic callout body.
 \warpprintonly{\end{description}}
 \warpHTMLonly{\end{description}}
 \section{Lwarp compatibility smoke test}\label{sec:smoke}
+MV-ARROW-BEGIN \MVRightArrow{} MV-ARROW-END.
+MATH-ARROW-BEGIN \(A\rightarrow B\) MATH-ARROW-END.
 \subsection{Section and label}\label{subsec:smoke}
 \makeatletter
 \warpHTMLonly{\@lowertitleback}
@@ -99,6 +107,8 @@ TEX
   cd "$TEST_DIR"
   xelatex -no-pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
   lwarpmk html
+  lwarpmk limages
+  lwarpmk html
 )
 python3 - "$TEST_DIR/main.html" <<'PY'
 from pathlib import Path
@@ -109,7 +119,7 @@ page = Path(sys.argv[1])
 if not page.is_file() or page.stat().st_size == 0:
     raise SystemExit("Lwarp did not generate main.html.")
 html = page.read_text(encoding="utf-8")
-required = ("booknl-callout booknl-callout-clinical","booknl-callout-title","Lwarp semantic callout body","Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q")
+required = ("booknl-callout booknl-callout-clinical","booknl-callout-title","Lwarp semantic callout body","Lwarp compatibility smoke test","B1 General Principles","B1.1 Biochemistry and molecular biology","SMOKE-COPYRIGHT-FIRST.","SMOKE-COPYRIGHT-SECOND.","SMOKE-TERM","A description item must compile in HTML mode.","RT\\ln Q","MV-ARROW-BEGIN","MV-ARROW-END","MATH-ARROW-BEGIN","MATH-ARROW-END")
 missing = [item for item in required if item not in html]
 if missing:
     raise SystemExit("Lwarp smoke output is missing: " + ", ".join(missing))
@@ -119,6 +129,20 @@ if not re.search(r"\bBox\s+1\b", visible_text):
     print("Lwarp callout HTML fragment:", callouts, file=sys.stderr)
     print("Lwarp visible text:", visible_text[:1800], file=sys.stderr)
     raise SystemExit("Lwarp smoke output is missing the visible numbered callout label Box 1.")
+logs = list(page.parent.glob("*.log"))
+missing_arrow = [log.name for log in logs if "Missing character: There is no →" in log.read_text(encoding="utf-8", errors="replace")]
+if missing_arrow:
+    raise SystemExit("Right-arrow glyph was dropped by the text font in: " + ", ".join(missing_arrow))
+symbol_begin = html.find("MV-ARROW-BEGIN")
+symbol_end = html.find("MV-ARROW-END", symbol_begin + len("MV-ARROW-BEGIN"))
+symbol_fragment = html[symbol_begin:symbol_end] if symbol_begin >= 0 and symbol_end > symbol_begin else ""
+if "<img" not in symbol_fragment or 'alt="(symbol 58)"' not in symbol_fragment:
+    raise SystemExit("MarVoSym right arrow did not become a rendered symbol image: " + repr(symbol_fragment[:500]))
+math_begin = html.find("MATH-ARROW-BEGIN")
+math_end = html.find("MATH-ARROW-END", math_begin + len("MATH-ARROW-BEGIN"))
+math_fragment = html[math_begin:math_end] if math_begin >= 0 and math_end > math_begin else ""
+if r"\rightarrow" not in math_fragment:
+    raise SystemExit("The mathematical right-arrow control was not preserved in MathJax: " + repr(math_fragment))
 if "Continued on next page" in html:
     raise SystemExit("Print-only longtable footer leaked into HTML.")
 if html.count("Competency / Topic") != 1:

@@ -125,7 +125,7 @@ jobs:
         timeout-minutes: 30
         env:
           BUILD_VOLUMES: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
-          RENDER_REVIEW: "${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && '1' || '0' }}"
+          RENDER_REVIEW: "1"
         run: bash scripts/build_book.sh package
 
       - name: Deep-validate all standalone and complete-book PDFs
@@ -142,8 +142,12 @@ jobs:
           python3 scripts/validate_build_artifacts.py dist
 
       - name: Add render results to the workflow summary
-        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Render full-resolution Box 1.9 review page
+        run: |
+          mkdir -p build/render-review/detail
+          pdftoppm -f 72 -l 72 -jpeg -jpegopt quality=92,optimize=y -scale-to 1800 dist/Book-NL.pdf build/render-review/detail/box-1.9-page
 
       - name: Upload PDF, HTML site, and chapter packages
         uses: actions/upload-artifact@v4
@@ -155,7 +159,6 @@ jobs:
           retention-days: 30
 
       - name: Upload compact render-review contact sheets
-        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: book-nl-render-review

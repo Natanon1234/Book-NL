@@ -21,6 +21,7 @@ pass() {
       -output-directory="$out" "$(basename "$source")") </dev/null >"$out/console.log" 2>&1; then
     echo "::error file=$source::LaTeX pass failed"
     grep -a -E -A6 '^!|^[^ ]+\.tex:[0-9]+:|capacity exceeded' "$out/console.log" | head -n 40 || true
+    grep -a 'BOOKNL ' "$out/console.log" | tail -n 120 || true
     tail -n 15 "$out/console.log"
     return 1
   fi

@@ -417,30 +417,69 @@
 \AtBeginEnvironment{mdframed}{\infloattrue}
 \AtBeginEnvironment{minipage}{\infloattrue}
 
+% A marginpar cannot be inserted from inside a real figure/table/listing float.
+% Detect those through \@captype; keep the explicit flag for mdframed/minipage.
 \def\IfInFloatingEnvir{%
-    \ifinfloat%
-        \expandafter\@firstoftwo%
-    \else%
-        \expandafter\@secondoftwo%
-    \fi%
+    \ifinfloat
+        \let\kao@infloat@next\@firstoftwo
+    \else
+        \@ifundefined{@captype}{%
+            \let\kao@infloat@next\@secondoftwo
+        }{%
+            \let\kao@infloat@next\@firstoftwo
+        }%
+    \fi
+    \kao@infloat@next
 }
 
 
 % Redefine the command to print marginnotes:
 % (a) the optional offset argument goes at the first position
 % (b) the offset can also be a multiple of baselineskip, like for snotez's \sidenote
+% (c) notes outside floats use \marginpar, so marginfix can move them around
+%     adjacent notes and table captions instead of letting fixed notes overlap.
 % Usage: \marginnote[<offset>]{Text of the note.}
 \let\oldmarginnote\marginnote%
 \RenewDocumentCommand\marginnote{ o m }{%
-	\IfNoValueOrEmptyTF{#1}{%
-		\IfInFloatingEnvir{%
-			\oldmarginnote{#2}%
-		}{%
-            \marginpar{\@margin@par#2}%
+    \IfInFloatingEnvir{%
+        % \marginpar is not permitted inside a float or minipage.
+        \IfNoValueOrEmptyTF{#1}{%
+            \oldmarginnote{#2}%
+        }{%
+            \oldmarginnote{#2}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
         }%
-	}{%
-		\oldmarginnote{#2}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
-	}%
+    }{%
+        \leavevmode
+        \marginpar{%
+            \@margin@par
+            \IfNoValueOrEmptyTF{#1}{}{%
+                \vspace*{\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}}%
+            }%
+            #2%
+        }%
+    }%
+}
+
+% Place pre-boxed content in the normal marginpar queue so marginfix can
+% coordinate it with neighbouring notes. Float barriers at the relevant
+% insertion sites keep independent float captions from crossing those anchors.
+\newcommand{\kao@placeboxedmarginnote}[2]{%
+    \IfInFloatingEnvir{%
+        \IfNoValueOrEmptyTF{#1}{%
+            \oldmarginnote{#2}%
+        }{%
+            \oldmarginnote{#2}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
+        }%
+    }{%
+        \leavevmode
+        \marginpar{%
+            \@margin@par
+            \IfNoValueOrEmptyTF{#1}{}{%
+                \vspace*{\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}}%
+            }%
+            #2%
+        }%
+    }%
 }
 
 % Initially set the counter to zero instead of 1, and update it before printing the sidenote.
@@ -548,6 +587,7 @@
     \end{minipage}%
   \end{lrbox}%
   \marginnote[#1]{\usebox{\@sidenotes@marginfigurebox}}%
+  \FloatBarrier%
   \marginskip{\kaomarginskipbelow}%
 }
 
@@ -562,6 +602,7 @@
     \end{minipage}%
   \end{lrbox}%
   \marginnote[#1]{\usebox{\@sidenotes@margintablebox}}%
+  \FloatBarrier%
   \marginskip{\kaomarginskipbelow}%
 }
 
@@ -576,7 +617,10 @@
 }{%
 	\end{minipage}%
   \end{lrbox}%
-  \marginnote[#1]{\usebox{\@sidenotes@marginlistingbox}}%
+  % The listing is already boxed, so marginfix can place it without
+  % re-running the listing or its caption in the output routine.
+  \kao@placeboxedmarginnote{#1}{\usebox{\@sidenotes@marginlistingbox}}%
+  \FloatBarrier%
   \marginskip{\kaomarginskipbelow}%
 }
 
@@ -650,7 +694,9 @@
 	\@margin@par #1:#2#3%
 	\end{minipage}%
 	\end{lrbox}%
-	\marginnote[0.2cm]{\usebox\mycap}%
+	% The caption is already boxed; use the fixed-note path rather than a
+	% movable marginpar, which can be lost at a chapter/part boundary.
+	\oldmarginnote{\usebox\mycap}[0.2cm]%
 }
 % Set the global caption style
 \captionsetup{
@@ -882,6 +928,7 @@
 
 \RequirePackage{etoc} % Required to insert local tables of contents
 
+% Preserve the project’s configured depth (section and subsection by default).
 \newcounter{margintocdepth} % Set the depth of the margintoc
 \setcounter{margintocdepth}{\subsectiontocdepth}
 
@@ -956,28 +1003,84 @@
 \etocsetlevel{mtocsection}{6}% dummy sectioning level
 \etocsetlevel{mtocsubsection}{6}% dummy sectioning level
 
+% Use one local-TOC marker in the document stream and render that same ID in
+% the margin.  Calling \localtableofcontents a second time would write another
+% delayed marker from inside a movable margin note; repeated chapters (notably
+% the medical-microbiology appendix) could then consume the wrong TOC range.
+% Long margin TOCs are split at paragraph boundaries and continued on successive
+% pages, always in the margin and at the configured TOC depth.
+\newbox\kao@margintocbox
+\newbox\kao@margintocchunk
+\newdimen\kao@margintocchunkheight
+\newcount\kao@margintocid
+\newif\ifkao@margintocpending
+\newif\ifkao@margintocready
+
+% A continuation is released only after the page containing the previous
+% fragment has shipped.  Wait past a chapter/section heading: the first real
+% body paragraph is a stable vertical-mode anchor for the margin insertion.
+\AddToHook{shipout/after}[kao/margintoc]{%
+    \ifkao@margintocpending
+        \global\kao@margintocpendingfalse
+        \global\kao@margintocreadytrue
+    \fi
+}
+\AddToHook{para/begin}[kao/margintoc]{%
+    \ifkao@margintocready
+        \if@nobreak\else
+            \global\kao@margintocreadyfalse
+            \kao@margintoc@continue
+        \fi
+    \fi
+}
+
+% Render a previously marked local TOC by ID without writing another marker.
+% The normal \localtableofcontents increments the ID and writes a marker. That
+% is correct at the source location, but not when replaying the contents in a
+% box or in a continuation fragment.
+\newcommand{\kao@margintoc@typeset}{%
+    \begingroup
+        \Etoc@listofhook
+        \Etoc@tocdepthset
+        \def\Etoc@aftertitlehook{\etocaftertitlehook}%
+        \Etoc@mustclosegroupfalse
+        \Etoc@localtableofcontents{\number\kao@margintocid}%
+}
+
+\newcommand{\kao@margintoc@placechunk}[1]{%
+    \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintocchunkheight
+    \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocchunk}}%
+    \ifvoid\kao@margintocbox\else
+        \global\kao@margintocpendingtrue
+    \fi
+}
+
+\newcommand{\kao@margintoc@continue}{%
+    \ifvoid\kao@margintocbox\else
+        \kao@margintoc@placechunk{0pt}%
+    \fi
+}
+
 % Command to print a table of contents in the margin
-\NewDocumentCommand{\margintoc}{O{\mtocshift}}{ % The first parameter is the vertical offset; by default it is \mtocshift
+\NewDocumentCommand{\margintoc}{O{\mtocshift}}{%
+    \FloatBarrier%
     \begingroup%
         \hbadness=10000\relax
-        % Move regular section and subsection to level 6 so that they won't be included and instead set let the mtoc versions take their place.
-        % Adapted from https://tex.stackexchange.com/a/133559/226693
-        \etocsetlevel{section}{6}
-        \etocsetlevel{subsection}{6}
-        \etocsetlevel{mtocsection}{1}
-        \etocsetlevel{mtocsubsection}{2}
-
-        % Define default widths
+        \etocsetlevel{section}{6}%
+        \etocsetlevel{subsection}{6}%
+        \etocsetlevel{mtocsection}{1}%
+        \etocsetlevel{mtocsubsection}{2}%
         \def\margintocnumwidth{-.8mm}%
         \def\margintocpagenumwidth{8pt}%
-        \setlength{\RaggedRightParfillskip}{0pt}
+        \setlength{\RaggedRightParfillskip}{0pt}%
 
-        % Dry run to get the needed widths
+        % Mark this chapter's local TOC once, in source order, while measuring
+        % the widest section/subsection number and page-number columns.
         \etocsetstyle{mtocsection}%
           {}%
-          {\setbox0\hbox{\usekomafont{section}\small\etocthenumber\kern.8mm}%%
+          {\setbox0\hbox{\usekomafont{section}\small\etocthenumber\kern.8mm}%
            \setbox1\hbox{\usekomafont{section}\small\etocthepage}}%
-          {\ifdim\wd0>\margintocnumwidth \edef\margintocnumwidth{\the\wd0} \fi%%
+          {\ifdim\wd0>\margintocnumwidth \edef\margintocnumwidth{\the\wd0} \fi%
            \ifdim\wd1>\margintocpagenumwidth \edef\margintocpagenumwidth{\the\wd1} \fi}%
           {}%
         \etocsetstyle{mtocsubsection}%
@@ -987,45 +1090,58 @@
           {\ifdim\wd0>\margintocnumwidth \edef\margintocnumwidth{\the\wd0} \fi%
            \ifdim\wd1>\margintocpagenumwidth \edef\margintocpagenumwidth{\the\wd1} \fi}%
           {}%
-        \etocsetstyle{subsubsection}%
-          {}%
-          {}%
-          {}%
-          {}%
-        \etocsetstyle{paragraph}%
-          {}%
-          {}%
-          {}%
-          {}%
+        \etocsetstyle{subsubsection}{}{}{}{}%
+        \etocsetstyle{paragraph}{}{}{}{}%
         \etocsettocstyle{}{%
-          \global\let\margintocnumwidth\margintocnumwidth%
-          \global\let\margintocpagenumwidth\margintocpagenumwidth%
+            \global\let\margintocnumwidth\margintocnumwidth%
+            \global\let\margintocpagenumwidth\margintocpagenumwidth%
         }%
         \localtableofcontents%
+        \kao@margintocid=\c@etoc@tocid
 
-        % Set the style for section entries
+        % Typeset the recorded ID; do not create a second delayed marker.
         \etocsetstyle{mtocsection}%
-        {\parindent 0pt \parskip 2.5pt \parfillskip 0pt \RaggedRight}%
-        {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth} %
-        {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex {\hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
-        {}%
-		% Set the style for subsection entries
+          {\parindent 0pt \parskip 2.5pt \parfillskip 0pt \RaggedRight}%
+          {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth}%
+          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}%
+           \etocname\nobreak\leaders\hbox{\hbox to 1.5ex{\hss.\hss}}\hfill
+           \rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
+          {}%
         \etocsetstyle{mtocsubsection}%
-        {\parindent 0pt \parskip 0pt \parfillskip 0pt \RaggedRight}%
-        {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth}%
-        {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex {\hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
-        {\parskip 2.5pt}%
-		% Set the global style of the toc
+          {\parindent 0pt \parskip 0pt \parfillskip 0pt \RaggedRight}%
+          {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth}%
+          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}%
+           \etocname\nobreak\leaders\hbox{\hbox to 1.5ex{\hss.\hss}}\hfill
+           \rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
+          {\parskip 2.5pt}%
         \etocsettocstyle{\usekomafont{section}\small}{}%
-		\etocsetnexttocdepth{\themargintocdepth}%
-        % Print the table of contents in the margin
-        \marginnote[#1]{\localtableofcontents}%
+        \etocsetnexttocdepth{\themargintocdepth}%
+
+        \global\setbox\kao@margintocbox=\vbox{%
+            \hsize=\marginparwidth
+            \linewidth=\hsize
+            \kern-\parskip
+            \mn@parboxrestore
+            \marginfont\raggedrightmarginnote\strut\hspace{\z@}%
+            \interlinepenalty=10000
+            \kao@margintoc@typeset
+            \endgraf
+        }%
+        % Keep each fragment comfortably inside the printable margin height.
+        % The global dimension remains available after this command's group ends.
+        \global\kao@margintocchunkheight=.55\textheight
+        \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintocchunkheight
+            \kao@margintoc@placechunk{#1}%
+        \else
+            \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocbox}}%
+        \fi
         \FloatBarrier%
     \endgroup%
 }
 
-% Book NL: contents in two columns under the chapter title, for a chapter with
-% too many sections to list in the margin
+
+% Two-column contents below the chapter title for the chapters that already
+% opt into this layout.  This is separate from the margin TOC overflow path.
 \newcommand{\chaptercontents}{%
     \begingroup%
         \etocsetlevel{section}{6}\etocsetlevel{subsection}{6}%
@@ -1269,12 +1385,36 @@
 	frametitle={Test correlation},
 ]{testcorrelation}
 
+% Frame each callout before queuing it, so mdframed is not re-executed by
+% the output routine. Float barriers keep neighbouring float captions on the
+% correct side of the callout's insertion point.
+\newbox\kao@margincalloutbox
 \NewDocumentCommand{\marginclinicalcorrelation}{O{} O{} +m}{%
-\marginnote[#1]{\begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}}%
+    \IfInFloatingEnvir{\relax}{\FloatBarrier}%
+    \begingroup
+    \setbox\kao@margincalloutbox=\vbox{%
+        \hsize=\marginparwidth
+        \linewidth=\hsize
+        \@margin@par
+        \begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}%
+    }%
+    \kao@placeboxedmarginnote{#1}{\usebox{\kao@margincalloutbox}}%
+    \endgroup
+    \IfInFloatingEnvir{\relax}{\FloatBarrier}%
 }
 
 \NewDocumentCommand{\margintestcorrelation}{O{} +m}{%
-	\marginnote[#1]{\begin{testcorrelation}#2\end{testcorrelation}}%
+    \IfInFloatingEnvir{\relax}{\FloatBarrier}%
+    \begingroup
+    \setbox\kao@margincalloutbox=\vbox{%
+        \hsize=\marginparwidth
+        \linewidth=\hsize
+        \@margin@par
+        \begin{testcorrelation}#2\end{testcorrelation}%
+    }%
+    \kao@placeboxedmarginnote{#1}{\usebox{\kao@margincalloutbox}}%
+    \endgroup
+    \IfInFloatingEnvir{\relax}{\FloatBarrier}%
 }
 
 %----------------------------------------------------------------------------------------
