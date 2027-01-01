@@ -16,7 +16,7 @@ BOX = {
 UNDEFINED = re.compile(r"(?:Reference|Hyper reference|Citation) .*undefined", re.I)
 PACKAGE = re.compile(r"^Package ([^ ]+) Warning: (.*)$")
 LATEX = re.compile(r"^LaTeX Warning: (.*)$")
-TEX_INPUT = re.compile(r"\(([^()\s]+\.tex)(?:\s|$)")
+TEX_INPUT = re.compile(r"\(([^()\r\n]*?\.tex)(?:\s|$)")
 
 
 def diagnostics(path: Path):
