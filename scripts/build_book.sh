@@ -70,6 +70,10 @@ compile_tex() {
   mkdir -p "$output_dir" "$(dirname "$destination")" "$LOG_DIR/$source_dir"
 
   echo "::group::XeLaTeX: $source"
+  local quiet_args=()
+  # Suppress transient warnings printed by intermediate latexmk passes only.
+  # The final .log is retained and reported below, so real warnings stay visible.
+  [[ "$source" == "main.tex" ]] && quiet_args=(-silent)
   (
     # Keep the working directory at the project root so the master preamble,
     # class files, images, bibliography, and shared fragments resolve with
@@ -152,6 +156,7 @@ if [[ "$MODE" != "package" ]]; then
 fi
 
 validate_main_log
+python3 scripts/report_latex_diagnostics.py "$LOG_DIR/main.log"
 assert_pdf "$DIST_DIR/Book-NL.pdf"
 
 if [[ "$MODE" == "main" ]]; then
