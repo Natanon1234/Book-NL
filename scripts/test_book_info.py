@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """The website's wording must come from book-info.tex."""
+import html
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,8 +27,10 @@ class BookInfoTest(unittest.TestCase):
 
     def test_footer_uses_the_latex_text(self):
         footer = inject_site_nav.footer()
+        visible_text = html.unescape(re.sub(r"<[^>]+>", "", footer))
         for key in ("footernote", "licence"):
-            self.assertIn(inject_site_nav.INFO[key], footer)
+            self.assertIn(inject_site_nav.INFO[key], visible_text)
+        self.assertIn('href="mailto:natanonkitti@gmail.com"', footer)
 
 
 if __name__ == "__main__":
