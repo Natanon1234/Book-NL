@@ -54,11 +54,17 @@ def diagnostic_context(path: Path, line_number: int, following_lines: int = 2):
             source_file = match.group(1)
             break
 
-    following = [
-        line.strip()
-        for line in lines[line_number:line_number + following_lines]
-        if line.strip()
-    ]
+    following = []
+    for line in lines[line_number:]:
+        if any(pattern.search(line) for pattern in BOX.values()):
+            break
+        if UNDEFINED.search(line) or PACKAGE.match(line) or LATEX.match(line):
+            break
+        if line.strip():
+            following.append(line.strip())
+            if len(following) >= following_lines:
+                break
+
     return source_file, following
 
 
