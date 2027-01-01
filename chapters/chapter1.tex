@@ -5,7 +5,12 @@
 \standalonechaptersetup{1}
 \chapter{General Principles of Medicine (B1)\examquestions{30}}
 \labch{general-principles}
+% Keep this chapter's margin TOC to major sections so it finishes before
+% the first full-width table; restore the configured depth for later chapters.
+\edef\booknlpreviousmargintocdepth{\arabic{margintocdepth}}
+\setcounter{margintocdepth}{1}
 \margintoc
+\setcounter{margintocdepth}{\booknlpreviousmargintocdepth}
 This section covers the fundamental concepts that will be built upon by later chapters แต่เราจะบอกว่าเนื้อหาใน chapter \emph{นี้น่าจะออกสอบไม่มาก} เพราะไม่ได้ตรงกับการเป็นแพทย์ และประกาศของแพทยสภายังบอกว่าออกเป็น clinical vignette แต่จะบอกว่าเนื้อหาใน chapter \emph{นี้น่าจะออกสอบไม่มาก}เพราะไม่ได้ตรงกับการเป็นแพทย์ และประกาศของแพทยสภายังบอกว่าออกเป็น clinical vignette ที่ให้เราทำ `application of knowledge' ด้วย (แต่สุดท้ายแล้ว คนไทยก็คนไทย\ldots{}) ดังนั้น อ่านผ่าน ๆ น่าจะพอนะ
 
 \section[Biochemistry (B1.1)]{Biochemistry and Molecular Biology (B1.1)}
