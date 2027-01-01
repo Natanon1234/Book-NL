@@ -141,13 +141,23 @@ def footer(prefix: str = "") -> str:
              ("Chapter PDFs", f"{prefix}downloads.html"), ("Whole book (PDF)", f"{prefix}Book-NL.pdf"),
              ("Report a mistake", f"{repo}/issues/new"), ("GitHub", repo)]
     name = html.escape(INFO["author"])
-    # The author's name in the sentence links to their page.
+    # Link the author, licence, and contact address while keeping the wording
+    # in book-info.tex as the single source of truth.
     note = html.escape(INFO["footer"]).replace(name, f'<a href="{author}">{name}</a>', 1)
+    note = note.replace(
+        "CC-BY-SA licence",
+        f'<a href="{licence}">CC-BY-SA licence</a>',
+        1,
+    )
+    footnote = html.escape(INFO["footernote"]).replace(
+        "natanonkitti@gmail.com",
+        '<a href="mailto:natanonkitti@gmail.com">natanonkitti@gmail.com</a>',
+        1,
+    )
     return (
         '<footer class="site-footer"><nav aria-label="Footer links">'
         + "".join(f'<a href="{href}">{text}</a>' for text, href in links)
-        + f'</nav><p>{note} Share and adapt them under <a href="{licence}">{html.escape(INFO["licence"])}</a>.</p>'
-        + f'<p>{html.escape(INFO["footernote"])}</p></footer>'
+        + f'</nav><p>{note}</p><p>{footnote}</p></footer>'
     )
 
 
