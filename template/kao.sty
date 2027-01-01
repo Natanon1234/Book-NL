@@ -1139,6 +1139,24 @@
     \endgroup%
 }
 
+
+% Two-column contents below the chapter title for the chapters that already
+% opt into this layout.  This is separate from the margin TOC overflow path.
+\newcommand{\chaptercontents}{%
+    \begingroup%
+        \etocsetlevel{section}{6}\etocsetlevel{subsection}{6}%
+        \etocsetlevel{mtocsection}{1}\etocsetlevel{mtocsubsection}{2}%
+        \etocsetstyle{mtocsection}%
+        {\parindent 0pt \parskip 1.5pt \parfillskip 0pt \RaggedRight}%
+        {\leftskip 3.2em \rightskip 1.8em}%
+        {\makebox[0pt][r]{\makebox[3.2em][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex {\hss.\hss}}\hfill\rlap{\makebox[1.8em][r]{\etocpage}}\par}%
+        {}%
+        \etocsettocstyle{\begin{multicols}{2}\usekomafont{section}\footnotesize}{\end{multicols}}%
+        \etocsetnexttocdepth{1}%
+        \localtableofcontents%
+    \endgroup%
+}
+
 %----------------------------------------------------------------------------------------
 %	ENCODING AND FONTS
 %----------------------------------------------------------------------------------------
