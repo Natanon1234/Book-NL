@@ -449,6 +449,7 @@
             \oldmarginnote{#2}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
         }%
     }{%
+        \typeout{BOOKNL MARGINPAR DEBUG: env=\@currenvir; captype=\ifdefined\@captype\@captype\else none\fi; offset=\detokenize{#1}}%
         \marginpar{%
             \@margin@par
             \IfNoValueOrEmptyTF{#1}{}{%
