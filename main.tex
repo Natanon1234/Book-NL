@@ -254,10 +254,15 @@ Chief Editor
 \begingroup
 \selectlanguage{english}
 
-% The printed contents lists chapters and their sections. The depth is restored
-% afterwards so that the margin contents keep their deeper levels.
+% The printed contents lists chapters and their sections. Give the TOC the
+% full text block (including the space normally reserved for margin notes), then
+% restore the book's margin layout for the lists and main text.
 \setcounter{tocdepth}{1}
+\clearpage
+\pagelayout{wide}
 \tableofcontents % Output the table of contents
+\clearpage
+\pagelayout{margin}
 \setcounter{tocdepth}{2}
 
 \listoffigures % Output the list of figures
