@@ -1354,12 +1354,23 @@
 	frametitle={Test correlation},
 ]{testcorrelation}
 
+% Framed margin callouts are boxed notes, not ordinary movable marginpars.
+% Keep them on the fixed-note path so their mdframed internals are not lost
+% when a later part/chapter boundary flushes the float queue.
 \NewDocumentCommand{\marginclinicalcorrelation}{O{} O{} +m}{%
-\marginnote[#1]{\begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}}%
+    \IfNoValueOrEmptyTF{#1}{%
+        \oldmarginnote{\begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}}%
+    }{%
+        \oldmarginnote{\begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
+    }%
 }
 
 \NewDocumentCommand{\margintestcorrelation}{O{} +m}{%
-	\marginnote[#1]{\begin{testcorrelation}#2\end{testcorrelation}}%
+    \IfNoValueOrEmptyTF{#1}{%
+        \oldmarginnote{\begin{testcorrelation}#2\end{testcorrelation}}%
+    }{%
+        \oldmarginnote{\begin{testcorrelation}#2\end{testcorrelation}}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
+    }%
 }
 
 %----------------------------------------------------------------------------------------
