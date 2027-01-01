@@ -1008,7 +1008,8 @@
 % the margin.  Calling \localtableofcontents a second time would write another
 % delayed marker from inside a movable margin note; repeated chapters (notably
 % the medical-microbiology appendix) could then consume the wrong TOC range.
-% Very long outlines belong in \chaptercontents, not a single tall margin note.
+% Long margin TOCs are split into page-sized margin notes and continue in the
+% outer margin. \chaptercontents remains available for intentional full-width lists.
 \newbox\kao@margintocbox
 \newbox\kao@margintocchunk
 \newdimen\kao@margintoclimit
@@ -1038,11 +1039,11 @@
         \advance\kao@margintocavailable\dimexpr\pagegoal-\pagetotal\relax
     \fi
     \advance\kao@margintocavailable-2\baselineskip
-    \ifdim\kao@margintocavailable>.78\textheight
-        \kao@margintocavailable=.78\textheight
+    \ifdim\kao@margintocavailable>.60\textheight
+        \kao@margintocavailable=.60\textheight
     \fi
     \ifdim\kao@margintocavailable<4\baselineskip
-        \kao@margintocavailable=.65\textheight
+        \kao@margintocavailable=.50\textheight
     \fi
 }
 
@@ -1054,7 +1055,7 @@
         \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintoclimit
         \global\setbox\kao@margintocchunk=\vbox{\unvbox\kao@margintocchunk}%
         \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocchunk}}%
-        \kao@margintoclimit=.78\textheight
+        \kao@margintoclimit=.60\textheight
         \expandafter\kao@margintoc@queue\expandafter{0pt}%
     \else
         \ifvoid\kao@margintocbox\else
