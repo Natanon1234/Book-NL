@@ -1010,65 +1010,90 @@
 % the medical-microbiology appendix) could then consume the wrong TOC range.
 % Very long outlines belong in \chaptercontents, not a single tall margin note.
 \newbox\kao@margintocbox
+\newdimen\kao@margintoclimit
 \newcount\kao@margintocid
 
+% Render a previously marked local TOC by ID without writing another marker.
+% The normal \localtableofcontents increments the ID and writes a marker. That
+% is correct at the source location, but not when replaying the contents in a
+% box or in the wide fallback below.
+\newcommand{\kao@margintoc@typeset}{%
+    \begingroup
+        \Etoc@listofhook
+        \Etoc@tocdepthset
+        \def\Etoc@aftertitlehook{\etocaftertitlehook}%
+        \Etoc@mustclosegroupfalse
+        \Etoc@localtableofcontents{\number\kao@margintocid}%
+}
+
+% Long TOCs are safer as a two-column section list below the chapter title
+% than as a margin note taller than most of a page. Reuse the same TOC ID.
+\newcommand{\kao@margintoc@printwide}{%
+    \par\medskip
+    \etocsetstyle{mtocsection}%
+      {\parindent 0pt \parskip 1.5pt \parfillskip 0pt \RaggedRight}%
+      {\leftskip 3.2em \rightskip 1.8em}%
+      {\makebox[0pt][r]{\makebox[3.2em][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex {\hss.\hss}}\hfill\rlap{\makebox[1.8em][r]{\etocpage}}\par}%
+      {}%
+    \etocsetstyle{mtocsubsection}{}{}{}{}%
+    \etocsettocstyle{\begin{multicols}{2}\usekomafont{section}\footnotesize}{\end{multicols}}%
+    \etocsetnexttocdepth{1}% show chapter sections only in the wide fallback
+    \kao@margintoc@typeset
+    \par\medskip
+}
+
 % Command to print a table of contents in the margin
-\NewDocumentCommand{\margintoc}{O{\mtocshift}}{%
+\NewDocumentCommand{\margintoc}{O{\mtocshift}}{ % The first parameter is the vertical offset; by default it is \mtocshift
     \FloatBarrier%
     \begingroup%
-        \hbadness=10000\relax
+        \hbadness=10001\relax
         \etocsetlevel{section}{6}%
         \etocsetlevel{subsection}{6}%
         \etocsetlevel{mtocsection}{1}%
         \etocsetlevel{mtocsubsection}{2}%
-
-        % Measure the widest section and page numbers while creating the
-        % single chapter-local TOC marker in the main document stream.
         \def\margintocnumwidth{-.8mm}%
         \def\margintocpagenumwidth{8pt}%
         \setlength{\RaggedRightParfillskip}{0pt}%
+
+        % Mark this chapter's local TOC once, in source order, while measuring
+        % the widest section/subsection number and page-number columns.
         \etocsetstyle{mtocsection}%
           {}%
           {\setbox0\hbox{\usekomafont{section}\small\etocthenumber\kern.8mm}%
            \setbox1\hbox{\usekomafont{section}\small\etocthepage}}%
-          {\ifdim\wd0>\margintocnumwidth \edef\margintocnumwidth{\the\wd0}\fi
-           \ifdim\wd1>\margintocpagenumwidth \edef\margintocpagenumwidth{\the\wd1}\fi}%
+          {\ifdim\wd0>\margintocnumwidth \edef\margintocnumwidth{\the\wd0} \fi%
+           \ifdim\wd1>\margintocpagenumwidth \edef\margintocpagenumwidth{\the\wd1} \fi}%
           {}%
         \etocsetstyle{mtocsubsection}%
           {}%
           {\setbox0\hbox{\usekomafont{section}\small\etocthenumber\kern.8mm}%
            \setbox1\hbox{\usekomafont{section}\small\etocthepage}}%
-          {\ifdim\wd0>\margintocnumwidth \edef\margintocnumwidth{\the\wd0}\fi
-           \ifdim\wd1>\margintocpagenumwidth \edef\margintocpagenumwidth{\the\wd1}\fi}%
+          {\ifdim\wd0>\margintocnumwidth \edef\margintocnumwidth{\the\wd0} \fi%
+           \ifdim\wd1>\margintocpagenumwidth \edef\margintocpagenumwidth{\the\wd1} \fi}%
           {}%
         \etocsetstyle{subsubsection}{}{}{}{}%
         \etocsetstyle{paragraph}{}{}{}{}%
         \etocsettocstyle{}{%
-            \global\let\margintocnumwidth\margintocnumwidth
-            \global\let\margintocpagenumwidth\margintocpagenumwidth
+          \global\let\margintocnumwidth\margintocnumwidth%
+          \global\let\margintocpagenumwidth\margintocpagenumwidth%
         }%
         \localtableofcontents%
         \kao@margintocid=\c@etoc@tocid
 
-        % Render the already-registered TOC ID.  Do not call
-        % \localtableofcontents again: that would add a duplicate marker.
+        % Typeset by the recorded ID, so no second, delayed local-TOC marker
+        % is written from inside the margin note.
         \etocsetstyle{mtocsection}%
           {\parindent 0pt \parskip 2.5pt \parfillskip 0pt \RaggedRight}%
-          {\leftskip\margintocnumwidth \rightskip\margintocpagenumwidth}%
-          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}%
-           \etocname\nobreak\leaders\hbox{\hbox to 1.5ex{\hss.\hss}}\hfill
-           \rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
+          {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth}%
+          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex { \hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
           {}%
         \etocsetstyle{mtocsubsection}%
           {\parindent 0pt \parskip 0pt \parfillskip 0pt \RaggedRight}%
-          {\leftskip\margintocnumwidth \rightskip\margintocpagenumwidth}%
-          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}%
-           \etocname\nobreak\leaders\hbox{\hbox to 1.5ex{\hss.\hss}}\hfill
-           \rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
+          {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth}%
+          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex { \hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
           {\parskip 2.5pt}%
         \etocsettocstyle{\usekomafont{section}\small}{}%
         \etocsetnexttocdepth{\themargintocdepth}%
-
         \setbox\kao@margintocbox=\vbox{%
             \hsize=\marginparwidth
             \linewidth=\hsize
@@ -1076,21 +1101,21 @@
             \mn@parboxrestore
             \marginfont\raggedrightmarginnote\strut\hspace{\z@}%
             \interlinepenalty=10000
-            \begingroup
-              \Etoc@listofhook
-              \Etoc@tocdepthset
-              \def\Etoc@aftertitlehook{\etocaftertitlehook}%
-              \Etoc@mustclosegroupfalse
-              \Etoc@localtableofcontents{\number\kao@margintocid}%
+            \kao@margintoc@typeset
             \endgraf
         }%
-        \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocbox}}%
+        \kao@margintoclimit=.60\textheight
+        \typeout{BOOKNL MARGIN TOC: id=\the\kao@margintocid; height=\the\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax; limit=\the\kao@margintoclimit}%
+        \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
+            \typeout{BOOKNL MARGIN TOC FALLBACK: full-width two-column list}%
+            \kao@margintoc@printwide
+        \else
+            \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocbox}}%
+        \fi
         \FloatBarrier%
     \endgroup%
 }
 
-% Book NL: contents in two columns under the chapter title, for a chapter with
-% too many sections to list in the margin
 \newcommand{\chaptercontents}{%
     \begingroup%
         \etocsetlevel{section}{6}\etocsetlevel{subsection}{6}%
