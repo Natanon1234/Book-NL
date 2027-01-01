@@ -5,10 +5,10 @@ import argparse, re, sys
 from pathlib import Path
 
 BOX = {
- "overfull_hbox": re.compile(r"Overfull \\hbox \\(([\\d.]+)pt too wide\\)"),
- "underfull_hbox": re.compile(r"Underfull \\hbox \\(badness (\\d+)\\)"),
- "overfull_vbox": re.compile(r"Overfull \\vbox \\(([\\d.]+)pt too high\\)"),
- "underfull_vbox": re.compile(r"Underfull \\vbox \\(badness (\\d+)\\)"),
+ "overfull_hbox": re.compile(r"Overfull \\hbox \(([0-9.]+)pt too wide\)"),
+ "underfull_hbox": re.compile(r"Underfull \\hbox \(badness ([0-9]+)\)"),
+ "overfull_vbox": re.compile(r"Overfull \\vbox \(([0-9.]+)pt too high\)"),
+ "underfull_vbox": re.compile(r"Underfull \\vbox \(badness ([0-9]+)\)"),
 }
 UNDEFINED = re.compile(r"(?:Reference|Hyper reference|Citation) .*undefined", re.I)
 PACKAGE = re.compile(r"^Package ([^ ]+) Warning: (.*)$")
@@ -40,7 +40,7 @@ def main():
    failed = True
    continue
   found = diagnostics(path)
-  print("\\nLaTeX diagnostics (final pass): " + str(path))
+  print("\nLaTeX diagnostics (final pass): " + str(path))
   for key, items in found.items():
    print("  " + key + ": " + str(len(items)))
    for line, message in items[:args.examples]:
