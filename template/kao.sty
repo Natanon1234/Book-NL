@@ -1388,9 +1388,8 @@
 	frametitle={Test correlation},
 ]{testcorrelation}
 
-% Framed margin callouts are boxed notes, not ordinary movable marginpars.
-% Keep them on the fixed-note path so their mdframed internals are not lost
-% when a later part/chapter boundary flushes the float queue.
+% Frame each callout before queuing it, so mdframed is not re-executed by
+% the output routine and marginfix can still avoid collisions with captions.
 \newbox\kao@margincalloutbox
 \NewDocumentCommand{\marginclinicalcorrelation}{O{} O{} +m}{%
     \begingroup
