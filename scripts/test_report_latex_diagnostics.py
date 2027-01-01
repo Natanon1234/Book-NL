@@ -7,7 +7,7 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from report_latex_diagnostics import diagnostic_context, diagnostics
 
-sample = """(./chapters/chapter1.tex
+sample = """(./appendices/appendix 1-Medical Microbiology/01-bacteriology.tex
 Overfull \\hbox (12.5pt too wide) in paragraph at lines 10--12
 []\\TU/NotoSans-Condensed(0)/m/n/10 hydroxymethylglutaryl-CoA synthase
 Underfull \\hbox (badness 10000) in paragraph at lines 20--20
@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as directory:
     assert len(found["package_warning"]) == 1
 
     source_file, following = diagnostic_context(log, 2)
-    assert source_file == "./chapters/chapter1.tex"
+    assert source_file == "./appendices/appendix 1-Medical Microbiology/01-bacteriology.tex"
     assert following == [
         "[]\\TU/NotoSans-Condensed(0)/m/n/10 hydroxymethylglutaryl-CoA synthase"
     ]
