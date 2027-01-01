@@ -928,10 +928,9 @@
 
 \RequirePackage{etoc} % Required to insert local tables of contents
 
-% Keep margin TOCs to section level by default.  Deeper lists can be enabled
-% explicitly for short appendix chapters; very long outlines use \chaptercontents.
-\newcounter{margintocdepth}
-\setcounter{margintocdepth}{1}
+% Preserve the project’s configured depth (section and subsection by default).
+\newcounter{margintocdepth} % Set the depth of the margintoc
+\setcounter{margintocdepth}{\subsectiontocdepth}
 
 \newlength{\mtocshift} % Length of the vertical offset used for margin tocs
 \setlength{\mtocshift}{1\vscale}% \mtocshift is overridden by \setchapterstyle
@@ -1008,18 +1007,37 @@
 % the margin.  Calling \localtableofcontents a second time would write another
 % delayed marker from inside a movable margin note; repeated chapters (notably
 % the medical-microbiology appendix) could then consume the wrong TOC range.
-% Long margin TOCs are split into page-sized margin notes and continue in the
-% outer margin. \chaptercontents remains available for intentional full-width lists.
+% Long margin TOCs are split at paragraph boundaries and continued on successive
+% pages, always in the margin and at the configured TOC depth.
 \newbox\kao@margintocbox
 \newbox\kao@margintocchunk
-\newdimen\kao@margintoclimit
-\newdimen\kao@margintocavailable
+\newdimen\kao@margintocchunkheight
 \newcount\kao@margintocid
+\newif\ifkao@margintocpending
+\newif\ifkao@margintocready
+
+% A continuation is released only after the page containing the previous
+% fragment has shipped.  Wait past a chapter/section heading: the first real
+% body paragraph is a stable vertical-mode anchor for the margin insertion.
+\AddToHook{shipout/after}[kao/margintoc]{%
+    \ifkao@margintocpending
+        \global\kao@margintocpendingfalse
+        \global\kao@margintocreadytrue
+    \fi
+}
+\AddToHook{para/begin}[kao/margintoc]{%
+    \ifkao@margintocready
+        \if@nobreak\else
+            \global\kao@margintocreadyfalse
+            \kao@margintoc@continue
+        \fi
+    \fi
+}
 
 % Render a previously marked local TOC by ID without writing another marker.
 % The normal \localtableofcontents increments the ID and writes a marker. That
 % is correct at the source location, but not when replaying the contents in a
-% margin box or in a later page-sized chunk.
+% box or in a continuation fragment.
 \newcommand{\kao@margintoc@typeset}{%
     \begingroup
         \Etoc@listofhook
@@ -1029,51 +1047,25 @@
         \Etoc@localtableofcontents{\number\kao@margintocid}%
 }
 
-% Calculate how much of the current page's margin is available at the TOC
-% anchor. Later chunks are limited to a consistent fraction of a full page.
-\newcommand{\kao@margintoc@availableheight}[1]{%
-    \kao@margintocavailable=\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}\relax
-    \ifdim\pagegoal>\textheight
-        \advance\kao@margintocavailable\textheight
-    \else
-        \advance\kao@margintocavailable\dimexpr\pagegoal-\pagetotal\relax
-    \fi
-    \advance\kao@margintocavailable-2\baselineskip
-    \ifdim\kao@margintocavailable>.60\textheight
-        \kao@margintocavailable=.60\textheight
-    \fi
-    \ifdim\kao@margintocavailable<4\baselineskip
-        \kao@margintocavailable=.50\textheight
+\newcommand{\kao@margintoc@placechunk}[1]{%
+    \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintocchunkheight
+    \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocchunk}}%
+    \ifvoid\kao@margintocbox\else
+        \global\kao@margintocpendingtrue
     \fi
 }
 
-% Queue each page-sized chunk as an ordinary movable marginpar. marginfix
-% preserves their order and moves subsequent chunks onto the following page
-% when the current margin is full. This leaves the main text page flow alone.
-\newcommand{\kao@margintoc@queue}[1]{%
-    \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
-        % Legal TOC entry breakpoints can leave a split shorter than its target;
-        % suppress that expected underfull-box diagnostic for this split only.
-        \begingroup
-            \vbadness=10000
-            \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintoclimit
-        \endgroup
-        \global\setbox\kao@margintocchunk=\vbox{\unvbox\kao@margintocchunk}%
-        \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocchunk}}%
-        \kao@margintoclimit=.60\textheight
-        \expandafter\kao@margintoc@queue\expandafter{0pt}%
-    \else
-        \ifvoid\kao@margintocbox\else
-            \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocbox}}%
-        \fi
+\newcommand{\kao@margintoc@continue}{%
+    \ifvoid\kao@margintocbox\else
+        \kao@margintoc@placechunk{0pt}%
     \fi
 }
 
 % Command to print a table of contents in the margin
-\NewDocumentCommand{\margintoc}{O{\mtocshift}}{ % The first parameter is the vertical offset; by default it is \mtocshift
+\NewDocumentCommand{\margintoc}{O{\mtocshift}}{%
     \FloatBarrier%
     \begingroup%
-        \hbadness=10001\relax
+        \hbadness=10000\relax
         \etocsetlevel{section}{6}%
         \etocsetlevel{subsection}{6}%
         \etocsetlevel{mtocsection}{1}%
@@ -1101,31 +1093,31 @@
         \etocsetstyle{subsubsection}{}{}{}{}%
         \etocsetstyle{paragraph}{}{}{}{}%
         \etocsettocstyle{}{%
-          \global\let\margintocnumwidth\margintocnumwidth%
-          \global\let\margintocpagenumwidth\margintocpagenumwidth%
+            \global\let\margintocnumwidth\margintocnumwidth%
+            \global\let\margintocpagenumwidth\margintocpagenumwidth%
         }%
         \localtableofcontents%
         \kao@margintocid=\c@etoc@tocid
 
-        % Typeset by the recorded ID, so no second, delayed local-TOC marker
-        % is written from inside the margin note.
+        % Typeset the recorded ID; do not create a second delayed marker.
         \etocsetstyle{mtocsection}%
           {\parindent 0pt \parskip 2.5pt \parfillskip 0pt \RaggedRight}%
           {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth}%
-          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex { \hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
+          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}%
+           \etocname\nobreak\leaders\hbox{\hbox to 1.5ex{\hss.\hss}}\hfill
+           \rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
           {}%
         \etocsetstyle{mtocsubsection}%
           {\parindent 0pt \parskip 0pt \parfillskip 0pt \RaggedRight}%
           {\leftskip \margintocnumwidth \rightskip \margintocpagenumwidth}%
-          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex { \hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
+          {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}%
+           \etocname\nobreak\leaders\hbox{\hbox to 1.5ex{\hss.\hss}}\hfill
+           \rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
           {\parskip 2.5pt}%
         \etocsettocstyle{\usekomafont{section}\small}{}%
-        \ifnum\value{margintocdepth}>1\relax
-            \etocsetnexttocdepth{mtocsubsection}%
-        \else
-            \etocsetnexttocdepth{mtocsection}%
-        \fi
-        \setbox\kao@margintocbox=\vbox{%
+        \etocsetnexttocdepth{\themargintocdepth}%
+
+        \global\setbox\kao@margintocbox=\vbox{%
             \hsize=\marginparwidth
             \linewidth=\hsize
             \kern-\parskip
@@ -1135,26 +1127,15 @@
             \kao@margintoc@typeset
             \endgraf
         }%
-        \kao@margintoc@availableheight{#1}%
-        \kao@margintoclimit=\kao@margintocavailable
-        \typeout{BOOKNL MARGIN TOC: id=\the\kao@margintocid; height=\the\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax; first-chunk=\the\kao@margintoclimit}%
-        \kao@margintoc@queue{#1}%
+        % Keep each fragment comfortably inside the printable margin height.
+        % The global dimension remains available after this command's group ends.
+        \global\kao@margintocchunkheight=.55\textheight
+        \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintocchunkheight
+            \kao@margintoc@placechunk{#1}%
+        \else
+            \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocbox}}%
+        \fi
         \FloatBarrier%
-    \endgroup%
-}
-
-\newcommand{\chaptercontents}{%
-    \begingroup%
-        \etocsetlevel{section}{6}\etocsetlevel{subsection}{6}%
-        \etocsetlevel{mtocsection}{1}\etocsetlevel{mtocsubsection}{2}%
-        \etocsetstyle{mtocsection}%
-        {\parindent 0pt \parskip 1.5pt \parfillskip 0pt \RaggedRight}%
-        {\leftskip 3.2em \rightskip 1.8em}%
-        {\makebox[0pt][r]{\makebox[3.2em][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex {\hss.\hss}}\hfill\rlap{\makebox[1.8em][r]{\etocpage}}\par}%
-        {}%
-        \etocsettocstyle{\begin{multicols}{2}\usekomafont{section}\footnotesize}{\end{multicols}}%
-        \etocsetnexttocdepth{1}%
-        \localtableofcontents%
     \endgroup%
 }
 
