@@ -416,6 +416,12 @@
 \newif\ifinfloat
 \AtBeginEnvironment{mdframed}{\infloattrue}
 \AtBeginEnvironment{minipage}{\infloattrue}
+% Captions inside ordinary floats must use the fixed-note path: \marginpar
+% cannot be inserted from inside a figure or table float.
+\AtBeginEnvironment{figure}{\infloattrue}
+\AtBeginEnvironment{figure*}{\infloattrue}
+\AtBeginEnvironment{table}{\infloattrue}
+\AtBeginEnvironment{table*}{\infloattrue}
 
 \def\IfInFloatingEnvir{%
     \ifinfloat%
