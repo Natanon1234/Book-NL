@@ -461,6 +461,27 @@
     }%
 }
 
+% Pre-boxed margin material can be passed to marginfix without asking the
+% output routine to execute fragile framed content a second time.  This lets
+% margin TOC chunks and framed callouts avoid captions and neighbouring notes.
+\newcommand{\kao@placeboxedmarginnote}[2]{%
+    \IfInFloatingEnvir{%
+        \IfNoValueOrEmptyTF{#1}{%
+            \oldmarginnote{#2}%
+        }{%
+            \oldmarginnote{#2}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
+        }%
+    }{%
+        \marginpar{%
+            \@margin@par
+            \IfNoValueOrEmptyTF{#1}{}{%
+                \vspace*{\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}}%
+            }%
+            #2%
+        }%
+    }%
+}
+
 % Initially set the counter to zero instead of 1, and update it before printing the sidenote.
 \setcounter{sidenote}{0}%
 \RenewDocumentCommand\sidenote{ o o +m }{%
@@ -594,14 +615,9 @@
 }{%
 	\end{minipage}%
   \end{lrbox}%
-  % The listing is assembled in a boxed minipage. Use the fixed-note path
-  % after the box closes; a movable marginpar here can be lost by the output routine.
-  \typeout{BOOKNL MARGINLISTING FIXED: env=\@currenvir; offset=\detokenize{#1}}%
-  \IfNoValueOrEmptyTF{#1}{%
-    \oldmarginnote{\usebox{\@sidenotes@marginlistingbox}}%
-  }{%
-    \oldmarginnote{\usebox{\@sidenotes@marginlistingbox}}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
-  }%
+  % The listing is already boxed, so marginfix can place it without
+  % re-running the listing or its caption in the output routine.
+  \kao@placeboxedmarginnote{#1}{\usebox{\@sidenotes@marginlistingbox}}%
   \marginskip{\kaomarginskipbelow}%
 }
 
@@ -1018,7 +1034,7 @@
 \newcommand{\kao@margintoc@placechunk}[1]{%
     \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintoclimit
     \global\setbox\kao@margintocchunk=\vbox{\unvbox\kao@margintocchunk}%
-    \oldmarginnote{\vtop{\unvbox\kao@margintocchunk}}[#1]%
+    \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocchunk}}%
     \global\kao@margintocpendingtrue
 }
 
@@ -1033,7 +1049,7 @@
             \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
                 \kao@margintoc@placechunk{0pt}%
             \else
-                \oldmarginnote{\vtop{\unvbox\kao@margintocbox}}[0pt]%
+                \kao@placeboxedmarginnote{0pt}{\vtop{\unvbox\kao@margintocbox}}%
             \fi
         \fi
     \fi
@@ -1120,7 +1136,7 @@
             \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
                 \kao@margintoc@placechunk{#1}%
             \else
-                \oldmarginnote{\vtop{\unvbox\kao@margintocbox}}[#1]%
+                \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocbox}}%
             \fi
         \fi
         \FloatBarrier%
@@ -1375,20 +1391,29 @@
 % Framed margin callouts are boxed notes, not ordinary movable marginpars.
 % Keep them on the fixed-note path so their mdframed internals are not lost
 % when a later part/chapter boundary flushes the float queue.
+\newbox\kao@margincalloutbox
 \NewDocumentCommand{\marginclinicalcorrelation}{O{} O{} +m}{%
-    \IfNoValueOrEmptyTF{#1}{%
-        \oldmarginnote{\begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}}%
-    }{%
-        \oldmarginnote{\begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
+    \begingroup
+    \setbox\kao@margincalloutbox=\vbox{%
+        \hsize=\marginparwidth
+        \linewidth=\hsize
+        \@margin@par
+        \begin{clinicalcorrelation}[#2]#3\end{clinicalcorrelation}%
     }%
+    \kao@placeboxedmarginnote{#1}{\usebox{\kao@margincalloutbox}}%
+    \endgroup
 }
 
 \NewDocumentCommand{\margintestcorrelation}{O{} +m}{%
-    \IfNoValueOrEmptyTF{#1}{%
-        \oldmarginnote{\begin{testcorrelation}#2\end{testcorrelation}}%
-    }{%
-        \oldmarginnote{\begin{testcorrelation}#2\end{testcorrelation}}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
+    \begingroup
+    \setbox\kao@margincalloutbox=\vbox{%
+        \hsize=\marginparwidth
+        \linewidth=\hsize
+        \@margin@par
+        \begin{testcorrelation}#2\end{testcorrelation}%
     }%
+    \kao@placeboxedmarginnote{#1}{\usebox{\kao@margincalloutbox}}%
+    \endgroup
 }
 
 %----------------------------------------------------------------------------------------
