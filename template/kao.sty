@@ -449,7 +449,6 @@
             \oldmarginnote{#2}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
         }%
     }{%
-        \typeout{BOOKNL MARGINPAR DEBUG: env=\@currenvir; captype=\ifdefined\@captype\@captype\else none\fi; offset=\detokenize{#1}}%
         \marginpar{%
             \@margin@par
             \IfNoValueOrEmptyTF{#1}{}{%
@@ -593,7 +592,13 @@
 }{%
 	\end{minipage}%
   \end{lrbox}%
-  \marginnote[#1]{\usebox{\@sidenotes@marginlistingbox}}%
+  % The listing is assembled in a boxed minipage. Use the fixed-note path
+  % after the box closes; a movable marginpar here can be lost by the output routine.
+  \IfNoValueOrEmptyTF{#1}{%
+    \oldmarginnote{\usebox{\@sidenotes@marginlistingbox}}%
+  }{%
+    \oldmarginnote{\usebox{\@sidenotes@marginlistingbox}}[\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}]%
+  }%
   \marginskip{\kaomarginskipbelow}%
 }
 
