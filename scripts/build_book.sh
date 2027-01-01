@@ -80,6 +80,7 @@ compile_tex() {
     # the same root-relative paths for both the full book and subfiles.
     cd "$ROOT_DIR"
     latexmk \
+      "${quiet_args[@]}" \
       -xelatex \
       -outdir="$output_dir" \
       -interaction=nonstopmode \
