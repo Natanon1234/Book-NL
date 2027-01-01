@@ -461,9 +461,9 @@
     }%
 }
 
-% Pre-boxed margin material can be passed to marginfix without asking the
-% output routine to execute fragile framed content a second time.  This lets
-% margin TOC chunks and framed callouts avoid captions and neighbouring notes.
+% Place pre-boxed content in the normal marginpar queue so marginfix can
+% coordinate it with neighbouring notes. Float barriers at the relevant
+% insertion sites keep independent float captions from crossing those anchors.
 \newcommand{\kao@placeboxedmarginnote}[2]{%
     \IfInFloatingEnvir{%
         \IfNoValueOrEmptyTF{#1}{%
@@ -1393,7 +1393,8 @@
 ]{testcorrelation}
 
 % Frame each callout before queuing it, so mdframed is not re-executed by
-% the output routine and marginfix can still avoid collisions with captions.
+% the output routine. Float barriers keep neighbouring float captions on the
+% correct side of the callout's insertion point.
 \newbox\kao@margincalloutbox
 \NewDocumentCommand{\marginclinicalcorrelation}{O{} O{} +m}{%
     \IfInFloatingEnvir{\relax}{\FloatBarrier}%
