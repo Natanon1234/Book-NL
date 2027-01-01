@@ -144,6 +144,11 @@ jobs:
       - name: Add render results to the workflow summary
         run: cat build/render-review/render-report.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Render full-resolution Box 1.9 review page
+        run: |
+          mkdir -p build/render-review/detail
+          pdftoppm -f 72 -l 72 -jpeg -jpegopt quality=92,optimize=y -scale-to 1800 dist/Book-NL.pdf build/render-review/detail/box-1.9-page
+
       - name: Upload PDF, HTML site, and chapter packages
         uses: actions/upload-artifact@v4
         with:
