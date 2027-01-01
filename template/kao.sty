@@ -1010,13 +1010,15 @@
 % the medical-microbiology appendix) could then consume the wrong TOC range.
 % Very long outlines belong in \chaptercontents, not a single tall margin note.
 \newbox\kao@margintocbox
+\newbox\kao@margintocchunk
 \newdimen\kao@margintoclimit
+\newdimen\kao@margintocavailable
 \newcount\kao@margintocid
 
 % Render a previously marked local TOC by ID without writing another marker.
 % The normal \localtableofcontents increments the ID and writes a marker. That
 % is correct at the source location, but not when replaying the contents in a
-% box or in the wide fallback below.
+% margin box or in a later page-sized chunk.
 \newcommand{\kao@margintoc@typeset}{%
     \begingroup
         \Etoc@listofhook
@@ -1026,20 +1028,39 @@
         \Etoc@localtableofcontents{\number\kao@margintocid}%
 }
 
-% Long TOCs are safer as a two-column section list below the chapter title
-% than as a margin note taller than most of a page. Reuse the same TOC ID.
-\newcommand{\kao@margintoc@printwide}{%
-    \par\medskip
-    \etocsetstyle{mtocsection}%
-      {\parindent 0pt \parskip 1.5pt \parfillskip 0pt \RaggedRight}%
-      {\leftskip 3.2em \rightskip 1.8em}%
-      {\makebox[0pt][r]{\makebox[3.2em][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex {\hss.\hss}}\hfill\rlap{\makebox[1.8em][r]{\etocpage}}\par}%
-      {}%
-    \etocsetstyle{mtocsubsection}{}{}{}{}%
-    \etocsettocstyle{\begin{multicols}{2}\usekomafont{section}\footnotesize}{\end{multicols}}%
-    \etocsetnexttocdepth{1}% show chapter sections only in the wide fallback
-    \kao@margintoc@typeset
-    \par\medskip
+% Calculate how much of the current page's margin is available at the TOC
+% anchor. Later chunks are limited to a consistent fraction of a full page.
+\newcommand{\kao@margintoc@availableheight}[1]{%
+    \kao@margintocavailable=\kao@if@nblskip{#1}{\@cdr#1\@nil\baselineskip}{#1}\relax
+    \ifdim\pagegoal>\textheight
+        \advance\kao@margintocavailable\textheight
+    \else
+        \advance\kao@margintocavailable\dimexpr\pagegoal-\pagetotal\relax
+    \fi
+    \advance\kao@margintocavailable-2\baselineskip
+    \ifdim\kao@margintocavailable>.78\textheight
+        \kao@margintocavailable=.78\textheight
+    \fi
+    \ifdim\kao@margintocavailable<4\baselineskip
+        \kao@margintocavailable=.65\textheight
+    \fi
+}
+
+% Queue each page-sized chunk as an ordinary movable marginpar. marginfix
+% preserves their order and moves subsequent chunks onto the following page
+% when the current margin is full. This leaves the main text page flow alone.
+\newcommand{\kao@margintoc@queue}[1]{%
+    \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
+        \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintoclimit
+        \global\setbox\kao@margintocchunk=\vbox{\unvbox\kao@margintocchunk}%
+        \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocchunk}}%
+        \kao@margintoclimit=.78\textheight
+        \expandafter\kao@margintoc@queue\expandafter{0pt}%
+    \else
+        \ifvoid\kao@margintocbox\else
+            \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocbox}}%
+        \fi
+    \fi
 }
 
 % Command to print a table of contents in the margin
@@ -1093,7 +1114,11 @@
           {\makebox[0pt][r]{\makebox[\margintocnumwidth][l]{\etocnumber}}\etocname\nobreak\leaders\hbox{\hbox to 1.5ex { \hss.\hss}}\hfill\rlap{\makebox[\margintocpagenumwidth][r]{\etocpage}}\par}%
           {\parskip 2.5pt}%
         \etocsettocstyle{\usekomafont{section}\small}{}%
-        \etocsetnexttocdepth{\themargintocdepth}%
+        \ifnum\value{margintocdepth}>1\relax
+            \etocsetnexttocdepth{mtocsubsection}%
+        \else
+            \etocsetnexttocdepth{mtocsection}%
+        \fi
         \setbox\kao@margintocbox=\vbox{%
             \hsize=\marginparwidth
             \linewidth=\hsize
@@ -1104,14 +1129,10 @@
             \kao@margintoc@typeset
             \endgraf
         }%
-        \kao@margintoclimit=.60\textheight
-        \typeout{BOOKNL MARGIN TOC: id=\the\kao@margintocid; height=\the\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax; limit=\the\kao@margintoclimit}%
-        \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
-            \typeout{BOOKNL MARGIN TOC FALLBACK: full-width two-column list}%
-            \kao@margintoc@printwide
-        \else
-            \kao@placeboxedmarginnote{#1}{\vtop{\unvbox\kao@margintocbox}}%
-        \fi
+        \kao@margintoc@availableheight{#1}%
+        \kao@margintoclimit=\kao@margintocavailable
+        \typeout{BOOKNL MARGIN TOC: id=\the\kao@margintocid; height=\the\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax; first-chunk=\the\kao@margintoclimit}%
+        \kao@margintoc@queue{#1}%
         \FloatBarrier%
     \endgroup%
 }
