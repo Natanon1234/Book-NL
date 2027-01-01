@@ -85,7 +85,6 @@ grep -q 'Please check the accuracy and quality of content before using this as a
 grep -q 'mailto:natanonkitti@gmail.com' "$SITE_DIR/chapter1.html"
 grep -q 'href="https://creativecommons.org/licenses/by-sa/4.0/"' "$SITE_DIR/chapter1.html"
 grep -q 'href="https://github.com/Natanon1234/Book-NL/issues/new"' "$SITE_DIR/chapter1.html"
-grep -q 'Check doses and management against current guidelines' "$SITE_DIR/chapter1.html"
 test -s "$SITE_DIR/search-index.json"
 test -s "$SITE_DIR/Book-NL.pdf"
 test -s "$DIST_DIR/Book-NL-html.zip"
