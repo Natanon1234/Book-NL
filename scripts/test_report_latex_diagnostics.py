@@ -4,9 +4,9 @@ from pathlib import Path
 import sys, tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from report_latex_diagnostics import diagnostics
-sample = r"""Overfull \hbox (12.5pt too wide) in paragraph at lines 10--12
-Underfull \hbox (badness 10000) in paragraph at lines 20--20
-Overfull \vbox (4.0pt too high) detected at line 31
+sample = """Overfull \\hbox (12.5pt too wide) in paragraph at lines 10--12
+Underfull \\hbox (badness 10000) in paragraph at lines 20--20
+Overfull \\vbox (4.0pt too high) detected at line 31
 LaTeX Warning: Reference missing-label on page 4 undefined.
 Package hyperref Warning: Token not allowed in a PDF string.
 """
