@@ -8,15 +8,15 @@ import sys
 from pathlib import Path
 
 BOX = {
-    "overfull_hbox": re.compile(r"Overfull \\\\hbox \\(([0-9.]+)pt too wide\\)"),
-    "underfull_hbox": re.compile(r"Underfull \\\\hbox \\(badness ([0-9]+)\\)"),
-    "overfull_vbox": re.compile(r"Overfull \\\\vbox \\(([0-9.]+)pt too high\\)"),
-    "underfull_vbox": re.compile(r"Underfull \\\\vbox \\(badness ([0-9]+)\\)"),
+    "overfull_hbox": re.compile(r"Overfull \\hbox \(([0-9.]+)pt too wide\)"),
+    "underfull_hbox": re.compile(r"Underfull \\hbox \(badness ([0-9]+)\)"),
+    "overfull_vbox": re.compile(r"Overfull \\vbox \(([0-9.]+)pt too high\)"),
+    "underfull_vbox": re.compile(r"Underfull \\vbox \(badness ([0-9]+)\)"),
 }
 UNDEFINED = re.compile(r"(?:Reference|Hyper reference|Citation) .*undefined", re.I)
 PACKAGE = re.compile(r"^Package ([^ ]+) Warning: (.*)$")
 LATEX = re.compile(r"^LaTeX Warning: (.*)$")
-TEX_INPUT = re.compile(r"\\(([^()\\s]+\\.tex)(?:\\s|$)")
+TEX_INPUT = re.compile(r"\(([^()\s]+\.tex)(?:\s|$)")
 
 
 def diagnostics(path: Path):
@@ -81,7 +81,7 @@ def main():
             continue
 
         found = diagnostics(path)
-        print("\\nLaTeX diagnostics (final pass): " + str(path))
+        print("\nLaTeX diagnostics (final pass): " + str(path))
         for key, items in found.items():
             print("  " + key + ": " + str(len(items)))
             for line_number, message in items[:args.examples]:
