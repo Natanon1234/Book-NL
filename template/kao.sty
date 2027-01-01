@@ -1000,7 +1000,7 @@
 \newcommand{\kao@margintoc@placechunk}[1]{%
     \global\setbox\kao@margintocchunk=\vsplit\kao@margintocbox to \kao@margintoclimit
     \global\setbox\kao@margintocchunk=\vbox{\unvbox\kao@margintocchunk}%
-    \marginnote[#1]{\vtop{\unvbox\kao@margintocchunk}}%
+    \oldmarginnote{\vtop{\unvbox\kao@margintocchunk}}[#1]%
     \global\kao@margintocpendingtrue
 }
 
@@ -1015,7 +1015,7 @@
             \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
                 \kao@margintoc@placechunk{0pt}%
             \else
-                \marginnote[0pt]{\vtop{\unvbox\kao@margintocbox}}%
+                \oldmarginnote{\vtop{\unvbox\kao@margintocbox}}[0pt]%
             \fi
         \fi
     \fi
@@ -1102,7 +1102,7 @@
             \ifdim\dimexpr\ht\kao@margintocbox+\dp\kao@margintocbox\relax>\kao@margintoclimit
                 \kao@margintoc@placechunk{#1}%
             \else
-                \marginnote[#1]{\vtop{\unvbox\kao@margintocbox}}%
+                \oldmarginnote{\vtop{\unvbox\kao@margintocbox}}[#1]%
             \fi
         \fi
         \FloatBarrier%
